@@ -9307,7 +9307,7 @@ async function init() {
 // Structure cleanup 2026-12-17: fill missing i18n keys + simpler hero copy
 Object.assign(TRANSLATIONS.en, {
   "hero_eyebrow": "U.S. college transfer, checked step by step",
-  "hero_title": "Are you missing a prerequisite?",
+  "hero_title": "Are you missing<br>a prerequisite?",
   "hero_lead": "Enter your GPA and target schools to check required courses for up to 3 universities, free.",
   "hero_cta_demo": "Start free diagnosis",
   "hero_cta_solution": "See how it works",
@@ -9335,7 +9335,7 @@ Object.assign(TRANSLATIONS.en, {
 });
 Object.assign(TRANSLATIONS.ko, {
   "hero_eyebrow": "미국 대학 편입, 단계별로 확인하세요",
-  "hero_title": "내 선수과목, 빠진 거 없을까?",
+  "hero_title": "내 선수과목,<br>빠진 거 없을까?",
   "hero_lead": "GPA와 목표 대학을 입력하면 목표 대학 3곳까지 필수 과목을 무료로 확인할 수 있어요.",
   "hero_cta_demo": "무료 진단 시작",
   "hero_cta_solution": "어떻게 작동하나요",
@@ -9363,7 +9363,7 @@ Object.assign(TRANSLATIONS.ko, {
 });
 Object.assign(TRANSLATIONS.zh, {
   "hero_eyebrow": "美国大学转学，逐步核对",
-  "hero_title": "你的先修课程有缺漏吗？",
+  "hero_title": "你的先修课程<br>有缺漏吗？",
   "hero_lead": "输入 GPA 和目标大学，即可免费核对最多 3 所大学的必修课程。",
   "hero_cta_demo": "开始免费诊断",
   "hero_cta_solution": "查看使用方法",

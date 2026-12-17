@@ -4133,3 +4133,6 @@ input, select, textarea { max-width: 100%; }
   .hero h1, .hero-proof strong { word-break: keep-all; }
   .hero-proof strong { font-size: 12px; }
 }
+
+/* Headline line-break quality: never split Korean words mid-phrase */
+h1, h2, h3 { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
