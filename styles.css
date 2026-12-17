@@ -3990,3 +3990,146 @@ img, video, canvas, svg { max-width: 100%; height: auto; }
   .legal-note { margin-left: 16px; margin-right: 16px; }
   input, select, textarea { font-size: 16px; }
 }
+
+/* ============================================================
+   Mobile UX fix 2026-12-17
+   Root causes of side clipping at ~390px:
+   - grid tracks sized 1fr (= minmax(auto,1fr)) let long
+     eyebrow/headline min-content widen the column past viewport
+   - hero-proof became a horizontal flex strip of 250px cards
+   - nested fixed paddings (frame+tab-panel+panel) ate width
+   - minmax(280-320px,1fr) grids overflowed small screens
+   Fix the widths themselves; no overflow-x cover-up added.
+   ============================================================ */
+.hero { grid-template-columns: minmax(0, 880px); }
+.hero-copy, .panel, .product-frame, .section-grid > *,
+.feature-grid > *, .value-grid > *, .pricing-grid-landing > *,
+.results-grid > *, .target-inputs-group > * { min-width: 0; }
+.eyebrow { overflow-wrap: break-word; }
+input, select, textarea { max-width: 100%; }
+
+/* Diagnosis wizard chrome: mobile only, hidden on desktop */
+.diag-wizard-progress, .diag-wizard-nav { display: none; }
+
+@media (max-width: 768px) {
+  /* Header: one compact row, no wrap growth */
+  .site-header { flex-wrap: nowrap; gap: 8px; padding: 8px 12px; min-height: 56px; }
+  .brand-text { display: none; }
+  .auth-actions #signupOpenBtn { display: none; }
+  #langSelector { max-width: 104px; }
+
+  /* Hero: one message + one action above the fold */
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    padding: 30px 20px 26px;
+    gap: 0;
+  }
+  .hero-copy { width: 100%; }
+  .hero .eyebrow { font-size: 11px; letter-spacing: 0.06em; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(29px, 8.4vw, 36px); line-height: 1.22; }
+  .hero-lead { margin-top: 14px; font-size: 15.5px; line-height: 1.55; }
+  .hero-actions { margin-top: 22px; gap: 10px; }
+  .hero-actions .primary-btn { min-height: 54px; font-size: 16px; border-radius: 12px; }
+  .hero-actions .secondary-btn {
+    width: auto; min-height: 44px; padding: 0 8px;
+    background: none; border: none; box-shadow: none;
+    color: var(--accent); text-decoration: underline; font-size: 14px;
+  }
+  /* Proof cards -> compact 3-chip row, titles only */
+  .hero-proof {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important; margin-top: 22px !important;
+    overflow: visible !important; white-space: normal !important;
+  }
+  .hero-proof div { flex: none !important; padding: 12px 8px 12px 12px; border-radius: 12px; }
+  .hero-proof strong { font-size: 12.5px; margin: 0; line-height: 1.35; }
+  .hero-proof span { display: none; }
+
+  /* Product frame: reclaim nested padding */
+  .product-section { width: calc(100% - 24px); padding: 18px 0 28px; }
+  .product-frame { padding: 14px 12px; border-radius: 18px; }
+  .product-header { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 14px; }
+  .product-header .eyebrow { display: none; }
+  .product-header h2 { font-size: 21px; margin: 0; }
+  /* Bottom tab bar already switches tools; drop duplicate tab strip */
+  .tab-list { display: none !important; }
+  #eligibility.tab-panel.active, #requirements.tab-panel.active,
+  #roadmap.tab-panel.active, #essay.tab-panel.active { padding: 10px !important; }
+  .panel { padding: 18px 16px !important; border-radius: 14px; }
+  .panel-heading { gap: 12px; margin-bottom: 16px; }
+  .panel-heading h3 { font-size: 18px; }
+
+  /* Every multi-column grid collapses to one shrinkable column */
+  .section-grid, .two-col, .roadmap-layout, .feature-grid,
+  .value-grid, .pricing-grid-landing, .pricing-grid,
+  .english-fields, .search-bar, .results-grid,
+  .site-footer .footer-container, .requirement-detail {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .section, .legal-note, .school-coverage, .feedback-section {
+    width: calc(100% - 32px); margin-left: auto; margin-right: auto;
+  }
+  .section { padding: 44px 0 30px; }
+
+  /* Target picker: only usable slots; locked rows caused endless scroll */
+  .target-picker { max-height: none; overflow: visible; padding-right: 0; }
+  .target-search-row.locked-slot { display: none; }
+  .target-search-row { padding: 12px; }
+  .target-inputs-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+
+  /* Bottom tab bar: safe-area + content clearance */
+  .mobile-bottom-nav {
+    height: auto; min-height: 64px;
+    padding: 8px 0 calc(6px + env(safe-area-inset-bottom));
+  }
+  body { padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important; }
+
+  /* --- Diagnosis wizard (one step per screen) --- */
+  body.diag-wizard-on .diag-wizard-progress { display: block; margin: 2px 2px 14px; }
+  .diag-wizard-progress-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 8px;
+  }
+  #diagWizardStepName { color: var(--accent); }
+  .diag-wizard-bar { height: 6px; border-radius: 999px; background: rgba(15,30,54,0.1); overflow: hidden; }
+  #diagWizardBarFill {
+    display: block; height: 100%; width: 33.3%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--gold));
+    transition: width 0.3s ease;
+  }
+  body.diag-wizard-on [data-diag-step] { display: none !important; }
+  body.diag-wizard-on [data-diag-step].diag-step-active { display: block !important; }
+  body.diag-wizard-on #eligibilityResults.diag-step-active { display: grid !important; }
+  /* Original analyze button replaced by sticky wizard CTA */
+  body.diag-wizard-on #targetPanel .button-row { display: none; }
+  body.diag-wizard-on #eligibility { padding-bottom: 84px !important; }
+
+  /* Sticky CTA sits above the bottom tab bar, thumb zone */
+  body.diag-wizard-on.diag-wizard-cta .diag-wizard-nav {
+    display: flex; gap: 10px;
+    position: fixed; left: 12px; right: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    z-index: 9998; padding: 10px;
+    background: rgba(251,250,247,0.96);
+    border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15,30,54,0.18);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  .diag-wizard-nav .diag-wizard-next { flex: 1 1 auto; min-height: 52px; font-size: 16px; border-radius: 12px; }
+  .diag-wizard-nav .diag-wizard-back { flex: 0 0 auto; width: auto; min-height: 52px; padding: 0 18px; border-radius: 12px; }
+  .diag-wizard-nav .diag-wizard-back[hidden] { display: none; }
+}
+
+@media (max-width: 768px) {
+  /* Inline two-column grids (essay step) stack on phones */
+  #essay [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .wizard-header-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wizard-header-step { min-width: 0; }
+}
+
+@media (max-width: 768px) {
+  .hero h1, .hero-proof strong { word-break: keep-all; }
+  .hero-proof strong { font-size: 12px; }
+}

@@ -145,8 +145,15 @@
 
           <!-- Tab 1: StatCompass -->
           <section class="tab-panel active" id="eligibility">
+            <div class="diag-wizard-progress" id="diagWizardProgress" aria-live="polite">
+              <div class="diag-wizard-progress-head">
+                <span id="diagWizardStepLabel"></span>
+                <span id="diagWizardStepName"></span>
+              </div>
+              <div class="diag-wizard-bar"><span id="diagWizardBarFill"></span></div>
+            </div>
             <div class="section-grid two-col">
-              <form class="panel form-panel" id="profileForm">
+              <form class="panel form-panel" id="profileForm" data-diag-step="1">
                 <div class="panel-heading">
                   <span class="step">01</span>
                   <div>
@@ -157,7 +164,7 @@
 
                 <div class="form-row">
                   <label for="gpaInput" data-i18n="label_gpa">Current college GPA</label>
-                  <input id="gpaInput" type="number" min="0" max="4" step="0.01" value="3.72" />
+                  <input id="gpaInput" type="number" inputmode="decimal" min="0" max="4" step="0.01" value="3.72" />
                   <p data-i18n="gpa_example_note" style="font-size:11.5px;color:var(--muted);margin:6px 0 0;">Example value shown — replace it with your GPA.</p>
                 </div>
 
@@ -228,9 +235,9 @@
                 </details>
               </form>
 
-              <div class="panel">
+              <div class="panel" id="targetPanel" data-diag-step="2">
                 <div class="panel-heading">
-                  <span class="step">01</span>
+                  <span class="step">02</span>
                   <div>
                     <h3 data-i18n="target_title">Select Targets</h3>
                     <p data-i18n="target_desc">Search and select target programs (Free Plan: max 3 targets).</p>
@@ -248,7 +255,11 @@
               </div>
             </div>
 
-            <div class="results-grid" id="eligibilityResults"></div>
+            <div class="results-grid" id="eligibilityResults" data-diag-step="3"></div>
+            <div class="diag-wizard-nav" id="diagWizardNav">
+              <button type="button" class="secondary-btn diag-wizard-back" id="diagWizardBack"></button>
+              <button type="button" class="primary-btn diag-wizard-next" id="diagWizardNext"></button>
+            </div>
           </section>
 
           <!-- Tab 2: ReqRadar -->

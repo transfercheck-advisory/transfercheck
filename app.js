@@ -5814,129 +5814,6 @@ async function renderRequirementDetail(programId) {
             ${isKo ? "💡 가장 최신의 실시간 정보를 원하시면 이 버튼을 눌러 확인하세요. (실시간 검색 및 AI 분석에 약 45초~1분이 소요될 수 있습니다.)" : "💡 If you want the most up-to-date real-time information, click this button to check. (It may take about 45 seconds to 1 minute for real-time search and AI analysis.)"}
           </span>
           <button type="button" class="primary-btn compact" style="font-size: 11px; padding: 6px 12px; min-height: 28px; border-radius: 6px; background: #10b981; color: white; border: none; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;" onclick="
-// Structure cleanup 2026-12-17: fill missing i18n keys + simpler hero copy
-Object.assign(TRANSLATIONS.en, {
-  "hero_eyebrow": "U.S. college transfer, checked step by step",
-  "hero_title": "Are you missing a prerequisite?",
-  "hero_lead": "Enter your GPA and target schools to check required courses for up to 3 universities, free.",
-  "hero_cta_demo": "Start free diagnosis",
-  "hero_cta_solution": "See how it works",
-  "hero_proof_regret": "Official sources",
-  "hero_proof_regret_desc": "Requirements checked against official university pages.",
-  "hero_proof_time": "Free for 3 schools",
-  "hero_proof_time_desc": "Check up to three target universities at no cost.",
-  "hero_proof_cost": "Updated daily",
-  "hero_proof_cost_desc": "School data is verified and corrected every day.",
-  "gpa_example_note": "Example value shown — replace it with your GPA.",
-  "optional_details_summary": "Add details for a more accurate result (credits, English score, courses)",
-  "pricing_eyebrow": "Membership Plans",
-  "pricing_heading": "Simple plans for transfer planning",
-  "pricing_desc": "Start free. Upgrade only when you need roadmaps and essay strategy.",
-  "popular_destinations": "Popular transfer destinations",
-  "label_profile_ec": "Extracurricular Activities",
-  "profile_ec_helper": "Add internships, research, clubs, or awards. The AI reviews major fit and depth.",
-  "profile_ec_placeholder": "Example: Robotics club president; built a drone project and won a competition; 2-month IT internship...",
-  "select_school_placeholder": "Select School",
-  "select_school_first_placeholder": "Select a school first",
-  "paypal_overlay_title": "PayPal Checkout",
-  "paypal_overlay_heading": "Complete Your Payment",
-  "paypal_loading": "Loading PayPal...",
-  "paypal_note": "You will be redirected to PayPal to complete payment securely."
-});
-Object.assign(TRANSLATIONS.ko, {
-  "hero_eyebrow": "미국 대학 편입, 단계별로 확인하세요",
-  "hero_title": "내 선수과목, 빠진 거 없을까?",
-  "hero_lead": "GPA와 목표 대학을 입력하면 목표 대학 3곳까지 필수 과목을 무료로 확인할 수 있어요.",
-  "hero_cta_demo": "무료 진단 시작",
-  "hero_cta_solution": "어떻게 작동하나요",
-  "hero_proof_regret": "공식 출처 기반",
-  "hero_proof_regret_desc": "대학 공식 페이지 기준으로 요건을 확인합니다.",
-  "hero_proof_time": "목표 대학 3곳 무료",
-  "hero_proof_time_desc": "목표 대학 세 곳까지 비용 없이 진단할 수 있어요.",
-  "hero_proof_cost": "매일 검증 중",
-  "hero_proof_cost_desc": "대학 정보를 매일 확인하고 수정합니다.",
-  "gpa_example_note": "예시 값이 입력돼 있어요. 내 GPA로 바꿔주세요.",
-  "optional_details_summary": "자세히 입력하면 더 정확해져요 (학점, 영어 점수, 수강 과목)",
-  "pricing_eyebrow": "멤버십 요금제",
-  "pricing_heading": "편입 준비를 위한 단순한 요금제",
-  "pricing_desc": "무료로 시작하세요. 로드맵과 에세이 전략이 필요할 때만 업그레이드하면 됩니다.",
-  "popular_destinations": "인기 편입 대학 바로가기",
-  "label_profile_ec": "비교과 활동",
-  "profile_ec_helper": "인턴십, 연구, 동아리, 수상 경력을 입력해 주세요. AI가 전공 연계성과 깊이를 진단합니다.",
-  "profile_ec_placeholder": "예시: 로보틱스 동아리 회장으로 드론 프로젝트 개발 및 대회 수상; IT 스타트업 인턴십 2개월...",
-  "select_school_placeholder": "학교 선택",
-  "select_school_first_placeholder": "학교를 먼저 선택하세요",
-  "paypal_overlay_title": "PayPal 결제",
-  "paypal_overlay_heading": "결제를 완료하세요",
-  "paypal_loading": "PayPal을 불러오는 중...",
-  "paypal_note": "안전한 결제를 위해 PayPal로 이동합니다."
-});
-Object.assign(TRANSLATIONS.zh, {
-  "hero_eyebrow": "美国大学转学，逐步核对",
-  "hero_title": "你的先修课程有缺漏吗？",
-  "hero_lead": "输入 GPA 和目标大学，即可免费核对最多 3 所大学的必修课程。",
-  "hero_cta_demo": "开始免费诊断",
-  "hero_cta_solution": "查看使用方法",
-  "hero_proof_regret": "基于官方来源",
-  "hero_proof_regret_desc": "依据大学官方页面核对要求。",
-  "hero_proof_time": "3 所目标大学免费",
-  "hero_proof_time_desc": "最多可免费诊断三所目标大学。",
-  "hero_proof_cost": "每日核查更新",
-  "hero_proof_cost_desc": "每天核查并修正大学信息。",
-  "gpa_example_note": "当前为示例值，请替换为你的 GPA。",
-  "optional_details_summary": "填写更多信息可获得更准确的结果（学分、英语成绩、已修课程）",
-  "pricing_eyebrow": "会员方案",
-  "pricing_heading": "简单清晰的转学规划方案",
-  "pricing_desc": "先免费开始。需要课程路线图和论文策略时再升级。",
-  "popular_destinations": "热门转学大学",
-  "label_profile_ec": "课外活动",
-  "profile_ec_helper": "填写实习、研究、社团或获奖经历，AI 会评估与专业的契合度。",
-  "profile_ec_placeholder": "示例：机器人社团主席，开发无人机项目并获奖；IT 公司实习 2 个月...",
-  "select_school_placeholder": "选择学校",
-  "select_school_first_placeholder": "请先选择学校",
-  "paypal_overlay_title": "PayPal 结账",
-  "paypal_overlay_heading": "完成付款",
-  "paypal_loading": "正在加载 PayPal...",
-  "paypal_note": "您将被跳转到 PayPal 安全完成付款。",
-  "label_track": "学术方向 / 专业领域",
-  "track_option_stem": "STEM（工程与科学）",
-  "track_option_business": "商科（管理与经济）",
-  "track_option_humanities": "人文与社会科学",
-  "lock_requirements_title": "需要 Premium 方案",
-  "lock_requirements_desc": "升级到 Premium 后可查询热门目标大学的先修课程衔接和最低 GPA 要求。",
-  "lock_roadmap_title": "需要 Premium 方案",
-  "lock_roadmap_desc": "升级到 Premium 后可生成按学期规划的先修课程路线图。",
-  "lock_essay_title": "需要 Premium 方案或论文通行证",
-  "lock_essay_desc": "升级到 Premium 或购买单所目标大学的论文通行证，即可使用 AI 论文大纲规划。",
-  "essay_search_placeholder": "搜索论文（例如 Haas、计算机科学...）",
-  "essay_filter_all_majors": "全部专业",
-  "essay_filter_all_schools": "全部学校",
-  "ph_feedback_title": "匿名反馈中心",
-  "ph_feedback_desc": "您的建议将直接帮助我们提高数据准确性",
-  "footer_title": "TransferCheck",
-  "footer_rep_label": "代表：",
-  "footer_rep_val": "Hamin Kim",
-  "footer_email_label": "邮箱：",
-  "footer_biz_num_label": "营业执照号：",
-  "footer_tele_num_label": "通信销售申报：",
-  "footer_tele_num_val": "申报准备中",
-  "footer_address_label": "地址：",
-  "footer_address_val": "韩国光州广域市东区 Pilmun-daero 153beon-gil 21-1",
-  "footer_phone_label": "电话：",
-  "footer_links_title": "支持与政策",
-  "footer_link_pricing": "价格方案",
-  "footer_link_terms": "服务条款",
-  "footer_link_privacy": "隐私政策",
-  "footer_link_refund": "退款政策",
-  "footer_copyright": "&copy; 2026 TransferCheck. 保留所有权利。所有大学名称和标志均为其各自所有者的商标。TransferCheck 与这些大学无官方隶属或背书关系。",
-  "label_nationality": "国籍",
-  "nationality_korea": "韩国",
-  "nationality_usa": "美国",
-  "nationality_china": "中国",
-  "nationality_other": "其他",
-  "profile_nationality_label": "国籍"
-});
-
 window.triggerLiveSync('${escapeHtml(program.id)}', this)">
             <span>${isKo ? "🔄 실시간 입학처 정보 교차 검증" : "🔄 Cross-Verify with Registrar Site"}</span>
           </button>
@@ -9427,6 +9304,165 @@ async function init() {
   setTimeout(() => window.scrollTo(0, 0), 100);
 }
 
+// Structure cleanup 2026-12-17: fill missing i18n keys + simpler hero copy
+Object.assign(TRANSLATIONS.en, {
+  "hero_eyebrow": "U.S. college transfer, checked step by step",
+  "hero_title": "Are you missing a prerequisite?",
+  "hero_lead": "Enter your GPA and target schools to check required courses for up to 3 universities, free.",
+  "hero_cta_demo": "Start free diagnosis",
+  "hero_cta_solution": "See how it works",
+  "hero_proof_regret": "Official sources",
+  "hero_proof_regret_desc": "Requirements checked against official university pages.",
+  "hero_proof_time": "Free for 3 schools",
+  "hero_proof_time_desc": "Check up to three target universities at no cost.",
+  "hero_proof_cost": "Updated daily",
+  "hero_proof_cost_desc": "School data is verified and corrected every day.",
+  "gpa_example_note": "Example value shown — replace it with your GPA.",
+  "optional_details_summary": "Add details for a more accurate result (credits, English score, courses)",
+  "pricing_eyebrow": "Membership Plans",
+  "pricing_heading": "Simple plans for transfer planning",
+  "pricing_desc": "Start free. Upgrade only when you need roadmaps and essay strategy.",
+  "popular_destinations": "Popular transfer destinations",
+  "label_profile_ec": "Extracurricular Activities",
+  "profile_ec_helper": "Add internships, research, clubs, or awards. The AI reviews major fit and depth.",
+  "profile_ec_placeholder": "Example: Robotics club president; built a drone project and won a competition; 2-month IT internship...",
+  "select_school_placeholder": "Select School",
+  "select_school_first_placeholder": "Select a school first",
+  "paypal_overlay_title": "PayPal Checkout",
+  "paypal_overlay_heading": "Complete Your Payment",
+  "paypal_loading": "Loading PayPal...",
+  "paypal_note": "You will be redirected to PayPal to complete payment securely."
+});
+Object.assign(TRANSLATIONS.ko, {
+  "hero_eyebrow": "미국 대학 편입, 단계별로 확인하세요",
+  "hero_title": "내 선수과목, 빠진 거 없을까?",
+  "hero_lead": "GPA와 목표 대학을 입력하면 목표 대학 3곳까지 필수 과목을 무료로 확인할 수 있어요.",
+  "hero_cta_demo": "무료 진단 시작",
+  "hero_cta_solution": "어떻게 작동하나요",
+  "hero_proof_regret": "공식 출처 기반",
+  "hero_proof_regret_desc": "대학 공식 페이지 기준으로 요건을 확인합니다.",
+  "hero_proof_time": "목표 대학 3곳 무료",
+  "hero_proof_time_desc": "목표 대학 세 곳까지 비용 없이 진단할 수 있어요.",
+  "hero_proof_cost": "매일 검증 중",
+  "hero_proof_cost_desc": "대학 정보를 매일 확인하고 수정합니다.",
+  "gpa_example_note": "예시 값이 입력돼 있어요. 내 GPA로 바꿔주세요.",
+  "optional_details_summary": "자세히 입력하면 더 정확해져요 (학점, 영어 점수, 수강 과목)",
+  "pricing_eyebrow": "멤버십 요금제",
+  "pricing_heading": "편입 준비를 위한 단순한 요금제",
+  "pricing_desc": "무료로 시작하세요. 로드맵과 에세이 전략이 필요할 때만 업그레이드하면 됩니다.",
+  "popular_destinations": "인기 편입 대학 바로가기",
+  "label_profile_ec": "비교과 활동",
+  "profile_ec_helper": "인턴십, 연구, 동아리, 수상 경력을 입력해 주세요. AI가 전공 연계성과 깊이를 진단합니다.",
+  "profile_ec_placeholder": "예시: 로보틱스 동아리 회장으로 드론 프로젝트 개발 및 대회 수상; IT 스타트업 인턴십 2개월...",
+  "select_school_placeholder": "학교 선택",
+  "select_school_first_placeholder": "학교를 먼저 선택하세요",
+  "paypal_overlay_title": "PayPal 결제",
+  "paypal_overlay_heading": "결제를 완료하세요",
+  "paypal_loading": "PayPal을 불러오는 중...",
+  "paypal_note": "안전한 결제를 위해 PayPal로 이동합니다."
+});
+Object.assign(TRANSLATIONS.zh, {
+  "hero_eyebrow": "美国大学转学，逐步核对",
+  "hero_title": "你的先修课程有缺漏吗？",
+  "hero_lead": "输入 GPA 和目标大学，即可免费核对最多 3 所大学的必修课程。",
+  "hero_cta_demo": "开始免费诊断",
+  "hero_cta_solution": "查看使用方法",
+  "hero_proof_regret": "基于官方来源",
+  "hero_proof_regret_desc": "依据大学官方页面核对要求。",
+  "hero_proof_time": "3 所目标大学免费",
+  "hero_proof_time_desc": "最多可免费诊断三所目标大学。",
+  "hero_proof_cost": "每日核查更新",
+  "hero_proof_cost_desc": "每天核查并修正大学信息。",
+  "gpa_example_note": "当前为示例值，请替换为你的 GPA。",
+  "optional_details_summary": "填写更多信息可获得更准确的结果（学分、英语成绩、已修课程）",
+  "pricing_eyebrow": "会员方案",
+  "pricing_heading": "简单清晰的转学规划方案",
+  "pricing_desc": "先免费开始。需要课程路线图和论文策略时再升级。",
+  "popular_destinations": "热门转学大学",
+  "label_profile_ec": "课外活动",
+  "profile_ec_helper": "填写实习、研究、社团或获奖经历，AI 会评估与专业的契合度。",
+  "profile_ec_placeholder": "示例：机器人社团主席，开发无人机项目并获奖；IT 公司实习 2 个月...",
+  "select_school_placeholder": "选择学校",
+  "select_school_first_placeholder": "请先选择学校",
+  "paypal_overlay_title": "PayPal 结账",
+  "paypal_overlay_heading": "完成付款",
+  "paypal_loading": "正在加载 PayPal...",
+  "paypal_note": "您将被跳转到 PayPal 安全完成付款。",
+  "label_track": "学术方向 / 专业领域",
+  "track_option_stem": "STEM（工程与科学）",
+  "track_option_business": "商科（管理与经济）",
+  "track_option_humanities": "人文与社会科学",
+  "lock_requirements_title": "需要 Premium 方案",
+  "lock_requirements_desc": "升级到 Premium 后可查询热门目标大学的先修课程衔接和最低 GPA 要求。",
+  "lock_roadmap_title": "需要 Premium 方案",
+  "lock_roadmap_desc": "升级到 Premium 后可生成按学期规划的先修课程路线图。",
+  "lock_essay_title": "需要 Premium 方案或论文通行证",
+  "lock_essay_desc": "升级到 Premium 或购买单所目标大学的论文通行证，即可使用 AI 论文大纲规划。",
+  "essay_search_placeholder": "搜索论文（例如 Haas、计算机科学...）",
+  "essay_filter_all_majors": "全部专业",
+  "essay_filter_all_schools": "全部学校",
+  "ph_feedback_title": "匿名反馈中心",
+  "ph_feedback_desc": "您的建议将直接帮助我们提高数据准确性",
+  "footer_title": "TransferCheck",
+  "footer_rep_label": "代表：",
+  "footer_rep_val": "Hamin Kim",
+  "footer_email_label": "邮箱：",
+  "footer_biz_num_label": "营业执照号：",
+  "footer_tele_num_label": "通信销售申报：",
+  "footer_tele_num_val": "申报准备中",
+  "footer_address_label": "地址：",
+  "footer_address_val": "韩国光州广域市东区 Pilmun-daero 153beon-gil 21-1",
+  "footer_phone_label": "电话：",
+  "footer_links_title": "支持与政策",
+  "footer_link_pricing": "价格方案",
+  "footer_link_terms": "服务条款",
+  "footer_link_privacy": "隐私政策",
+  "footer_link_refund": "退款政策",
+  "footer_copyright": "&copy; 2026 TransferCheck. 保留所有权利。所有大学名称和标志均为其各自所有者的商标。TransferCheck 与这些大学无官方隶属或背书关系。",
+  "label_nationality": "国籍",
+  "nationality_korea": "韩国",
+  "nationality_usa": "美国",
+  "nationality_china": "中国",
+  "nationality_other": "其他",
+  "profile_nationality_label": "国籍"
+});
+
+
+Object.assign(TRANSLATIONS.en, {
+  "wizard_step_of": "Step {n} of 3",
+  "wizard_step1_name": "Your GPA",
+  "wizard_step2_name": "Target schools",
+  "wizard_step3_name": "Your results",
+  "wizard_back": "Back",
+  "wizard_next": "Next: target schools",
+  "wizard_analyze": "See my results",
+  "wizard_edit": "Edit targets",
+  "wizard_need_target": "Pick at least one target school and major first."
+});
+Object.assign(TRANSLATIONS.ko, {
+  "wizard_step_of": "3단계 중 {n}단계",
+  "wizard_step1_name": "내 GPA",
+  "wizard_step2_name": "목표 대학",
+  "wizard_step3_name": "진단 결과",
+  "wizard_back": "이전",
+  "wizard_next": "다음: 목표 대학 선택",
+  "wizard_analyze": "결과 보기",
+  "wizard_edit": "목표 대학 수정",
+  "wizard_need_target": "목표 대학과 전공을 최소 1곳 선택해 주세요."
+});
+Object.assign(TRANSLATIONS.zh, {
+  "wizard_step_of": "第 {n} 步，共 3 步",
+  "wizard_step1_name": "你的 GPA",
+  "wizard_step2_name": "目标大学",
+  "wizard_step3_name": "诊断结果",
+  "wizard_back": "上一步",
+  "wizard_next": "下一步：选择目标大学",
+  "wizard_analyze": "查看结果",
+  "wizard_edit": "修改目标大学",
+  "wizard_need_target": "请至少选择一所目标大学和专业。"
+});
+
+
 init().catch(e => console.error("Init failed:", e));
 
 function openFeatureAd(featureId) {
@@ -10023,3 +10059,77 @@ window.triggerLiveSync = async function(programId, btn) {
     }, 2000);
   }
 };
+
+/* Mobile diagnosis wizard 2026-12-17: one step per screen on
+   small screens (GPA -> targets -> results), progress bar,
+   sticky CTA above bottom tab bar. Desktop layout unchanged. */
+(function initDiagWizard() {
+  const mq = window.matchMedia("(max-width: 768px)");
+  let step = 1;
+  const $ = (s) => document.querySelector(s);
+
+  function render() {
+    const on = mq.matches;
+    document.body.classList.toggle("diag-wizard-on", on);
+    document.querySelectorAll("[data-diag-step]").forEach((el) => {
+      el.classList.toggle("diag-step-active", Number(el.dataset.diagStep) === step);
+    });
+    const label = $("#diagWizardStepLabel");
+    const name = $("#diagWizardStepName");
+    const fill = $("#diagWizardBarFill");
+    const back = $("#diagWizardBack");
+    const next = $("#diagWizardNext");
+    if (!label || !back || !next) return;
+    label.textContent = t("wizard_step_of", "Step {n} of 3").replace("{n}", step);
+    name.textContent = t("wizard_step" + step + "_name", "");
+    fill.style.width = (step / 3 * 100) + "%";
+    back.textContent = t("wizard_back", "Back");
+    back.hidden = step === 1;
+    next.textContent = step === 1 ? t("wizard_next", "Next")
+      : step === 2 ? t("wizard_analyze", "See my results")
+      : t("wizard_edit", "Edit targets");
+    updateCtaVisibility();
+  }
+
+  function updateCtaVisibility() {
+    const demo = $("#demo");
+    const eligibility = $("#eligibility");
+    if (!demo || !eligibility) return;
+    const rect = demo.getBoundingClientRect();
+    const inView = rect.bottom > 160 && rect.top < window.innerHeight * 0.55;
+    const tabActive = eligibility.classList.contains("active");
+    document.body.classList.toggle("diag-wizard-cta", mq.matches && inView && tabActive);
+  }
+
+  function goTo(n, scroll) {
+    step = Math.min(3, Math.max(1, n));
+    render();
+    if (scroll && mq.matches) {
+      $("#demo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    // Move CTA bar to <body>: backdrop-filter ancestors would
+    // otherwise become its containing block and break position:fixed.
+    const nav = $("#diagWizardNav");
+    if (nav) document.body.appendChild(nav);
+    render();
+    $("#diagWizardBack")?.addEventListener("click", () => goTo(step - 1, true));
+    $("#diagWizardNext")?.addEventListener("click", () => {
+      if (step === 1) { goTo(2, true); return; }
+      if (step === 3) { goTo(2, true); return; }
+      const hasTarget = (state.targetSlots || []).some((s) => s.school && s.major);
+      if (!hasTarget) { alert(t("wizard_need_target", "Pick a target school and major first.")); return; }
+      goTo(3, true);
+      $("#checkEligibilityBtn")?.click();
+    });
+    window.addEventListener("scroll", updateCtaVisibility, { passive: true });
+    window.addEventListener("resize", render);
+    window.addEventListener("languageChanged", render);
+    mq.addEventListener?.("change", render);
+    new MutationObserver(updateCtaVisibility)
+      .observe($("#eligibility"), { attributes: true, attributeFilter: ["class"] });
+  });
+  window.__diagWizardGoTo = goTo;
+})();
