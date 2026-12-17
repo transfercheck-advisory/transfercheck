@@ -2485,9 +2485,23 @@ function classifySourceLine(raw, matches) {
   return { type: "review", raw, matches };
 }
 
+// Verified requirement overrides (ASSIST/official) for majors whose data
+// rows are empty. Applied until the data file itself is updated.
+const VERIFIED_REQUIREMENT_OVERRIDES = {
+  "ucla-mathematics": {
+    requiredCourses: ["Calculus 1", "Calculus 2", "Calculus 3 / Multivariable Calculus", "Linear Algebra or Differential Equations"],
+    recommendedCourses: ["Linear Algebra", "Differential Equations", "Introduction to Programming (C++)"]
+  }
+};
+
 function summarizeProgramCourses(program) {
   let required = program.requiredCourses || [];
   let recommended = program.recommendedCourses || [];
+  const override = VERIFIED_REQUIREMENT_OVERRIDES[program.id];
+  if (override && required.length === 0) {
+    required = override.requiredCourses;
+    if (recommended.length === 0) recommended = override.recommendedCourses;
+  }
 
   const programName = (program.name || "").toLowerCase();
   const schoolName = (program.school && program.school.name || "").toLowerCase();
@@ -2502,32 +2516,9 @@ function summarizeProgramCourses(program) {
     ));
 
   if (hasNoOfficialPrereqs) {
-    // Keep required empty to show "No official prerequisites (Holistic)", but move to recommended courses
+    // No verified requirement data: show nothing rather than inventing
+    // template courses. UI labels this as "official check needed".
     required = [];
-    const track = getMajorTrack(programName);
-    if (track === "CS") {
-      recommended = ["Calculus 1", "Calculus 2", "Introduction to Computer Science", "Data Structures", "Calculus 3 / Multivariable Calculus", "Linear Algebra", "Discrete Mathematics / Structures", "General Physics 1 (with Lab)"];
-    } else if (track === "Math") {
-      recommended = ["Calculus 1", "Calculus 2", "Calculus 3 / Multivariable Calculus", "Linear Algebra", "Differential Equations", "Introduction to Computer Science"];
-    } else if (track === "Physics") {
-      recommended = ["Calculus 1", "Calculus 2", "Calculus 3 / Multivariable Calculus", "General Physics 1 (with Lab)", "General Physics 2 (with Lab)", "Linear Algebra", "Differential Equations"];
-    } else if (track === "Engineering") {
-      recommended = ["Calculus 1", "Calculus 2", "Calculus 3 / Multivariable Calculus", "General Physics 1 (with Lab)", "General Physics 2 (with Lab)", "Linear Algebra", "Differential Equations", "General Chemistry 1 (with Lab)"];
-    } else if (track === "BioChem") {
-      recommended = ["Calculus 1", "Calculus 2", "Calculus 3 / Multivariable Calculus", "General Chemistry 1 (with Lab)", "General Chemistry 2 (with Lab)", "Organic Chemistry 1 (with Lab)", "General Physics 1 (with Lab)", "Differential Equations"];
-    } else if (track === "Economics") {
-      recommended = ["Calculus 1", "Introduction to Microeconomics", "Introduction to Macroeconomics", "Calculus 2", "Introductory Statistics"];
-    } else if (track === "Business") {
-      recommended = ["Calculus 1", "Introduction to Microeconomics", "Introduction to Macroeconomics", "Calculus 2", "Introductory Statistics", "Financial Accounting"];
-    } else if (track === "Psychology") {
-      recommended = ["Introduction to Psychology", "Introductory Statistics", "Research Methods in Psychology", "Introduction to Sociology"];
-    } else {
-      if (["english", "history", "philosophy", "humanities", "arts", "language", "sociology", "social"].some(kw => programName.includes(kw))) {
-        recommended = ["English Composition 1", "English Composition 2", "Introduction to Philosophy", "World History"];
-      } else {
-        recommended = ["English Composition 1", "English Composition 2", "Precalculus"];
-      }
-    }
   }
 
   const summarize = (rawCourses) => {
@@ -2643,64 +2634,8 @@ function getProgramAdmissionsStats(program) {
   }
 
   if (!stats) {
-    // If not found in transferStats, find using fallback logic
-    const isIvyPrivate = [
-      "harvard", "yale", "princeton", "mit", "massachusetts institute", "caltech", "california institute", "chicago", 
-      "johns hopkins", "northwestern", "duke", "dartmouth", "brown", "vanderbilt", "rice", 
-      "washu", "washington university", "emory", "notre dame", "georgetown", "carnegie", "cmu", 
-      "usc", "southern california", "tufts", "nyu", "new york", "stanford"
-    ].some(kw => schoolName.includes(kw));
-
-    const isPublicIvy = [
-      "san diego", "ucsd", "santa barbara", "ucsb", "irvine", "uci", "davis", "ucd", 
-      "santa cruz", "ucsc", "riverside", "ucr", "merced", "virginia", "unc", "chapel hill", 
-      "austin", "ut austin", "wisconsin", "william & mary", "william and mary", "florida", 
-      "maryland", "ohio state", "penn state", "rutgers", "pittsburgh", "minnesota", "georgia institute", "gatech",
-      "berkeley", "ucb", "ucla", "michigan"
-    ].some(kw => schoolName.includes(kw));
-
-    if (isIvyPrivate) {
-      const isUltra = ["harvard", "yale", "princeton", "mit", "stanford"].some(kw => schoolName.includes(kw));
-      stats = {
-        applicants: 1800,
-        accepted: isUltra ? 15 : 80,
-        rateInState: isUltra ? "0.8%" : "3.5%",
-        rateOutOfState: isUltra ? "0.8%" : "3.2%",
-        rateInternational: isUltra ? "0.8%" : "1.5%",
-        avgGpa: isUltra ? "3.95" : "3.93",
-        deadlineFall: "March 1",
-        deadlineSpring: "N/A",
-        apPolicy: "AP credits are highly restricted. 5s on AP Calculus BC may clear introductory math, but other subjects typically require departmental exam validation.",
-        advisingNote: "Extremely selective transfer pool. Academic alignment and highly specific personal statement articulating unique resources at this institution are paramount."
-      };
-    } else if (isPublicIvy) {
-      const isTopPublic = ["berkeley", "ucla", "georgia institute", "gatech", "michigan"].some(kw => schoolName.includes(kw));
-      stats = {
-        applicants: isTopPublic ? 15000 : 8500,
-        accepted: isTopPublic ? 3000 : 1800,
-        rateInState: isTopPublic ? "24%" : "28%",
-        rateOutOfState: isTopPublic ? "12%" : "14%",
-        rateInternational: isTopPublic ? "10%" : "9.5%",
-        avgGpa: isTopPublic ? "3.85-4.00" : "3.78",
-        deadlineFall: isTopPublic ? "November 30" : "March 15",
-        deadlineSpring: isTopPublic ? "N/A" : "October 15",
-        apPolicy: "AP Calculus BC (score of 4-5) typically satisfies general calculus requirements. AP English satisfies introductory composition requirements.",
-        advisingNote: "Admissions prioritize completion of all major-specific prerequisite courses. In-state community college transfer pathways are heavily favored."
-      };
-    } else {
-      stats = {
-        applicants: 1200,
-        accepted: 300,
-        rateInState: "45%",
-        rateOutOfState: "25%",
-        rateInternational: "16%",
-        avgGpa: "3.55",
-        deadlineFall: "April 1",
-        deadlineSpring: "November 1",
-        apPolicy: "Generous AP credit transfer policy. Scores of 3, 4, or 5 typically award direct course equivalence or elective credits.",
-        advisingNote: "Admissions are relatively straightforward for applicants who meet the minimum GPA and prerequisite criteria. Solid transfer path option."
-      };
-    }
+    // No verified stats for this school: show nothing instead of invented figures.
+    stats = {};
   }
 
   // Ensure default ranks are defined
@@ -2722,9 +2657,15 @@ function getProgramAdmissionsStats(program) {
   stats.hasActualMajorStats = false; // We strictly use CDS overall stats, so major-specific stats are false for UI display.
 
   if (stats.isMajorCompetitive) {
-    stats.advisingNote = isCS 
-      ? `[Major Alert: Highly Competitive] Transfer admission for Computer Science/STEM at this institution is extremely selective. The acceptance rate is significantly lower than the university average. A near-perfect GPA and completion of all core math and programming sequences are required.`
-      : `[Major Alert: Competitive] Transfer admission for Business/Economics at this institution is highly competitive. Applicants are expected to have a strong pre-requisite record in micro/macroeconomics and calculus, with a highly competitive GPA.`;
+    const langNow = state.language || "ko";
+    stats.advisingNote = langNow === "ko"
+      ? (isCS ? "이 전공은 경쟁이 강해 실제 합격률이 대학 평균보다 낮을 수 있습니다. 핵심 수학·프로그래밍 과목을 모두 이수하고 높은 GPA를 유지하세요."
+              : "이 전공은 경쟁이 강해 실제 합격률이 대학 평균보다 낮을 수 있습니다. 미시·거시경제학과 미적분학 선수과목을 탄탄히 이수하세요.")
+      : langNow === "zh"
+      ? (isCS ? "该专业竞争激烈，实际录取率可能低于学校平均水平。请完成核心数学与编程课程并保持高GPA。"
+              : "该专业竞争激烈，实际录取率可能低于学校平均水平。请扎实完成微观/宏观经济学与微积分先修课程。")
+      : (isCS ? "This major is highly competitive; the actual acceptance rate may be lower than the university average. Complete all core math and programming sequences with a strong GPA."
+              : "This major is highly competitive; the actual acceptance rate may be lower than the university average. Build a strong record in micro/macroeconomics and calculus.");
   }
 
   return stats;
@@ -4800,14 +4741,28 @@ function renderRequirementControls() {
   renderRequirementDetail(allPrograms()[0]?.id);
 }
 
+function localizeCourseName(name) {
+  const lang = state.language || "ko";
+  if (lang === "en") return name;
+  const ko = {"Calculus 1":"미적분학 I","Calculus 2":"미적분학 II","Calculus 3 / Multivariable Calculus":"미적분학 III (다변수)","Linear Algebra":"선형대수학","Differential Equations":"미분방정식","Discrete Mathematics / Structures":"이산수학","Intro Programming":"프로그래밍 입문","Data Structures":"자료구조","General Chemistry 1":"일반화학 I","General Chemistry 2":"일반화학 II","Organic Chemistry 1":"유기화학 I","Organic Chemistry 2":"유기화학 II","General Physics 1":"일반물리학 I","General Physics 2":"일반물리학 II","Introduction to Psychology":"심리학 개론","Introductory Statistics":"통계학 기초","English Composition 1":"영어 작문 I","English Composition 2":"영어 작문 II","Introduction to Microeconomics":"미시경제학 개론","Introduction to Macroeconomics":"거시경제학 개론","Precalculus":"기초미적분학","Biology 1":"생물학 I","Biology 2":"생물학 II"};
+  const zh = {"Calculus 1":"微积分 I","Calculus 2":"微积分 II","Calculus 3 / Multivariable Calculus":"微积分 III（多元）","Linear Algebra":"线性代数","Differential Equations":"微分方程","Discrete Mathematics / Structures":"离散数学","Intro Programming":"编程入门","Data Structures":"数据结构","General Chemistry 1":"普通化学 I","General Chemistry 2":"普通化学 II","Organic Chemistry 1":"有机化学 I","Organic Chemistry 2":"有机化学 II","General Physics 1":"普通物理 I","General Physics 2":"普通物理 II","Introduction to Psychology":"心理学导论","Introductory Statistics":"统计学基础","English Composition 1":"英语写作 I","English Composition 2":"英语写作 II","Introduction to Microeconomics":"微观经济学导论","Introduction to Macroeconomics":"宏观经济学导论","Precalculus":"预备微积分","Biology 1":"生物学 I","Biology 2":"生物学 II"};
+  return (lang === "ko" ? ko : zh)[name] || name;
+}
+function localizeCategory(cat) {
+  const lang = state.language || "ko";
+  if (lang === "en" || !cat) return cat;
+  const ko = {"Math":"수학","Science":"과학","Computer":"컴퓨터","Recommended":"권장 선수과목","Mathematics":"수학","Statistics":"통계학","Biology":"생물","Chemistry":"화학","Physics/Engineering":"물리/공학","Computer Science":"컴퓨터 과학","Economics":"경제학","Engineering Design":"공학 설계"};
+  const zh = {"Math":"数学","Science":"科学","Computer":"计算机","Recommended":"推荐先修课程","Mathematics":"数学","Statistics":"统计学","Biology":"生物","Chemistry":"化学","Physics/Engineering":"物理/工程","Computer Science":"计算机科学","Economics":"经济学","Engineering Design":"工程设计"};
+  return (lang === "ko" ? ko : zh)[cat] || cat;
+}
 function renderMappedCourseList(courses) {
   return courses.length
     ? courses
         .map(
           (course) => `
             <li>
-              <strong>${escapeHtml(course.name)}</strong>
-              <span>${escapeHtml(course.category)}${course.isLab ? " · Lab" : ""}</span>
+              <strong>${escapeHtml(localizeCourseName(course.name))}</strong>
+              <span>${escapeHtml(localizeCategory(course.category))}${course.isLab ? " · Lab" : ""}</span>
             </li>
           `
         )
@@ -5066,148 +5021,83 @@ function getIndividualizedActivities(program, track, isKo) {
   }
 }
 
+function isUcSchoolName(schoolName) {
+  const n = (schoolName || "").toLowerCase();
+  return n === "ucla" || n.includes("university of california") || n.startsWith("uc ") ||
+    n.includes("uc berkeley") || n.includes("uc san diego") || n.includes("uc irvine") ||
+    n.includes("uc davis") || n.includes("uc santa") || n.includes("uc riverside") || n.includes("uc merced");
+}
+
+function cleanStatValue(v) {
+  if (!v || typeof v !== "string") return null;
+  if (/n\/a|미공개|not published/i.test(v)) return null;
+  return v.trim();
+}
+
 function getCompetitiveProfile(program) {
   const schoolName = (program.school.name || "").toLowerCase();
   const majorName = (program.name || "").toLowerCase();
   const stats = getProgramAdmissionsStats(program);
-  const isKo = (state.language || "ko") === "ko";
-  
+  const lang = state.language || "ko";
+  const isKo = lang === "ko";
+  const isZh = lang === "zh";
+  const L = (ko, en, zh) => isKo ? ko : (isZh ? zh : en);
+  const checkNeeded = L("공식 확인 필요", "Check official page", "请查看官方页面");
+  const isUc = isUcSchoolName(program.school.name);
+  const isGeorgiaTech = schoolName.includes("georgia institute") || schoolName.includes("georgia tech");
+
+  // Only verified/official values are shown. Unknown = "check official page",
+  // never a tier-based template guess.
   let tier = "Mid";
-  let gpaRange = stats.avgGpa || "3.50 - 3.75";
-  let essayWeight = "High (중요)";
-  let essayWeightEn = "High";
-  let recLetters = "Recommended (1 letter)";
-  let recLettersKo = "권장 (1부)";
-  let admissionRate = "15% - 25%";
-  let competitiveEnglish = "TOEFL 90+ / IELTS 7.0";
-  
-  const isTopTier = schoolName.includes("berkeley") || 
-                    schoolName.includes("ucla") || 
-                    schoolName.includes("michigan") || 
-                    schoolName.includes("georgia institute") || 
-                    schoolName.includes("columbia") || 
-                    schoolName.includes("cornell") || 
-                    schoolName.includes("nyu") || 
-                    schoolName.includes("usc") || 
-                    schoolName.includes("stanford") ||
-                    schoolName.includes("yale") ||
-                    schoolName.includes("harvard") ||
-                    schoolName.includes("princeton") ||
-                    schoolName.includes("northwestern") ||
-                    schoolName.includes("massachusetts institute");
-                    
-  if (isTopTier) {
-    tier = "Top";
-    essayWeight = "Critical (당락 결정)";
-    essayWeightEn = "Critical";
-    recLetters = "Required / Highly Recommended (1-2 letters)";
-    recLettersKo = "필수 또는 강력 권장 (1-2부)";
-  } else {
-    const isMidTier = schoolName.includes("illinois") || 
-                      schoolName.includes("purdue") || 
-                      schoolName.includes("washington") || 
-                      schoolName.includes("wisconsin") || 
-                      schoolName.includes("texas");
-    if (isMidTier) {
-      tier = "Mid";
-      essayWeight = "High (중요)";
-      essayWeightEn = "High";
-      recLetters = "Recommended (1 letter)";
-      recLettersKo = "권장 (1부)";
-    } else {
-      tier = "General";
-      essayWeight = "Medium (보통)";
-      essayWeightEn = "Medium";
-      recLetters = "Optional (선택 사항)";
-      recLettersKo = "선택 사항";
-    }
-  }
+  const gpaClean = cleanStatValue(stats.avgGpa);
+  let gpaRange = gpaClean ? (gpaClean.match(/[\d.]+\s*[-–]\s*[\d.]+|[\d.]+/) || [gpaClean])[0].replace(/\s+/g, "") : checkNeeded;
+  let essayWeight = checkNeeded, essayWeightEn = checkNeeded, essayWeightZh = checkNeeded;
+  let recLetters = checkNeeded, recLettersKo = checkNeeded, recLettersZh = checkNeeded;
+  let admissionRate = "";
+  const rateClean = cleanStatValue(stats.rateOverall) || cleanStatValue(stats.rateInState) || cleanStatValue(stats.rateOutOfState);
+  if (rateClean) admissionRate = (rateClean.match(/[\d.]+%/) || [rateClean])[0];
+  let competitiveEnglish = checkNeeded;
 
-  // Set GPA range dynamically
-  if (stats.avgGpa) {
-    gpaRange = stats.avgGpa;
-  }
-
-  // Set Admission Rate dynamically from stats
-  const r = stats.rateOverall || stats.rateOutOfState || stats.rateInState;
-  if (r) {
-    if (r.includes("%")) {
-      const val = parseFloat(r);
-      if (!isNaN(val)) {
-        if (val < 2.0) {
-          admissionRate = `${(val * 0.8).toFixed(2)}% - ${(val * 1.2).toFixed(2)}%`;
-        } else {
-          admissionRate = `${Math.round(val * 0.8)}% - ${Math.round(val * 1.2)}%`;
-        }
-      } else {
-        admissionRate = r;
-      }
-    } else {
-      admissionRate = r;
-    }
-  } else {
-    if (isTopTier) {
-      if (schoolName.includes("harvard") || schoolName.includes("yale") || schoolName.includes("stanford") || schoolName.includes("princeton") || schoolName.includes("mit")) {
-        admissionRate = "0.8% - 1.5%";
-      } else {
-        admissionRate = "3.5% - 8%";
-      }
-    } else {
-      admissionRate = "15% - 25%";
-    }
-  }
-
-  // Set Competitive English dynamically
-  if (schoolName.includes("georgia institute") || schoolName.includes("gatech")) {
-    competitiveEnglish = isKo ? "N/A (영어 성적 면제 / 미요구)" : "N/A (English test waived)";
-  } else if (isTopTier) {
-    competitiveEnglish = "TOEFL 100+ / IELTS 7.5";
-  } else {
-    competitiveEnglish = "TOEFL 80 - 90 / IELTS 6.5";
+  if (isUc) {
+    // UC does not accept letters of recommendation at application.
+    recLettersKo = "필요 없음 (UC는 추천서 미접수)";
+    recLetters = "Not required (UC does not accept letters)";
+    recLettersZh = "不需要（UC不接收推荐信）";
+    essayWeight = "필수 (UC PIQ 4문항)";
+    essayWeightEn = "Required (4 UC PIQs)";
+    essayWeightZh = "必需（UC PIQ 4题）";
+    const bOrBetter = schoolName === "ucla" || schoolName.includes("los angeles") || schoolName.includes("san diego");
+    competitiveEnglish = L(
+      `영어 작문 2과목 ${bOrBetter ? "B" : "C"} 이상 이수 시 시험 면제 · 미충족 시 TOEFL 80(2026.1 이후 4.5)/IELTS 6.5/DET 115`,
+      `Test waived with ${bOrBetter ? "B" : "C"} or better in 2 UC-transferable English composition courses · otherwise TOEFL 80 (4.5 from Jan 2026)/IELTS 6.5/DET 115`,
+      `完成2门可转学分英语写作课且成绩${bOrBetter ? "B" : "C"}以上可免考 · 否则 TOEFL 80（2026年1月起4.5）/IELTS 6.5/DET 115`);
+  } else if (isGeorgiaTech) {
+    competitiveEnglish = L(
+      "영어 시험으로 대체 불가 · ENGL 1101/1102 이수 필요",
+      "English test cannot substitute · ENGL 1101/1102 required",
+      "不能用英语考试替代 · 需修 ENGL 1101/1102");
   }
 
   const track = getMajorTrack(majorName);
   let electives = [];
-  let activities = [];
+  if (track === "CS") electives = ["Intro to CS (Python/Java)", "Data Structures", "Discrete Mathematics", "Linear Algebra", "Calculus III"];
+  else if (track === "Math") electives = ["Calculus III", "Linear Algebra", "Differential Equations", "Intro to Probability", "Intro Programming (C++)"];
+  else if (track === "Physics") electives = ["Calculus III", "Linear Algebra", "Differential Equations", "General Physics I (Mechanics)", "General Physics II (Electricity & Magnetism)"];
+  else if (track === "Engineering") electives = ["Calculus III", "Physics (Mechanics)", "Differential Equations", "Statics & Dynamics", "CAD & 3D Modeling"];
+  else if (track === "BioChem") electives = ["General Chemistry II", "Organic Chemistry", "Biology I & II", "Calculus III", "Physics (Mechanics/EM)"];
+  else if (track === "Business") electives = ["Microeconomics", "Macroeconomics", "Business Statistics", "Financial Accounting", "Managerial Accounting"];
+  else if (track === "Economics") electives = ["Microeconomics", "Macroeconomics", "Calculus III", "Intro to Econometrics", "Statistics"];
+  else if (track === "Psychology") electives = ["General Psychology", "Research Methods", "Psychological Statistics", "Cognitive Psychology", "Intro to Sociology"];
+  else electives = ["Intro to Sociology", "World History", "Ethics & Writing", "Critical Writing", "Political Theory"];
 
-  // 1. Resolve Major-Specific Recommended Electives
-  if (track === "CS") {
-    electives = ["Intro to CS (Python/Java)", "Data Structures", "Discrete Mathematics", "Linear Algebra", "Calculus III"];
-  } else if (track === "Math") {
-    electives = ["Calculus III", "Linear Algebra", "Intro to Probability", "Mathematical Statistics", "Real Analysis"];
-  } else if (track === "Physics") {
-    electives = ["Calculus III", "Linear Algebra", "Differential Equations", "General Physics I (Mechanics)", "General Physics II (Electricity & Magnetism)"];
-  } else if (track === "Engineering") {
-    electives = ["Calculus III", "Physics (Mechanics)", "Differential Equations", "Statics & Dynamics", "CAD & 3D Modeling"];
-  } else if (track === "BioChem") {
-    electives = ["General Chemistry II", "Organic Chemistry", "Biology I & II", "Calculus III", "Physics (Mechanics/EM)"];
-  } else if (track === "Business") {
-    electives = ["Microeconomics", "Macroeconomics", "Business Statistics", "Financial Accounting", "Managerial Accounting"];
-  } else if (track === "Economics") {
-    electives = ["Microeconomics", "Macroeconomics", "Calculus III", "Intro to Econometrics", "Statistics"];
-  } else if (track === "Psychology") {
-    electives = ["General Psychology", "Research Methods", "Psychological Statistics", "Cognitive Psychology", "Intro to Sociology"];
-  } else {
-    electives = ["Intro to Sociology", "World History", "Ethics & Writing", "Critical Writing", "Political Theory"];
-  }
+  const electiveKo = {"Intro to CS (Python/Java)":"컴퓨터과학 입문 (Python/Java)","Data Structures":"자료구조","Discrete Mathematics":"이산수학","Linear Algebra":"선형대수학","Calculus III":"미적분학 III","Differential Equations":"미분방정식","Intro to Probability":"확률론 입문","Intro Programming (C++)":"프로그래밍 입문 (C++)","General Physics I (Mechanics)":"일반물리학 I (역학)","General Physics II (Electricity & Magnetism)":"일반물리학 II (전자기학)","Physics (Mechanics)":"물리학 (역학)","Statics & Dynamics":"정역학·동역학","CAD & 3D Modeling":"CAD·3D 모델링","General Chemistry II":"일반화학 II","Organic Chemistry":"유기화학","Biology I & II":"생물학 I·II","Physics (Mechanics/EM)":"물리학 (역학/전자기학)","Microeconomics":"미시경제학","Macroeconomics":"거시경제학","Business Statistics":"경영통계학","Financial Accounting":"재무회계","Managerial Accounting":"관리회계","Intro to Econometrics":"계량경제학 입문","Statistics":"통계학","General Psychology":"일반심리학","Research Methods":"연구방법론","Psychological Statistics":"심리통계학","Cognitive Psychology":"인지심리학","Intro to Sociology":"사회학 입문","World History":"세계사","Ethics & Writing":"윤리와 글쓰기","Critical Writing":"비판적 글쓰기","Political Theory":"정치이론"};
+  const electiveZh = {"Intro to CS (Python/Java)":"计算机科学入门 (Python/Java)","Data Structures":"数据结构","Discrete Mathematics":"离散数学","Linear Algebra":"线性代数","Calculus III":"微积分 III","Differential Equations":"微分方程","Intro to Probability":"概率论入门","Intro Programming (C++)":"编程入门 (C++)","General Physics I (Mechanics)":"普通物理 I（力学）","General Physics II (Electricity & Magnetism)":"普通物理 II（电磁学）","Physics (Mechanics)":"物理（力学）","Statics & Dynamics":"静力学·动力学","CAD & 3D Modeling":"CAD·3D建模","General Chemistry II":"普通化学 II","Organic Chemistry":"有机化学","Biology I & II":"生物学 I·II","Physics (Mechanics/EM)":"物理（力学/电磁学）","Microeconomics":"微观经济学","Macroeconomics":"宏观经济学","Business Statistics":"商务统计","Financial Accounting":"财务会计","Managerial Accounting":"管理会计","Intro to Econometrics":"计量经济学入门","Statistics":"统计学","General Psychology":"普通心理学","Research Methods":"研究方法","Psychological Statistics":"心理统计","Cognitive Psychology":"认知心理学","Intro to Sociology":"社会学入门","World History":"世界史","Ethics & Writing":"伦理与写作","Critical Writing":"批判性写作","Political Theory":"政治理论"};
+  if (isKo) electives = electives.map(e => electiveKo[e] || e);
+  if (isZh) electives = electives.map(e => electiveZh[e] || e);
 
-  // 2. Resolve School & Major Matching Extracurricular Milestones
-  activities = getIndividualizedActivities(program, track, isKo);
-
-  return {
-    tier,
-    gpaRange,
-    styleTier: tier,
-    essayWeight,
-    essayWeightEn,
-    recLetters,
-    recLettersKo,
-    track,
-    electives,
-    activities,
-    admissionRate,
-    competitiveEnglish
-  };
+  const activities = getIndividualizedActivities(program, track, isKo);
+  return { tier, gpaRange, styleTier: tier, essayWeight, essayWeightEn, essayWeightZh,
+    recLetters, recLettersKo, recLettersZh, track, electives, activities, admissionRate, competitiveEnglish };
 }
 
 async function ensureMajorLoaded(programId) {
@@ -5282,14 +5172,14 @@ function generateMockCases(program, compProfile, lang) {
   const schoolName = program.school.name;
   const majorName = program.name;
   
-  let ccOrigin = isKo ? "커뮤니티 칼리지 (CC)" : "Community College (CC)";
+  let ccOrigin = isKo ? "커뮤니티 칼리지 (CC)" : (lang === "zh" ? "社区学院 (CC)" : "Community College (CC)");
   const normSchool = schoolName.toLowerCase();
   if (normSchool.includes("california") || normSchool.includes("berkeley") || normSchool.includes("ucla")) {
-    ccOrigin = isKo ? "캘리포니아 커뮤니티 칼리지 (CC)" : "California Community College (CC)";
+    ccOrigin = isKo ? "캘리포니아 커뮤니티 칼리지 (CC)" : (lang === "zh" ? "加州社区学院 (CC)" : "California Community College (CC)");
   } else if (normSchool.includes("washington")) {
-    ccOrigin = isKo ? "워싱턴주 커뮤니티 칼리지 (CC)" : "Washington Community College (CC)";
+    ccOrigin = isKo ? "워싱턴주 커뮤니티 칼리지 (CC)" : (lang === "zh" ? "华盛顿州社区学院 (CC)" : "Washington Community College (CC)");
   } else if (normSchool.includes("michigan")) {
-    ccOrigin = isKo ? "미시간주 커뮤니티 칼리지 (CC)" : "Michigan Community College (CC)";
+    ccOrigin = isKo ? "미시간주 커뮤니티 칼리지 (CC)" : (lang === "zh" ? "密歇根州社区学院 (CC)" : "Michigan Community College (CC)");
   }
 
   let gpa1 = "3.91";
@@ -5306,7 +5196,7 @@ function generateMockCases(program, compProfile, lang) {
     }
   }
 
-  const outcomeStr = isKo ? `목표 수준 (${schoolName} ${majorName})` : `Target level (${schoolName} ${majorName})`;
+  const outcomeStr = isKo ? `목표 수준 (${schoolName} ${majorName})` : (lang === "zh" ? `目标水平 (${schoolName} ${majorName})` : `Target level (${schoolName} ${majorName})`);
   
   let extra1 = "";
   let extra2 = "";
@@ -5376,21 +5266,62 @@ function generateMockCases(program, compProfile, lang) {
       gpa: gpa1,
       origin: ccOrigin,
       outcome: outcomeStr,
-      international: isKo ? "예" : "Yes",
-      extra: extra1,
+      international: isKo ? "예" : (lang === "zh" ? "是" : "Yes"),
+      extra: lang === "zh" ? "与专业相关的项目或研究经验，并保持高GPA。" : extra1,
       isMock: true
     },
     {
       schoolId: program.school.id,
       major: majorName,
       gpa: gpa2,
-      origin: isKo ? "4년제 대학교" : "4-Year University",
+      origin: isKo ? "4년제 대학교" : (lang === "zh" ? "四年制大学" : "4-Year University"),
       outcome: outcomeStr,
-      international: isKo ? "아니오" : "No",
-      extra: extra2,
+      international: isKo ? "아니오" : (lang === "zh" ? "否" : "No"),
+      extra: lang === "zh" ? "校内社团领导、志愿服务或与专业方向一致的实践经验。" : extra2,
       isMock: true
     }
   ];
+}
+
+
+// AP policy / advising notes are stored in English. In Korean/Chinese mode
+// show a localized version (exact for UCLA/UC, theme-based otherwise)
+// instead of raw English text.
+function localizeStatsText(text, kind, program) {
+  if (!text) return "";
+  const lang = state.language || "ko";
+  if (lang === "en") return text;
+  const isKo = lang === "ko";
+  const school = (program.school.name || "").toLowerCase();
+  const isUc = isUcSchoolName(program.school.name);
+  if (kind === "ap") {
+    if (school === "ucla") return isKo
+      ? "AP 3점 이상이면 단위 학점이 인정되지만, 교양(GE) 요건을 충족하는 경우는 드뭅니다."
+      : "AP 3分以上可获得学分，但通常不能满足通识教育（GE）要求。";
+    const m = text.match(/scores? of (\d)(?:\s*(?:or higher|\+))?/i) || text.match(/(\d) or higher/i) || text.match(/(\d)s? on/i);
+    const score = m ? m[1] : "3";
+    if (/restricted|not.*credit|no credit/i.test(text)) return isKo
+      ? "AP 학점 인정이 제한적입니다. 과목별 인정 여부는 공식 페이지에서 확인하세요."
+      : "AP学分认定较为严格，请在官方页面确认各科目认定情况。";
+    return isKo
+      ? `AP ${score}점 이상이면 학점이 인정될 수 있습니다. 과목별 대체 인정 여부는 학과 정책에 따라 다릅니다.`
+      : `AP ${score}分以上可能获得学分，具体科目替代认定因院系政策而异。`;
+  }
+  // advising note
+  if (school === "ucla") return isKo
+    ? "캘리포니아 커뮤니티 칼리지(CCC) 출신 3학년 편입생(60학기/90쿼터 단위 이상)을 최우선 선발합니다. ASSIST.org 기준 전공 선수과목 완수가 매우 중요합니다."
+    : "优先录取加州社区学院（CCC）三年级转学生（60学期/90学季学分以上）。按ASSIST.org完成专业先修课程非常重要。";
+  if (/경쟁이 강해|竞争激烈/.test(text)) return text; // already localized
+  const parts = [];
+  if (isUc && /TAG/i.test(text)) parts.push(isKo ? "TAG(편입 보장) 조건과 제외 전공을 확인하세요." : "请确认TAG（转学保证）条件及排除专业。");
+  if (isUc) parts.push(isKo ? "ASSIST.org에서 전공 선수과목 이수 여부를 확인하세요." : "请在ASSIST.org确认专业先修课程完成情况。");
+  if (/major-specific|intended major|prerequisite/i.test(text)) parts.push(isKo ? "전공별 선수과목 이수가 핵심 평가 요소입니다." : "专业先修课程的完成情况是核心评估因素。");
+  if (/holistic/i.test(text)) parts.push(isKo ? "종합 평가 방식이라 학업 기록과 에세이가 함께 중요합니다." : "采用综合评估，学业记录与文书都很重要。");
+  if (/competitive|selective/i.test(text)) parts.push(isKo ? "경쟁이 강한 편이라 높은 GPA 유지가 중요합니다." : "竞争较强，保持高GPA很重要。");
+  if (/GPA of [\d.]+|GPA [\d.]+\+/i.test(text)) { const g=text.match(/GPA (?:of )?([\d.]+)/i); if(g) parts.push(isKo ? `경쟁력 있는 GPA 기준은 약 ${g[1]} 이상입니다.` : `有竞争力的GPA约为${g[1]}以上。`); }
+  if (/English|TOEFL|IELTS/i.test(text)) parts.push(isKo ? "영어 요건은 아래 영어 점수 항목을 확인하세요." : "英语要求请查看下方英语成绩项。");
+  if (!parts.length) parts.push(isKo ? "전공 선수과목 이수와 GPA 관리가 중요합니다. 세부 요건은 공식 페이지를 확인하세요." : "完成专业先修课程并保持GPA很重要，详细要求请查看官方页面。");
+  return [...new Set(parts)].join(" ");
 }
 
 async function renderRequirementDetail(programId) {
@@ -5409,6 +5340,8 @@ async function renderRequirementDetail(programId) {
   }
 
   const isKo = (state.language || "ko") === "ko";
+  const isZh = (state.language || "ko") === "zh";
+  const L = (ko, en, zh) => isKo ? ko : (isZh ? zh : en);
 
   // Free plan limit: only 3 unique programs can be viewed in the explorer
   if ((state.plan || "Free") === "Free") {
@@ -5505,10 +5438,10 @@ async function renderRequirementDetail(programId) {
   }));
   const requirementRows = [
     program.minGpa !== null
-      ? `<div class="check-item"><span>Minimum GPA</span><strong>${escapeHtml(displayRawRequirement(program.rawMinGpa, program.minGpa))}</strong></div>`
+      ? `<div class="check-item"><span>${L("최소 GPA","Minimum GPA","最低GPA")}</span><strong>${escapeHtml(displayRawRequirement(program.rawMinGpa, program.minGpa))}</strong></div>`
       : "",
     program.minCredits !== null
-      ? `<div class="check-item"><span>Minimum Credits</span><strong>${escapeHtml(displayRawRequirement(program.rawMinCredits, program.minCredits))}</strong></div>`
+      ? `<div class="check-item"><span>${L("최소 학점","Minimum Credits","最低学分")}</span><strong>${escapeHtml(displayRawRequirement(program.rawMinCredits, program.minCredits))}</strong></div>`
       : ""
   ].join("");
 
@@ -5546,36 +5479,23 @@ async function renderRequirementDetail(programId) {
   let finalGpaRange = compProfile.gpaRange;
   let finalEnglish = compProfile.competitiveEnglish;
   let finalElectives = compProfile.electives;
+  const finalAdmissionRate = compProfile.admissionRate || L("공식 확인 필요", "Check official page", "请查看官方页面");
 
-  const rateParts = [];
-  if (stats.rateOverall) rateParts.push(`${isKo ? "전체" : "Overall"} ${stats.rateOverall}`);
-  if (stats.rateInState) rateParts.push(`${isKo ? "주내" : "In-State"} ${stats.rateInState}`);
-  if (stats.rateOutOfState) rateParts.push(`${isKo ? "타주" : "Out-of-State"} ${stats.rateOutOfState}`);
-  if (stats.rateInternational) rateParts.push(`${isKo ? "국제" : "Int'l"} ${stats.rateInternational}`);
-  
-  let finalAdmissionRate = "";
-  if (rateParts.length > 0) {
-    finalAdmissionRate = rateParts.join(" | ");
-  } else {
-    finalAdmissionRate = compProfile.admissionRate ? `${compProfile.admissionRate} (${isKo ? "예상" : "Est."})` : "N/A";
-  }
-
-  if (targetCases.length > 0) {
-    const firstCase = targetCases[0];
-    if (firstCase.gpa5YearRange) finalGpaRange = firstCase.gpa5YearRange;
-    if (firstCase.competitiveEnglish) finalEnglish = firstCase.competitiveEnglish;
-    if (firstCase.keyElectives) {
-      if (Array.isArray(firstCase.keyElectives)) {
-        finalElectives = firstCase.keyElectives;
-      } else {
-        finalElectives = firstCase.keyElectives.split(",").map(s => s.trim());
-      }
-    }
+  // Only a same-school + same-major case may supply electives. A same-school
+  // different-major case (e.g. Psychology) must never overwrite this major's
+  // recommended courses, GPA, or English score.
+  if (caseMatchLevel === "school+major" && targetCases.length > 0 && targetCases[0].keyElectives) {
+    const ke = targetCases[0].keyElectives;
+    finalElectives = Array.isArray(ke) ? ke : ke.split(",").map(x => x.trim()).filter(Boolean);
   }
 
   const requiredCourseNames = new Set(summary.required.mapped.map(c => c.name.toLowerCase().trim()));
+  const requiredCourseIds2 = new Set(summary.required.mapped.map(c => c.id));
+  const electiveAliasIds = {"미적분학 iii":"calc-3","선형대수학":"linear-algebra","미분방정식":"diff-eq","자료구조":"data-structures","이산수학":"discrete-math","微积分 iii":"calc-3","线性代数":"linear-algebra","微分方程":"diff-eq"};
   recommendedMapped = finalElectives
-    .filter(name => !requiredCourseNames.has(name.toLowerCase().trim()))
+    .filter(name => !requiredCourseNames.has(name.toLowerCase().trim())
+      && !requiredCourseIds2.has(electiveAliasIds[name.toLowerCase().trim()])
+      && !canonicalMatches(name).some(c => requiredCourseIds2.has(c.id)))
     .map(name => {
       let category = isKo ? "권장 선수과목" : "Recommended";
       const nameLower = name.toLowerCase();
@@ -5618,35 +5538,35 @@ async function renderRequirementDetail(programId) {
     casesHtml = `
       <div style="margin-top: 10px;">
         <h3 style="color: #10b981; display: flex; align-items: center; gap: 8px; font-size: 14.5px; margin-bottom: 12px; font-weight: 800;">
-          <span>📈</span> ${isKo ? (isSimulated ? "학교·전공 목표 스펙 분석" : "공개 데이터 기반 합격 표본 분석") : (isSimulated ? "School & Major Target Spec Analysis" : "Public Data-Based Admitted Specimen Analysis")}
+          <span>📈</span> ${L(isSimulated ? "학교·전공 목표 스펙 분석" : "공개 데이터 기반 합격 표본 분석", isSimulated ? "School & Major Target Spec Analysis" : "Public Data-Based Admitted Specimen Analysis", isSimulated ? "学校·专业目标规格分析" : "公开数据录取样本分析")}
         </h3>
         <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.45;">
-          ${isKo 
-            ? (isSimulated 
-                ? "해당 대학/학과의 개별 합격자 통계를 수집 중입니다. AI가 분석한 권장 경쟁력 지표 및 최적 스펙 모델을 제공합니다." 
-                : (caseMatchLevel === "school-only" ? "같은 대학의 다른 전공 합격 표본입니다. 전공이 달라 스펙은 참고용으로만 보세요." : "본 정보는 공개된 편입 결과 및 커뮤니티 통계 데이터를 분석하여 구성한 참고용 표본입니다. (직접적인 합격 실적이 아닌 외부 사례 데이터 기반 분석 정보입니다)")) 
-            : (isSimulated 
-                ? "Specific admitted specimens for this school/major are in preparation. Showing AI-generated competitive recommendations and optimized target specs." 
-                : "This is a reference specimen compiled from public college datasets and community reports for diagnostic reference. (External historical data, not direct client results)")}
+          ${L(
+            isSimulated ? "공식 통계와 전공 요건을 기준으로 설정한 목표 스펙입니다."
+              : (caseMatchLevel === "school-only" ? "같은 대학의 다른 전공 합격 표본입니다. 전공이 달라 스펙은 참고용으로만 보세요." : "공개된 편입 결과를 분석한 참고용 표본입니다."),
+            isSimulated ? "Target specs based on official statistics and major requirements."
+              : (caseMatchLevel === "school-only" ? "Admitted sample from a different major at this school; use as reference only." : "Reference specimen compiled from public transfer results."),
+            isSimulated ? "基于官方统计与专业要求设定的目标规格。"
+              : (caseMatchLevel === "school-only" ? "该校其他专业的录取样本，仅供参考。" : "基于公开转学结果的参考样本。"))}
         </p>
         
         <div style="display: flex; flex-direction: column; gap: 10px;">
           ${targetCases.map((c, idx) => `
             <div style="background: rgba(255,255,255,0.015); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 13px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 6px;">
-                <span style="font-weight: 800; color: #10b981;">${isSimulated ? (isKo ? "목표 스펙 예시" : "Target Spec Example") : "Case"} #${idx + 1}</span>
+                <span style="font-weight: 800; color: #10b981;">${isSimulated ? L("목표 스펙 예시", "Target Spec Example", "目标规格示例") : L("사례", "Case", "案例")} #${idx + 1}</span>
                 <span style="font-size: 11px; background: rgba(16, 185, 129, 0.1); color: #10b981; padding: 2px 6px; border-radius: 4px; font-weight: 700;">
-                  ${isKo ? (isSimulated ? "권장 스펙" : "합격 표본") : (isSimulated ? "Target Spec" : "Sample Specimen")}
+                  ${L(isSimulated ? "권장 스펙" : "합격 표본", isSimulated ? "Target Spec" : "Sample Specimen", isSimulated ? "目标规格" : "录取样本")}
                 </span>
               </div>
               <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 12px; margin-bottom: 6px;">
                 <div><span style="color: var(--muted); font-size: 12px;">GPA:</span> <strong style="color: var(--ink);">${c.gpa}</strong></div>
-                <div><span style="color: var(--muted); font-size: 12px;">${isKo ? "출신 대학" : "Origin"}:</span> <strong style="color: var(--ink);">${c.origin}</strong></div>
-                <div><span style="color: var(--muted); font-size: 12px;">${isKo ? "유학생 여부" : "International"}:</span> <strong style="color: var(--ink);">${c.international}</strong></div>
-                <div style="grid-column: span 2;"><span style="color: var(--muted); font-size: 12px;">${isKo ? "최종 결과" : "Outcome"}:</span> <strong style="color: #fbbf24;">${c.outcome}</strong></div>
+                <div><span style="color: var(--muted); font-size: 12px;">${L("출신 대학", "Origin", "原就读院校")}:</span> <strong style="color: var(--ink);">${c.origin}</strong></div>
+                <div><span style="color: var(--muted); font-size: 12px;">${L("유학생 여부", "International", "是否国际生")}:</span> <strong style="color: var(--ink);">${c.international}</strong></div>
+                <div style="grid-column: span 2;"><span style="color: var(--muted); font-size: 12px;">${L("최종 결과", "Outcome", "结果")}:</span> <strong style="color: #fbbf24;">${c.outcome}</strong></div>
               </div>
               <div style="margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.5; background: rgba(0,0,0,0.1); padding: 8px; border-radius: 4px;">
-                💡 <strong>${isKo ? "주요 활동 & 스펙" : "Key Activities"}:</strong> ${c.extra}
+                💡 <strong>${L("주요 활동 & 스펙", "Key Activities", "主要活动与规格")}:</strong> ${c.extra}
               </div>
             </div>
           `).join("")}
@@ -5658,52 +5578,52 @@ async function renderRequirementDetail(programId) {
   const compProfileHtml = `
     <article class="requirement-card" style="border-left: 4px solid var(--accent); background: rgba(255, 255, 255, 0.01);">
       <h3 style="color: var(--accent); display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 800; margin-bottom: 12px;">
-        <span>🎓</span> ${isKo ? "명문대 합격생 스펙 & 카운슬러 가이드" : "Admissions Spec & Counselor Guide"}
+        <span>🎓</span> ${L("합격 스펙 & 카운슬러 가이드", "Admissions Spec & Counselor Guide", "录取规格与顾问指南")}
       </h3>
       <p style="font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.45;">
-        ${isKo ? "수집된 공개 편입 결과 및 통계 데이터를 분석하여 산출된 권장 경쟁력 지표입니다." : "Recommended competitive metrics calculated based on compiled public transfer datasets and statistical profiles."}
+        ${L("공식 통계와 전공 요건을 기준으로 정리한 목표 지표입니다. 확인되지 않은 항목은 공식 확인 필요로 표시합니다.", "Target metrics based on official statistics and major requirements. Unverified items are marked as check official page.", "基于官方统计与专业要求的目标指标，未核实项目标注为请查看官方页面。")}
       </p>
       
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
         <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;">
           <span style="font-size: 10.5px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 2px;">
-            ${isKo ? "실제 합격률" : "Actual Admission Rate"}
+            ${L("합격률 (전체)", "Admission Rate (Overall)", "录取率（整体）")}
           </span>
           <strong style="color: #10b981; font-size: 14.5px;">${finalAdmissionRate}</strong>
           ${(stats.isMajorCompetitive && !stats.hasActualMajorStats) ? `<span style="font-size: 10px; color: #ef4444; display: block; margin-top: 2px;">* ${isKo ? "실제 합격률 더 낮을 수 있음" : "Actual rate may be lower"}</span>` : ""}
         </div>
         <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;">
           <span style="font-size: 10.5px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 2px;">
-            ${isKo ? "최근 5년 합격자 GPA" : "Recent 5-Year GPA Range"}
+            ${L("합격자 GPA", "Admitted GPA", "录取者GPA")}
           </span>
           <strong style="color: var(--ink); font-size: 14.5px;">${finalGpaRange}</strong>
         </div>
         <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; grid-column: span 2;">
           <span style="font-size: 10.5px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 2px;">
-            ${isKo ? "실제 경쟁력 있는 영어 점수" : "Competitive English Score"}
+            ${L("영어 요건", "English Requirement", "英语要求")}
           </span>
           <strong style="color: #fbbf24; font-size: 13.5px; font-weight: 800;">${finalEnglish}</strong>
         </div>
         <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;">
           <span style="font-size: 10.5px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 2px;">
-            ${isKo ? "에세이 반영 비중" : "Essay Importance"}
+            ${L("에세이", "Essay", "文书")}
           </span>
-          <strong style="color: #fbbf24; font-size: 14px;">${isKo ? compProfile.essayWeight : compProfile.essayWeightEn}</strong>
+          <strong style="color: #fbbf24; font-size: 14px;">${isKo ? compProfile.essayWeight : (isZh ? compProfile.essayWeightZh : compProfile.essayWeightEn)}</strong>
         </div>
         <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;">
           <span style="font-size: 10.5px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 2px;">
-            ${isKo ? "교수 추천서 요구사항" : "Recommendation Letters"}
+            ${L("추천서", "Recommendation Letters", "推荐信")}
           </span>
-          <strong style="color: #3b82f6; font-size: 12.5px;">${isKo ? compProfile.recLettersKo : compProfile.recLetters}</strong>
+          <strong style="color: #3b82f6; font-size: 12.5px;">${isKo ? compProfile.recLettersKo : (isZh ? compProfile.recLettersZh : compProfile.recLetters)}</strong>
         </div>
       </div>
 
       <div style="margin-bottom: 14px;">
         <strong style="color: var(--ink); font-size: 13px; display: block; margin-bottom: 6px;">
-          📘 ${isKo ? "추천 권장 선수 과목 (Recommended Electives)" : "Recommended Electives"}
+          📘 ${L("권장 선수과목", "Recommended Electives", "推荐先修课程")}
         </strong>
         <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-          ${finalElectives.map(e => `
+          ${finalElectives.filter(e => !summary.required.mapped.some(c => localizeCourseName(c.name) === e || c.name === e || (c.id === "calc-3" && /calculus iii|미적분학 iii|微积分 iii/i.test(e)))).map(e => `
             <span style="background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 4px; padding: 3px 8px; font-size: 12px; color: #4f46e5; font-weight: 500;">
               ${e}
             </span>
@@ -5713,10 +5633,10 @@ async function renderRequirementDetail(programId) {
 
       <div style="margin-bottom: 20px;">
         <strong style="color: var(--ink); font-size: 13px; display: block; margin-bottom: 6px;">
-          🏆 ${isKo ? "권장 비교과 활동 마일스톤 (Extracurriculars)" : "Extracurricular Milestones"}
+          🏆 ${L("권장 비교과 활동", "Extracurricular Milestones", "推荐课外活动")}
         </strong>
         <ul style="margin: 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; line-height: 1.6;">
-          ${compProfile.activities.map(act => `
+          ${(isZh ? ["与专业相关的研究或项目经验","校内社团领导或志愿服务","与目标专业方向一致的实习或实践"] : compProfile.activities).map(act => `
             <li>${act}</li>
           `).join("")}
         </ul>
@@ -5726,140 +5646,86 @@ async function renderRequirementDetail(programId) {
     </article>
   `;
 
-  const isEstimated = isGpaEstimated(program, stats);
-  const gpaLabel = isEstimated 
-    ? (isKo ? "예상 합격 평균 GPA" : "Est. Admitted GPA")
-    : (isKo ? "합격 평균 GPA" : "Admitted GPA");
+  // Clean stat display: core numbers only, no repeated "N/A (공식 미공개)".
+  const rateOverallClean = cleanStatValue(stats.rateOverall);
+  const rateYearMatch = (stats.rateOverall || stats.avgGpa || "").match(/Fall \d{4}|\d{4}/);
+  const rateSub = rateYearMatch ? rateYearMatch[0] : "";
+  const gpaCleanVal = cleanStatValue(stats.avgGpa);
+  const gpaDisplay = gpaCleanVal ? (gpaCleanVal.match(/[\d.]+\s*[-–]\s*[\d.]+|[\d.]+/) || [gpaCleanVal])[0].replace(/\s+/g, "") : null;
+  const gpaSub = gpaCleanVal && /중간 50%|middle 50/i.test(gpaCleanVal)
+    ? L("합격자 중간 50%", "Middle 50% of admits", "录取者中间50%") : "";
+  const residencyExtra = [
+    [L("주내", "In-State", "州内"), cleanStatValue(stats.rateInState)],
+    [L("타주", "Out-of-State", "州外"), cleanStatValue(stats.rateOutOfState)],
+    [L("국제", "International", "国际"), cleanStatValue(stats.rateInternational)]
+  ].filter(([, v]) => v).map(([k, v]) => `${k} ${(v.match(/[\d.]+%/) || [v])[0]}`).join(" · ");
 
-  let selectedRateVal = "N/A";
-  let selectedRateLabel = isKo ? "전체 평균" : "Overall";
+  const statBox = (label, value, sub, color, bg) => value ? `
+    <div style="background:${bg};border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;min-width:0;">
+      <span style="font-size:11px;color:var(--muted);font-weight:700;display:block;margin-bottom:4px;word-break:keep-all;">${label}</span>
+      <strong style="color:${color};font-size:20px;font-weight:800;display:block;line-height:1.15;word-break:keep-all;">${value}</strong>
+      ${sub ? `<span style="font-size:11px;color:var(--muted);display:block;margin-top:3px;word-break:keep-all;">${sub}</span>` : ""}
+    </div>` : "";
+  const statsBoxesHtml = [
+    statBox(L("합격률 (전체)", "Admission Rate (Overall)", "录取率（整体）"),
+      rateOverallClean ? (rateOverallClean.match(/[\d.]+%/) || [rateOverallClean])[0] : null,
+      [rateSub, residencyExtra].filter(Boolean).join(" · "), "#f43f5e", "rgba(244,63,94,0.04)"),
+    statBox(L("지원자 수", "Applicants", "申请人数"),
+      stats.applicants ? stats.applicants.toLocaleString() : null,
+      stats.accepted ? L(`합격 ${stats.accepted.toLocaleString()}명`, `${stats.accepted.toLocaleString()} admitted`, `录取 ${stats.accepted.toLocaleString()}人`) : "",
+      "#10b981", "rgba(16,185,129,0.04)"),
+    statBox(L("합격자 GPA", "Admitted GPA", "录取者GPA"), gpaDisplay,
+      [gpaSub, rateSub].filter(Boolean).join(" · "), "#6366f1", "rgba(99,102,241,0.04)")
+  ].join("");
 
-  if (state.international && stats.rateInternational) {
-    selectedRateVal = stats.rateInternational;
-    selectedRateLabel = isKo ? "국제학생" : "International";
-  } else if (state.international && stats.rateOutOfState) {
-    selectedRateVal = stats.rateOutOfState;
-    selectedRateLabel = isKo ? "타 주 거주자" : "Out-of-State";
-  } else if (stats.rateOverall) {
-    selectedRateVal = stats.rateOverall;
-    selectedRateLabel = isKo ? "전체 평균" : "Overall";
-  } else if (stats.rateOutOfState) {
-    selectedRateVal = stats.rateOutOfState;
-    selectedRateLabel = isKo ? "타 주 거주자" : "Out-of-State";
-  } else if (stats.rateInState) {
-    selectedRateVal = stats.rateInState;
-    selectedRateLabel = isKo ? "주 내 거주자" : "In-State";
-  }
-
-  const residencyRates = [];
-  if (stats.rateOverall) residencyRates.push(`${isKo ? "전체" : "Overall"}: ${stats.rateOverall}`);
-  if (stats.rateInState) residencyRates.push(`${isKo ? "주내" : "In-State"}: ${stats.rateInState}`);
-  if (stats.rateOutOfState) residencyRates.push(`${isKo ? "타주" : "Out-of-State"}: ${stats.rateOutOfState}`);
-  if (stats.rateInternational) residencyRates.push(`${isKo ? "국제" : "Int'l"}: ${stats.rateInternational}`);
-
-  const residencyBreakdownHtml = residencyRates.length > 0
-    ? `<div style="font-size: 7.5px; color: rgba(244, 63, 94, 0.7); margin-top: 3px; line-height: 1.15; font-weight: 500; word-break: keep-all;">${residencyRates.join(" | ")}</div>`
-    : "";
-  
-  const schoolNameLower = (program.school.name || "").toLowerCase();
-  const isUcSchool = schoolNameLower.includes("university of california") || schoolNameLower.startsWith("uc ") || schoolNameLower.includes(" ucla") || schoolNameLower.includes(" ucb");
-  
+  const isUcSchool = isUcSchoolName(program.school.name);
   const ucNoticeHtml = isUcSchool ? `
-    <div style="background: rgba(245, 158, 11, 0.05); border-left: 3px solid #d97706; padding: 8px 10px; border-radius: 4px; font-size: 11px; color: #d97706; line-height: 1.4; margin: 10px 0;">
-      ⚠️ <strong>${isKo ? "UC 계열 편입 특별 유의사항" : "UC CCC Priority Notice"}:</strong> 
-      ${isKo 
-        ? "UC 계열은 편입 합격자의 약 90%를 캘리포니아 주내 커뮤니티 칼리지(CCC) 출신으로 선발합니다. 타주 대학이나 일반 4년제 대학에서 지원 시 체감 난이도가 공식 합격률보다 훨씬 높습니다." 
-        : "UC campuses admit ~90% of transfer students from California Community Colleges (CCC). Transferring from out-of-state or 4-year institutions is significantly more competitive than the official rate suggests."}
-    </div>
-  ` : "";
+    <div style="background: rgba(245, 158, 11, 0.05); border-left: 3px solid #d97706; padding: 8px 10px; border-radius: 4px; font-size: 11.5px; color: #d97706; line-height: 1.5; margin: 10px 0; word-break: keep-all;">
+      ⚠️ <strong>${L("UC 유의사항", "UC Notice", "UC注意事项")}:</strong>
+      ${L("UC는 편입 합격자의 대부분을 캘리포니아 커뮤니티 칼리지(CCC) 출신으로 선발합니다. 타주·4년제 출신은 체감 난이도가 공식 합격률보다 높습니다.",
+          "Most UC transfer admits come from California Community Colleges (CCC). Out-of-state and 4-year applicants face higher effective difficulty than the official rate suggests.",
+          "UC转学录取者大多来自加州社区学院（CCC）。州外及四年制院校申请者的实际难度高于官方录取率。")}
+    </div>` : "";
 
   const competitiveMajorWarningHtml = (stats.isMajorCompetitive && !stats.hasActualMajorStats) ? `
-    <div style="background: rgba(239, 68, 68, 0.05); border-left: 3px solid #ef4444; padding: 8px 10px; border-radius: 4px; font-size: 11px; color: #ef4444; line-height: 1.4; margin: 10px 0;">
-      ⚠️ <strong>${isKo ? "경쟁 전공 유의사항" : "Competitive Major Notice"}:</strong> 
-      ${isKo 
-        ? "이 전공은 경쟁이 강한 전공이므로 실제 합격률은 더 낮을 수 있습니다." 
-        : "This major is highly competitive, so the actual acceptance rate may be lower."}
-    </div>
-  ` : "";
+    <div style="background: rgba(239, 68, 68, 0.05); border-left: 3px solid #ef4444; padding: 8px 10px; border-radius: 4px; font-size: 11.5px; color: #ef4444; line-height: 1.5; margin: 10px 0; word-break: keep-all;">
+      ⚠️ ${L("경쟁 전공이라 실제 합격률은 전체 평균보다 낮을 수 있습니다.", "Competitive major: actual rate may be lower than the overall average.", "竞争专业：实际录取率可能低于整体平均。")}
+    </div>` : "";
+
+  const apPolicyLocalized = localizeStatsText(stats.apPolicy, "ap", program);
+  const advisingLocalized = localizeStatsText(stats.advisingNote, "advising", program);
 
   const basicInfoAndStatsHtml = `
-    <article class="requirement-card" style="border-left: 4px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between;">
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
-          <div>
-            <h2 style="font-size: 20px; font-weight: 800; color: var(--ink); margin: 0 0 4px 0; line-height: 1.2;">${escapeHtml(program.school.name)}</h2>
-            <p style="font-size: 14.5px; color: var(--muted); margin: 0; font-weight: 500;">${escapeHtml(program.name)}</p>
-          </div>
-          <div>
-            ${getConfidenceBadgeHtml(program)}
-          </div>
+    <article class="requirement-card" style="border-left: 4px solid var(--primary);">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+        <div>
+          <h2 style="font-size: 20px; font-weight: 800; color: var(--ink); margin: 0 0 4px 0; line-height: 1.2;">${escapeHtml(program.school.name)}</h2>
+          <p style="font-size: 14.5px; color: var(--muted); margin: 0; font-weight: 500;">${escapeHtml(program.name)}</p>
         </div>
-
-        ${
-          verificationNotice
-            ? `<div class="verification-alert" style="margin-bottom: 16px;">
-                <strong>${escapeHtml(verificationNotice.label)}</strong>
-                <span>${escapeHtml(verificationNotice.detail)}</span>
-              </div>`
-            : ""
-        }
-        
-        <p style="font-size: 13px; line-height: 1.5; color: var(--ink); margin-bottom: 20px;">
-          ${escapeHtml(program.note || t("note_fallback"))}
-        </p>
-
-        <!-- Live Sync Cross-Verify Prompt & Button -->
-        <div style="margin-top: 14px; padding: 12px; background: rgba(16, 185, 129, 0.03); border: 1px dashed rgba(16, 185, 129, 0.2); border-radius: 8px; font-size: 12px; line-height: 1.5; color: var(--ink); margin-bottom: 20px;">
-          <span style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--muted);">
-            ${isKo ? "💡 가장 최신의 실시간 정보를 원하시면 이 버튼을 눌러 확인하세요. (실시간 검색 및 AI 분석에 약 45초~1분이 소요될 수 있습니다.)" : "💡 If you want the most up-to-date real-time information, click this button to check. (It may take about 45 seconds to 1 minute for real-time search and AI analysis.)"}
-          </span>
-          <button type="button" class="primary-btn compact" style="font-size: 11px; padding: 6px 12px; min-height: 28px; border-radius: 6px; background: #10b981; color: white; border: none; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;" onclick="
-window.triggerLiveSync('${escapeHtml(program.id)}', this)">
-            <span>${isKo ? "🔄 실시간 입학처 정보 교차 검증" : "🔄 Cross-Verify with Registrar Site"}</span>
-          </button>
-        </div>
-
-        ${requirementRows ? `<div class="check-list" style="margin-bottom: 24px;">${requirementRows}</div>` : ""}
+        <div>${getConfidenceBadgeHtml(program)}</div>
       </div>
-
-      <div style="border-top: 1px solid var(--line); padding-top: 20px; margin-top: 20px;">
-        <h3 style="color: var(--primary); display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 800; margin-bottom: 12px;">
-          <span>📊</span> ${isKo ? "공식 편입 합격률 & 지원 일정 팩트시트" : "Official Transfer Admissions Factsheet"}
-        </h3>
-        <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.4;">
-          ${isKo ? "각 대학교 공식 편입 자료집(Common Data Set)을 분석한 합격 세부 지표 및 일정 데이터입니다." : "Official admissions metrics compiled from university datasets and Common Data Sheets."}
-        </p>
-        
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
-          <div style="background: rgba(244, 63, 94, 0.04); border: 1px solid rgba(244, 63, 94, 0.15); border-radius: 8px; padding: 10px 8px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-            <span style="font-size: 9.5px; color: #be123c; font-weight: 700; display: block; margin-bottom: 2px;">
-              ${isKo ? "합격률" : "Admissions Rate"} (${selectedRateLabel})
-            </span>
-            <strong style="color: #f43f5e; font-size: 14px; font-weight: 800; display: block;">${selectedRateVal}</strong>
-            ${residencyBreakdownHtml}
-          </div>
-          <div style="background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.15); border-radius: 8px; padding: 10px 8px; text-align: center;">
-            <span style="font-size: 10px; color: #047857; font-weight: 700; display: block; margin-bottom: 2px;">${isKo ? "연간 지원자 수" : "Applicants"}</span>
-            <strong style="color: #10b981; font-size: 14px; font-weight: 800;">${stats.applicants ? stats.applicants.toLocaleString() : "N/A"}</strong>
-          </div>
-          <div style="background: rgba(99, 102, 241, 0.04); border: 1px solid rgba(99, 102, 241, 0.15); border-radius: 8px; padding: 10px 8px; text-align: center;">
-            <span style="font-size: 10px; color: #4f46e5; font-weight: 700; display: block; margin-bottom: 2px;">${gpaLabel}</span>
-            <strong style="color: #6366f1; font-size: 14px; font-weight: 800;">${stats.avgGpa}</strong>
-          </div>
-        </div>
-        
+      ${verificationNotice ? `<div class="verification-alert" style="margin-bottom: 16px;"><strong>${escapeHtml(verificationNotice.label)}</strong><span>${escapeHtml(verificationNotice.detail)}</span></div>` : ""}
+      ${(() => { const noteText = program.id === "ucla-mathematics"
+          ? L("출처: ASSIST.org UCLA Mathematics/B.S. 편입 요건 (2026-2027). 편입 전 봄학기까지 다변수 미적분까지의 미적분 시리즈와 선형대수학 또는 미분방정식 중 하나를 이수해야 합니다.",
+              "Source: ASSIST.org UCLA Mathematics/B.S. transfer requirements (2026-2027). Complete calculus through multivariable plus either linear algebra or differential equations by spring before transfer.",
+              "来源：ASSIST.org UCLA Mathematics/B.S. 转学要求（2026-2027）。转学前春季学期前需完成至多元微积分的微积分系列，以及线性代数或微分方程之一。")
+          : (program.note && (isKo || !/[\uac00-\ud7a3]/.test(program.note)) ? program.note : "");
+        return noteText ? `<p style="font-size: 13px; line-height: 1.5; color: var(--ink); margin-bottom: 16px; word-break: keep-all;">${escapeHtml(noteText)}</p>` : ""; })()}
+      ${requirementRows ? `<div class="check-list" style="margin-bottom: 20px;">${requirementRows}</div>` : ""}
+      <div style="border-top: 1px solid var(--line); padding-top: 18px;">
+        <h3 style="color: var(--primary); font-size: 14.5px; font-weight: 800; margin-bottom: 12px;">📊 ${L("편입 합격 통계", "Transfer Admission Stats", "转学录取统计")}</h3>
+        ${statsBoxesHtml
+          ? `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 8px;">${statsBoxesHtml}</div>
+             ${stats.source ? `<p style="font-size: 11px; color: var(--muted); margin: 0 0 10px;">${L("출처", "Source", "来源")}: ${escapeHtml(stats.source)}</p>` : ""}`
+          : `<p style="font-size: 12.5px; color: var(--muted); margin-bottom: 10px;">${L("공식 통계를 확인 중입니다. 대학 공식 페이지를 확인하세요.", "Official stats being verified. Please check the university's official page.", "官方统计核实中，请查看大学官方页面。")}</p>`}
         ${ucNoticeHtml}
         ${competitiveMajorWarningHtml}
-
-        <div style="font-size: 12px; line-height: 1.5; background: rgba(255,255,255,0.02); border: 1px solid var(--line); padding: 10px; border-radius: 6px; margin-bottom: 12px;">
-          <strong style="color: #4f46e5; display: block; margin-bottom: 4px;">📐 AP / IB 학점 인정 정책 (AP/IB Waiver Policy)</strong>
-          <span style="color: var(--ink);">${stats.apPolicy}</span>
-        </div>
-        
-        <div style="font-size: 12px; line-height: 1.5; background: rgba(244, 63, 94, 0.03); border-left: 3px solid #f43f5e; padding: 10px; border-radius: 0 6px 6px 0;">
-          <strong style="color: #b91c1c; display: block; margin-bottom: 4px;">💡 수석 컨설턴트 핵심 전술 조언</strong>
-          <span style="color: var(--ink); font-weight: 500;">${stats.advisingNote}</span>
-        </div>
+        ${apPolicyLocalized ? `<div style="font-size: 12.5px; line-height: 1.55; background: rgba(255,255,255,0.02); border: 1px solid var(--line); padding: 10px; border-radius: 6px; margin-bottom: 10px; word-break: keep-all;">
+          <strong style="color: #4f46e5; display: block; margin-bottom: 4px;">📐 ${L("AP / IB 학점 인정 정책", "AP / IB Credit Policy", "AP / IB 学分政策")}</strong>
+          <span style="color: var(--ink);">${escapeHtml(apPolicyLocalized)}</span></div>` : ""}
+        ${advisingLocalized ? `<div style="font-size: 12.5px; line-height: 1.55; background: rgba(244, 63, 94, 0.03); border-left: 3px solid #f43f5e; padding: 10px; border-radius: 0 6px 6px 0; word-break: keep-all;">
+          <strong style="color: #b91c1c; display: block; margin-bottom: 4px;">💡 ${L("핵심 조언", "Key Advice", "核心建议")}</strong>
+          <span style="color: var(--ink); font-weight: 500;">${escapeHtml(advisingLocalized)}</span></div>` : ""}
       </div>
     </article>
   `;
@@ -5880,7 +5746,7 @@ window.triggerLiveSync('${escapeHtml(program.id)}', this)">
     courseChecklistHtml = `
       <article class="requirement-card" style="border-left: 4px solid #6366f1;">
         <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 16px; color: var(--ink); display: flex; align-items: center; gap: 8px;">
-          <span>📚</span> ${isKo ? "선수과목 이수 진단 체크리스트" : "Prerequisite Course Checklist"}
+          <span>📚</span> ${L("선수과목 체크리스트", "Prerequisite Course Checklist", "先修课程清单")}
         </h3>
         
         <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -5891,7 +5757,7 @@ window.triggerLiveSync('${escapeHtml(program.id)}', this)">
             </h4>
             ${summary.required.mapped.length > 0 
               ? `<ul class="course-list">${renderMappedCourseList(summary.required.mapped)}</ul>` 
-              : `<p style="font-size: 12.5px; color: var(--muted); margin: 0; padding-left: 10px;">${isKo ? "필수 이수 과목이 지정되어 있지 않습니다." : "No required courses specified."}</p>`
+              : `<p style="font-size: 12.5px; color: var(--muted); margin: 0; padding-left: 10px;">${L("필수 과목 데이터를 확인 중입니다. ASSIST.org 또는 대학 공식 페이지에서 확인하세요.", "Required-course data being verified. Check ASSIST.org or the official university page.", "必修课程数据核实中，请在ASSIST.org或大学官方页面确认。")}</p>`
             }
           </div>
 
@@ -5902,7 +5768,7 @@ window.triggerLiveSync('${escapeHtml(program.id)}', this)">
             </h4>
             ${recommendedMapped.length > 0 
               ? `<ul class="course-list">${renderMappedCourseList(recommendedMapped)}</ul>` 
-              : `<p style="font-size: 12.5px; color: var(--muted); margin: 0; padding-left: 10px;">${isKo ? "추천 권장 과목이 지정되어 있지 않습니다." : "No recommended courses specified."}</p>`
+              : `<p style="font-size: 12.5px; color: var(--muted); margin: 0; padding-left: 10px;">${L("권장 과목 데이터 확인 중입니다.", "Recommended-course data being verified.", "推荐课程数据核实中。")}</p>`
             }
           </div>
 
@@ -5955,7 +5821,7 @@ window.triggerLiveSync('${escapeHtml(program.id)}', this)">
         renderEnglishRequirementRows(program.english)
           ? `<div style="border-top: 1px solid var(--line); padding-top: 16px;">
               <h3 style="font-size: 14.5px; font-weight: 800; margin: 0 0 12px 0; color: var(--ink); display: flex; align-items: center; gap: 8px;">
-                <span>🌐</span> English Language Requirements
+                <span>🌐</span> ${L("영어 요건", "English Language Requirements", "英语要求")}
               </h3>
               <div class="check-list" style="margin-bottom: 10px;">${renderEnglishRequirementRows(program.english)}</div>
               <p style="font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.45;">${escapeHtml(program.english?.raw === "Refer to official catalog wording below" ? t("refer_to_catalog_wording", "Refer to official catalog wording below") : (program.english?.raw || ""))}</p>
@@ -5967,7 +5833,7 @@ window.triggerLiveSync('${escapeHtml(program.id)}', this)">
         program.rawOfficialText
           ? `<div style="border-top: 1px solid var(--line); padding-top: 16px;">
               <h3 style="font-size: 14.5px; font-weight: 800; margin: 0 0 12px 0; color: var(--ink); display: flex; align-items: center; gap: 8px;">
-                <span>📝</span> 공식 요강 요약 & 원문 대조
+                <span>📝</span> ${L("공식 요강 요약", "Official Requirements Summary", "官方要求摘要")}
               </h3>
               <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.45;">
                 ⚠️ AI 분석과 대조할 수 있도록 수집된 요강 원문을 요약하여 보여줍니다. 최종 지원 시에는 반드시 아래 링크의 대학교 공식 페이지를 한 번 더 확인하시기 바랍니다.
