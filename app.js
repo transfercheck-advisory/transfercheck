@@ -507,6 +507,7 @@ const TRANSLATIONS = {
     "btn_login": "로그인",
     "btn_signup": "회원가입",
     "btn_logout": "로그아웃",
+    "btn_essay_to_step2": "다음: AI 인터뷰 & 활동 이력 큐레이션 →",
     "hero_eyebrow": "미국 대학 편입 올인원 전략 엔진",
     "hero_title": "수천만 원의 편입 전략,<br>이제 데이터로 설계하세요.",
     "hero_lead": "TransferCheck은 미국 대학 입학처의 공식 가이드라인을 정밀 파싱하여 편입에 필요한 모든 핵심 전략(지원 자격 진단, 선수과목 매핑, 수강 로드맵, 에세이 설계)을 실시간 자동화 엔진으로 설계합니다.",
@@ -941,6 +942,7 @@ const TRANSLATIONS = {
     "btn_login": "登录",
     "btn_signup": "注册",
     "btn_logout": "登出",
+    "btn_essay_to_step2": "下一步：AI 访谈与活动梳理 →",
     "hero_eyebrow": "全方位美国名校转学策略引擎",
     "hero_title": "数千万韩元的转学战略，现在用数据来设计吧。",
     "hero_lead": "TransferCheck 直接解析各大学官方招生简章，通过实时自动化引擎设计转学所需的全部核心策略（资格评估、先修课对齐、课程规划及文书大纲）。",
@@ -1668,6 +1670,10 @@ function t(key, fallback = "") {
 
 function switchLanguage(lang) {
   state.language = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('#schoolLinks a[href^="/schools/"]').forEach((a) => {
+    a.href = a.getAttribute('href').split('?')[0] + '?lang=' + lang;
+  });
   localStorage.setItem("transferCompassLang", lang);
   
   const langSelector = qs("#langSelector");
@@ -4404,13 +4410,13 @@ function renderEligibilityResults() {
                   <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.03); border-radius: 6px;">
                     <span style="color: var(--muted); font-weight: 600;">${isKo ? "선수과목 이수율" : "Prerequisites Completion"}</span>
                     <strong style="color: ${rms.missingCount === 0 ? "#10b981" : "#f59e0b"}; font-size: 12.5px;">
-                      ${prereqCompletedCount} / ${prereqTotalCount} 이수 (${prereqRate}%)
+                      ${prereqCompletedCount} / ${prereqTotalCount} ${isKo ? "이수" : (state.language === "zh" ? "已修" : "done")} (${prereqRate}%)
                     </strong>
                   </div>
                   <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.03); border-radius: 6px;">
                     <span style="color: var(--muted); font-weight: 600;">${isKo ? "영어 요구사항 충족" : "English Requirement"}</span>
                     <strong style="color: ${!rms.failsEnglish ? "#10b981" : "#f43f5e"}; font-size: 12.5px;">
-                      ${!rms.failsEnglish ? (state.international ? "✅ Pass" : "✅ Waiver") : "⚠️ 미충족 (Deficit)"}
+                      ${!rms.failsEnglish ? (state.international ? "✅ Pass" : "✅ Waiver") : (isKo ? "⚠️ 미충족" : (state.language === "zh" ? "⚠️ 未达标" : "⚠️ Deficit"))}
                     </strong>
                   </div>
                   <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.03); border-radius: 6px;">
@@ -4630,7 +4636,7 @@ function activateProductTab(tabName, shouldScroll = true) {
     const majorToggle = majorInput?.parentElement?.querySelector(".autocomplete-toggle-btn");
     if (schoolInput) {
       schoolInput.value = "";
-      setTimeout(() => schoolInput.focus(), 50);
+      if (window.innerWidth > 768) setTimeout(() => schoolInput.focus(), 50);
     }
     if (majorInput) {
       majorInput.value = "";
@@ -9172,6 +9178,7 @@ async function init() {
 
 // Structure cleanup 2026-12-17: fill missing i18n keys + simpler hero copy
 Object.assign(TRANSLATIONS.en, {
+  "btn_essay_to_step2": "Next: AI interview & activity curation →",
   "hero_eyebrow": "U.S. college transfer, checked step by step",
   "hero_title": "Are you missing<br>a prerequisite?",
   "hero_lead": "Enter your GPA and target schools to check required courses for up to 3 universities, free.",

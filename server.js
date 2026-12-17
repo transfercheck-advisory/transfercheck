@@ -2109,18 +2109,24 @@ ${message}
         schoolNameFormatted = 'Texas A&M University';
       }
       
+      const schoolLang = (rawUrl.match(/[?&]lang=(en|zh|ko)/) || [])[1] || 'ko';
+      const SL = {
+        ko: { back:'← 메인 페이지로 돌아가기', title:'편입 입학 요건 및 합격 통계', rank:'US News 대학 순위', gpa:'평균 합격 GPA', applicants:'연간 편입 지원자 수', accepted:'편입 합격자 수', unit:'명', detail:'편입 합격 요건 세부 통계', inState:'In-State 합격률', outState:'Out-of-State 합격률', intl:'국제학생(International) 합격률', fall:'가을학기 마감일', spring:'봄학기 마감일', ap:'AP Credit 정책', note:'편입 지원 권장사항 및 주의사항 (Advising Note)', ctaTitle:'나의 합격 가능성은 얼마나 될까?', ctaBody:'TransferCheck 전략 엔진을 사용하면 본인의 GPA, 취득 학점, 이수 과목 정보를 입력하여 실제 합격 가능성을 즉시 진단하고, 1대1 수강 로드맵을 자동으로 생성할 수 있습니다.', ctaBtn:'무료 합격 진단기 실행하기', desc:'편입 합격률, 평균 GPA, AP 정책 및 편입 지원 가이드를 제공합니다. 미국 명문대 편입 전략 엔진 TransferCheck에서 확인해 보세요.' },
+        en: { back:'← Back to main page', title:'Transfer Admission Requirements & Statistics', rank:'US News Ranking', gpa:'Average Admitted GPA', applicants:'Annual Transfer Applicants', accepted:'Transfer Admits', unit:'', detail:'Transfer Admission Details', inState:'In-State Admit Rate', outState:'Out-of-State Admit Rate', intl:'International Admit Rate', fall:'Fall Deadline', spring:'Spring Deadline', ap:'AP Credit Policy', note:'Advising Note', ctaTitle:'What are my chances?', ctaBody:'Enter your GPA, credits, and completed courses in TransferCheck to check your transfer readiness and build a term-by-term roadmap.', ctaBtn:'Start free diagnosis', desc:'Transfer admit rates, average GPA, AP policy and transfer guidance on TransferCheck.' },
+        zh: { back:'← 返回主页', title:'转学录取要求与统计', rank:'US News 排名', gpa:'录取平均 GPA', applicants:'每年转学申请人数', accepted:'转学录取人数', unit:'人', detail:'转学录取详细统计', inState:'州内录取率', outState:'州外录取率', intl:'国际学生录取率', fall:'秋季截止日期', spring:'春季截止日期', ap:'AP 学分政策', note:'转学建议与注意事项', ctaTitle:'我的录取机会有多大？', ctaBody:'在 TransferCheck 输入 GPA、学分和已修课程，即可核对转学准备情况并生成逐学期选课路线。', ctaBtn:'开始免费诊断', desc:'在 TransferCheck 查看转学录取率、平均 GPA、AP 政策与转学指南。' }
+      }[schoolLang];
       const htmlResponse = `<!DOCTYPE html>
-<html lang="ko">
+<html lang="${schoolLang}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${schoolNameFormatted} 편입 입학 요건 및 합격 통계 | TransferCheck</title>
-  <meta name="description" content="${schoolNameFormatted} 편입 합격률, 평균 GPA, AP 정책 및 편입 지원 가이드를 제공합니다. 미국 명문대 편입 전략 엔진 TransferCheck에서 확인해 보세요.">
+  <title>${schoolNameFormatted} ${SL.title} | TransferCheck</title>
+  <meta name="description" content="${schoolNameFormatted} ${SL.desc}">
   <meta name="keywords" content="${schoolNameFormatted}, 편입 요건, 편입 합격률, 편입 GPA, TransferCheck, 미국 대학 편입, college transfer">
   
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="${schoolNameFormatted} 편입 입학 요건 및 합격 통계 | TransferCheck" />
+  <meta property="og:title" content="${schoolNameFormatted} ${SL.title} | TransferCheck" />
   <meta property="og:description" content="${schoolNameFormatted} 편입 합격률, 평균 GPA, AP 정책 및 가이드." />
   <meta property="og:image" content="https://transfercheck.vercel.app/preview.png" />
   <meta property="og:url" content="https://transfercheck.vercel.app/schools/${schoolId}" />
@@ -2132,7 +2138,7 @@ ${message}
   <style>
     .school-seo-container {
       max-width: 800px;
-      margin: 80px auto;
+      margin: 24px auto;
       padding: 32px;
       background: #1e1b4b; /* Deep background matching dark-mode */
       border: 1px solid rgba(255,255,255,0.1);
@@ -2236,49 +2242,49 @@ ${message}
 </head>
 <body style="background: #0f0c29; color: #cbd5e1; font-family: 'Inter', 'Noto Sans KR', sans-serif; padding: 20px; margin: 0;">
   <div class="school-seo-container">
-    <a href="/" class="back-btn">← 메인 페이지로 돌아가기</a>
-    <h1 class="school-title">${schoolNameFormatted} 편입 입학 요건 및 합격 통계</h1>
+    <a href="/?lang=${schoolLang}" class="back-btn">${SL.back}</a>
+    <h1 class="school-title">${schoolNameFormatted} ${SL.title}</h1>
     
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">US News 대학 순위</div>
+        <div class="stat-label">${SL.rank}</div>
         <div class="stat-value">${schoolData.usNewsRank && schoolData.usNewsRank < 999 ? '#' + schoolData.usNewsRank : 'N/A'}</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">평균 합격 GPA</div>
+        <div class="stat-label">${SL.gpa}</div>
         <div class="stat-value">${schoolData.avgGpa || 'N/A'}</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">연간 편입 지원자 수</div>
-        <div class="stat-value">${schoolData.applicants ? schoolData.applicants.toLocaleString() + '명' : 'N/A'}</div>
+        <div class="stat-label">${SL.applicants}</div>
+        <div class="stat-value">${schoolData.applicants ? schoolData.applicants.toLocaleString() + SL.unit : 'N/A'}</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">편입 합격자 수</div>
-        <div class="stat-value">${schoolData.accepted ? schoolData.accepted.toLocaleString() + '명' : 'N/A'}</div>
+        <div class="stat-label">${SL.accepted}</div>
+        <div class="stat-value">${schoolData.accepted ? schoolData.accepted.toLocaleString() + SL.unit : 'N/A'}</div>
       </div>
     </div>
     
-    <h2 class="section-title">편입 합격 요건 세부 통계</h2>
+    <h2 class="section-title">${SL.detail}</h2>
     <div class="content-text">
       <ul>
-        <li><strong>In-State 합격률:</strong> ${schoolData.rateInState || 'N/A'}</li>
-        <li><strong>Out-of-State 합격률:</strong> ${schoolData.rateOutOfState || 'N/A'}</li>
-        <li><strong>국제학생(International) 합격률:</strong> ${schoolData.rateInternational || 'N/A'}</li>
-        <li><strong>가을학기 마감일:</strong> ${schoolData.deadlineFall || 'N/A'}</li>
-        <li><strong>봄학기 마감일:</strong> ${schoolData.deadlineSpring || 'N/A'}</li>
+        <li><strong>${SL.inState}:</strong> ${schoolData.rateInState || 'N/A'}</li>
+        <li><strong>${SL.outState}:</strong> ${schoolData.rateOutOfState || 'N/A'}</li>
+        <li><strong>${SL.intl}:</strong> ${schoolData.rateInternational || 'N/A'}</li>
+        <li><strong>${SL.fall}:</strong> ${schoolData.deadlineFall || 'N/A'}</li>
+        <li><strong>${SL.spring}:</strong> ${schoolData.deadlineSpring || 'N/A'}</li>
       </ul>
     </div>
     
-    <h2 class="section-title">AP Credit 정책</h2>
+    <h2 class="section-title">${SL.ap}</h2>
     <p class="content-text">${schoolData.apPolicy || 'N/A'}</p>
     
-    <h2 class="section-title">편입 지원 권장사항 및 주의사항 (Advising Note)</h2>
+    <h2 class="section-title">${SL.note}</h2>
     <p class="content-text" style="white-space: pre-line;">${schoolData.advisingNote || 'N/A'}</p>
     
     <div class="cta-box">
-      <h3>나의 합격 가능성은 얼마나 될까?</h3>
-      <p>TransferCheck 전략 엔진을 사용하면 본인의 GPA, 취득 학점, 이수 과목 정보를 입력하여 실제 합격 가능성을 즉시 진단하고, 1대1 수강 로드맵을 자동으로 생성할 수 있습니다.</p>
-      <a href="/#demo" class="cta-btn">무료 합격 진단기 실행하기</a>
+      <h3>${SL.ctaTitle}</h3>
+      <p>${SL.ctaBody}</p>
+      <a href="/?lang=${schoolLang}#demo" class="cta-btn">${SL.ctaBtn}</a>
     </div>
   </div>
 </body>

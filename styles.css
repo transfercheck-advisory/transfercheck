@@ -4136,3 +4136,31 @@ input, select, textarea { max-width: 100%; }
 
 /* Headline line-break quality: never split Korean words mid-phrase */
 h1, h2, h3 { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+
+/* Mobile QA 2026-12-17 (local, not deployed) */
+/* Chinese has no spaces: keep-all makes long zh headlines overflow */
+html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3 { word-break: normal; }
+@media (max-width: 768px) {
+  /* Coverage copy was a 2-col grid squeezed into phones (zh overflowed) */
+  .coverage-copy { grid-template-columns: minmax(0, 1fr); }
+  .coverage-summary div { flex: 1 1 140px; min-width: 0; }
+  /* Touch targets >= 44px */
+  .hamburger-menu { width: 44px; height: 44px; padding: 15px 12px; box-sizing: border-box; flex: none; }
+  .hamburger-menu span { width: 20px; flex: none; }
+  #langSelector, #drawerLangSelector { min-height: 44px; }
+  .site-header .auth-btn, .auth-btn { min-height: 44px !important; }
+  a.brand { min-height: 44px; display: inline-flex; align-items: center; }
+  .autocomplete-toggle-btn { min-width: 44px; min-height: 44px; }
+  .link-btn { min-height: 44px; padding: 12px 4px !important; }
+  #schoolLinks nav a { padding: 10px 0; }
+  .site-footer a { display: inline-block; padding: 12px 0; }
+  .premium-lock-overlay .primary-btn, .premium-lock-overlay .secondary-btn { min-height: 44px !important; }
+  /* Lock card was centered in a tall blurred panel, below the fold */
+  .premium-lock-overlay { justify-content: flex-start; padding-top: 40px; }
+  .premium-lock-card { position: sticky; top: 84px; }
+  /* Explorer/roadmap panel heading duplicated the page title + step badge */
+  #requirements .panel-heading .step, #roadmap .panel-heading .step { display: none; }
+  #requirements .panel-heading h3, #roadmap .panel-heading h3 { display: none; }
+  /* Price with FX conversion wrapped to 3 huge lines */
+  #landing-pricing strong[data-i18n$="_price"] { font-size: 25px !important; word-break: keep-all; line-height: 1.25; }
+}

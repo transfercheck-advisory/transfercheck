@@ -164,7 +164,9 @@
     }
 
     .section-header h1 {
-      font-size: 36px;
+      word-break: keep-all;
+      text-wrap: balance;
+      font-size: clamp(28px, 8vw, 36px);
       font-weight: 900;
       color: var(--primary-dark);
       margin-bottom: 12px;
@@ -638,6 +640,10 @@
       .site-footer .footer-links {
         align-items: flex-start;
       }
+    }
+    @media (max-width: 768px) {
+      .site-header a, .legal-nav a, footer a { display: inline-block; padding: 10px 0; }
+      h1, h2, h3 { word-break: keep-all; overflow-wrap: break-word; }
     }
   </style>
 </head>
