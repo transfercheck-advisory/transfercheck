@@ -2091,13 +2091,13 @@ ${message}
     if (schoolData) {
       // Create a nice human-readable name from schoolId
       // e.g. georgia-tech-776cb90e -> Georgia Tech
-      schoolNameFormatted = schoolId
-        .split('-')
-        .slice(0, -1) // remove hash suffix
+      const idParts = schoolId.split('-');
+      const nameParts = /^[0-9a-f]{8}$/.test(idParts[idParts.length - 1]) ? idParts.slice(0, -1) : idParts;
+      schoolNameFormatted = nameParts
         .map(word => {
-          if (word.toLowerCase() === 'of' || word.toLowerCase() === 'at' || word.toLowerCase() === 'the') {
-            return word.toLowerCase();
-          }
+          const lower = word.toLowerCase();
+          if (lower === 'of' || lower === 'at' || lower === 'the') return lower;
+          if (['uc','ucla','uiuc','nyu','usc','mit','uva','unc'].includes(lower)) return lower.toUpperCase();
           return word.charAt(0).toUpperCase() + word.slice(1);
         })
         .join(' ');
