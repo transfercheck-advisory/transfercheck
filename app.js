@@ -2591,7 +2591,7 @@ function getMajorTrack(majorName) {
 
 function getMajorCategoryKey(name) {
   const n = name.toLowerCase();
-  if (n.includes("computer science") || n.includes("cs")) return "cs";
+  if (n.includes("computer science") || /(^|[^a-z])cs([^a-z]|$)/.test(n)) return "cs";
   if (n.includes("computer engineering")) return "ce";
   if (n.includes("electrical")) return "ee";
   if (n.includes("mechanical")) return "me";
@@ -3265,125 +3265,9 @@ function programsForSchoolName(schoolName) {
     return matchedPrograms.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
   }
   
-  // 2. If it is an unverified school, dynamically inject mock majors into database.schools
-  const isKo = (state.language || "ko") === "ko";
-  const mockSchoolId = schoolName.toLowerCase().replace(/[^a-z0-9]/g, "-");
-  
-  let existingSchool = database.schools.find(s => s.name.toLowerCase() === schoolName.toLowerCase());
-  if (!existingSchool) {
-    existingSchool = {
-      id: mockSchoolId,
-      name: schoolName,
-      shortName: schoolName,
-      majors: []
-    };
-    
-    const mockMajors = [
-      {
-        id: `${mockSchoolId}-computer-science`,
-        name: isKo ? "Computer Science (컴퓨터 과학)" : "Computer Science",
-        rawMinGpa: "3.50 minimum recommended GPA",
-        rawMinCredits: "60 transferable semester credits",
-        minGpa: 3.5,
-        minCredits: 60,
-        requiredCourses: [
-          "MATH 1 - Calculus I",
-          "MATH 2 - Calculus II",
-          "COMP 1 - Introduction to Programming (CS1)",
-          "COMP 2 - Data Structures (CS2)",
-          "English Composition I"
-        ],
-        recommendedCourses: [
-          "MATH 3 - Calculus III",
-          "MATH 4 - Linear Algebra",
-          "PHYS 1 - Physics (Mechanics)"
-        ],
-        english: {
-          raw: isKo ? "TOEFL iBT: 최소 80점 | IELTS: 최소 6.5 | Duolingo DET: 최소 115점" : "TOEFL iBT: Min 80 | IELTS: Min 6.5 | Duolingo DET: Min 115",
-          TOEFL: 80,
-          TOEFL_2026: 4.5,
-          IELTS: 6.5,
-          Duolingo: 115
-        },
-        englishExemption: "US Higher Education Completed",
-        note: isKo ? "AI 예측 데이터: 본 요건은 해당 대학의 일반적인 컴퓨터 과학 편입 권장 조건을 바탕으로 AI가 자동 시뮬레이션한 데이터입니다. 실제 지원 시 공식 요강을 확인하십시오." 
-                   : "AI-Generated: This profile is dynamically simulated based on typical Computer Science transfer requirements. Please verify with the official admissions guide.",
-        confidence: "ai_generated",
-        officialSourceUrl: `https://www.google.com/search?q=${encodeURIComponent(schoolName + ' transfer computer science prerequisites')}`
-      },
-      {
-        id: `${mockSchoolId}-business-administration`,
-        name: isKo ? "Business Administration (경영학)" : "Business Administration",
-        rawMinGpa: "3.30 minimum recommended GPA",
-        rawMinCredits: "60 transferable semester credits",
-        minGpa: 3.3,
-        minCredits: 60,
-        requiredCourses: [
-          "MATH 1 - Calculus I",
-          "ECON 1 - Microeconomics",
-          "ECON 2 - Macroeconomics",
-          "ACCT 1 - Financial Accounting",
-          "English Composition I"
-        ],
-        recommendedCourses: [
-          "ACCT 2 - Managerial Accounting",
-          "MATH 5 - Business Statistics",
-          "COMM 1 - Public Speaking"
-        ],
-        english: {
-          raw: isKo ? "TOEFL iBT: 최소 80점 | IELTS: 최소 6.5 | Duolingo DET: 최소 115점" : "TOEFL iBT: Min 80 | IELTS: Min 6.5 | Duolingo DET: Min 115",
-          TOEFL: 80,
-          TOEFL_2026: 4.5,
-          IELTS: 6.5,
-          Duolingo: 115
-        },
-        englishExemption: "US Higher Education Completed",
-        note: isKo ? "AI 예측 데이터: 본 요건은 해당 대학의 일반적인 경영학 편입 권장 조건을 바탕으로 AI가 자동 시뮬레이션한 데이터입니다. 실제 지원 시 공식 요강을 확인하십시오." 
-                   : "AI-Generated: This profile is dynamically simulated based on typical Business transfer requirements. Please verify with the official admissions guide.",
-        confidence: "ai_generated",
-        officialSourceUrl: `https://www.google.com/search?q=${encodeURIComponent(schoolName + ' transfer business administration prerequisites')}`
-      },
-      {
-        id: `${mockSchoolId}-psychology`,
-        name: isKo ? "Psychology (심리학)" : "Psychology",
-        rawMinGpa: "3.20 minimum recommended GPA",
-        rawMinCredits: "60 transferable semester credits",
-        minGpa: 3.2,
-        minCredits: 60,
-        requiredCourses: [
-          "PSYC 1 - Introduction to Psychology",
-          "MATH 5 - Introductory Statistics",
-          "BIOL 1 - General Biology",
-          "English Composition I"
-        ],
-        recommendedCourses: [
-          "PSYC 2 - Research Methods in Psychology",
-          "SOC 1 - Introduction to Sociology"
-        ],
-        english: {
-          raw: isKo ? "TOEFL iBT: 최소 80점 | IELTS: 최소 6.5 | Duolingo DET: 최소 115점" : "TOEFL iBT: Min 80 | IELTS: Min 6.5 | Duolingo DET: Min 115",
-          TOEFL: 80,
-          TOEFL_2026: 4.5,
-          IELTS: 6.5,
-          Duolingo: 115
-        },
-        englishExemption: "US Higher Education Completed",
-        note: isKo ? "AI 예측 데이터: 본 요건은 해당 대학의 일반적인 심리학 편입 권장 조건을 바탕으로 AI가 자동 시뮬레이션한 데이터입니다. 실제 지원 시 공식 요강을 확인하십시오." 
-                   : "AI-Generated: This profile is dynamically simulated based on typical Psychology transfer requirements. Please verify with the official admissions guide.",
-        confidence: "ai_generated",
-        officialSourceUrl: `https://www.google.com/search?q=${encodeURIComponent(schoolName + ' transfer psychology prerequisites')}`
-      }
-    ];
-    
-    existingSchool.majors = mockMajors;
-    database.schools.push(existingSchool);
-  }
-  
-  return existingSchool.majors.map(m => ({
-    ...m,
-    school: existingSchool,
-    university: existingSchool
-  })).sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+  // No verified majors for this school in our database: return empty so UI
+  // offers the AI requirement-mapping request instead of fabricated majors.
+  return [];
 }
 
 function syncSelectedTargetsFromSlots() {
@@ -3629,24 +3513,6 @@ function bindAutocompleteEvents(container, type) {
         items = majors.filter(p =>
           !normalizedQuery || normalizeText(p.name).includes(normalizedQuery)
         ).map(p => p.name).sort((a, b) => a.localeCompare(b));
-
-        if (selectedSchool && normalizedQuery) {
-          const globalMajorNames = Array.from(new Set(
-            database.schools.flatMap(s => s.majors.map(m => m.name))
-          ));
-          const globalMatches = globalMajorNames.filter(name => 
-            normalizeText(name).includes(normalizedQuery) && 
-            !items.some(item => item.toLowerCase() === name.toLowerCase())
-          ).sort((a, b) => a.localeCompare(b));
-
-          items = [...items, ...globalMatches];
-
-          const customValue = query.trim();
-          const exists = items.some(name => name.toLowerCase() === customValue.toLowerCase());
-          if (!exists && customValue !== "") {
-            items.push(customValue);
-          }
-        }
       }
 
       let listHtml = "";
@@ -3764,31 +3630,8 @@ function bindAutocompleteEvents(container, type) {
               resultsFunc();
             }
           } else {
-            if (slots[idx] && slots[idx].major !== val) {
-              slots[idx].major = val;
-              
-              if (selectedSchool) {
-                const schoolObj = database.schools.find(s => s.name.toLowerCase() === selectedSchool.toLowerCase() || (s.shortName && s.shortName.toLowerCase() === selectedSchool.toLowerCase()));
-                if (schoolObj) {
-                  const exists = schoolObj.majors.some(m => m.name.toLowerCase() === val.toLowerCase());
-                  if (!exists) {
-                    const cleanSchoolName = schoolObj.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-                    const cleanMajorName = val.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-                    const tempMajorId = `${cleanSchoolName}-${cleanMajorName}-${Math.random().toString(36).substring(2, 8)}`;
-                    schoolObj.majors.push({
-                      id: tempMajorId,
-                      name: val,
-                      confidence: "needs_source_check"
-                    });
-                    updateSortedPrograms();
-                  }
-                }
-              }
-              
-              syncFunc();
-              renderFunc();
-              resultsFunc();
-            }
+            // Only majors that exist for the selected school are accepted.
+            input.value = slots[idx] ? (slots[idx].major || "") : "";
           }
         }
       }, 200);
@@ -3934,24 +3777,6 @@ function bindSingleAutocomplete({
     let items = majors.filter(p =>
       !normalizedQuery || normalizeText(p.name).includes(normalizedQuery)
     ).map(p => p.name).sort((a, b) => a.localeCompare(b));
-
-    if (selectedSchool && normalizedQuery) {
-      const globalMajorNames = Array.from(new Set(
-        database.schools.flatMap(s => s.majors.map(m => m.name))
-      ));
-      const globalMatches = globalMajorNames.filter(name => 
-        normalizeText(name).includes(normalizedQuery) && 
-        !items.some(item => item.toLowerCase() === name.toLowerCase())
-      ).sort((a, b) => a.localeCompare(b));
-
-      items = [...items, ...globalMatches];
-
-      const customValue = query.trim();
-      const exists = items.some(name => name.toLowerCase() === customValue.toLowerCase());
-      if (!exists && customValue !== "") {
-        items.push(customValue);
-      }
-    }
 
     let listHtml = "";
     if (items.length) {
@@ -5705,6 +5530,14 @@ async function renderRequirementDetail(programId) {
     }
   }
 
+  let caseMatchLevel = targetCases.length ? "school+major" : "none";
+  if (targetCases.length === 0 && admissionsSchoolId && window.AdmissionsCasesDatabase?.profiles[lang]) {
+    // Fallback: same school, different major (real cases) before any simulation
+    targetCases = window.AdmissionsCasesDatabase.profiles[lang].filter(
+      c => c && c.schoolId === admissionsSchoolId
+    );
+    if (targetCases.length) caseMatchLevel = "school-only";
+  }
   if (targetCases.length === 0) {
     isSimulated = true;
     targetCases = generateMockCases(program, compProfile, lang);
@@ -5791,7 +5624,7 @@ async function renderRequirementDetail(programId) {
           ${isKo 
             ? (isSimulated 
                 ? "해당 대학/학과의 개별 합격자 통계를 수집 중입니다. AI가 분석한 권장 경쟁력 지표 및 최적 스펙 모델을 제공합니다." 
-                : "본 정보는 공개된 편입 결과 및 커뮤니티 통계 데이터를 분석하여 구성한 참고용 표본입니다. (직접적인 합격 실적이 아닌 외부 사례 데이터 기반 분석 정보입니다)") 
+                : (caseMatchLevel === "school-only" ? "같은 대학의 다른 전공 합격 표본입니다. 전공이 달라 스펙은 참고용으로만 보세요." : "본 정보는 공개된 편입 결과 및 커뮤니티 통계 데이터를 분석하여 구성한 참고용 표본입니다. (직접적인 합격 실적이 아닌 외부 사례 데이터 기반 분석 정보입니다)")) 
             : (isSimulated 
                 ? "Specific admitted specimens for this school/major are in preparation. Showing AI-generated competitive recommendations and optimized target specs." 
                 : "This is a reference specimen compiled from public college datasets and community reports for diagnostic reference. (External historical data, not direct client results)")}
@@ -6197,16 +6030,22 @@ const ROADMAP_PREREQUISITES = {
   "diff-eq": ["calc-2"],
   "linear-algebra": ["calc-2"],
   "physics-2": ["physics-1"],
-  "physics-1-lab": ["physics-1"],
-  "physics-2-lab": ["physics-2"],
   "chem-2": ["chem-1"],
-  "chem-1-lab": ["chem-1"],
-  "chem-2-lab": ["chem-2"],
   "data-structures": ["intro-programming"],
   "oop": ["intro-programming"],
   "dynamics": ["statics"],
   "engineering-foundations-2": ["engineering-foundations-1"],
-  "solid-mechanics": ["statics"]
+  "solid-mechanics": ["statics"],
+  "calc-1": ["precalculus"],
+  "physics-3": ["physics-2"],
+  "organic-chem": ["chem-2"],
+  "biochemistry": ["organic-chem"],
+  "biology-2": ["biology-1"],
+  "genetics": ["cell-biology"],
+  "circuits": ["physics-2"],
+  "thermodynamics": ["physics-1"],
+  "materials-science": ["chem-1"],
+  "discrete-math": ["calc-1"]
 };
 
 function topologicalSort(courses) {
