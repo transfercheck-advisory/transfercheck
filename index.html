@@ -54,7 +54,8 @@
     <script>
       document.write('<link rel="stylesheet" href="./styles.css?v=' + Date.now() + '" />');
     </script>
-  </head>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TransferCheck","url":"https://transfercheck.vercel.app/","applicationCategory":"EducationApplication","operatingSystem":"Web","description":"U.S. college transfer prerequisite diagnostic, school and major explorer, course roadmap and essay strategy.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+</head>
   <body>
     <header class="site-header">
       <div style="display: flex; align-items: center; gap: 16px;">
@@ -372,7 +373,7 @@
                   <span class="step">01</span>
                   <div>
                     <h3 data-i18n="profile_title">Academic Profile</h3>
-                    <p data-i18n="profile_desc">Input your current GPA, credits, residency status, and completed courses.</p>
+                    <p data-i18n="profile_desc">Start with just your GPA and target schools — details are optional and can be added later.</p>
                   </div>
                 </div>
 
@@ -403,7 +404,9 @@
                   </label>
                 </div>
 
-                <div class="switch-row" id="englishWaiverRow">
+                <details class="optional-fields" style="margin:8px 0 16px;">
+<summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--muted);padding:8px 0;">Optional: English score &amp; extracurriculars (tap to add)</summary>
+<div class="switch-row" id="englishWaiverRow">
                   <span data-i18n="label_english_waiver">English Exam Waiver (Coursework/SAT/ACT)</span>
                   <label class="switch">
                     <input id="englishWaiverInput" type="checkbox" />
@@ -435,6 +438,7 @@
                   <textarea id="profileEcInput" rows="4" placeholder="예시: 로보틱스 동아리 회장으로 드론 자율주행 프로젝트 개발 및 대회 수상; IT 스타트업 개발 인턴십 2개월..." data-i18n-placeholder="profile_ec_placeholder" style="width: 100%; border-radius: 8px; border: 1px solid var(--line); padding: 10px; background: var(--surface); color: var(--ink); font-family: inherit; font-size: 13.5px; line-height: 1.5; resize: vertical; outline: none;"></textarea>
                 </div>
 
+                </details>
                 <div>
                   <div class="field-title-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                     <div class="field-title" data-i18n="label_completed_courses" style="margin: 0;">Completed Core Courses</div>
@@ -957,7 +961,8 @@
     </main>
 
     <!-- Site Footer -->
-    <footer class="site-footer">
+    <section id="schoolLinks" style="max-width:1100px;margin:0 auto;padding:24px;"><h2 style="font-size:20px;">Popular transfer destinations</h2><nav style="display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;"><a href="/schools/ucla" style="color:var(--accent);font-weight:600;">UCLA transfer requirements</a><a href="/schools/uc-berkeley-362f972e" style="color:var(--accent);font-weight:600;">UC Berkeley transfer requirements</a><a href="/schools/georgia-tech-776cb90e" style="color:var(--accent);font-weight:600;">Georgia Tech transfer requirements</a><a href="/schools/university-of-michigan-cc40378b" style="color:var(--accent);font-weight:600;">University of Michigan transfer requirements</a><a href="/schools/university-of-washington-2fde0bf4" style="color:var(--accent);font-weight:600;">University of Washington transfer requirements</a><a href="/schools/university-of-virginia-uva-d1b41986" style="color:var(--accent);font-weight:600;">University of Virginia transfer requirements</a><a href="/schools/columbia-university-fafc3474" style="color:var(--accent);font-weight:600;">Columbia University transfer requirements</a></nav></section>
+<footer class="site-footer">
       <div class="footer-container">
         <div class="footer-info">
           <h4 data-i18n="footer_title">트랜스퍼체크(TransferCheck)</h4>
