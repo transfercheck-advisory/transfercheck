@@ -5306,7 +5306,7 @@ function generateMockCases(program, compProfile, lang) {
     }
   }
 
-  const outcomeStr = isKo ? `합격 (${schoolName} ${majorName})` : `Accepted (${schoolName} ${majorName})`;
+  const outcomeStr = isKo ? `목표 수준 (${schoolName} ${majorName})` : `Target level (${schoolName} ${majorName})`;
   
   let extra1 = "";
   let extra2 = "";
@@ -5618,7 +5618,7 @@ async function renderRequirementDetail(programId) {
     casesHtml = `
       <div style="margin-top: 10px;">
         <h3 style="color: #10b981; display: flex; align-items: center; gap: 8px; font-size: 14.5px; margin-bottom: 12px; font-weight: 800;">
-          <span>📈</span> ${isKo ? (isSimulated ? "지원 권장 스펙 모델 분석" : "공개 데이터 기반 합격 표본 분석") : (isSimulated ? "Recommended Competency Specimen Model" : "Public Data-Based Admitted Specimen Analysis")}
+          <span>📈</span> ${isKo ? (isSimulated ? "학교·전공 목표 스펙 분석" : "공개 데이터 기반 합격 표본 분석") : (isSimulated ? "School & Major Target Spec Analysis" : "Public Data-Based Admitted Specimen Analysis")}
         </h3>
         <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.45;">
           ${isKo 
@@ -5634,7 +5634,7 @@ async function renderRequirementDetail(programId) {
           ${targetCases.map((c, idx) => `
             <div style="background: rgba(255,255,255,0.015); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 13px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 6px;">
-                <span style="font-weight: 800; color: #10b981;">${isSimulated ? (isKo ? "권장 합격 표본" : "Competitive Specimen") : "Case"} #${idx + 1}</span>
+                <span style="font-weight: 800; color: #10b981;">${isSimulated ? (isKo ? "목표 스펙 예시" : "Target Spec Example") : "Case"} #${idx + 1}</span>
                 <span style="font-size: 11px; background: rgba(16, 185, 129, 0.1); color: #10b981; padding: 2px 6px; border-radius: 4px; font-weight: 700;">
                   ${isKo ? (isSimulated ? "권장 스펙" : "합격 표본") : (isSimulated ? "Target Spec" : "Sample Specimen")}
                 </span>
