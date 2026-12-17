@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LKF8CMH265"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-LKF8CMH265');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TransferCheck | Legal & Pricing Engine</title>
@@ -717,32 +726,6 @@
         </div>
       </div>
 
-      <!-- Subscription Management Demo Console -->
-      <div class="cancellation-dashboard">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
-          <div>
-            <h2 style="font-size: 18px; font-weight: 800; color: var(--primary-dark);">구독 관리 데모 콘솔</h2>
-            <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">구독 변경, 갱신 주기 확인 및 즉시 해지 신청이 가능한 구독자 대시보드입니다.</p>
-          </div>
-          <div id="subStatusBadge" class="status-badge status-active">Active (구독 중)</div>
-        </div>
-
-        <div class="dashboard-row">
-          <strong>현재 요금제</strong>
-          <span id="subPlanText">Premium Plan (29,900원/월)</span>
-        </div>
-        <div class="dashboard-row">
-          <strong>다음 결제일</strong>
-          <span id="nextBillingDate">2026년 6월 30일</span>
-        </div>
-        <div class="dashboard-row">
-          <strong>결제 수단</strong>
-          <span>Visa •••• 4242 (자동 갱신 결제)</span>
-        </div>
-        <div class="dashboard-row" style="margin-top: 12px; border: none; padding: 0; display: flex; justify-content: flex-end;">
-          <button class="btn-danger" id="cancelSubBtn" onclick="openCancelModal()">구독 해지 신청</button>
-        </div>
-      </div>
     </section>
 
     <!-- TAB: TERMS OF SERVICE -->
@@ -864,6 +847,9 @@
         <p><strong>사업자등록번호:</strong> 817-07-03516 | <strong>통신판매업신고번호:</strong> 신고 준비 중</p>
         <p><strong>주소:</strong> 광주광역시 동구 필문대로153번길 21-1 (산수동)</p>
         <p><strong>유선번호:</strong> 010-5612-0637</p>
+        <div style="margin-top: 14px;">
+          <img src="https://image.inicis.com/mkt/certmark/inipay/inipay_74x74_color.png" alt="클릭하시면 이니시스 결제시스템의 유효성을 확인하실 수 있습니다." style="cursor: pointer; width: 60px; height: 60px;" onclick="window.open('https://mark.inicis.com/mark/popup_v3.php?mid=MOI6298964','mark','scrollbars=no,resizable=no,width=565,height=683');">
+        </div>
       </div>
       <div class="footer-links">
         <h4 style="color: #f8fafc; font-size: 16px; font-weight: 800; margin-bottom: 12px;">고객지원 & 약관</h4>

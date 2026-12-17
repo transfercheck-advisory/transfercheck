@@ -21,8 +21,8 @@ const TRANSLATIONS = {
     "auth_modal_label_signup": "Create account",
     "auth_modal_btn_login": "Log in",
     "auth_modal_btn_signup": "Create account",
-    "footer_copyright": "&copy; 2026 TransferChek. All rights reserved. All university names and logos are trademarks of their respective owners. TransferChek has no official affiliation or endorsement relationship with these universities.",
-    "site_title": "TransferChek | AI U.S. College Transfer Strategy Engine",
+    "footer_copyright": "&copy; 2026 TransferCheck. All rights reserved. All university names and logos are trademarks of their respective owners. TransferCheck has no official affiliation or endorsement relationship with these universities.",
+    "site_title": "TransferCheck | AI U.S. College Transfer Strategy Engine",
     "site_subtitle": "U.S. University Transfer Advisory",
     "refer_to_catalog_wording": "Refer to official catalog requirements below",
     "nav_pricing": "Pricing Plans",
@@ -52,7 +52,7 @@ const TRANSLATIONS = {
     "ad_roadmap_b3": "Schedules buffer semesters for professor recommendation letters and essay drafting.",
     "ad_roadmap_btn": "Build My Transfer Roadmap",
     "ad_essay_title": "04. AI Essay Planner (EssayAI)",
-    "ad_essay_headline": "Craft winning narratives calibrated on 120,000+ accepted transfer essays.",
+    "ad_essay_headline": "Craft winning narratives based on public admissions guidance and admitted-student patterns.",
     "ad_essay_b1": "Extracts unique personal spike stories through a 5-step diagnostic AI interviewer.",
     "ad_essay_b2": "Generates custom 3-paragraph outlines mapped to specific university prompt rubrics.",
     "ad_essay_b3": "Provides real-time DOs & DON'Ts and model prose examples for your target major.",
@@ -66,7 +66,7 @@ const TRANSLATIONS = {
     "btn_logout": "Log out",
     "hero_eyebrow": "All-in-One U.S. College Transfer Strategy Engine",
     "hero_title": "Design Your Multi-Million Won Transfer Strategy with Data.",
-    "hero_lead": "TransferChek directly parses official university admissions portals to design all core transfer strategies (eligibility scanner, prerequisite mapping, roadmap, essay guide) via our real-time automated engine.",
+    "hero_lead": "TransferCheck directly parses official university admissions portals to design all core transfer strategies (eligibility scanner, prerequisite mapping, roadmap, essay guide) via our real-time automated engine.",
     "hero_cta_demo": "Launch Strategy Engine",
     "hero_cta_solution": "See How It Works",
     "hero_proof_regret": "01. Feasibility & Competitiveness Diagnostics (StatCompass)",
@@ -76,24 +76,24 @@ const TRANSLATIONS = {
     "hero_proof_cost": "03. Prerequisite Roadmap Builder (Pathfinder)",
     "hero_proof_cost_desc": "Build error-free, term-by-term course schedules to guarantee prerequisite compliance and avoid credit overlap.",
     "hero_proof_search": "04. AI Essay Strategist (EssayAI)",
-    "hero_proof_search_desc": "Generate personalized personal statement structures based on pattern analysis of 120,000+ successful admissions essays.",
-    "fallback_mapping_request": "Can't find your target school/major? Request real-time AI mapping for all 4,000+ U.S. colleges →",
-    "more_colleges_chip": "+ 4,000+ More Colleges via AI mapping",
+    "hero_proof_search_desc": "Generate personalized personal statement structures based on public admissions guidance.",
+    "fallback_mapping_request": "Can't find your target school/major? Request AI requirement mapping →",
+    "more_colleges_chip": "+ More colleges via AI mapping",
     "value_eyebrow": "Premium Strategy Partner",
     "value_heading": "Consulting-Grade Intelligence, Smartly Owned",
     "value_desc": "We digitalize and automate the tedious data analysis of college transfer, letting you focus entirely on your core application strategy.",
     "value_card1_title": "Professional Automation (Value of $20,000+)",
     "value_card1_body": "Instead of paying tens of thousands of dollars to traditional offline agencies, get digital consulting-grade prerequisite verification, roadmap sequence planning, and essay structure blueprinting.",
     "value_card2_title": "Synergy with Consulting Agencies",
-    "value_card2_body": "Offline consulting thrives on personalized mentorship, while TransferChek delivers instant, validated data accuracy. Our engine acts as the perfect companion before and after agency visits, designed for hybrid B2B integration.",
+    "value_card2_body": "Offline consulting thrives on personalized mentorship, while TransferCheck delivers instant, validated data accuracy. Our engine acts as the perfect companion before and after agency visits, designed for hybrid B2B integration.",
     "value_card3_title": "Tuition Risk Prevention",
     "value_card3_body": "Missing even a single prerequisite can delay your transfer by a year, wasting tens of thousands of dollars in tuition and living costs. Prevent these expensive mistakes with a fraction of the cost.",
-    "disclaimer_title": "📋 TransferChek Service Guidance & Data Integrity Policy",
-    "disclaimer_body": "TransferChek integrates academic guidelines as a planning reference. Because university requirements (GPA caps, exam scores, prerequisites) change frequently, we recommend double-checking findings against official registrar portals. To guarantee accuracy, TransferChek runs automated audits (latest completed in June 2026) and maintains confidence badges.",
+    "disclaimer_title": "📋 TransferCheck Service Guidance & Data Integrity Policy",
+    "disclaimer_body": "TransferCheck integrates academic guidelines as a planning reference. Because university requirements (GPA caps, exam scores, prerequisites) change frequently, we recommend double-checking findings against official registrar portals. To guarantee accuracy, TransferCheck runs automated audits (latest completed in June 2026) and maintains confidence badges.",
     "coverage_eyebrow": "Supported Elite Universities",
     "coverage_title": "Compare prerequisite course articulations across top-tier universities instantly.",
     "coverage_desc": "Compare target program qualifications, course roadmaps, required exam scores, and requirement coverage ratings dynamically based on active database profiles.",
-    "feature_eyebrow": "Why TransferChek?",
+    "feature_eyebrow": "Why TransferCheck?",
     "feature_heading": "Minimize risk. Save time. Protect your tuition.",
     "feature1_title": "01. Feasibility & Competitiveness Diagnostics",
     "feature1_body": "Assess your real transfer competitiveness (High Risk / Reach / Match / Safety) by dynamically matching your GPA, courses, English scores, and EC strength with actual admitted specimens.",
@@ -306,7 +306,7 @@ const TRANSLATIONS = {
     "essay_guide_step3_title": "3. Exec Blueprint",
     "essay_guide_step3_desc": "Senior consult prescription",
     "essay_info_banner_title": "Calibrated AI Knowledge Base & Legal Safeguards",
-    "essay_info_banner_body": "Our AI engine is calibrated with admissions criteria and transfer essay style guides for top target universities (with 100% major coverage via AI real-time engine), leveraging data patterns from 120,000+ successful transfer essays. This is an educational brainstorming assistant; to comply with plagiarism and academic integrity policies, it does not draft essays for you and does not guarantee admissions.",
+    "essay_info_banner_body": "Our AI engine is calibrated with admissions criteria and transfer essay style guides for top target universities using public admissions guidance and admitted-student patterns. This is an educational brainstorming assistant; to comply with plagiarism and academic integrity policies, it does not draft essays for you and does not guarantee admissions.",
     "essay_mode_direct": "Direct Input",
     "essay_mode_interview": "AI Interview Guide",
     "interview_start_desc": "Answer 5 tailored questions based on your target major to extract your key experiences and fit.",
@@ -346,7 +346,7 @@ const TRANSLATIONS = {
     "auth_underage_error": "You must be 14 or older (13 for US/other) to register.",
     "auth_birthdate_required": "Please enter your birthdate.",
     "payment_consent_minor_text": "I confirm that I am of legal age or have obtained consent from my legal guardian (parent) for this payment. (Minor consent required)",
-    "payment_consent_disclaimer_text": "I agree that TransferChek is a reference tool that does not guarantee admission. I understand that I must verify requirements on official university websites, and all university names are properties of their respective trademark owners.",
+    "payment_consent_disclaimer_text": "I agree that TransferCheck is a reference tool that does not guarantee admission. I understand that I must verify requirements on official university websites, and all university names are properties of their respective trademark owners.",
     "payment_consent_error": "You must agree to all legal consents (Minor check, Disclaimer) to proceed with payment.",
     "payment_sdk_error": "Payment module is loading. Please try again in a moment.",
     "payment_failed": "Payment failed: {error}",
@@ -432,7 +432,7 @@ const TRANSLATIONS = {
     "essay_subtab_optimizer": "Activity Optimizer",
     "ph_feedback_title": "Anonymous Feedback Hub",
     "ph_feedback_desc": "Your suggestions directly improve our database accuracy",
-    "footer_title": "TransferChek",
+    "footer_title": "TransferCheck",
     "footer_rep_label": "Representative:",
     "footer_rep_val": "Hamin Kim",
     "footer_email_label": "Email:",
@@ -464,8 +464,8 @@ const TRANSLATIONS = {
     "auth_modal_label_signup": "계정 생성",
     "auth_modal_btn_login": "로그인",
     "auth_modal_btn_signup": "가입하기",
-    "footer_copyright": "&copy; 2026 TransferChek. All rights reserved. 모든 대학 이름 및 로고는 해당 소유자의 상표입니다. TransferChek은 이들 대학과 공식적인 제휴 또는 보증 관계가 없습니다.",
-    "site_title": "TransferChek | 미국 대학교 편입 준비 플랫폼",
+    "footer_copyright": "&copy; 2026 TransferCheck. All rights reserved. 모든 대학 이름 및 로고는 해당 소유자의 상표입니다. TransferCheck은 이들 대학과 공식적인 제휴 또는 보증 관계가 없습니다.",
+    "site_title": "TransferCheck | 미국 대학교 편입 준비 플랫폼",
     "site_subtitle": "미국 명문대 편입 전문 컨설팅",
     "refer_to_catalog_wording": "아래 공식 요강 안내를 참조하세요",
     "nav_pricing": "멤버십 요금제",
@@ -495,7 +495,7 @@ const TRANSLATIONS = {
     "ad_roadmap_b3": "교수 추천서 요청, 공인어학성적 제출, 에세이 초안 작성 시점 등 입시 마일스톤을 동시 제공합니다.",
     "ad_roadmap_btn": "최적 수강 로드맵 빌드하기",
     "ad_essay_title": "04. AI 에세이 설계 (EssayAI)",
-    "ad_essay_headline": "120,000 건의 실제 편입 합격 에세이 합격 데이터를 분석해 추출한 고효율 스토리라인 설계.",
+    "ad_essay_headline": "공개된 입학 가이드와 합격 사례 패턴을 바탕으로 한 고효율 스토리라인 설계.",
     "ad_essay_b1": "5단계 심층 인터뷰 형식으로 전공 적합성을 가장 잘 드러낼 수 있는 숨겨진 활동을 적출합니다.",
     "ad_essay_b2": "대학 입학처가 에세이 심사 시 실제 활용하는 루브릭(채점 기준)에 최적화된 3문단 설계도를 빌드합니다.",
     "ad_essay_b3": "문단별 강력한 서술 공식(DOs & DON'Ts) 및 검증된 고품질 우수 영문 예시를 즉시 제공합니다.",
@@ -509,7 +509,7 @@ const TRANSLATIONS = {
     "btn_logout": "로그아웃",
     "hero_eyebrow": "미국 대학 편입 올인원 전략 엔진",
     "hero_title": "수천만 원의 편입 전략,<br>이제 데이터로 설계하세요.",
-    "hero_lead": "TransferChek은 미국 대학 입학처의 공식 가이드라인을 정밀 파싱하여 편입에 필요한 모든 핵심 전략(지원 자격 진단, 선수과목 매핑, 수강 로드맵, 에세이 설계)을 실시간 자동화 엔진으로 설계합니다.",
+    "hero_lead": "TransferCheck은 미국 대학 입학처의 공식 가이드라인을 정밀 파싱하여 편입에 필요한 모든 핵심 전략(지원 자격 진단, 선수과목 매핑, 수강 로드맵, 에세이 설계)을 실시간 자동화 엔진으로 설계합니다.",
     "hero_cta_demo": "전략 엔진 시작하기",
     "hero_cta_solution": "서비스 핵심 기능 보기",
     "hero_proof_regret": "01. 합격 진단기 (StatCompass)",
@@ -520,23 +520,23 @@ const TRANSLATIONS = {
     "hero_proof_cost_desc": "목표 대학들의 필수/권장 선수과목을 자동 매핑하여 학기가 지연되거나 불필요한 과목 수강 없이 효율적인 수강 스케줄을 설계합니다.",
     "hero_proof_search": "04. AI 에세이 전략가 (EssayAI)",
     "hero_proof_search_desc": "실제 합격생 12만 명의 에세이 데이터 패턴을 기반으로 내 강점이 부각되는 최적의 에세이 구조와 개요 가이드를 생성합니다.",
-    "fallback_mapping_request": "원하는 대학/학과가 없으신가요? 미국의 4,000+ 모든 대학 대상 실시간 AI 매핑 신청하기 →",
-    "more_colleges_chip": "+ 4,000+개 이상 전체 대학 AI 매핑 지원",
+    "fallback_mapping_request": "원하는 대학/학과가 없으신가요? AI 요건 매핑 신청하기 →",
+    "more_colleges_chip": "+ 더 많은 대학 AI 매핑 지원",
     "value_eyebrow": "프리미엄 전략 파트너",
     "value_heading": "스마트하게 소유하는 컨설팅급 인텔리전스",
     "value_desc": "수작업으로 진행되던 복잡한 편입 분석을 디지털 기술로 자동화하여, 오직 합격 전략 수립에만 집중할 수 있도록 든든한 동반자가 되어 드립니다.",
     "value_card1_title": "오프라인 컨설팅의 디지털 자동화",
     "value_card1_body": "수천만 원 상당의 유학원 오프라인 컨설팅에서 수행하는 복잡한 선수과목 검증, 최적 학기 로드맵 배치, 에세이 방향성 설계를 엔진에 그대로 녹여내어 단 29,000원에 실시간 무제한으로 누릴 수 있습니다.",
     "value_card2_title": "오프라인 유학원과의 하이브리드 시너지",
-    "value_card2_body": "유학원의 세심한 휴먼 멘토링과 TransferChek의 정밀한 데이터 엔진이 결합될 때 합격률이 극대화됩니다. 유학원 상담 전후의 필수 자가 점검 도구이자 B2B 협업 파트너로서 조화롭게 공존합니다.",
+    "value_card2_body": "유학원의 세심한 휴먼 멘토링과 TransferCheck의 정밀한 데이터 엔진이 결합될 때 합격률이 극대화됩니다. 유학원 상담 전후의 필수 자가 점검 도구이자 B2B 협업 파트너로서 조화롭게 공존합니다.",
     "value_card3_title": "유학 비용 낭비 및 지연 리스크 예방",
     "value_card3_body": "선수과목 조건 하나만 놓쳐도 편입 지원 타이밍이 1년 밀려 수천만 원의 현지 체류비와 학비가 낭비됩니다. 커피 몇 잔 값의 투자로 수천만 원 상당의 잠재적 리스크를 미연에 완벽히 예방할 수 있습니다.",
-    "disclaimer_title": "📋 TransferChek 학업 정보 안내 및 서비스 고지",
-    "disclaimer_body": "TransferChek은 미국 명문대 편입 요강을 통합 정리하여 효율적인 계획 수립을 돕는 데이터 분석 도구입니다. 각 대학의 최소 GPA, 필수 선수과목, 어학 성적 등 입학 조건은 학교 측 정책에 따라 수시로 변동될 수 있습니다. 본 플랫폼의 진단 결과와 로드맵을 참고용 가이드로 활용하시되, 최종 지원서 접수 전 각 대학 공식 홈페이지 정보를 최종 확인하시는 것을 권장합니다. TransferChek는 신뢰도 높은 서비스 제공을 위해 상시 데이터 검증(2026년 6월 최종 검사 완료)을 성실히 수행하고 있습니다.",
+    "disclaimer_title": "📋 TransferCheck 학업 정보 안내 및 서비스 고지",
+    "disclaimer_body": "TransferCheck은 미국 명문대 편입 요강을 통합 정리하여 효율적인 계획 수립을 돕는 데이터 분석 도구입니다. 각 대학의 최소 GPA, 필수 선수과목, 어학 성적 등 입학 조건은 학교 측 정책에 따라 수시로 변동될 수 있습니다. 본 플랫폼의 진단 결과와 로드맵을 참고용 가이드로 활용하시되, 최종 지원서 접수 전 각 대학 공식 홈페이지 정보를 최종 확인하시는 것을 권장합니다. TransferCheck는 신뢰도 높은 서비스 제공을 위해 상시 데이터 검증(2026년 6월 최종 검사 완료)을 성실히 수행하고 있습니다.",
     "coverage_eyebrow": "분석 지원 대학교",
     "coverage_title": "명문 대학교들의 편입 선수 과목 요건을 한자리에서 비교 확인하세요.",
     "coverage_desc": "데이터베이스에 포함된 각 대학/학과별 요건 커버리지 점수, 수강 로드맵, 필요 영어 시험 점수 등을 입체적으로 비교 분석합니다.",
-    "feature_eyebrow": "왜 TransferChek인가?",
+    "feature_eyebrow": "왜 TransferCheck인가?",
     "feature_heading": "편입 준비에서 가장 치명적인 실수는, 편입에 인정되지 않는 과목을 수강하는 것입니다.",
     "feature1_title": "01. 합격 진단기 (StatCompass)",
     "feature1_body": "나의 대학 GPA, 이수 학점, 수강 과목, 영어 성적, 비교과 활동 점수를 기반으로, 실제 합격자 표본 스펙 및 합격률과 실시간 매칭하여 종합 합격 경쟁력(위험/도전/적정/안정)을 판단합니다.",
@@ -749,7 +749,7 @@ const TRANSLATIONS = {
     "essay_guide_step3_title": "3단계: 처방전 실행",
     "essay_guide_step3_desc": "수석 컨설턴트 에세이 설계도 확인",
     "essay_info_banner_title": "AI 에세이 학습 상태 및 법적 안내",
-    "essay_info_banner_body": "본 AI 엔진은 미국 주요 명문 대학교의 편입 요건뿐만 아니라, 120,000건 이상의 실제 명문대 합격 에세이 패턴 분석 데이터에 기반하여 정교하게 칼리브레이션되어 있습니다. 입력하신 학생 활동을 최적의 뼈대로 엮는 브레인스토밍 가이드를 제공하며, 대학의 학업적 성실성 원칙에 의거하여 대필은 제공하지 않으며 입학을 보장하지 않습니다.",
+    "essay_info_banner_body": "본 AI 엔진은 미국 주요 명문 대학교의 편입 요건뿐만 아니라, 공개된 입학 가이드와 합격 사례 패턴을 바탕으로 구성되어 있습니다. 입력하신 학생 활동을 최적의 뼈대로 엮는 브레인스토밍 가이드를 제공하며, 대학의 학업적 성실성 원칙에 의거하여 대필은 제공하지 않으며 입학을 보장하지 않습니다.",
     "essay_mode_direct": "직접 입력",
     "essay_mode_interview": "AI 인터뷰 가이드",
     "interview_start_desc": "목표 대학 및 학과에 특화된 5가지 질문에 답변하며 본인의 핵심 전공 활동과 성향을 빠짐없이 이끌어내세요.",
@@ -789,7 +789,7 @@ const TRANSLATIONS = {
     "auth_underage_error": "만 14세 미만(미국/기타 국적은 만 13세 미만)은 회원가입이 제한됩니다.",
     "auth_birthdate_required": "생년월일을 입력해 주세요.",
     "payment_consent_minor_text": "[필수] 본인은 성인이거나 법정대리인(부모)의 결제 동의를 받았음을 확인합니다. (미성년자 결제 시 부모 동의 필수)",
-    "payment_consent_disclaimer_text": "[필수] TransferChek의 매칭 결과는 참고용 가이드이며 입학을 보장하지 않으며, 대학 정보의 공식 요건을 입학처 웹사이트를 통해 직접 재확인해야 하고, 모든 대학명은 개별 상표권에 귀속됨에 동의합니다.",
+    "payment_consent_disclaimer_text": "[필수] TransferCheck의 매칭 결과는 참고용 가이드이며 입학을 보장하지 않으며, 대학 정보의 공식 요건을 입학처 웹사이트를 통해 직접 재확인해야 하고, 모든 대학명은 개별 상표권에 귀속됨에 동의합니다.",
     "payment_consent_error": "결제를 진행하려면 모든 법적 고지(미성년자 동의, 면책 동의)에 동의하셔야 합니다.",
     "payment_sdk_error": "결제 모듈이 아직 로드 중입니다. 잠시 후 다시 시도해 주세요.",
     "payment_failed": "결제에 실패하였습니다: {error}",
@@ -875,7 +875,7 @@ const TRANSLATIONS = {
     "essay_subtab_optimizer": "활동 이력 압축기 (Activity Optimizer)",
     "ph_feedback_title": "익명 피드백 허브",
     "ph_feedback_desc": "보내주시는 제안사항은 데이터베이스 정확도 개선에 활용됩니다",
-    "footer_title": "트랜스퍼체크 (TransferChek)",
+    "footer_title": "트랜스퍼체크 (TransferCheck)",
     "footer_rep_label": "대표자명:",
     "footer_rep_val": "김하민",
     "footer_email_label": "이메일:",
@@ -899,7 +899,7 @@ const TRANSLATIONS = {
   },
   "zh": {
     "drawer_lang_label": "选择语言 (Language)",
-    "site_title": "TransferChek | 美国顶尖大学转学策略分析平台",
+    "site_title": "TransferCheck | 美国顶尖大学转学策略分析平台",
     "site_subtitle": "全美顶尖大学转学专业咨询",
     "refer_to_catalog_wording": "请参阅下方的官方说明",
     "nav_pricing": "订阅会员方案",
@@ -929,7 +929,7 @@ const TRANSLATIONS = {
     "ad_roadmap_b3": "为材料递交、教授推荐信沟通及文书打磨预留最佳的缓冲学期时间。",
     "ad_roadmap_btn": "开始规划学习路线",
     "ad_essay_title": "04. EssayAI (转学文书策略家)",
-    "ad_essay_headline": "融合 120,000+ 篇名校成功转学文书的套路与规律。",
+    "ad_essay_headline": "融合公开招生指南与录取案例的规律。",
     "ad_essay_b1": "通过 5 步互动面试，全面唤醒并提炼您在专业实践及课外活动中的潜在闪光点。",
     "ad_essay_b2": "针对目标院校文书题目与招生官偏好，定制阻碍其评审标准的 3 段式叙事蓝图。",
     "ad_essay_b3": "提供逐段的写作黄金法则（DOs & DON'Ts）以及可供参考的高水平英文范例。",
@@ -943,7 +943,7 @@ const TRANSLATIONS = {
     "btn_logout": "登出",
     "hero_eyebrow": "全方位美国名校转学策略引擎",
     "hero_title": "数千万韩元的转学战略，现在用数据来设计吧。",
-    "hero_lead": "TransferChek 直接解析各大学官方招生简章，通过实时自动化引擎设计转学所需的全部核心策略（资格评估、先修课对齐、课程规划及文书大纲）。",
+    "hero_lead": "TransferCheck 直接解析各大学官方招生简章，通过实时自动化引擎设计转学所需的全部核心策略（资格评估、先修课对齐、课程规划及文书大纲）。",
     "hero_cta_demo": "启动策略分析",
     "hero_cta_solution": "了解服务特色",
     "hero_proof_regret": "01. 转学竞争力评估 (StatCompass)",
@@ -954,23 +954,23 @@ const TRANSLATIONS = {
     "hero_proof_cost_desc": "自动对齐目标大学先修课，规划无冲突的每学期选课计划，防止学分重叠或课程遗漏。",
     "hero_proof_search": "04. AI 文书架构规划器 (EssayAI)",
     "hero_proof_search_desc": "基于 12 万份名校成功录取文书的模式分析，即刻生成能展现您个人优势的文书结构导图。",
-    "fallback_mapping_request": "没找到您的目标大学/专业？申请全美 4,000+ 高校的实时 AI 映射 →",
-    "more_colleges_chip": "+ 4,000+ 所全美高校 AI 实时映射",
+    "fallback_mapping_request": "没找到您的目标大学/专业？申请 AI 要求映射 →",
+    "more_colleges_chip": "+ 更多高校 AI 映射",
     "value_eyebrow": "高端转学战略伙伴",
     "value_heading": "智能拥有的咨询级情报",
     "value_desc": "通过数字化技术自动处理繁琐的美国转学数据分析，让您能够全身心投入到核心申请策略中。",
     "value_card1_title": "专业咨询服务数字化自动实现 (价值29,000韩元)",
     "value_card1_body": "无需向传统的线下中介支付高昂的咨询费。我们为您提供实时的、无限制的高端先修课程验证、学期课程路径规划和文书策略大纲设计。",
     "value_card2_title": "与线下留学中介和谐共生与协同",
-    "value_card2_body": "线下留学中介长于个性化的导师指导，而 TransferChek 则提供即时且验证过的数据精准性。我们的引擎是您访问中介前后的完美自检工具，专为混合B2B集成而设计。",
+    "value_card2_body": "线下留学中介长于个性化的导师指导，而 TransferCheck 则提供即时且验证过的数据精准性。我们的引擎是您访问中介前后的完美自检工具，专为混合B2B集成而设计。",
     "value_card3_title": "学费损失与转学延期风险预防",
     "value_card3_body": "遗漏一门先修课程可能会使您的转学时间延迟一年，浪费数万美元的学费和生活费。只需一杯咖啡的钱，即可彻底避免这些高昂的错误风险。",
-    "disclaimer_title": "📋 TransferChek 学业信息指南与特别说明",
-    "disclaimer_body": "TransferChek 是一款旨在整合美国名校转学要求并帮助您制定高效规划的数据分析工具。各大学的最低 GPA、先修课程和语言要求等录取条件可能会根据校方政策随时变动。请将本平台的评估结果 and 路线图作为参考指南，并建议在正式提交申请前与目标大学官方招生网站的信息进行最终核对。TransferChek 持续进行数据验证（最新审核完成于 2026 年 6 月），以全力支持您的转学旅程。",
+    "disclaimer_title": "📋 TransferCheck 学业信息指南与特别说明",
+    "disclaimer_body": "TransferCheck 是一款旨在整合美国名校转学要求并帮助您制定高效规划的数据分析工具。各大学的最低 GPA、先修课程和语言要求等录取条件可能会根据校方政策随时变动。请将本平台的评估结果 and 路线图作为参考指南，并建议在正式提交申请前与目标大学官方招生网站的信息进行最终核对。TransferCheck 持续进行数据验证（最新审核完成于 2026 年 6 月），以全力支持您的转学旅程。",
     "coverage_eyebrow": "已覆盖大学",
     "coverage_title": "一站式比对顶尖大学的先修课程和录取标准。",
     "coverage_desc": "动态对比目标专业的先修课程匹配度、学期路线图、语言成绩门槛，基于本地最新数据库提供全面覆盖率评分。",
-    "feature_eyebrow": "为什么选择 TransferChek？",
+    "feature_eyebrow": "为什么选择 TransferCheck？",
     "feature_heading": "转学申请中最昂贵的错误，是修读了无法转为目标大学学分的无效课程。",
     "feature1_title": "转学先修资格评估仪",
     "feature1_body": "避免遗漏申请机会。通过系统精准比对已修学分与GPA是否满足各大学官方先修课资格线，助您快速判定是否具备申请资格。",
@@ -979,7 +979,7 @@ const TRANSLATIONS = {
     "feature3_title": "最优选课路线规划",
     "feature3_body": "专为计划在1-2年后转学的学生量身定制。自动构建符合先修关系的学期选课计划，保护您的 GPA，确保每学分均能成功转换，杜绝浪费学费。",
     "feature4_title": "AI转学文书策略家",
-    "feature4_body": "将您的个人项目、社团或学术成果转化为富有逻辑的学术故事。基于对 120,000+ 篇成功转学文书的模式分析，瞬间生成与名校录取偏好契合的3段式策略性文书大纲指南。",
+    "feature4_body": "将您的个人项目、社团或学术成果转化为富有逻辑的学术故事。基于公开招生指南，生成与名校录取偏好契合的文书大纲指南。",
     "demo_eyebrow": "交互式产品仪表盘",
     "demo_title": "院校与专业诊断器",
     "tab_eligibility": "院校与专业诊断器",
@@ -1021,7 +1021,7 @@ const TRANSLATIONS = {
     "essay_outline_desc": "逻辑连贯的3段式学术陈述（PS）写作蓝图，指导您如何将项目经历转化为亮眼的文书叙事。",
     "essay_placeholder": "在左侧输入您的活动经历，点击生成按钮，系统将在此处展示您的定制大纲建议。",
     "feedback_eyebrow": "提出反馈意见",
-    "feedback_title": "参与 TransferChek 改进",
+    "feedback_title": "参与 TransferCheck 改进",
     "feedback_desc": "您的意见是完全匿名的，且仅保存在本地浏览器中。平台管理员会定期查看并用于修正遗漏的课程数据。",
     "label_feedback_input": "反馈内容",
     "btn_submit_feedback": "提交反馈",
@@ -1174,7 +1174,7 @@ const TRANSLATIONS = {
     "tag_donts": "应避免的误区 (DON'Ts)",
     "tag_example": "优秀英文写作范例",
     "essay_info_banner_title": "AI 知识库状态与法律特别说明",
-    "essay_info_banner_body": "本 AI 引擎已针对美国顶尖大学 the 转学录取标准 and 文书风格指南（如 UC PIQ、佐治亚理工的贡献/协作导向、UIUC 的研究拟合度等）进行了深度校准，并融入了 120,000+ 篇成功转学文书的模式分析数据。系统将分析您的项目活动并为您生成最佳篇章叙事蓝图。为了遵守大学防剽窃及学术诚信政策，本服务为纯教育辅助工具，不提供文书代写服务，亦不担保最终录取结果。",
+    "essay_info_banner_body": "本 AI 引擎已针对美国顶尖大学 the 转学录取标准 and 文书风格指南（如 UC PIQ、佐治亚理工的贡献/协作导向、UIUC 的研究拟合度等）进行了深度校准，并参考公开招生指南。系统将分析您的项目活动并为您生成最佳篇章叙事蓝图。为了遵守大学防剽窃及学术诚信政策，本服务为纯教育辅助工具，不提供文书代写服务，亦不担保最终录取结果。",
     "essay_mode_direct": "直接输入",
     "essay_mode_interview": "AI 互动面试指南",
     "interview_start_desc": "针对目标院校及专业回答 5 个定制问题，全面挖掘您的核心项目经历和学术特质。",
@@ -1214,7 +1214,7 @@ const TRANSLATIONS = {
     "auth_underage_error": "未满 14 周岁（美国/其他国家未满 13 周岁）无法注册。",
     "auth_birthdate_required": "请输入您的出生日期。",
     "payment_consent_minor_text": "[必须] 我确认我已达到法定年龄或已获得监护人（父母）的同意。 (未成年人付款需父母同意)",
-    "payment_consent_disclaimer_text": "[必须] 我同意 TransferChek 是参考指南，不保证录取。我理解我必须在大学官方网站上核实最终要求，所有大学名称均为其各自商标所有者的财产。",
+    "payment_consent_disclaimer_text": "[必须] 我同意 TransferCheck 是参考指南，不保证录取。我理解我必须在大学官方网站上核实最终要求，所有大学名称均为其各自商标所有者的财产。",
     "payment_consent_error": "您必须同意所有法律条款（未成年人确认、免责声明）才能继续付款。",
     "payment_sdk_error": "支付模块正在加载中，请稍后再试。",
     "payment_failed": "支付失败: {error}",
@@ -1848,7 +1848,7 @@ window.selectUserPlan = async function(plan) {
     const krwAmount = plan === "Premium" ? 29900 : 9900;
     const usdAmount = plan === "Premium" ? 22 : 8;
     const krwProductName = plan === "Premium" ? "Premium Plan (프리미엄 구독)" : "Pro Plan (프로 1개월권)";
-    const usdProductName = `TransferChek ${plan} Plan (1 Month)`;
+    const usdProductName = `TransferCheck ${plan} Plan (1 Month)`;
 
     activePaymentContext = {
       type: plan === "Premium" ? "subscription" : "onetime",
@@ -3671,7 +3671,7 @@ function bindAutocompleteEvents(container, type) {
           <div class="search-empty" style="padding: 12px; text-align: center; color: var(--muted); font-size: 13px;">
             <div>${t("search_empty", "No results found")}</div>
             <a href="#" class="fallback-mapping-link" style="color: var(--accent); text-decoration: underline; font-size: 12px; display: block; margin-top: 8px; font-weight: 700;">
-              ${t("fallback_mapping_request", "Can't find your target school/major? Request real-time AI mapping for all 4,000+ U.S. colleges →")}
+              ${t("fallback_mapping_request", "Can't find your target school/major? Request AI requirement mapping →")}
             </a>
           </div>
         `;
@@ -3919,7 +3919,7 @@ function bindSingleAutocomplete({
         <div class="search-empty" style="padding: 12px; text-align: center; color: var(--muted); font-size: 13px;">
           <div>${t("search_empty", "No results found")}</div>
           <a href="#" class="fallback-mapping-link-school" style="color: var(--accent); text-decoration: underline; font-size: 12px; display: block; margin-top: 8px; font-weight: 700;">
-            ${t("fallback_mapping_request", "Can't find your target school/major? Request real-time AI mapping for all 4,000+ U.S. colleges →")}
+            ${t("fallback_mapping_request", "Can't find your target school/major? Request AI requirement mapping →")}
           </a>
         </div>
       `;
@@ -3972,7 +3972,7 @@ function bindSingleAutocomplete({
         <div class="search-empty" style="padding: 12px; text-align: center; color: var(--muted); font-size: 13px;">
           <div>${t("search_empty", "No results found")}</div>
           <a href="#" class="fallback-mapping-link-major" style="color: var(--accent); text-decoration: underline; font-size: 12px; display: block; margin-top: 8px; font-weight: 700;">
-            ${t("fallback_mapping_request", "Can't find your target school/major? Request real-time AI mapping for all 4,000+ U.S. colleges →")}
+            ${t("fallback_mapping_request", "Can't find your target school/major? Request AI requirement mapping →")}
           </a>
         </div>
       `;
@@ -7768,16 +7768,16 @@ function renderSchoolCoverage() {
   const schools = uniqueSchools();
   summary.innerHTML = `
     <div>
-      <strong>4,000+</strong>
+      <strong>${schools.length}</strong>
       <span>${escapeHtml(t("stat_universities", "universities"))}</span>
     </div>
     <div>
-      <strong>100%</strong>
-      <span>${escapeHtml(t("stat_programs", "Major Coverage (AI Real-time)"))}</span>
+      <strong>Major</strong>
+      <span>${escapeHtml(t("stat_programs", "by-major requirement checks"))}</span>
     </div>
     <div>
-      <strong>120,000+</strong>
-      <span>${escapeHtml(t("stat_essays", "successful transfer essays calibrated"))}</span>
+      <strong>Official</strong>
+      <span>${escapeHtml(t("stat_essays", "source verification"))}</span>
     </div>
   `;
   list.innerHTML = schools
@@ -7790,7 +7790,7 @@ function renderSchoolCoverage() {
     )
     .join("") + `
       <span class="school-chip special-chip" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(16, 185, 129, 0.15) 100%); border: 1px dashed var(--accent); color: var(--accent);">
-        <strong>${escapeHtml(t("more_colleges_chip", "+ 4,000+ More Colleges via AI mapping"))}</strong>
+        <strong>${escapeHtml(t("more_colleges_chip", "+ More colleges via AI mapping"))}</strong>
       </span>
     `;
 }

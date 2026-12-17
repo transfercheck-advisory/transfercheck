@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LKF8CMH265"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-LKF8CMH265');
+    </script>
     <meta charset="UTF-8" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
@@ -116,7 +125,7 @@
             </div>
             <div>
               <strong data-i18n="hero_proof_search">ReqRadar Search</strong>
-              <span data-i18n="hero_proof_search_desc">Search and cross-analyze prerequisites, credits, and requirements for 4,000+ U.S. colleges.</span>
+              <span data-i18n="hero_proof_search_desc">Search and cross-analyze prerequisites, credits, and requirements for major U.S. universities.</span>
             </div>
           </div>
         </div>
@@ -211,7 +220,7 @@
           <article style="cursor: pointer;" onclick="handleDrawerNavigation('essay')">
             <span style="font-size: 12px; font-weight: 800; color: #818cf8; text-transform: uppercase;">04 • Essay Strategist</span>
             <h3 data-i18n="feature4_title" style="margin-top: 8px;">AI Essay Strategist</h3>
-            <p data-i18n="feature4_body">Convert your personal projects, club activities, or academic achievements into a cohesive academic story. Powered by pattern analysis of over 120,000 successful essays, generate an admissions-aligned strategy outline instantly.</p>
+            <p data-i18n="feature4_body">Convert your personal projects, club activities, or academic achievements into a cohesive academic story. Based on public admissions guidance and admitted-student patterns, generate an admissions-aligned strategy outline.</p>
           </article>
         </div>
       </section>
@@ -500,7 +509,7 @@
                 <select id="requirementSelect" class="visually-hidden" aria-label="Selected target"></select>
                 <div style="margin-top: 10px; font-size: 13px; color: var(--muted); text-align: left;">
                   <span data-i18n="search_missing_prompt">원하는 대학교나 전공이 리스트에 없나요?</span>
-                  <a href="javascript:void(0)" onclick="openOnDemandScrapeModal()" style="color: var(--accent); text-decoration: underline; font-weight: 700; margin-left: 6px;" data-i18n="search_missing_link">AI 실시간 요건 생성 요청 (100% 전공 커버)</a>
+                  <a href="javascript:void(0)" onclick="openOnDemandScrapeModal()" style="color: var(--accent); text-decoration: underline; font-weight: 700; margin-left: 6px;" data-i18n="search_missing_link">AI 요건 확인 요청</a>
                 </div>
               </div>
             </div>
@@ -966,6 +975,9 @@
           <p>
             <span data-i18n="footer_phone_label">유선번호:</span> 010-5612-0637
           </p>
+          <div style="margin-top: 14px;">
+            <img src="https://image.inicis.com/mkt/certmark/inipay/inipay_74x74_color.png" alt="클릭하시면 이니시스 결제시스템의 유효성을 확인하실 수 있습니다." style="cursor: pointer; width: 60px; height: 60px;" onclick="window.open('https://mark.inicis.com/mark/popup_v3.php?mid=MOI6298964','mark','scrollbars=no,resizable=no,width=565,height=683');">
+          </div>
         </div>
         <div class="footer-links">
           <h4 data-i18n="footer_links_title" style="color: #f8fafc; font-size: 16px; font-weight: 800; margin-bottom: 12px;">고객지원 & 약관</h4>

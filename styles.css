@@ -7,7 +7,7 @@
   --line: rgba(15, 23, 42, 0.08); /* Soft grey divider lines */
   --primary: #0f1e36;       /* Deep Royal Navy Blue */
   --primary-dark: #0a1424;  /* Dark Navy for hover states */
-  --accent: #c5a880;        /* Luxury Gold/Bronze Accent */
+  --accent: #8f6939;        /* Luxury Gold/Bronze Accent - Contrast Compliant (4.5:1+) */
   --gold: #d97706;          /* Warm Amber Gold */
   --cyan: #0284c7;          /* Sky Blue */
   --danger: #dc2626;        /* Crimson Red */
@@ -995,7 +995,7 @@ textarea:focus {
   z-index: 60;
   display: none;
   max-height: 250px;
-  overflow-y: auto;
+  overflow-y: auto !important;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -1003,13 +1003,32 @@ textarea:focus {
   padding: 8px;
 }
 
+.search-menu::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  display: block !important;
+}
+
+.search-menu::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.search-menu::-webkit-scrollbar-thumb {
+  background: rgba(197, 168, 128, 0.4) !important;
+  border-radius: 10px;
+}
+
+.search-menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 168, 128, 0.6) !important;
+}
+
 .search-menu:not(.hidden) {
-  display: block;
+  display: block !important;
 }
 
 .search-menu.open {
-  display: grid;
-  gap: 6px;
+  display: block !important;
 }
 
 .search-menu button {
@@ -3949,4 +3968,15 @@ textarea:focus {
     flex: 1 1 auto !important;
     width: 100% !important;
   }
+}
+
+/* Mobile overflow guard (2026-12-16) */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, video, canvas, svg { max-width: 100%; height: auto; }
+.section, .panel, .legal-card { max-width: 100%; }
+@media (max-width: 640px) {
+  .site-header { flex-wrap: wrap; gap: 10px; padding: 10px 16px; }
+  .brand { min-width: 0; }
+  h1 { font-size: clamp(26px, 8vw, 36px) !important; overflow-wrap: break-word; }
+  .section { padding-left: 16px !important; padding-right: 16px !important; }
 }
