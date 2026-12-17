@@ -3980,3 +3980,13 @@ img, video, canvas, svg { max-width: 100%; height: auto; }
   h1 { font-size: clamp(26px, 8vw, 36px) !important; overflow-wrap: break-word; }
   .section { padding-left: 16px !important; padding-right: 16px !important; }
 }
+
+/* Structure cleanup 2026-12-17: keep original design, improve small screens */
+.optional-fields summary { min-height: 44px; display: flex; align-items: center; }
+@media (max-width: 680px) {
+  .pricing-grid-landing > div { transform: none !important; }
+  .tab-button { min-height: 44px; }
+  .school-chip-list, #schoolLinks nav { overflow-wrap: anywhere; }
+  .legal-note { margin-left: 16px; margin-right: 16px; }
+  input, select, textarea { font-size: 16px; }
+}
