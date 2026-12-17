@@ -2242,7 +2242,7 @@ ${message}
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-label">US News 대학 순위</div>
-        <div class="stat-value">#${schoolData.usNewsRank || 'N/A'}</div>
+        <div class="stat-value">${schoolData.usNewsRank && schoolData.usNewsRank < 999 ? '#' + schoolData.usNewsRank : 'N/A'}</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">평균 합격 GPA</div>
