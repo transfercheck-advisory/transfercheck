@@ -2122,14 +2122,22 @@ ${message}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${schoolNameFormatted} ${SL.title} | TransferCheck</title>
   <meta name="description" content="${schoolNameFormatted} ${SL.desc}">
-  <meta name="keywords" content="${schoolNameFormatted}, 편입 요건, 편입 합격률, 편입 GPA, TransferCheck, 미국 대학 편입, college transfer">
-  
-  <!-- Open Graph -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://transfercheck.vercel.app/schools/${schoolId}${schoolLang==='ko'?'':'?lang='+schoolLang}">
+  <link rel="alternate" hreflang="ko" href="https://transfercheck.vercel.app/schools/${schoolId}">
+  <link rel="alternate" hreflang="en" href="https://transfercheck.vercel.app/schools/${schoolId}?lang=en">
+  <link rel="alternate" hreflang="zh" href="https://transfercheck.vercel.app/schools/${schoolId}?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://transfercheck.vercel.app/schools/${schoolId}">
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${schoolNameFormatted} ${SL.title} | TransferCheck" />
-  <meta property="og:description" content="${schoolNameFormatted} 편입 합격률, 평균 GPA, AP 정책 및 가이드." />
+  <meta property="og:description" content="${schoolNameFormatted} ${SL.desc}" />
   <meta property="og:image" content="https://transfercheck.vercel.app/preview.png" />
   <meta property="og:url" content="https://transfercheck.vercel.app/schools/${schoolId}" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${schoolNameFormatted} ${SL.title} | TransferCheck">
+  <meta name="twitter:description" content="${schoolNameFormatted} ${SL.desc}">
+  <meta name="twitter:image" content="https://transfercheck.vercel.app/preview.png">
+  <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":schoolNameFormatted+" "+SL.title,"url":"https://transfercheck.vercel.app/schools/"+schoolId,"inLanguage":schoolLang,"isPartOf":{"@type":"WebSite","name":"TransferCheck","url":"https://transfercheck.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TransferCheck","item":"https://transfercheck.vercel.app/"},{"@type":"ListItem","position":2,"name":schoolNameFormatted+" "+SL.title,"item":"https://transfercheck.vercel.app/schools/"+schoolId}]}]})}</script>
   
   <!-- CSS 및 글꼴 설정 -->
   <link rel="stylesheet" href="../styles.css">
@@ -2246,10 +2254,7 @@ ${message}
     <h1 class="school-title">${schoolNameFormatted} ${SL.title}</h1>
     
     <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">${SL.rank}</div>
-        <div class="stat-value">${schoolData.usNewsRank && schoolData.usNewsRank < 999 ? '#' + schoolData.usNewsRank : 'N/A'}</div>
-      </div>
+      ${schoolData.usNewsRank && schoolData.usNewsRank < 999 ? `<div class="stat-card"><div class="stat-label">${SL.rank}</div><div class="stat-value">#${schoolData.usNewsRank}</div></div>` : ''}
       <div class="stat-card">
         <div class="stat-label">${SL.gpa}</div>
         <div class="stat-value">${schoolData.avgGpa || 'N/A'}</div>
@@ -2267,12 +2272,14 @@ ${message}
     <h2 class="section-title">${SL.detail}</h2>
     <div class="content-text">
       <ul>
-        <li><strong>${SL.inState}:</strong> ${schoolData.rateInState || 'N/A'}</li>
-        <li><strong>${SL.outState}:</strong> ${schoolData.rateOutOfState || 'N/A'}</li>
-        <li><strong>${SL.intl}:</strong> ${schoolData.rateInternational || 'N/A'}</li>
-        <li><strong>${SL.fall}:</strong> ${schoolData.deadlineFall || 'N/A'}</li>
-        <li><strong>${SL.spring}:</strong> ${schoolData.deadlineSpring || 'N/A'}</li>
+        ${schoolData.rateOverall ? `<li><strong>${schoolLang==='ko'?'전체 합격률':schoolLang==='zh'?'总体录取率':'Overall Admit Rate'}:</strong> ${schoolData.rateOverall}</li>` : ''}
+        ${schoolData.rateInState && !String(schoolData.rateInState).startsWith('N/A') ? `<li><strong>${SL.inState}:</strong> ${schoolData.rateInState}</li>` : ''}
+        ${schoolData.rateOutOfState && !String(schoolData.rateOutOfState).startsWith('N/A') ? `<li><strong>${SL.outState}:</strong> ${schoolData.rateOutOfState}</li>` : ''}
+        ${schoolData.rateInternational && !String(schoolData.rateInternational).startsWith('N/A') ? `<li><strong>${SL.intl}:</strong> ${schoolData.rateInternational}</li>` : ''}
+        ${schoolData.deadlineFall ? `<li><strong>${SL.fall}:</strong> ${schoolData.deadlineFall}</li>` : ''}
+        ${schoolData.deadlineSpring && !String(schoolData.deadlineSpring).startsWith('N/A') ? `<li><strong>${SL.spring}:</strong> ${schoolData.deadlineSpring}</li>` : ''}
       </ul>
+      ${schoolData.source ? `<p class="content-text" style="font-size:13px;color:#94a3b8;">${schoolLang==='ko'?'출처':schoolLang==='zh'?'来源':'Source'}: ${schoolData.source}</p>` : ''}
     </div>
     
     <h2 class="section-title">${SL.ap}</h2>
@@ -2281,6 +2288,8 @@ ${message}
     <h2 class="section-title">${SL.note}</h2>
     <p class="content-text" style="white-space: pre-line;">${schoolData.advisingNote || 'N/A'}</p>
     
+    <h2 class="section-title">${schoolLang==='ko'?'인기 편입 대학 더 보기':schoolLang==='zh'?'查看更多热门转学大学':'More popular transfer universities'}</h2>
+    <p class="content-text">${[['ucla','UCLA'],['uc-berkeley-362f972e','UC Berkeley'],['georgia-tech-776cb90e','Georgia Tech'],['university-of-michigan-cc40378b','University of Michigan'],['university-of-washington-2fde0bf4','University of Washington'],['university-of-virginia-uva-d1b41986','University of Virginia'],['columbia-university-fafc3474','Columbia University'],['uc-san-diego-bc540bcb','UC San Diego'],['uiuc-766d754c','UIUC'],['university-of-texas-at-austin-ed8d09cf','UT Austin']].filter(([id])=>id!==schoolId).map(([id,name])=>`<a href="/schools/${id}${schoolLang==='ko'?'':'?lang='+schoolLang}" style="color:#818cf8;">${name} ${schoolLang==='ko'?'편입 요건':schoolLang==='zh'?'转学要求':'transfer requirements'}</a>`).join(' · ')}</p>
     <div class="cta-box">
       <h3>${SL.ctaTitle}</h3>
       <p>${SL.ctaBody}</p>
