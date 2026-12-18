@@ -2,18 +2,20 @@
 // Verified against official admissions pages and Common Data Set (CDS)
 window.transferStats = {
   "university-of-washington-2fde0bf4": {
-    "applicants": 8740,
-    "accepted": 4124,
-    "rateInState": "53%",
-    "rateOutOfState": "35%",
-    "rateInternational": "30%",
-    "avgGpa": "3.50-3.80",
-    "deadlineFall": "February 15",
-    "deadlineSpring": "N/A (Fall Only)",
+    "applicants": 5830,
+    "accepted": 2469,
+    "rateInState": null,
+    "rateOutOfState": null,
+    "rateInternational": null,
+    "avgGpa": "3.26-3.86 (2023-25 합격자 중간 50%)",
+    "deadlineFall": "February 15 (Autumn)",
+    "deadlineSpring": "December 15 (Spring, 공학·CS 특정 학과만); Winter September 1 (미국 지원자만); Summer February 15",
     "apPolicy": "UW grants credit for AP scores of 3 or higher, with specific subject equivalencies determined by department policy and course catalog requirements.",
-    "advisingNote": "Admission is heavily major-specific; applicants are primarily evaluated on the completion of prerequisite coursework for their intended major rather than just cumulative GPA.",
+    "advisingNote": "Major-specific admission (open/minimum/capacity-constrained). Minimum transfer GPA 2.50 for comprehensive review. English: TOEFL iBT 76 (4.0 on new scale from Jan 21, 2026), IELTS 6.0, Duolingo 110; exemption only if all primary/secondary education in listed English-speaking countries. No recommendation letters for general admission. Verified 2026-12-18.",
     "usNewsRank": 40,
-    "majorRank": 12
+    "majorRank": 12,
+    "rateOverall": "42.3% (Autumn 2025)",
+    "source": "UW Common Data Set 2025-2026 D2 (Autumn 2025: 5,830 applied, 2,469 admitted); admit.washington.edu transfer pages"
   },
   "university-of-michigan-cc40378b": {
     "applicants": 6845,
@@ -32,18 +34,20 @@ window.transferStats = {
     "majorRank": 11
   },
   "columbia-university-fafc3474": {
-    "applicants": 2728,
-    "accepted": 139,
-    "rateInState": "5.1%",
-    "rateOutOfState": "5.1%",
-    "rateInternational": "5.1%",
-    "avgGpa": "3.80-4.00",
-    "deadlineFall": "March 1",
+    "applicants": 4180,
+    "accepted": 375,
+    "rateInState": null,
+    "rateOutOfState": null,
+    "rateInternational": null,
+    "avgGpa": "공식 미공개 (기대 최소 GPA 3.5)",
+    "deadlineFall": "March 1 (Fall only)",
     "deadlineSpring": "N/A (Fall Only)",
     "apPolicy": "Columbia offers credit for AP scores of 4 or 5 for specific subjects; however, credit is typically capped at 16 points toward the 124 required for graduation.",
-    "advisingNote": "Columbia's transfer process is highly holistic and extremely competitive. Applicants should emphasize a strong academic record within a rigorous liberal arts curriculum, clear intellectual curiosity, and a compelling 'Why Columbia' narrative that aligns with the Core Curriculum.",
+    "advisingNote": "Fall admission only via Coalition Application on Scoir; minimum 24 credits. Two faculty recommendation letters required. English: TOEFL 105 (5.5 new scale), IELTS 7.5, Duolingo 135. Columbia does not publish major-specific transfer prerequisites; SEAS guidance: calculus 2 semesters, physics 2, chemistry 1. Verified 2026-12-18.",
     "usNewsRank": 12,
-    "majorRank": 10
+    "majorRank": 10,
+    "rateOverall": "9.0% (Fall 2024)",
+    "source": "Columbia Common Data Set 2024-2025 D2 (Fall 2024: 4,180 applied, 375 admitted, incl. Combined Plan, excl. GS); college.columbia.edu / engineering.columbia.edu admissions"
   },
   "ohio-state-university-58aaadd5": {
     "applicants": 8344,
@@ -60,18 +64,20 @@ window.transferStats = {
     "majorRank": 30
   },
   "uiuc-766d754c": {
-    "applicants": 8366,
-    "accepted": 3584,
-    "rateInState": "45%",
-    "rateOutOfState": "40%",
-    "rateInternational": "38%",
-    "avgGpa": "3.5-3.9",
-    "deadlineFall": "March 15",
-    "deadlineSpring": "October 1",
+    "applicants": 6639,
+    "accepted": 2882,
+    "rateInState": "58.7% (Fall 2025)",
+    "rateOutOfState": "25.2% (Fall 2025)",
+    "rateInternational": "20.9% (Fall 2025)",
+    "avgGpa": "공식 미공개 (전공별 가이드라인 2.0-3.5)",
+    "deadlineFall": "February 1 Priority / April 1 Regular",
+    "deadlineSpring": "October 1 (Gies & Grainger closed for Spring)",
     "apPolicy": "UIUC grants credit for AP scores of 3, 4, or 5 depending on the subject; specific course equivalencies are listed on the Office of Undergraduate Admissions website.",
-    "advisingNote": "Admission is major-specific and highly competitive. Prioritize completing all required prerequisites for your intended major, as UIUC reviews applicants based on academic preparedness rather than general criteria.",
+    "advisingNote": "No single university minimum GPA; college/major guidelines 2.0-3.5 (Gies 3.5, Grainger 3.5 recommended). English: TOEFL 100 (5.0 new scale), IELTS 7.5, Duolingo 130. Recommendation letters not accepted. Verified 2026-12-18.",
     "usNewsRank": 35,
-    "majorRank": 5
+    "majorRank": 5,
+    "rateOverall": "43.4% (Fall 2025)",
+    "source": "UIUC 10th Day Report Fall 2025 (6,639 applied, 2,882 admitted); admissions.illinois.edu transfer pages"
   },
   "new-york-university-4665a194": {
     "applicants": 14006,
@@ -162,18 +168,20 @@ window.transferStats = {
     "majorRank": 999
   },
   "university-of-texas-at-austin-ed8d09cf": {
-    "applicants": 16997,
-    "accepted": 4545,
-    "rateInState": "29%",
-    "rateOutOfState": "22%",
-    "rateInternational": "18%",
-    "avgGpa": "3.75-4.0",
-    "deadlineFall": "March 1",
-    "deadlineSpring": "October 1",
+    "applicants": null,
+    "accepted": null,
+    "rateInState": null,
+    "rateOutOfState": null,
+    "rateInternational": null,
+    "avgGpa": "공식 미공개",
+    "deadlineFall": "March 1 (Summer/Fall)",
+    "deadlineSpring": "September 1 (Spring; several colleges Fall only)",
     "apPolicy": "Credit is awarded for scores of 3 or higher on most AP exams, subject to department approval and specific course equivalency requirements.",
-    "advisingNote": "UT Austin is highly competitive and major-specific. Focus on completing core curriculum requirements and specific prerequisite courses listed for your intended major; internal transfer to high-demand majors like CS or Engineering is extremely difficult, so apply directly to your target major.",
+    "advisingNote": "24 transferable semester hours required; no university-wide minimum GPA published. English: TOEFL iBT 79, IELTS 6.5, Duolingo 115 accepted. Recommendation letters optional except Architecture (2 required). Transfer statistics pending official CDS confirmation. Verified 2026-12-18.",
     "usNewsRank": 32,
-    "majorRank": 10
+    "majorRank": 10,
+    "rateOverall": "공식 확인 필요",
+    "source": "admissions.utexas.edu transfer pages; CDS 2025-26 figures pending direct official confirmation (2026-12-18)"
   },
   "purdue-39671bc6": {
     "applicants": 4272,
@@ -250,18 +258,20 @@ window.transferStats = {
     "majorRank": 999
   },
   "university-of-virginia-uva-d1b41986": {
-    "applicants": 4353,
-    "accepted": 1335,
-    "rateInState": "40.5%",
-    "rateOutOfState": "20.7%",
-    "rateInternational": "18.3%",
-    "avgGpa": "3.80-3.95",
+    "applicants": 4245,
+    "accepted": 1357,
+    "rateInState": null,
+    "rateOutOfState": null,
+    "rateInternational": null,
+    "avgGpa": "공식 미공개",
     "deadlineFall": "March 1",
-    "deadlineSpring": "October 1",
+    "deadlineSpring": "October 1 (College of Arts & Sciences only, limited)",
     "apPolicy": "UVA grants credit for AP exam scores of 4 or 5; specific course equivalencies are determined by individual academic departments.",
-    "advisingNote": "UVA emphasizes completion of foundational prerequisite coursework, especially for competitive majors in the College of Arts & Sciences and the McIntire School of Commerce. In-state Virginia Community College System (VCCS) students receive priority consideration per established transfer agreements.",
+    "advisingNote": "Admission is by school of enrollment (7 schools), not by major. No universal minimum GPA per Transfer FAQ (CDS lists 2.0; official sources differ). English test not required but strongly recommended, no official minimum. Recommendation letters optional. VCCS GAA guarantees admission when requirements are met. Verified 2026-12-18.",
     "usNewsRank": 999,
-    "majorRank": 999
+    "majorRank": 999,
+    "rateOverall": "32.0% (Fall 2024)",
+    "source": "UVA Common Data Set 2024-2025 D2 (Fall 2024: 4,245 applied, 1,357 admitted); admission.virginia.edu transfer pages"
   },
   "washington-university-in-st-louis-washu-e309faa1": {
     "applicants": 2577,

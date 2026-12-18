@@ -2128,6 +2128,13 @@ function allPrograms() {
   return database.schools.flatMap((school) =>
     school.majors.map((major) => {
       let confidence = major.confidence || "needs_source_check";
+      // Honesty gate (2026-12-18 audit): placeholder required courses, missing
+      // source URL, or fabricated source URL can never display as verified.
+      const reqText = (major.requiredCourses || []).join(" ");
+      const srcUrl = major.officialSourceUrl || "";
+      if (!reqText || /Holistic|지정되지|not specified/i.test(reqText) || !srcUrl || srcUrl.includes("admissions.university")) {
+        confidence = "needs_source_check";
+      }
       return {
         ...major,
         confidence,
