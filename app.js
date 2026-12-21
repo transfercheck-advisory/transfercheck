@@ -2124,6 +2124,142 @@ const qsa = (selector) => [...document.querySelectorAll(selector)];
 
 const database = window.transferDatabase;
 
+// Verified requirement overrides from official university major-preparation
+// pages (checked 2026-12-21). Applied until transfer-data.js itself is
+// updated. UCLA Samueli majors share a common required set (min GPA 3.4,
+// IGETC not required) with per-major exceptions noted below.
+// Sources: admission.ucla.edu transfer major preparation (College /
+// Engineering) and seasoasa.ucla.edu HSSEAS transfer requirements.
+const UCLA_ENG_SOURCE = "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-engineering";
+const UCLA_ENG_COMMON = [
+  "English Composition 1", "English Composition 2",
+  "Calculus I", "Calculus II", "Calculus III (Multivariable Calculus)",
+  "Differential Equations", "Linear Algebra",
+  "Physics 1: Mechanics", "Physics 2: Electricity and Magnetism (Electromagnetism)",
+  "Physics 3: Waves, Sound, Heat, Optics and Modern Physics",
+  "General Chemistry 1 with Lab", "General Chemistry 2 with Lab",
+  "Computer Programming",
+  "One course in Humanities or Social Sciences"
+];
+const UCLA_ENG_NO_CHEM = UCLA_ENG_COMMON.filter(c => !c.startsWith("General Chemistry"));
+const UCLA_ENG_ONE_CHEM = UCLA_ENG_COMMON.filter(c => c !== "General Chemistry 2 with Lab");
+const UCLA_ENG_NO_DIFFEQ = UCLA_ENG_COMMON.filter(c => c !== "Differential Equations")
+  .concat(["Mathematics of Engineering"]);
+const VERIFIED_REQUIREMENT_OVERRIDES = {
+  "ucla-computer-science": {
+    requiredCourses: UCLA_ENG_NO_CHEM,
+    recommendedCourses: ["Data Structures", "Computer Organization / Assembly Language", "Digital Logic", "Discrete Mathematics"],
+    source: UCLA_ENG_SOURCE
+  },
+  "ucla-computer-science-and-engineering": {
+    requiredCourses: UCLA_ENG_NO_CHEM,
+    recommendedCourses: ["Circuit Analysis", "Data Structures", "Computer Organization / Assembly Language", "Digital Logic", "Discrete Mathematics"],
+    source: UCLA_ENG_SOURCE
+  },
+  "ucla-computer-engineering": {
+    // Admission page says no chemistry required; HSSEAS page is ambiguous
+    // for this major, so confidence stays needs_source_check.
+    requiredCourses: UCLA_ENG_NO_CHEM,
+    recommendedCourses: ["Data Structures", "Computer Organization / Assembly Language", "Digital Logic", "Discrete Mathematics"],
+    source: UCLA_ENG_SOURCE, verified: false
+  },
+  "ucla-electrical-engineering": {
+    requiredCourses: UCLA_ENG_ONE_CHEM,
+    recommendedCourses: ["Circuit Analysis", "Circuit Analysis Lab", "Data Structures", "Computer Organization / Assembly Language", "Digital Logic"],
+    source: UCLA_ENG_SOURCE
+  },
+  "ucla-mechanical-engineering": {
+    requiredCourses: UCLA_ENG_NO_DIFFEQ,
+    recommendedCourses: ["Differential Equations", "Circuit Analysis", "Engineering Materials", "Statics and Dynamics", "Statics and Strength of Materials", "MATLAB for Scientists and Engineers"],
+    source: UCLA_ENG_SOURCE
+  },
+  "ucla-aerospace-engineering": {
+    requiredCourses: UCLA_ENG_NO_DIFFEQ,
+    recommendedCourses: ["Differential Equations", "Circuit Analysis", "Engineering Materials", "Statics and Dynamics", "Statics and Strength of Materials", "MATLAB for Scientists and Engineers"],
+    source: UCLA_ENG_SOURCE
+  },
+  "ucla-civil-engineering": {
+    requiredCourses: UCLA_ENG_COMMON,
+    recommendedCourses: ["Engineering Materials", "Statics", "Statics and Strength of Materials", "MATLAB for Scientists and Engineers"],
+    source: UCLA_ENG_SOURCE
+  },
+  "ucla-chemical-engineering": {
+    requiredCourses: UCLA_ENG_COMMON.concat(["Organic Chemistry 1", "Organic Chemistry 2"]),
+    recommendedCourses: ["MATLAB for Scientists and Engineers"],
+    source: UCLA_ENG_SOURCE
+  },
+  "ucla-bioengineering": {
+    requiredCourses: UCLA_ENG_COMMON.concat(["Organic Chemistry 1", "Organic Chemistry 2"]),
+    recommendedCourses: ["Biology for the Major with Lab (one year)", "Circuit Analysis", "MATLAB for Scientists and Engineers"],
+    source: UCLA_ENG_SOURCE
+  },
+  "ucla-business-economics": {
+    requiredCourses: ["Microeconomics", "Macroeconomics", "Calculus I", "Calculus II", "Calculus III (Multivariable Calculus)", "Introduction to Financial Accounting", "Introduction to Managerial Accounting"],
+    recommendedCourses: [],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-business-economics"
+  },
+  "ucla-economics": {
+    requiredCourses: ["Microeconomics", "Macroeconomics", "Calculus I", "Calculus II", "Calculus III (Multivariable Calculus)"],
+    recommendedCourses: ["Linear Algebra"],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-economics"
+  },
+  "ucla-psychology": {
+    requiredCourses: ["Introduction to Psychology", "Biology 1 (Introduction to Biology)", "Introduction to Physics or Chemistry or Calculus", "Introduction to Philosophy", "Statistics or Finite Mathematics or Computer Science Theory or C++ Programming"],
+    recommendedCourses: [],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-psychology"
+  },
+  "ucla-political-science": {
+    requiredCourses: ["Three courses from: Introduction to Political Theory, International Relations / World Politics, Introduction to American Government, Introduction to Comparative Politics, Politics and Strategy, Diversity and Disagreement, Statistics (approved courses only)"],
+    recommendedCourses: [],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-political-science"
+  },
+  "ucla-sociology": {
+    requiredCourses: ["Introduction to Sociology", "Statistics"],
+    recommendedCourses: [],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-sociology"
+  },
+  "ucla-mathematics": {
+    requiredCourses: ["Calculus 1", "Calculus 2", "Calculus 3 / Multivariable Calculus", "Linear Algebra or Differential Equations"],
+    recommendedCourses: ["Linear Algebra", "Differential Equations", "Introduction to Programming (C++)"],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-mathematics-majors"
+  },
+  "ucla-statistics": {
+    requiredCourses: ["Introduction to Statistics (approved courses only)", "Calculus 1", "Calculus 2", "Calculus 3 / Multivariable Calculus", "Linear Algebra (Fall 2026 and later)"],
+    recommendedCourses: [],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-statistics"
+  },
+  "ucla-biology": {
+    requiredCourses: ["Biology 1 with Lab (for the major)", "Biology 2 with Lab (for the major)", "Calculus I", "Calculus II", "General Chemistry 1 with Lab", "General Chemistry 2 with Lab", "Organic Chemistry with Lab (one semester)"],
+    recommendedCourses: ["Organic Chemistry with Lab (second semester)", "Calculus-Based Physics: Mechanics", "Calculus-Based Physics: Electricity and Magnetism"],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-life-sciences-majors"
+  },
+  "ucla-chemistry": {
+    requiredCourses: ["Calculus 1", "Calculus 2", "Calculus 3 / Multivariable Calculus", "Linear Algebra", "General Chemistry with Lab (one year)", "Organic Chemistry with Lab", "Calculus-Based Physics with Lab"],
+    recommendedCourses: ["Calculus-Based Physics with Lab (second semester)", "Organic Chemistry with Lab (second semester)"],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-chemistry-majors"
+  },
+  "ucla-communication": {
+    requiredCourses: ["Introduction to Interpersonal and Mass Communication", "Principles of Public Speaking", "Introduction to Linguistics or Meaning of Communication or Culture in Communication", "Statistics", "Three courses from: Introductory Psychology, Introduction to American Government, Introductory Sociology, Microeconomics or Introduction to Political Economy"],
+    recommendedCourses: [],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-communication"
+  },
+  "ucla-history": {
+    requiredCourses: ["Two semester (or three quarter) courses in History: United States, Europe, Africa, Asia, Latin America, Near East / Middle East, or Science and Technology"],
+    recommendedCourses: ["Additional History courses (three or more strongly recommended)"],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-history"
+  },
+  "ucla-english": {
+    requiredCourses: ["English Composition (expository writing)", "Critical Reading and Writing", "Survey of Literature in English: British Literature to 1850", "Survey of Literature in English: British Literature from 1850 or American Literature"],
+    recommendedCourses: ["Foreign Language (two years of one language, or language plus literature in translation)"],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-english"
+  },
+  "ucla-neuroscience": {
+    requiredCourses: ["Biology 1 with Lab (for the major)", "Biology 2 with Lab (for the major)", "Calculus I", "Calculus II", "General Chemistry 1 with Lab", "General Chemistry 2 with Lab", "Organic Chemistry with Lab (one semester)"],
+    recommendedCourses: ["Organic Chemistry with Lab (second semester)", "Calculus-Based Physics: Mechanics", "Calculus-Based Physics: Electricity and Magnetism"],
+    source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-life-sciences-majors"
+  }
+};
+
 function allPrograms() {
   return database.schools.flatMap((school) =>
     school.majors.map((major) => {
@@ -2134,6 +2270,18 @@ function allPrograms() {
       const srcUrl = major.officialSourceUrl || "";
       if (!reqText || /Holistic|지정되지|not specified/i.test(reqText) || !srcUrl || srcUrl.includes("admissions.university")) {
         confidence = "needs_source_check";
+      }
+      const override = VERIFIED_REQUIREMENT_OVERRIDES[major.id];
+      if (override) {
+        return {
+          ...major,
+          requiredCourses: override.requiredCourses,
+          recommendedCourses: override.recommendedCourses,
+          officialSourceUrl: override.source,
+          confidence: override.verified === false ? "needs_source_check" : "verified",
+          school,
+          university: school
+        };
       }
       return {
         ...major,
@@ -2498,22 +2646,14 @@ function classifySourceLine(raw, matches) {
   return { type: "review", raw, matches };
 }
 
-// Verified requirement overrides (ASSIST/official) for majors whose data
-// rows are empty. Applied until the data file itself is updated.
-const VERIFIED_REQUIREMENT_OVERRIDES = {
-  "ucla-mathematics": {
-    requiredCourses: ["Calculus 1", "Calculus 2", "Calculus 3 / Multivariable Calculus", "Linear Algebra or Differential Equations"],
-    recommendedCourses: ["Linear Algebra", "Differential Equations", "Introduction to Programming (C++)"]
-  }
-};
 
 function summarizeProgramCourses(program) {
   let required = program.requiredCourses || [];
   let recommended = program.recommendedCourses || [];
   const override = VERIFIED_REQUIREMENT_OVERRIDES[program.id];
-  if (override && required.length === 0) {
+  if (override) {
     required = override.requiredCourses;
-    if (recommended.length === 0) recommended = override.recommendedCourses;
+    recommended = override.recommendedCourses;
   }
 
   const programName = (program.name || "").toLowerCase();
