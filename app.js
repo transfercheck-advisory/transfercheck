@@ -2257,12 +2257,107 @@ const VERIFIED_REQUIREMENT_OVERRIDES = {
     requiredCourses: ["Biology 1 with Lab (for the major)", "Biology 2 with Lab (for the major)", "Calculus I", "Calculus II", "General Chemistry 1 with Lab", "General Chemistry 2 with Lab", "Organic Chemistry with Lab (one semester)"],
     recommendedCourses: ["Organic Chemistry with Lab (second semester)", "Calculus-Based Physics: Mechanics", "Calculus-Based Physics: Electricity and Magnetism"],
     source: "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-the-college/requirements-for-life-sciences-majors"
-  }
+  },
+  // UC Berkeley (checked 2026-12-22). Sociology/Media Studies/Energy/
+  // Engineering Math & Statistics verified against ASSIST 2026-2027
+  // agreements. Other L&S entries are official department declaration /
+  // lower-division prerequisites; the ASSIST "required for admission"
+  // subset is not yet confirmed, so verified:false. Engineering Physics,
+  // Environmental Engineering Science and Nuclear Engineering remain
+  // needs_source_check (ASSIST agreement not yet transcribed).
+  "uc-berkeley-362f972e-sociology": {
+    requiredCourses: ["Sociology 1 - Introduction to Sociology", "One course in Statistics or Logic"],
+    recommendedCourses: ["Sociology 5 - Evaluation of Evidence"],
+    source: "https://sociology.berkeley.edu/3-requirements-how-declare-sociology"
+  },
+  "uc-berkeley-362f972e-media-studies": {
+    requiredCourses: ["American History (post-Civil War)", "Political Science 1 - Introduction to American Politics", "One introductory Social Sciences or Humanities course", "Media Studies 10 - Introduction to Media Studies (Berkeley only; not expected before transfer)"],
+    recommendedCourses: [],
+    source: "https://mediastudies.ugis.berkeley.edu/prerequisites-2/"
+  },
+  "uc-berkeley-362f972e-energy-engineering-genuine": {
+    requiredCourses: ["CHEM 1A/1AL - General Chemistry with Lab", "MATH 51 - Calculus I", "MATH 52 - Calculus II", "MATH 53 - Multivariable Calculus", "MATH 54 - Linear Algebra and Differential Equations", "PHYSICS 7A - Physics for Scientists and Engineers I", "PHYSICS 7B - Physics for Scientists and Engineers II", "Reading and Composition A", "Reading and Composition B", "One of: CHEM 1B, CHEM 3A/3AL, PHYSICS 7C"],
+    recommendedCourses: ["COMPSCI 61A or ENGIN 7", "MECENG 40 or ENGIN 40", "MATH 55 - Discrete Mathematics", "One of: COMPSCI 61B, EECS 16A, EECS 16B, MATSCI 45/45L, CIVENG 11 or 70, MECENG C85/CIVENG C30"],
+    source: "https://engineering.berkeley.edu/admissions/undergraduate/transfer-admissions/"
+  },
+  "uc-berkeley-362f972e-engineering-math-statistics-genuine": {
+    requiredCourses: ["CHEM 1A/1AL - General Chemistry with Lab", "MATH 51 - Calculus I", "MATH 52 - Calculus II", "MATH 53 - Multivariable Calculus", "MATH 54 - Linear Algebra and Differential Equations", "PHYSICS 7A - Physics for Scientists and Engineers I", "PHYSICS 7B - Physics for Scientists and Engineers II", "PHYSICS 7C - Physics for Scientists and Engineers III", "Reading and Composition A", "Reading and Composition B"],
+    recommendedCourses: ["Two of: CIVENG C30/MECENG C85, COMPSCI 61C, ENGIN 29, MATSCI 45/45L, MATH 55 or COMPSCI 70 or COMPSCI C8", "COMPSCI 61A or ENGIN 7", "COMPSCI 61B - Data Structures"],
+    source: "https://engineering.berkeley.edu/admissions/undergraduate/transfer-admissions/"
+  },
+  "uc-berkeley-362f972e-political-science": {
+    requiredCourses: ["Two of: Political Science 1 (American Politics), 2 (Comparative Politics), 4 (Political Theory), 5 (International Relations)"],
+    recommendedCourses: [],
+    source: "https://polisci.berkeley.edu/undergraduate-program/declaring-major", verified: false
+  },
+  "uc-berkeley-362f972e-psychology": {
+    requiredCourses: ["PSYCH 1 - General Psychology", "One Biological Science course", "One Social Science course", "Two Quantitative Reasoning courses including PSYCH 101"],
+    recommendedCourses: [],
+    source: "https://undergraduate.catalog.berkeley.edu/programs/25780U", verified: false
+  },
+  "uc-berkeley-362f972e-statistics": {
+    requiredCourses: ["MATH 51 - Calculus I", "MATH 52 - Calculus II", "MATH 53 - Multivariable Calculus", "MATH 54 or MATH 56 - Linear Algebra", "STAT 20 or DATA C8 - Introduction to Statistics / Foundations of Data Science"],
+    recommendedCourses: [],
+    source: "https://statistics.berkeley.edu/academics/undergrad/major/lower-division-requirements", verified: false
+  },
+  "uc-berkeley-362f972e-mathematics": {
+    requiredCourses: ["MATH 51 - Calculus I", "MATH 52 - Calculus II", "MATH 53 - Multivariable Calculus", "MATH 54 or MATH 56 - Linear Algebra", "MATH 55 - Discrete Mathematics"],
+    recommendedCourses: [],
+    source: "https://math.berkeley.edu/undergraduate/major/pure", verified: false
+  },
+  "uc-berkeley-362f972e-integrative-biology": {
+    requiredCourses: ["Two Math/Statistics courses from ASSIST Lists A/B/C (one per list)", "Biology 1A/1AL - General Biology with Lab", "Biology 1B - General Biology"],
+    recommendedCourses: ["CHEM 1A/1AL - General Chemistry with Lab", "PHYSICS 8A or 7A - Introductory Physics"],
+    source: "https://ib.berkeley.edu/node/46", verified: false
+  },
+  "uc-berkeley-362f972e-molecular-cell-biology": {
+    requiredCourses: ["Biology 1A/1AL and 1B - General Biology", "CHEM 1A/1AL - General Chemistry with Lab", "CHEM 3A/3AL and 3B/3BL - Organic Chemistry with Lab", "Calculus (MATH 51 and 52 or approved combination)", "PHYSICS 8A and 8B - Introductory Physics (required for graduation)"],
+    recommendedCourses: ["Complete the Physics sequence before transfer"],
+    source: "https://mcb.berkeley.edu/undergrad/prospective-students/transfer-students/transfer", verified: false
+  },
+  "uc-berkeley-362f972e-english": {
+    requiredCourses: ["English 45A or 45B - Literature in English", "One of: English 45A, 45B, 45C, English 90, Shakespeare"],
+    recommendedCourses: [],
+    source: "https://english.berkeley.edu/undergraduate/major-requirements/declaring-major", verified: false
+  },
+  "uc-berkeley-362f972e-history": {
+    requiredCourses: ["Three lower-division History courses from three different regions", "One History elective/topic course"],
+    recommendedCourses: [],
+    source: "https://history.berkeley.edu/undergraduate/major/requirements", verified: false
+  },
+  // UC San Diego (checked 2026-12-23). Screening courses from the
+  // official UCSD transfer major preparation page; all screening
+  // courses C or better unless noted. Business Administration,
+  // Nursing, Finance, Accounting, Marketing, Management, Civil
+  // Engineering, Industrial Engineering and Information Technology
+  // are not UCSD bachelor majors (official major list, 2026-12-23)
+  // and are hidden via HIDDEN_NONEXISTENT_MAJORS below.
+  "uc-san-diego-bc540bcb-computer-science": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","One of: PHYS 2A/2B/4A/4B, CHEM 6A/6AH/6B/6BH, BILD 1/2/3, BICD 100, BIMM 101/121, COGS 107A/107B/115, ESYS 101, HDS 110, SIO 126/128","CSE 11 - Introduction to Programming and Computational Problem-Solving: Accelerated Pace","CSE 12 - Basic Data Structures and Object-Oriented Design","CSE 20 - Discrete Mathematics"],"recommendedCourses":[],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-computer-science-engineering-computer-science-439fe3d8": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","One of: PHYS 2A/2B/4A/4B, CHEM 6A/6AH/6B/6BH, BILD 1/2/3, BICD 100, BIMM 101/121, COGS 107A/107B/115, ESYS 101, HDS 110, SIO 126/128","CSE 11 - Introduction to Programming and Computational Problem-Solving: Accelerated Pace","CSE 12 - Basic Data Structures and Object-Oriented Design","CSE 20 - Discrete Mathematics"],"recommendedCourses":[],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-computer-science-engineering-artificial-intelli-23d9ec77": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","One of: PHYS 2A/2B/4A/4B, CHEM 6A/6AH/6B/6BH, BILD 1/2/3, BICD 100, BIMM 101/121, COGS 107A/107B/115, ESYS 101, HDS 110, SIO 126/128","CSE 11 - Introduction to Programming and Computational Problem-Solving: Accelerated Pace","CSE 12 - Basic Data Structures and Object-Oriented Design","CSE 20 - Discrete Mathematics"],"recommendedCourses":[],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-bc540bcb-computer-engineering": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","CSE 11 - Introduction to Programming and Computational Problem-Solving: Accelerated Pace","CSE 12 - Basic Data Structures and Object-Oriented Design"],"recommendedCourses":["CSE 30 - Computer Organization and Systems Programming"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-computer-science-engineering-computer-engineeri-4eca9590": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","CSE 11 - Introduction to Programming and Computational Problem-Solving: Accelerated Pace","CSE 12 - Basic Data Structures and Object-Oriented Design"],"recommendedCourses":["CSE 30 - Computer Organization and Systems Programming"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-bc540bcb-data-science": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","Minimum of one programming course in Java, C, C++, or Python"],"recommendedCourses":["Programming course articulating to DSC 20, DSC 30, CSE 8A, or CSE 11 (ASSIST)"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-electrical-computer-engineering-electrical-engi-51099247": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","Minimum of one programming course in Java, C, or C++"],"recommendedCourses":["CHEM 6A - General Chemistry I","Programming course articulating to CSE 8A or CSE 11 (ASSIST)"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-electrical-computer-engineering-ee-society-4f6bed05": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","Minimum of one programming course in Java, C, or C++"],"recommendedCourses":["CHEM 6A - General Chemistry I","Programming course articulating to CSE 8A or CSE 11 (ASSIST)"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-electrical-computer-engineering-engineering-phy-dbdac339": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","Minimum of one programming course in Java, C, or C++"],"recommendedCourses":["CHEM 6A - General Chemistry I","Programming course articulating to CSE 8A or CSE 11 (ASSIST)"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-mechanical-aerospace-engineering-aerospace-engi-5f5111a8": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","CHEM 6A - General Chemistry I","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics"],"recommendedCourses":["MAE 8 - MATLAB Programming for Engineering Analysis","MAE 20 - Elements of Materials Science","MAE 40 - Linear Circuits"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-mechanical-aerospace-engineering-mechanical-eng-2638f5fd": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","CHEM 6A - General Chemistry I","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","PHYS 2CL - Physics Laboratory: Electricity and Magnetism"],"recommendedCourses":["MAE 8 - MATLAB Programming for Engineering Analysis"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-bioengineering-bioengineering-8f825fea": {"requiredCourses":["MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","CHEM 6A - General Chemistry I","CHEM 6B - General Chemistry II","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2BL - Physics Laboratory: Mechanics","PHYS 2CL - Physics Laboratory: Electricity and Magnetism"],"recommendedCourses":["BILD 1 - The Cell","MAE 8 - MATLAB Programming for Engineering Analysis","MATH 18 - Linear Algebra","MATH 20E - Vector Calculus","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","CHEM 7L - General Chemistry Laboratory"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-chemical-nanoengineering-chemical-engineering-9da2aabe": {"requiredCourses":["CHEM 6A - General Chemistry I","CHEM 6B - General Chemistry II","CHEM 6C - General Chemistry III","MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","PHYS 2CL - Physics Laboratory: Electricity and Magnetism"],"recommendedCourses":[],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-bc540bcb-chemical-engineering-genuine": {"requiredCourses":["CHEM 6A - General Chemistry I","CHEM 6B - General Chemistry II","CHEM 6C - General Chemistry III","MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","PHYS 2CL - Physics Laboratory: Electricity and Magnetism"],"recommendedCourses":[],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-bc540bcb-economics": {"requiredCourses":["ECON 1 - Principles of Microeconomics","ECON 3 - Principles of Macroeconomics","MATH 20A (or 10A) - Calculus I","MATH 20B (or 10B) - Calculus II","Each course C- or better; minimum 2.3 GPA in these courses"],"recommendedCourses":["MATH 20C (or 10C) - Calculus III","Math 20 series (STEM calculus) recommended"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-bc540bcb-psychology": {"requiredCourses":["No screening courses required for transfer admission (UCSD official transfer preparation page lists no Psychology screening); major preparation recommended"],"recommendedCourses":[],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-bc540bcb-biology": {"requiredCourses":["BILD 1 - The Cell","BILD 3 - Organismic and Evolutionary Biology","CHEM 6A - General Chemistry I","CHEM 6B - General Chemistry II","CHEM 6C - General Chemistry III","CHEM 7L - General Chemistry Laboratory","MATH 10A and 10B (or MATH 20A and 20B) - Calculus I and II","Each course C- or better; minimum 2.5 GPA in these courses (Biological Sciences majors; no single Biology major)"],"recommendedCourses":[],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"}
 };
+
+// Majors confirmed not offered as bachelor degrees at that school
+// (official major list checked 2026-12-23); never shown as selectable.
+const HIDDEN_NONEXISTENT_MAJORS = new Set(["uc-san-diego-bc540bcb-business-administration","uc-san-diego-bc540bcb-nursing-genuine","uc-san-diego-bc540bcb-finance-genuine","uc-san-diego-bc540bcb-accounting-genuine","uc-san-diego-bc540bcb-marketing-genuine","uc-san-diego-bc540bcb-management-genuine","uc-san-diego-bc540bcb-civil-engineering-genuine","uc-san-diego-bc540bcb-industrial-engineering-genuine","uc-san-diego-bc540bcb-information-technology-genuine"]);
 
 function allPrograms() {
   return database.schools.flatMap((school) =>
-    school.majors.map((major) => {
+    school.majors.filter((major) => !HIDDEN_NONEXISTENT_MAJORS.has(major.id)).map((major) => {
       let confidence = major.confidence || "needs_source_check";
       // Honesty gate (2026-12-18 audit): placeholder required courses, missing
       // source URL, or fabricated source URL can never display as verified.
