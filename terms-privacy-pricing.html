@@ -1016,5 +1016,35 @@
       renderSubscriptionConsole();
     }
   </script>
+
+  <script>
+    /* Language notice: this legal page is currently Korean-only.
+       If the visitor chose English/Chinese on the main site, say so in
+       their language instead of silently dropping them into Korean. */
+    (function () {
+      var lang = null;
+      try {
+        lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('tc_lang');
+      } catch (e) { /* storage unavailable */ }
+      if (lang !== 'en' && lang !== 'zh') return;
+      var msg = lang === 'en'
+        ? 'This page (pricing, terms, privacy, refund policy) is currently available in Korean only. The Korean text is the governing version. Questions: kimhamin060307@gmail.com'
+        : '本页（价格、使用条款、隐私政策、退款政策）目前仅提供韩语版，以韩语原文为准。如有疑问：kimhamin060307@gmail.com';
+      var back = lang === 'en' ? '← Back to TransferCheck' : '← 返回 TransferCheck';
+      var bar = document.createElement('div');
+      bar.setAttribute('role', 'note');
+      bar.style.cssText = 'background:#eef3fe;border-bottom:1.5px solid #b9c9ec;color:#1b43ab;' +
+        'font:600 14px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans KR","Noto Sans SC",sans-serif;' +
+        'padding:14px 20px;text-align:center';
+      bar.textContent = msg + '  ';
+      var a = document.createElement('a');
+      a.href = './?lang=' + lang;
+      a.textContent = back;
+      a.style.cssText = 'color:#2456d6;font-weight:800;white-space:nowrap';
+      bar.appendChild(a);
+      document.body.insertBefore(bar, document.body.firstChild);
+      document.documentElement.lang = lang;
+    })();
+  </script>
 </body>
 </html>

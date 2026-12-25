@@ -20,6 +20,10 @@ ko: {
   home_cta: "무료 진단 시작하기",
   home_trust: "가입 없이 결과 확인 · 목표 대학 최대 3곳 무료<br><b>검증 완료</b> 표시는 공식 출처와 대조한 전공에만 붙습니다",
   home_explore_link: "학교별 요건 먼저 보기", home_pricing_link: "가격 보기", home_resume: "이전 진단 결과 다시 보기",
+  home_explore_desc: "진단 전에 학교·전공별 필수 과목과 검증 상태를 살펴보세요",
+  home_pricing_desc: "무료 진단 범위와 지원 시즌 패스 구성을 확인하세요",
+  home_essay_desc: "시즌 패스에 포함될 에세이 전략 안내를 확인하세요",
+  home_resume_desc: "이 기기에 저장된 이전 입력과 결과를 불러옵니다",
   ex_label: "진단 결과 예시", ex_school: "UCLA · Mathematics",
   ex_big: "빠진 필수 과목 <b>2개</b>",
   ex_calc3: "Calculus 3 / Multivariable Calculus", ex_linordiff: "Linear Algebra or Differential Equations",
@@ -182,6 +186,10 @@ en: {
   home_cta: "Start the free check",
   home_trust: "No sign-up needed · up to 3 target schools free<br>The <b>Verified</b> badge only appears on majors checked against official sources",
   home_explore_link: "Browse requirements by school", home_pricing_link: "See pricing", home_resume: "View my last result",
+  home_explore_desc: "Look at required courses and verification status by school and major first",
+  home_pricing_desc: "See what the free check covers and what the season pass includes",
+  home_essay_desc: "See the essay strategy planned for the season pass",
+  home_resume_desc: "Load the inputs and result saved on this device",
   ex_label: "Sample result", ex_school: "UCLA · Mathematics",
   ex_big: "<b>2</b> required courses missing",
   ex_calc3: "Calculus 3 / Multivariable Calculus", ex_linordiff: "Linear Algebra or Differential Equations",
@@ -344,6 +352,10 @@ zh: {
   home_cta: "开始免费诊断",
   home_trust: "无需注册即可查看结果 · 最多免费诊断 3 所目标大学<br><b>已核实</b>标记只出现在与官方来源核对过的专业上",
   home_explore_link: "先查看各学校要求", home_pricing_link: "查看价格", home_resume: "查看上次诊断结果",
+  home_explore_desc: "诊断前先查看各学校·专业的必修课与核实状态",
+  home_pricing_desc: "查看免费诊断范围与申请季通行证内容",
+  home_essay_desc: "查看申请季通行证计划包含的文书策略",
+  home_resume_desc: "载入保存在此设备上的上次输入与结果",
   ex_label: "诊断结果示例", ex_school: "UCLA · Mathematics",
   ex_big: "缺少必修课 <b>2 门</b>",
   ex_calc3: "Calculus 3 / Multivariable Calculus", ex_linordiff: "Linear Algebra or Differential Equations",
@@ -825,12 +837,26 @@ const state = {
   exploreSchoolId: null,
   exploreMajorId: null
 };
+/* Saved inputs from a previous visit are kept as a snapshot only.
+   The active state always starts empty — nothing pre-filled, no result —
+   and the snapshot is applied solely when the user explicitly taps
+   "resume" on the home screen. */
+let savedSnapshot = null;
+function snapshotOfState() {
+  return {
+    from: state.from, gpa: state.gpa, schoolId: state.schoolId, majorId: state.majorId,
+    takenRaw: [...state.takenRaw], targets: state.targets, currentTarget: state.currentTarget
+  };
+}
+function snapshotHasData(snap) {
+  return !!snap && !!(snap.from || snap.gpa || snap.schoolId || snap.majorId ||
+    (Array.isArray(snap.takenRaw) && snap.takenRaw.length) ||
+    (Array.isArray(snap.targets) && snap.targets.length));
+}
 function saveState() {
+  savedSnapshot = snapshotOfState();
   try {
-    localStorage.setItem("tc_state_v2", JSON.stringify({
-      from: state.from, gpa: state.gpa, schoolId: state.schoolId, majorId: state.majorId,
-      takenRaw: [...state.takenRaw], targets: state.targets, currentTarget: state.currentTarget
-    }));
+    localStorage.setItem("tc_state_v2", JSON.stringify(savedSnapshot));
     localStorage.setItem("tc_lang", lang);
   } catch (e) { /* storage unavailable */ }
 }
@@ -838,15 +864,43 @@ function loadState() {
   try {
     const raw = localStorage.getItem("tc_state_v2");
     if (!raw) return;
-    const s = JSON.parse(raw);
-    state.from = s.from || null;
-    state.gpa = s.gpa || null;
-    state.schoolId = s.schoolId || null;
-    state.majorId = s.majorId || null;
-    state.takenRaw = new Set(Array.isArray(s.takenRaw) ? s.takenRaw : []);
-    state.targets = Array.isArray(s.targets) ? s.targets : [];
-    state.currentTarget = typeof s.currentTarget === "number" ? s.currentTarget : -1;
+    const snap = JSON.parse(raw);
+    if (snapshotHasData(snap)) savedSnapshot = snap;
   } catch (e) { /* corrupted state: start fresh */ }
+}
+function resetDiagnosis() {
+  state.from = null; state.gpa = null;
+  state.schoolId = null; state.majorId = null;
+  state.takenRaw = new Set();
+  state.targets = []; state.currentTarget = -1;
+  state.exploreSchoolId = null; state.exploreMajorId = null;
+  savedSnapshot = null;
+  try {
+    localStorage.removeItem("tc_state_v2");
+    localStorage.setItem("tc_lang", lang);
+  } catch (e) { /* storage unavailable */ }
+}
+function resumeDiagnosis() {
+  if (!snapshotHasData(savedSnapshot)) return "q1";
+  const snap = savedSnapshot;
+  state.from = snap.from || null;
+  state.gpa = snap.gpa || null;
+  state.schoolId = snap.schoolId || null;
+  state.majorId = snap.majorId || null;
+  state.takenRaw = new Set(Array.isArray(snap.takenRaw) ? snap.takenRaw : []);
+  state.targets = Array.isArray(snap.targets) ? snap.targets : [];
+  state.currentTarget = typeof snap.currentTarget === "number" ? snap.currentTarget : -1;
+  if (state.targets.length) {
+    if (state.currentTarget < 0 || state.currentTarget >= state.targets.length) state.currentTarget = 0;
+    const target = state.targets[state.currentTarget];
+    state.schoolId = target.schoolId; state.majorId = target.majorId;
+    return "result";
+  }
+  if (!state.from) return "q1";
+  if (!state.schoolId) return "q2";
+  if (!state.majorId) return "q3";
+  if (!state.gpa) return "q4";
+  return "q5";
 }
 
 /* ---------- lazy data loading ---------- */
@@ -1173,7 +1227,12 @@ function fromLabel(v) {
 
 /* ---------- home ---------- */
 function screenHome() {
-  const hasResult = state.targets.length > 0;
+  const canResume = snapshotHasData(savedSnapshot);
+  const actionCard = (route, titleKey, descKey) => `
+        <button class="action-card" data-action="go" data-route="${route}">
+          <span class="action-text"><b>${esc(t(titleKey))}</b><small>${esc(t(descKey))}</small></span>
+          <span class="action-arrow" aria-hidden="true">›</span>
+        </button>`;
   return `
   <div class="home-grid">
     <div>
@@ -1183,27 +1242,19 @@ function screenHome() {
         <p class="lead">${esc(t("home_lead"))}</p>
       </div>
       <div class="cta-zone">
-        <button class="btn-primary" data-action="go" data-route="q1">${esc(t("home_cta"))}</button>
+        <button class="btn-primary" data-action="start-diagnosis">${esc(t("home_cta"))}</button>
         <p class="trust-line">${t("home_trust")}</p>
-        <div class="home-links">
-          <a href="#explore">${esc(t("home_explore_link"))}</a>
-          <span aria-hidden="true">·</span>
-          <a href="#pricing">${esc(t("home_pricing_link"))}</a>
-          ${hasResult ? `<span aria-hidden="true">·</span><a href="#result">${esc(t("home_resume"))}</a>` : ""}
-        </div>
+        ${canResume ? `<button class="action-card resume-card" data-action="resume-diagnosis">
+          <span class="action-text"><b>${esc(t("home_resume"))}</b><small>${esc(t("home_resume_desc"))}</small></span>
+          <span class="action-arrow" aria-hidden="true">›</span>
+        </button>` : ""}
       </div>
     </div>
-    <div class="example" aria-label="${esc(t("ex_label"))}">
-      <div class="ex-label">${esc(t("ex_label"))}</div>
-      <div class="ex-school">${esc(t("ex_school"))} ${badgeHtml(true)}</div>
-      <div class="ex-big">${t("ex_big")}</div>
-      <div class="ex-rows">
-        <div class="ex-row"><span class="dot miss"></span>${esc(t("ex_calc3"))}<span class="tag">${esc(t("tag_req_missing"))}</span></div>
-        <div class="ex-row"><span class="dot miss"></span>${esc(t("ex_linordiff"))}<span class="tag">${esc(t("tag_req_missing"))}</span></div>
-        <div class="ex-row"><span class="dot ok"></span>${esc(t("ex_calc12"))}<span class="tag">${esc(t("tag_met"))}</span></div>
-        <div class="ex-row"><span class="dot rec"></span>${esc(t("ex_cpp"))}<span class="tag">${esc(t("tag_rec"))}</span></div>
-      </div>
-    </div>
+    <nav class="action-stack" aria-label="${esc(t("home_eyebrow"))}">
+      ${actionCard("explore", "home_explore_link", "home_explore_desc")}
+      ${actionCard("pricing", "home_pricing_link", "home_pricing_desc")}
+      ${actionCard("essay", "nav_essay", "home_essay_desc")}
+    </nav>
   </div>
   <section class="how">
     <h2>${esc(t("how_title"))}</h2>
@@ -1234,7 +1285,7 @@ function schoolOptionHtml(school) {
   return `<button class="opt ${selected ? "selected" : ""}" role="radio" aria-checked="${selected}"
     data-action="select-school" data-value="${esc(school.id)}" data-search="${esc(school.name.toLowerCase())}">
     <span>${esc(school.name)}${vc > 0 ? `<span class="opt-sub">${esc(t("explore_verified_sub", { n: vc }))}</span>` : ""}</span>
-    ${vc > 0 ? `<span class="badge ok">${esc(t("verified_majors_exist"))}</span>` : `<span class="check" aria-hidden="true">✓</span>`}
+    ${vc > 0 ? `<span class="badge ok">${esc(t("verified_majors_exist"))}</span>` : ""}<span class="check" aria-hidden="true">✓</span>
   </button>`;
 }
 function screenQ2() {
@@ -1261,7 +1312,7 @@ function majorOptionHtml(school, major) {
   return `<button class="opt ${selected ? "selected" : ""}" role="radio" aria-checked="${selected}"
     data-action="select-major" data-value="${esc(major.id)}" data-search="${esc(major.name.toLowerCase())}">
     <span>${esc(major.name)}<span class="opt-sub">${esc(sub)}</span></span>
-    ${badgeHtml(verified)}
+    ${badgeHtml(verified)}<span class="check" aria-hidden="true">✓</span>
   </button>`;
 }
 function sortedMajors(school) {
@@ -1644,12 +1695,12 @@ function screenMajorDetail(schoolId, majorId) {
 /* ---------- roadmap ---------- */
 function screenRoadmap() {
   const target = state.targets[state.currentTarget];
-  const schoolId = target ? target.schoolId : state.schoolId;
-  const majorId = target ? target.majorId : state.majorId;
+  const schoolId = target ? target.schoolId : null;
+  const majorId = target ? target.majorId : null;
   if (!schoolId || !majorId) {
     return `<div class="wrap"><div class="page-head"><h1>${esc(t("roadmap_title"))}</h1>
       <p>${esc(t("roadmap_need_target"))}</p></div>
-      <div class="result-actions"><button class="btn-primary" data-action="go" data-route="q1">${esc(t("home_cta"))}</button></div>
+      <div class="result-actions"><button class="btn-primary" data-action="start-diagnosis">${esc(t("home_cta"))}</button></div>
       <div class="page-foot"></div></div>`;
   }
   const program = resolveProgram(schoolId, majorId);
@@ -1689,7 +1740,7 @@ function screenPricing() {
         <h3>${esc(t("plan_free"))}</h3>
         <div class="amount">${t("plan_free_amount")}</div>
         <ul><li>${esc(t("free_f1"))}</li><li>${esc(t("free_f2"))}</li><li>${esc(t("free_f3"))}</li><li>${esc(t("free_f4"))}</li></ul>
-        <button class="btn-ghost" data-action="go" data-route="q1">${esc(t("home_cta"))}</button>
+        <button class="btn-ghost" data-action="start-diagnosis">${esc(t("home_cta"))}</button>
       </div>
       <div class="plan featured">
         <span class="plan-badge">${esc(t("season_badge"))}</span>
@@ -1708,7 +1759,7 @@ function screenPricing() {
     <div class="price-note">${t("pricing_note")}</div>
     <div class="faq"><h2>${esc(t("faq_title"))}</h2>${faqs}</div>
     <div class="page-foot">
-      <button class="btn-primary" data-action="go" data-route="q1">${esc(t("home_cta"))}</button>
+      <button class="btn-primary" data-action="start-diagnosis">${esc(t("home_cta"))}</button>
     </div>
   </div>`;
 }
@@ -1745,9 +1796,16 @@ const TITLES = {
   en: "Free U.S. College Transfer Prerequisite Check | TransferCheck",
   zh: "美国大学转学先修课免费诊断 | TransferCheck"
 };
+const DESCRIPTIONS = {
+  ko: "목표 대학·전공에 필요한 선수과목 중 내가 빠뜨린 과목이 몇 개인지 무료로 확인하세요. 검증 완료로 표시한 요건은 공식 출처와 검증 날짜를 함께 보여주고, 미검증 전공은 공식 확인 필요로 표시합니다.",
+  en: "Check which required transfer prerequisite courses you are still missing for your target university and major. Verified requirements show their official source and verification date.",
+  zh: "免费确认目标大学·专业必修课中你还缺几门。标有“已核实”的要求附官方来源与核实日期，未核实专业标为“需官方确认”。"
+};
 function applyStaticI18n() {
   document.documentElement.lang = lang;
   document.title = TITLES[lang] || TITLES.en;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute("content", DESCRIPTIONS[lang] || DESCRIPTIONS.en);
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = t(el.getAttribute("data-i18n"));
   });
@@ -1769,8 +1827,15 @@ function navKeyFor(routeName) {
   if (["explore", "major"].includes(routeName)) return "explore";
   return routeName;
 }
-function render() {
+function render(preserveScroll) {
   const { name, args } = parseRoute();
+  const prevScrollY = preserveScroll ? window.scrollY : 0;
+  const prevSearch = {};
+  if (preserveScroll) {
+    document.querySelectorAll('input[type="search"]').forEach((input) => {
+      if (input.id && input.value) prevSearch[input.id] = input.value;
+    });
+  }
   document.querySelectorAll("[data-nav]").forEach((a) => {
     if (a.getAttribute("data-nav") === navKeyFor(name)) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -1782,6 +1847,15 @@ function render() {
       .catch(() => { app().innerHTML = dataErrorHtml(name); });
     return;
   }
+  /* Flow guards: a fresh visit starts with no inputs, so deep links into
+     later steps (or a result) route back to the first missing answer
+     instead of showing pre-filled choices or a result. */
+  if (name === "q2" && !state.from) { go("q1"); return; }
+  if (name === "q3" && (!state.from || !state.schoolId)) { go(state.from ? "q2" : "q1"); return; }
+  if (name === "q4" && !state.majorId) { go(state.schoolId ? "q3" : state.from ? "q2" : "q1"); return; }
+  if ((name === "q5" || name === "review") && !state.gpa) {
+    go(state.majorId ? "q4" : state.schoolId ? "q3" : state.from ? "q2" : "q1"); return;
+  }
   let html = null;
   switch (name) {
     case "home": html = screenHome(); break;
@@ -1792,11 +1866,9 @@ function render() {
     case "q5": html = screenQ5(); if (!html) { go(state.schoolId ? "q3" : "q2"); return; } break;
     case "review": html = screenReview(); if (!html) { go("q2"); return; } break;
     case "result": {
-      if (state.currentTarget < 0 || !state.targets[state.currentTarget]) {
-        if (state.schoolId && state.majorId) {
-          if (upsertTarget(state.schoolId, state.majorId) === -1) { go("freelimit"); return; }
-        } else { go("q1"); return; }
-      }
+      /* Result exists only after the review step creates a target
+         (or an explicit resume). Direct hash access starts over. */
+      if (state.currentTarget < 0 || !state.targets[state.currentTarget]) { go("q1"); return; }
       html = screenResult();
       if (!html) { go("q1"); return; }
       break;
@@ -1811,7 +1883,11 @@ function render() {
   }
   app().innerHTML = html;
   bindSearchFilters();
-  window.scrollTo(0, 0);
+  for (const id in prevSearch) {
+    const input = document.getElementById(id);
+    if (input) { input.value = prevSearch[id]; input.dispatchEvent(new Event("input")); }
+  }
+  window.scrollTo(0, prevScrollY);
 }
 function bindSearchFilters() {
   const pairs = [
@@ -1852,17 +1928,23 @@ document.addEventListener("click", (event) => {
   const route = el.getAttribute("data-route");
   switch (action) {
     case "go": go(route); break;
+    case "start-diagnosis":
+      resetDiagnosis();
+      if (parseRoute().name === "q1") render();
+      else go("q1");
+      break;
+    case "resume-diagnosis": go(resumeDiagnosis()); break;
     case "next": if (validateNext(route)) go(route); break;
     case "retry-data": ensureData().then(render).catch(() => { app().innerHTML = dataErrorHtml(route); }); break;
     case "select-from":
-      state.from = value; saveState(); render(); break;
+      state.from = value; saveState(); render(true); break;
     case "select-gpa":
-      state.gpa = value; saveState(); render(); break;
+      state.gpa = value; saveState(); render(true); break;
     case "select-school":
       if (state.schoolId !== value) { state.schoolId = value; state.majorId = null; }
-      saveState(); render(); break;
+      saveState(); render(true); break;
     case "select-major":
-      state.majorId = value; saveState(); render(); break;
+      state.majorId = value; saveState(); render(true); break;
     case "chip": {
       const raw = decodeURIComponent(value);
       if (state.takenRaw.has(raw)) {
@@ -1934,13 +2016,19 @@ document.addEventListener("click", (event) => {
 });
 document.getElementById("langSelect").addEventListener("change", (event) => {
   lang = event.target.value;
-  saveState();
+  try { localStorage.setItem("tc_lang", lang); } catch (e) { /* storage unavailable */ }
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+  } catch (e) { /* URL update is best-effort */ }
   applyStaticI18n();
-  render();
+  render(true);
 });
 window.addEventListener("hashchange", render);
 
 /* ---------- init ---------- */
+try { localStorage.setItem("tc_lang", lang); } catch (e) { /* storage unavailable */ }
 loadState();
 applyStaticI18n();
 render();
