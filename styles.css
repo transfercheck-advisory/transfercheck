@@ -344,3 +344,32 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   html{scroll-behavior:auto}
   *{transition:none !important}
 }
+
+/* ---------- P0: preflight, deeplink chip, waitlist form, method ---------- */
+.preflight{border:1px solid var(--line,#d7e0f2);border-radius:14px;padding:16px;margin:16px 0;background:#f4f8ff}
+.preflight.ok{background:#eefaf1;border-color:#bfe6cc}
+.preflight.warn{background:#fff8ec;border-color:#f0ddba}
+.preflight p{margin:6px 0 0;color:var(--sub);font-size:14px;line-height:1.55}
+.pf-adjacent{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.pf-adjacent span{font-size:13px;font-weight:700;color:var(--sub);width:100%}
+.pf-alert{margin-top:14px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08)}
+.form-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.form-row input{flex:1 1 200px;min-height:44px;padding:10px 12px;border:1px solid var(--line,#ccd6ea);border-radius:10px;font-size:16px}
+.deeplink-chip{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;background:#eaf1ff;border:1px solid #b9cdf5;border-radius:14px;padding:14px 16px;margin-bottom:14px;text-align:left}
+.deeplink-chip small{display:block;color:var(--sub);margin-top:4px;line-height:1.5}
+.chip-clear{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #b9cdf5;background:#fff;font-weight:700;cursor:pointer}
+.waitlist-form{border:1px solid var(--line,#d7e0f2);border-radius:16px;padding:20px;margin:24px 0;background:#f8faff}
+.waitlist-form h2{margin:0 0 8px}
+.waitlist-form p{color:var(--sub);line-height:1.55}
+.waitlist-form input[type=email],.waitlist-form input[type=text]{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line,#ccd6ea);border-radius:10px;font-size:16px;box-sizing:border-box;margin:6px 0 12px}
+.form-label{font-weight:700;font-size:14px}
+.form-fieldset{border:0;padding:0;margin:10px 0}
+.form-fieldset legend{font-weight:700;font-size:14px;margin-bottom:8px}
+.radio-row{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--line,#d7e0f2);border-radius:10px;margin-bottom:8px;background:#fff;cursor:pointer}
+.form-done{margin-top:10px;color:#177245;font-weight:700}
+.method-body{color:var(--sub);line-height:1.65}
+@media (max-width:480px){.form-row{flex-direction:column}.form-row .btn-ghost{width:100%}}
+/* P0 fix: long major names must not overlap in scroll lists; email input height */
+.list-scroll .opt{flex:none;height:auto}
+.opt>span:first-child{min-width:0;overflow-wrap:anywhere}
+@media (max-width:480px){.form-row input{flex:none;height:48px;width:100%}}

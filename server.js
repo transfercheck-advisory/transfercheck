@@ -184,6 +184,18 @@ const server = http.createServer(async (req, res) => {
   let safeUrl = rawUrl.split('?')[0];
   if (safeUrl === '/') safeUrl = '/index.html';
 
+  /* P0 trust-debt removal (2026-12-25): AI requirement generation, AI essay/EC
+     analysis, interview generation and admin stats are disabled. These paths
+     fabricated figures on fallback (e.g. applicants 1500 / accepted 400).
+     Requirements come only from verified data; no AI-generated claims.
+     /admin.html is removed from the build; block direct requests too. */
+  const DISABLED_API = ['/api/requirements/generate', '/api/essay', '/api/ec/analyze', '/api/interview/questions', '/api/admin-stats', '/admin.html'];
+  if (DISABLED_API.includes(safeUrl)) {
+    res.writeHead(410, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ success: false, message: 'This feature has been removed. TransferCheck requirements come only from data checked against official sources.' }));
+    return;
+  }
+
   // API Route: Verify Payment and Update Plan
   if (req.method === 'POST' && safeUrl === '/api/payments/verify') {
     let body = '';

@@ -16,13 +16,13 @@ ko: {
   footer_note: "TransferCheck은 참고용 도구이며 합격을 보장하지 않습니다. 검증 완료로 표시한 요건은 공식 출처와 대조한 날짜를 함께 보여드리며, 그 외 항목은 공식 확인 필요로 표시합니다. 지원 전에는 반드시 목표 대학 공식 페이지에서 최종 요건을 확인하세요. 모든 대학 이름은 해당 소유자의 상표이며, TransferCheck은 이들 대학과 공식 제휴 관계가 없습니다.",
   home_eyebrow: "미국 대학 편입 선수과목 진단",
   home_h1: "빠진 선수과목 때문에<br><em>지원 자격</em>을 놓치지 않게.",
-  home_lead: "목표 대학·전공에 필요한 과목 중 내가 아직 안 들은 게 몇 개인지, 약 1분이면 확인됩니다.",
+  home_lead: "목표 대학·전공에 필요한 과목 중 내가 아직 안 들은 게 몇 개인지.",
   home_cta: "무료 진단 시작하기",
   home_trust: "가입 없이 결과 확인 · 목표 대학 최대 3곳 무료<br><b>검증 완료</b> 표시는 공식 출처와 대조한 전공에만 붙습니다",
   home_explore_link: "학교별 요건 먼저 보기", home_pricing_link: "가격 보기", home_resume: "이전 진단 결과 다시 보기",
   home_explore_desc: "진단 전에 학교·전공별 필수 과목과 검증 상태를 살펴보세요",
-  home_pricing_desc: "무료 진단 범위와 지원 시즌 패스 구성을 확인하세요",
-  home_essay_desc: "시즌 패스에 포함될 에세이 전략 안내를 확인하세요",
+  home_pricing_desc: "무료 진단 범위와 지원 사이클 패스 구성을 확인하세요",
+  home_essay_desc: "유료 기능에 포함될 에세이 전략 안내를 확인하세요",
   home_resume_desc: "이 기기에 저장된 이전 입력과 결과를 불러옵니다",
   ex_label: "진단 결과 예시", ex_school: "UCLA · Mathematics",
   ex_big: "빠진 필수 과목 <b>2개</b>",
@@ -109,16 +109,16 @@ ko: {
   source_basis: "<b>판정 기준</b> — {school} {major} 공식 요건 목록과 입력하신 이수 과목을 대조했습니다. 과목명 기준 대조이며, 지금 학교 과목이 같은 과목으로 인정되는지는 출신 학교에 따라 다릅니다.",
   source_basis_unverified: "<b>판정 기준</b> — 아직 공식 출처와 대조를 마치지 않은 목록과 입력하신 이수 과목을 대조한 참고용 결과입니다. 과목명 기준 대조이며, 인정 여부는 출신 학교에 따라 다릅니다.",
   source_date: "<b>검증일</b> — {date} 공식 출처와 대조했습니다.",
-  pass_kicker: "지원 시즌 패스",
+  pass_kicker: "지원 사이클 패스",
   pass_title: "목표 학교가 늘어나도, 요건이 바뀌어도.",
   pass_body: "진단 무제한, 학기별 코스 로드맵, 학교 비교, 에세이 전략 1개 학교, 마감 알림, 내 목표 전공 검증 업데이트 알림, 신청 과목 체크리스트 PDF까지 한 번에.",
-  pass_price: "<b>39,900원</b> / 3개월 <span style=\"color:var(--sub)\">(월 환산 13,300원)</span>",
+  pass_price: "<b>가격 미확정</b>",
   pass_cta: "가격 자세히 보기",
   act_roadmap: "학기별 로드맵 보기", act_other_school: "다른 학교도 진단하기 (무료 최대 3곳)",
   act_explore_major: "이 학교 전공 요건 더 보기", act_redo_courses: "들은 과목 바꿔서 다시 진단",
   result_saved_note: "결과는 이 기기에만 저장됩니다.",
   free_limit_title: "무료 진단은 목표 3곳까지입니다",
-  free_limit_body: "이미 3곳을 진단하셨어요. 시즌 패스가 출시되면 무제한으로 진단할 수 있습니다. 지금은 아래에서 출시 알림을 신청할 수 있어요.",
+  free_limit_body: "이미 3곳을 진단하셨어요. 유료 기능가 출시되면 무제한으로 진단할 수 있습니다. 지금은 아래에서 출시 알림을 신청할 수 있어요.",
   explore_title: "학교·전공 탐색",
   explore_sub: "학교를 고르면 그 학교의 전공만 보여드립니다. 검증 완료 배지는 공식 출처와 대조한 전공에만 붙습니다.",
   explore_search_ph: "학교 이름 검색",
@@ -142,13 +142,13 @@ ko: {
   plan_free: "무료 진단", plan_free_amount: "<b>0원</b>",
   free_f1: "목표 학교·전공 최대 3개 진단", free_f2: "빠진 필수·권장 과목 확인",
   free_f3: "검증 완료 표시와 공식 출처 링크", free_f4: "가입·결제 정보 없이 시작",
-  plan_season: "지원 시즌 패스", season_badge: "지원 시즌 추천",
-  season_amount: "<b>39,900원</b> / 3개월 <span>(월 환산 13,300원)</span>",
+  plan_season: "지원 사이클 패스", season_badge: "지원 시즌 추천",
+  season_amount: "<b>가격 미확정</b>",
   season_f1: "목표 학교·전공 진단 무제한", season_f2: "학기별 코스 로드맵과 학교 비교",
   season_f3: "에세이 전략 1개 학교 포함", season_f4: "지원 마감 알림, 검증 업데이트 알림",
   season_f5: "신청 과목 체크리스트 PDF",
-  plan_monthly: "월 구독", monthly_amount: "<b>14,900원</b> / 월",
-  monthly_f1: "시즌 패스와 같은 기능", monthly_f2: "장기 준비생용, 언제든 해지",
+  plan_monthly: "월 구독", monthly_amount: "<b>가격 미확정</b>",
+  monthly_f1: "유료 기능와 같은 기능", monthly_f2: "장기 준비생용, 언제든 해지",
   waitlist_cta: "출시 알림 신청하기 (이메일)",
   pricing_note: "유료 기능은 출시 준비 중입니다. 지금은 무료 진단만 이용할 수 있고, 결제는 진행되지 않습니다.<br>합격 보장은 하지 않습니다. 검증 완료로 표시한 정보는 공식 출처와 대조한 날짜를 함께 보여드리며, 요건 변경 시 업데이트 알림을 보냅니다.",
   faq_title: "자주 묻는 질문",
@@ -159,19 +159,19 @@ ko: {
   faq3_q: "합격을 보장하나요?",
   faq3_a: "보장하지 않습니다. 이 서비스가 하는 일은 빠진 선수과목 때문에 지원 자격을 놓치는 일을 막는 것입니다. 합격 여부는 GPA, 에세이, 전체 지원자 풀 등 여러 요소로 결정됩니다.",
   faq4_q: "무료 진단만으로 충분하지 않나요?",
-  faq4_a: "목표가 1~2곳이고 이미 과목 계획을 세웠다면 무료로 충분할 수 있습니다. 시즌 패스는 목표 학교가 여러 곳이거나, 학기별 로드맵·마감 알림·요건 변경 알림까지 한 번에 관리하고 싶을 때를 위한 것입니다.",
+  faq4_a: "목표가 1~2곳이고 이미 과목 계획을 세웠다면 무료로 충분할 수 있습니다. 유료 기능는 목표 학교가 여러 곳이거나, 학기별 로드맵·마감 알림·요건 변경 알림까지 한 번에 관리하고 싶을 때를 위한 것입니다.",
   essay_title: "에세이 전략 안내",
-  essay_sub: "에세이 기능은 시즌 패스에 포함되어 출시될 예정입니다. 지금은 무료 진단으로 선수과목부터 확인하세요.",
+  essay_sub: "에세이 기능은 유료 기능에 포함되어 출시될 예정입니다. 지금은 무료 진단으로 선수과목부터 확인하세요.",
   essay_status_title: "현재 상태: 출시 준비 중",
   essay_status_body: "아직 에세이 생성·첨삭 기능을 제공하지 않습니다. 동작하지 않는 기능을 동작하는 것처럼 보여드리지 않기 위해, 이 페이지에서는 포함 예정 내용만 안내합니다.",
-  essay_included_title: "시즌 패스에 포함 예정",
+  essay_included_title: "유료 기능에 포함 예정",
   essay_i1: "목표 학교 1곳 에세이 전략 (주제 선정과 구조 설계)",
   essay_i2: "학교·전공 요건과 연결한 소재 점검",
   essay_i3: "지원 마감 일정과 함께 관리",
   essay_honest: "에세이를 대신 써주는 서비스가 아닙니다. 본인 경험을 본인 문장으로 쓰는 과정을 돕는 구조 설계까지만 제공합니다. 합격 보장은 하지 않습니다.",
   essay_cta_diag: "무료 진단부터 해보기",
-  waitlist_subject: "[TransferCheck] 시즌 패스 출시 알림 신청",
-  waitlist_body: "안녕하세요. 지원 시즌 패스(39,900원/3개월) 출시 알림을 신청합니다.\n목표 대학/전공: \n지원 예정 시기: "
+  waitlist_subject: "[TransferCheck] 유료 기능 출시 알림 신청",
+  waitlist_body: "안녕하세요. 유료 기능 출시 알림을 신청합니다.\n목표 대학/전공: \n지원 예정 시기: "
 },
 en: {
   skip: "Skip to content",
@@ -182,13 +182,13 @@ en: {
   footer_note: "TransferCheck is a reference tool and does not guarantee admission. Requirements marked verified were checked against official sources on the date shown; everything else is marked as needing an official check. Always confirm final requirements on the university's official page before applying. All university names are trademarks of their owners; TransferCheck is not affiliated with these universities.",
   home_eyebrow: "U.S. college transfer prerequisite check",
   home_h1: "Don't lose your eligibility<br>over a <em>missing prerequisite</em>.",
-  home_lead: "See how many required courses you still need for your target university and major — in about a minute.",
+  home_lead: "See how many required courses you still need for your target university and major.",
   home_cta: "Start the free check",
   home_trust: "No sign-up needed · up to 3 target schools free<br>The <b>Verified</b> badge only appears on majors checked against official sources",
   home_explore_link: "Browse requirements by school", home_pricing_link: "See pricing", home_resume: "View my last result",
   home_explore_desc: "Look at required courses and verification status by school and major first",
-  home_pricing_desc: "See what the free check covers and what the season pass includes",
-  home_essay_desc: "See the essay strategy planned for the season pass",
+  home_pricing_desc: "See what the free check covers and what the paid features includes",
+  home_essay_desc: "See the essay strategy planned for the paid features",
   home_resume_desc: "Load the inputs and result saved on this device",
   ex_label: "Sample result", ex_school: "UCLA · Mathematics",
   ex_big: "<b>2</b> required courses missing",
@@ -275,16 +275,16 @@ en: {
   source_basis: "<b>Basis</b> — We compared the official {school} {major} requirement list with the courses you entered, by course name. Whether your current school's course is recognized as the same course depends on your school.",
   source_basis_unverified: "<b>Basis</b> — A reference result comparing a not-yet-verified list with the courses you entered, by course name. Recognition depends on your current school.",
   source_date: "<b>Verified</b> — checked against the official source on {date}.",
-  pass_kicker: "Application season pass",
+  pass_kicker: "Application cycle pass",
   pass_title: "More target schools, changing requirements — covered.",
   pass_body: "Unlimited checks, term-by-term roadmap, school comparison, essay strategy for one school, deadline alerts, verification-update alerts for your major, and a course checklist PDF.",
-  pass_price: "<b>₩39,900</b> / 3 months <span style=\"color:var(--sub)\">(₩13,300/month)</span>",
+  pass_price: "<b>Price not final</b>",
   pass_cta: "See pricing",
   act_roadmap: "View term-by-term roadmap", act_other_school: "Check another school (up to 3 free)",
   act_explore_major: "See more majors at this school", act_redo_courses: "Change courses and re-check",
   result_saved_note: "Your result is saved on this device only.",
   free_limit_title: "The free check covers up to 3 targets",
-  free_limit_body: "You've already checked 3 targets. The season pass will allow unlimited checks when it launches. Join the launch list below.",
+  free_limit_body: "You've already checked 3 targets. The paid features will allow unlimited checks when it launches. Join the launch list below.",
   explore_title: "Explore schools & majors",
   explore_sub: "Pick a school to see only its majors. The Verified badge only appears on majors checked against official sources.",
   explore_search_ph: "Search schools",
@@ -308,13 +308,13 @@ en: {
   plan_free: "Free check", plan_free_amount: "<b>₩0</b>",
   free_f1: "Check up to 3 target school/major pairs", free_f2: "See missing required & recommended courses",
   free_f3: "Verified badges with official source links", free_f4: "Start without sign-up or payment info",
-  plan_season: "Application season pass", season_badge: "Recommended for application season",
-  season_amount: "<b>₩39,900</b> / 3 months <span>(₩13,300/month)</span>",
+  plan_season: "Application cycle pass", season_badge: "Recommended for application season",
+  season_amount: "<b>Price not final</b>",
   season_f1: "Unlimited school/major checks", season_f2: "Term-by-term roadmap and school comparison",
   season_f3: "Essay strategy for one school included", season_f4: "Deadline alerts and verification-update alerts",
   season_f5: "Course checklist PDF",
-  plan_monthly: "Monthly plan", monthly_amount: "<b>₩14,900</b> / month",
-  monthly_f1: "Same features as the season pass", monthly_f2: "For longer prep timelines; cancel anytime",
+  plan_monthly: "Monthly plan", monthly_amount: "<b>Price not final</b>",
+  monthly_f1: "Same features as the paid features", monthly_f2: "For longer prep timelines; cancel anytime",
   waitlist_cta: "Join the launch list (email)",
   pricing_note: "Paid features are in preparation. Only the free check is available now, and no payment is processed.<br>Admission is not guaranteed. Verified information shows the date it was checked against the official source, and requirement changes trigger update alerts.",
   faq_title: "Frequently asked questions",
@@ -325,19 +325,19 @@ en: {
   faq3_q: "Do you guarantee admission?",
   faq3_a: "No. This service prevents you from losing eligibility over missing prerequisites. Admission depends on GPA, essays, the applicant pool, and more.",
   faq4_q: "Isn't the free check enough?",
-  faq4_a: "If you have one or two targets and a course plan already, free may be enough. The season pass is for multiple targets, or managing the roadmap, deadline alerts, and requirement-change alerts in one place.",
+  faq4_a: "If you have one or two targets and a course plan already, free may be enough. The paid features is for multiple targets, or managing the roadmap, deadline alerts, and requirement-change alerts in one place.",
   essay_title: "Essay strategy guide",
-  essay_sub: "Essay features will be included in the season pass at launch. For now, check your prerequisites with the free check.",
+  essay_sub: "Essay features will be included in the paid features at launch. For now, check your prerequisites with the free check.",
   essay_status_title: "Current status: in preparation",
   essay_status_body: "We don't offer essay generation or editing yet. Rather than pretend a non-working feature works, this page only explains what will be included.",
-  essay_included_title: "Planned for the season pass",
+  essay_included_title: "Planned for the paid features",
   essay_i1: "Essay strategy for one target school (topic and structure)",
   essay_i2: "Material review connected to school/major requirements",
   essay_i3: "Managed alongside application deadlines",
   essay_honest: "This is not a service that writes your essay for you. It helps you structure your own experience in your own words. Admission is not guaranteed.",
   essay_cta_diag: "Start with the free check",
-  waitlist_subject: "[TransferCheck] Season pass launch notification",
-  waitlist_body: "Hello, I'd like to be notified when the application season pass (₩39,900 / 3 months) launches.\nTarget university/major: \nPlanned application term: "
+  waitlist_subject: "[TransferCheck] Paid features launch notification",
+  waitlist_body: "Hello, I'd like to be notified when paid features launch.\nTarget university/major: \nPlanned application term: "
 },
 zh: {
   skip: "跳到正文",
@@ -348,13 +348,13 @@ zh: {
   footer_note: "TransferCheck 是参考工具，不保证录取。标有“已核实”的要求附有与官方来源核对的日期，其余标为“需官方确认”。申请前请务必在目标大学官方页面确认最终要求。所有大学名称均为其所有者的商标，TransferCheck 与这些大学无官方合作关系。",
   home_eyebrow: "美国大学转学先修课诊断",
   home_h1: "不要因为漏修先修课<br>而错过<em>申请资格</em>。",
-  home_lead: "目标大学·专业所需的课程中，你还缺几门？约 1 分钟即可确认。",
+  home_lead: "目标大学·专业所需的课程中，你还缺几门？",
   home_cta: "开始免费诊断",
   home_trust: "无需注册即可查看结果 · 最多免费诊断 3 所目标大学<br><b>已核实</b>标记只出现在与官方来源核对过的专业上",
   home_explore_link: "先查看各学校要求", home_pricing_link: "查看价格", home_resume: "查看上次诊断结果",
   home_explore_desc: "诊断前先查看各学校·专业的必修课与核实状态",
-  home_pricing_desc: "查看免费诊断范围与申请季通行证内容",
-  home_essay_desc: "查看申请季通行证计划包含的文书策略",
+  home_pricing_desc: "查看免费诊断范围与申请周期通行证内容",
+  home_essay_desc: "查看申请周期通行证计划包含的文书策略",
   home_resume_desc: "载入保存在此设备上的上次输入与结果",
   ex_label: "诊断结果示例", ex_school: "UCLA · Mathematics",
   ex_big: "缺少必修课 <b>2 门</b>",
@@ -441,16 +441,16 @@ zh: {
   source_basis: "<b>判定标准</b> — 将 {school} {major} 官方要求清单与你输入的已修课程按课程名核对。当前学校课程是否被认可为同一门课，因原学校而异。",
   source_basis_unverified: "<b>判定标准</b> — 这是将尚未核实的清单与你输入的已修课程按课程名核对的参考结果。认可与否因原学校而异。",
   source_date: "<b>核实日期</b> — {date} 与官方来源核对。",
-  pass_kicker: "申请季通行证",
+  pass_kicker: "申请周期通行证",
   pass_title: "目标学校增加、要求变更，都能应对。",
   pass_body: "无限次诊断、学期课程路线图、学校对比、1 所学校文书策略、截止提醒、目标专业核实更新提醒、申请课程清单 PDF，一次包含。",
-  pass_price: "<b>39,900 韩元</b> / 3 个月 <span style=\"color:var(--sub)\">（月均 13,300 韩元）</span>",
+  pass_price: "<b>价格未定</b>",
   pass_cta: "查看价格详情",
   act_roadmap: "查看学期路线图", act_other_school: "再诊断其他学校（免费最多 3 所）",
   act_explore_major: "查看该校更多专业要求", act_redo_courses: "修改已修课程重新诊断",
   result_saved_note: "结果只保存在此设备上。",
   free_limit_title: "免费诊断最多 3 个目标",
-  free_limit_body: "你已诊断 3 个目标。申请季通行证上线后可无限诊断。现在可在下方申请上线通知。",
+  free_limit_body: "你已诊断 3 个目标。申请周期通行证上线后可无限诊断。现在可在下方申请上线通知。",
   explore_title: "学校·专业探索",
   explore_sub: "选择学校后只显示该校专业。“已核实”标记只出现在与官方来源核对过的专业上。",
   explore_search_ph: "搜索学校名称",
@@ -474,13 +474,13 @@ zh: {
   plan_free: "免费诊断", plan_free_amount: "<b>0 韩元</b>",
   free_f1: "最多诊断 3 个目标学校·专业", free_f2: "查看缺少的必修·推荐课",
   free_f3: "已核实标记与官方来源链接", free_f4: "无需注册或付款信息即可开始",
-  plan_season: "申请季通行证", season_badge: "申请季推荐",
-  season_amount: "<b>39,900 韩元</b> / 3 个月 <span>（月均 13,300 韩元）</span>",
+  plan_season: "申请周期通行证", season_badge: "申请季推荐",
+  season_amount: "<b>价格未定</b>",
   season_f1: "目标学校·专业无限次诊断", season_f2: "学期课程路线图与学校对比",
   season_f3: "包含 1 所学校文书策略", season_f4: "申请截止提醒、核实更新提醒",
   season_f5: "申请课程清单 PDF",
-  plan_monthly: "月订阅", monthly_amount: "<b>14,900 韩元</b> / 月",
-  monthly_f1: "与申请季通行证功能相同", monthly_f2: "适合长期准备，可随时取消",
+  plan_monthly: "月订阅", monthly_amount: "<b>价格未定</b>",
+  monthly_f1: "与申请周期通行证功能相同", monthly_f2: "适合长期准备，可随时取消",
   waitlist_cta: "申请上线通知（邮件）",
   pricing_note: "付费功能正在准备中。目前只能使用免费诊断，不会进行任何付款。<br>不保证录取。标有“已核实”的信息附有与官方来源核对的日期，要求变更时会发送更新提醒。",
   faq_title: "常见问题",
@@ -491,23 +491,221 @@ zh: {
   faq3_q: "保证录取吗？",
   faq3_a: "不保证。本服务的作用是防止因漏修先修课而失去申请资格。录取与否取决于 GPA、文书、申请者整体水平等多种因素。",
   faq4_q: "只用免费诊断不够吗？",
-  faq4_a: "如果目标只有 1~2 所且已制定课程计划，免费版可能足够。申请季通行证适合目标学校较多，或想一并管理学期路线图、截止提醒与要求变更提醒的用户。",
+  faq4_a: "如果目标只有 1~2 所且已制定课程计划，免费版可能足够。申请周期通行证适合目标学校较多，或想一并管理学期路线图、截止提醒与要求变更提醒的用户。",
   essay_title: "文书策略指南",
-  essay_sub: "文书功能将包含在申请季通行证中上线。现在请先用免费诊断确认先修课。",
+  essay_sub: "文书功能将包含在申请周期通行证中上线。现在请先用免费诊断确认先修课。",
   essay_status_title: "当前状态：准备中",
   essay_status_body: "目前尚不提供文书生成或修改功能。为了不把不能用的功能装作能用，本页只说明计划包含的内容。",
-  essay_included_title: "申请季通行证计划包含",
+  essay_included_title: "申请周期通行证计划包含",
   essay_i1: "1 所目标学校文书策略（选题与结构设计）",
   essay_i2: "结合学校·专业要求的素材检查",
   essay_i3: "与申请截止日程一并管理",
   essay_honest: "这不是代写文书的服务，只帮助你用自己的话组织自己的经历。不保证录取。",
   essay_cta_diag: "先进行免费诊断",
-  waitlist_subject: "[TransferCheck] 申请季通行证上线通知申请",
-  waitlist_body: "您好，我想申请申请季通行证（39,900 韩元/3 个月）上线通知。\n目标大学/专业：\n计划申请时间："
+  waitlist_subject: "[TransferCheck] 申请周期通行证上线通知申请",
+  waitlist_body: "您好，我想申请付费功能上线通知。\n目标大学/专业：\n计划申请时间："
 }
 };
 // Sources: admission.ucla.edu transfer major preparation (College /
 // Engineering) and seasoasa.ucla.edu HSSEAS transfer requirements.
+
+/* ---------- P0 (2026-12-25): trust-debt copy, preflight, waitlist, method ---------- */
+Object.assign(I18N.ko, {
+  home_lead: "목표 대학·전공에 필요한 과목 중 내가 아직 안 들은 게 몇 개인지 확인하세요.",
+  home_pricing_link: "무료 범위와 출시 알림", home_pricing_desc: "무료 진단 범위와 준비 중인 유료 기능, 출시 알림 신청을 확인하세요",
+  home_essay_desc: "준비 중인 에세이 전략 안내를 확인하세요",
+  nav_pricing: "무료·출시 알림", nav_method: "검증 방법",
+  home_method_link: "검증 방법과 운영자 소개", home_method_desc: "검증 완료 배지의 기준, 출처 확인 방법, 한계를 공개합니다",
+  pass_kicker: "준비 중인 유료 기능", pass_price: "가격은 아직 확정되지 않았습니다. 출시 알림에서 가격 가설 설문에 참여할 수 있어요.",
+  pass_cta: "출시 알림과 설문 보기",
+  free_limit_body: "이미 3곳을 진단하셨어요. 유료 기능이 출시되면 더 많은 목표를 관리할 수 있습니다. 지금은 아래에서 출시 알림을 신청할 수 있어요.",
+  pricing_title: "진단은 무료입니다.<br>유료 기능은 준비 중이에요.",
+  pricing_sub: "지금은 무료 진단만 이용할 수 있고 결제는 진행되지 않습니다. 아래에서 출시 알림을 신청하고, 가격 가설 설문에 참여해 주세요. 설문 가격은 확정가가 아닙니다.",
+  plan_season: "지원 사이클 패스 (준비 중)", season_badge: "출시 준비 중",
+  season_amount: "<b>가격 미확정</b>",
+  season_f1: "목표 학교·전공 진단 무제한", season_f2: "다학교 비교와 학기별 로드맵",
+  season_f3: "에세이 전략 1개 학교 포함", season_f4: "지원 마감·요건 변경·검증 업데이트 알림",
+  season_f5: "신청 과목 체크리스트",
+  plan_monthly: "학부모 리포트 (준비 중)", monthly_amount: "<b>가격 미확정</b>",
+  monthly_f1: "목표·부족 과목·일정을 한 장으로 정리한 공유용 리포트", monthly_f2: "학생 진단 결과를 바탕으로 생성",
+  pricing_note: "유료 기능은 출시 준비 중이며, 지금 신청하는 것은 출시 알림뿐입니다. 예약·우선권·할인은 제공하지 않고, 결제도 진행되지 않습니다.<br>합격 보장은 하지 않습니다. 검증 완료로 표시한 정보는 공식 출처와 대조한 날짜를 함께 보여드립니다.",
+  faq4_a: "목표가 1~2곳이고 이미 과목 계획을 세웠다면 무료로 충분할 수 있습니다. 준비 중인 유료 기능은 목표 학교가 여러 곳이거나, 비교·로드맵·마감 알림까지 한 번에 관리하고 싶을 때를 위한 것입니다.",
+  essay_sub: "에세이 전략은 준비 중인 유료 기능에 포함될 예정입니다. 지금은 무료 진단으로 선수과목부터 확인하세요.",
+  essay_included_title: "유료 기능에 포함 예정",
+  waitlist_subject: "[TransferCheck] 출시 알림 신청",
+  waitlist_body: "안녕하세요. 유료 기능 출시 알림을 신청합니다.",
+  pf_verified_title: "검증 완료 전공이에요",
+  pf_verified_body: "공식 출처와 대조를 마친 요건으로 진단합니다. 검증일 {date}.",
+  pf_unverified_title: "이 전공은 아직 공식 출처 대조 전이에요",
+  pf_unverified_body: "아래 목록은 참고용이며 없는 요건을 지어내지 않습니다. 그대로 진행하거나, 검증 완료된 인접 전공으로 바꾸거나, 검증이 끝나면 알림을 받을 수 있어요.",
+  pf_proceed: "그래도 이 전공으로 진행하기",
+  pf_adjacent: "검증 완료된 인접 전공",
+  pf_alert_title: "검증 완료 알림 받기",
+  pf_alert_body: "이 전공 검증이 끝나면 이메일로 알려드립니다. 신청하면 메일 앱이 열리고, 보내기를 눌러야 신청이 완료됩니다.",
+  pf_email_ph: "이메일 주소",
+  pf_alert_cta: "검증 완료 알림 신청",
+  pf_email_err: "이메일 주소를 확인해 주세요.",
+  pf_alert_done: "메일 앱에서 보내기를 눌러 신청을 완료해 주세요.",
+  dl_chip_label: "링크로 선택된 목표",
+  dl_chip_clear: "지우기",
+  dl_chip_note: "목표 학교·전공만 미리 선택됐어요. 본인 정보는 입력되지 않았습니다. 한 번 눌러 바꿀 수 있어요.",
+  wl_title: "출시 알림 신청",
+  wl_body: "유료 기능이 출시되면 이메일로 알려드립니다. 신청하면 메일 앱이 열리고, 보내기를 눌러야 신청이 완료됩니다. 예약이나 우선권은 제공하지 않습니다.",
+  wl_email_ph: "이메일 주소",
+  wl_payer_q: "주로 누가 비용을 낼 것 같나요? (선택)",
+  wl_payer_student: "학생 본인", wl_payer_parent: "학부모", wl_payer_other: "그 외",
+  wl_price_q: "만약 출시된다면, 지원 사이클 패스 가격으로 어느 쪽이 적당한가요? (가설 설문, 확정가 아님)",
+  wl_price_none: "안 산다", wl_price_skip: "건너뛰기",
+  wl_target_q: "목표 대학·전공 (선택)",
+  wl_cta: "출시 알림 신청하기",
+  wl_done: "메일 앱에서 보내기를 눌러 신청을 완료해 주세요.",
+  wl_email_err: "이메일 주소를 확인해 주세요.",
+  method_title: "검증 방법과 운영자 소개",
+  method_sub: "TransferCheck이 어떤 정보를 어떻게 확인하고, 무엇을 하지 못하는지 공개합니다.",
+  m1_t: "검증 완료 배지의 기준",
+  m1_b: "공식 대학 페이지나 ASSIST 같은 공식 출처와 직접 대조한 전공 요건에만 검증 완료 배지를 붙이고, 출처 링크와 검증 날짜를 함께 보여드립니다. 아직 대조하지 않은 전공은 공식 확인 필요로 표시하며, 없는 요건을 지어내거나 템플릿 값으로 채우지 않습니다.",
+  m2_t: "검증 순서",
+  m2_b: "수요가 많은 학교·전공부터 검증합니다. 검증 완료 알림 신청이 많은 전공은 순서를 앞당깁니다. 요건은 학년도마다 바뀔 수 있어 주기적으로 다시 대조합니다.",
+  m3_t: "진단이 하는 일과 못 하는 일",
+  m3_b: "목표 전공 요건과 입력하신 이수 과목을 대조해 빠진 과목을 알려드립니다. 학점 인정 최종 결정은 목표 대학 권한이며, 에세이의 질이나 합격 확률은 판단하지 않습니다. 합격을 보장하지 않습니다.",
+  m4_t: "운영자",
+  m4_b: "미국 대학에 재학 중인 학생이 개인으로 운영합니다. 대학이나 유학원과 공식 제휴 관계가 없습니다. 그래서 검증 범위 밖 정보는 팔지 않고, 무료 알림으로 안내합니다.",
+  m5_t: "오류 신고",
+  m5_b: "표시 내용과 공식 출처가 다르면 아래 이메일로 알려주세요. 재대조 후 수정하고, 수정 이력을 남깁니다.",
+  error_report: "오류 신고하기 (이메일)",
+  footer_method: "검증 방법"
+});
+Object.assign(I18N.en, {
+  home_lead: "See how many required courses you still need for your target university and major.",
+  home_pricing_link: "Free scope & launch list", home_pricing_desc: "See what the free check covers and join the launch list for paid features in preparation",
+  home_essay_desc: "See the essay strategy planned for paid features",
+  nav_pricing: "Free & launch list", nav_method: "How we verify",
+  home_method_link: "How we verify & who runs this", home_method_desc: "Our verification standard, sources, and limits, in the open",
+  pass_kicker: "Paid features in preparation", pass_price: "Pricing is not final yet. Join the launch list to answer a short price-hypothesis survey.",
+  pass_cta: "See launch list & survey",
+  free_limit_body: "You've already checked 3 targets. Paid features in preparation will let you manage more targets. Join the launch list below.",
+  pricing_title: "The check is free.<br>Paid features are in preparation.",
+  pricing_sub: "Only the free check is available now and no payment is processed. Join the launch list below and answer a price-hypothesis survey. Survey prices are not final prices.",
+  plan_season: "Application cycle pass (in preparation)", season_badge: "In preparation",
+  season_amount: "<b>Price not final</b>",
+  season_f1: "Unlimited school/major checks", season_f2: "Multi-school comparison and term roadmap",
+  season_f3: "Essay strategy for one school included", season_f4: "Deadline, requirement-change and verification alerts",
+  season_f5: "Course application checklist",
+  plan_monthly: "Parent report (in preparation)", monthly_amount: "<b>Price not final</b>",
+  monthly_f1: "A one-page shareable summary of targets, missing courses and timeline", monthly_f2: "Generated from the student's check result",
+  pricing_note: "Paid features are in preparation; joining now only signs you up for a launch notification. No reservation, priority or discount is offered, and no payment is processed.<br>Admission is not guaranteed. Verified information shows the date it was checked against the official source.",
+  faq4_a: "If you have one or two targets and a course plan already, free may be enough. Paid features in preparation are for multiple targets, or managing comparison, roadmap and deadline alerts in one place.",
+  essay_sub: "Essay strategy is planned for paid features in preparation. For now, check your prerequisites with the free check.",
+  essay_included_title: "Planned for paid features",
+  waitlist_subject: "[TransferCheck] Launch notification signup",
+  waitlist_body: "Hello, I'd like to be notified when paid features launch.",
+  pf_verified_title: "This major is verified",
+  pf_verified_body: "We check against requirements compared with the official source. Verified {date}.",
+  pf_unverified_title: "This major has not been checked against official sources yet",
+  pf_unverified_body: "The list below is for reference only; we do not invent requirements. You can proceed anyway, switch to a verified related major, or get notified when verification is done.",
+  pf_proceed: "Proceed with this major anyway",
+  pf_adjacent: "Verified related majors",
+  pf_alert_title: "Get notified when verified",
+  pf_alert_body: "We'll email you when this major is verified. Submitting opens your mail app; press send to complete signup.",
+  pf_email_ph: "Email address",
+  pf_alert_cta: "Notify me when verified",
+  pf_email_err: "Please check your email address.",
+  pf_alert_done: "Press send in your mail app to complete signup.",
+  dl_chip_label: "Target from link",
+  dl_chip_clear: "Clear",
+  dl_chip_note: "Only the target school/major is pre-selected. No personal information was filled in. Tap to change it.",
+  wl_title: "Join the launch list",
+  wl_body: "We'll email you when paid features launch. Submitting opens your mail app; press send to complete signup. No reservation or priority is offered.",
+  wl_email_ph: "Email address",
+  wl_payer_q: "Who would most likely pay? (optional)",
+  wl_payer_student: "The student", wl_payer_parent: "A parent", wl_payer_other: "Someone else",
+  wl_price_q: "If it launches, which price for an application cycle pass feels right? (hypothesis survey, not a final price)",
+  wl_price_none: "Would not buy", wl_price_skip: "Skip",
+  wl_target_q: "Target university/major (optional)",
+  wl_cta: "Join the launch list",
+  wl_done: "Press send in your mail app to complete signup.",
+  wl_email_err: "Please check your email address.",
+  method_title: "How we verify & who runs this",
+  method_sub: "How TransferCheck checks information, and what it cannot do.",
+  m1_t: "What the Verified badge means",
+  m1_b: "Only major requirements checked directly against official university pages or official sources such as ASSIST get the Verified badge, with a source link and verification date. Majors not yet checked are marked as needing an official check; we never invent requirements or fill them with template values.",
+  m2_t: "Verification order",
+  m2_b: "We verify high-demand schools and majors first. Majors with many verification-alert signups move up the queue. Requirements can change each academic year, so we re-check periodically.",
+  m3_t: "What the check does and does not do",
+  m3_b: "We compare target-major requirements with the courses you entered and show what is missing. Final credit recognition is the target university's decision; we do not judge essay quality or admission probability, and we do not guarantee admission.",
+  m4_t: "Operator",
+  m4_b: "Run by an individual student studying at a U.S. university, with no official affiliation with any university or agency. That is why we do not sell information outside our verified scope and offer free alerts instead.",
+  m5_t: "Report an error",
+  m5_b: "If anything differs from the official source, email us below. We re-check, fix it, and keep a correction record.",
+  error_report: "Report an error (email)",
+  footer_method: "How we verify"
+});
+Object.assign(I18N.zh, {
+  home_lead: "确认目标大学·专业所需的课程中你还缺几门。",
+  home_pricing_link: "免费范围与上线通知", home_pricing_desc: "查看免费诊断范围，并申请准备中的付费功能上线通知",
+  home_essay_desc: "查看准备中的文书策略说明",
+  nav_pricing: "免费·上线通知", nav_method: "核实方法",
+  home_method_link: "核实方法与运营者介绍", home_method_desc: "公开已核实徽章的标准、来源确认方式与局限",
+  pass_kicker: "准备中的付费功能", pass_price: "价格尚未确定。申请上线通知时可参与价格假设问卷。",
+  pass_cta: "查看上线通知与问卷",
+  free_limit_body: "你已经诊断了 3 个目标。付费功能上线后可管理更多目标。现在可在下方申请上线通知。",
+  pricing_title: "诊断免费。<br>付费功能正在准备中。",
+  pricing_sub: "目前只能使用免费诊断，不会进行任何付款。请在下方申请上线通知，并参与价格假设问卷。问卷价格不是最终价格。",
+  plan_season: "申请周期通行证（准备中）", season_badge: "准备中",
+  season_amount: "<b>价格未定</b>",
+  season_f1: "目标学校·专业无限次诊断", season_f2: "多学校对比与学期路线图",
+  season_f3: "包含 1 所学校文书策略", season_f4: "截止、要求变更与核实更新提醒",
+  season_f5: "申请课程清单",
+  plan_monthly: "家长报告（准备中）", monthly_amount: "<b>价格未定</b>",
+  monthly_f1: "将目标、缺少课程与时间表整理成一页可分享报告", monthly_f2: "基于学生诊断结果生成",
+  pricing_note: "付费功能正在准备中，现在申请的只是上线通知。不提供预订、优先权或折扣，也不会进行付款。<br>不保证录取。标有“已核实”的信息附有与官方来源核对的日期。",
+  faq4_a: "如果目标只有 1–2 所且已制定课程计划，免费可能足够。准备中的付费功能适合目标学校较多，或想一并管理对比、路线图与截止提醒的人。",
+  essay_sub: "文书策略计划包含在准备中的付费功能中。现在先用免费诊断确认先修课。",
+  essay_included_title: "计划包含在付费功能中",
+  waitlist_subject: "[TransferCheck] 上线通知申请",
+  waitlist_body: "您好，我想申请付费功能上线通知。",
+  pf_verified_title: "该专业已核实",
+  pf_verified_body: "将按与官方来源核对过的要求诊断。核实日期 {date}。",
+  pf_unverified_title: "该专业尚未与官方来源核对",
+  pf_unverified_body: "下方清单仅供参考，我们不会编造要求。你可以继续、改选已核实的相关专业，或在核实完成后收到通知。",
+  pf_proceed: "仍用该专业继续",
+  pf_adjacent: "已核实的相关专业",
+  pf_alert_title: "核实完成时通知我",
+  pf_alert_body: "该专业核实完成后会发邮件通知。提交后会打开邮件应用，按发送才算完成申请。",
+  pf_email_ph: "邮箱地址",
+  pf_alert_cta: "申请核实完成通知",
+  pf_email_err: "请检查邮箱地址。",
+  pf_alert_done: "请在邮件应用中按发送完成申请。",
+  dl_chip_label: "链接选择的目标",
+  dl_chip_clear: "清除",
+  dl_chip_note: "仅预选了目标学校·专业，没有填入个人信息。点按即可更改。",
+  wl_title: "申请上线通知",
+  wl_body: "付费功能上线时会发邮件通知。提交后会打开邮件应用，按发送才算完成申请。不提供预订或优先权。",
+  wl_email_ph: "邮箱地址",
+  wl_payer_q: "主要由谁付费？（可选）",
+  wl_payer_student: "学生本人", wl_payer_parent: "家长", wl_payer_other: "其他",
+  wl_price_q: "如果上线，申请周期通行证什么价格合适？（假设问卷，不是最终价格）",
+  wl_price_none: "不会买", wl_price_skip: "跳过",
+  wl_target_q: "目标大学·专业（可选）",
+  wl_cta: "申请上线通知",
+  wl_done: "请在邮件应用中按发送完成申请。",
+  wl_email_err: "请检查邮箱地址。",
+  method_title: "核实方法与运营者介绍",
+  method_sub: "公开 TransferCheck 如何核实信息，以及做不到什么。",
+  m1_t: "“已核实”徽章的标准",
+  m1_b: "只有与官方大学页面或 ASSIST 等官方来源直接核对过的专业要求才带“已核实”徽章，并附来源链接与核实日期。尚未核对的专业标为“需官方确认”；我们不会编造要求，也不会用模板值填充。",
+  m2_t: "核实顺序",
+  m2_b: "先核实需求高的学校·专业。核实完成通知申请多的专业会提前。要求可能随学年变化，因此会定期重新核对。",
+  m3_t: "诊断能做与不能做的",
+  m3_b: "将目标专业要求与你输入的已修课程核对，显示缺少的课程。学分认可的最终决定权在目标大学；我们不判断文书质量或录取概率，也不保证录取。",
+  m4_t: "运营者",
+  m4_b: "由在美国大学就读的学生个人运营，与任何大学或机构无官方合作。因此不销售核实范围外的信息，而是提供免费通知。",
+  m5_t: "报告错误",
+  m5_b: "如显示内容与官方来源不同，请通过下方邮箱告知。我们会重新核对、修正并保留修正记录。",
+  error_report: "报告错误（邮件）",
+  footer_method: "核实方法"
+});
+
 const UCLA_ENG_SOURCE = "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-engineering";
 const UCLA_ENG_COMMON = [
   "English Composition 1", "English Composition 2",
@@ -802,6 +1000,73 @@ function t(key, vars) {
 function esc(v) {
   return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+
+/* ---------- P0 analytics (GA4 via dataLayer) ----------
+   Never sends email, exact GPA, or course lists. GPA is already a range
+   bucket in state. UTM values are attached to every event. */
+const UTM = (() => {
+  const q = new URLSearchParams(location.search);
+  const out = {};
+  for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
+    let v = q.get(k);
+    try {
+      if (v) sessionStorage.setItem("tc_" + k, v);
+      else v = sessionStorage.getItem("tc_" + k);
+    } catch (e) { /* storage unavailable */ }
+    if (v) out[k] = String(v).slice(0, 80);
+  }
+  return out;
+})();
+const trackedOnce = new Set();
+function track(eventName, params) {
+  const payload = Object.assign({ event: eventName }, UTM, params || {});
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
+    if (typeof window.gtag === "function") window.gtag("event", eventName, payload);
+  } catch (e) { /* analytics must never break the app */ }
+}
+function trackOnce(key, eventName, params) {
+  if (trackedOnce.has(key)) return;
+  trackedOnce.add(key);
+  track(eventName, params);
+}
+/* Deep-link target (?school=&major=): goal chip only, no personal data. */
+let pendingTarget = null; /* {schoolId, majorId, schoolName, majorName, verified} */
+const DEEP_LINK_PARAMS = (() => {
+  const q = new URLSearchParams(location.search);
+  return { school: q.get("school"), major: q.get("major") };
+})();
+function slugifyName(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function resolveDeepLink() {
+  if (!DEEP_LINK_PARAMS.school || pendingTarget) return;
+  const wantSchool = slugifyName(DEEP_LINK_PARAMS.school);
+  const school = schools().find((s) =>
+    s.id === DEEP_LINK_PARAMS.school || slugifyName(s.name) === wantSchool ||
+    s.id.replace(/-[0-9a-f]{8}$/, "") === wantSchool);
+  if (!school) { track("deeplink_invalid", { school_param: wantSchool.slice(0, 60) }); return; }
+  let major = null;
+  if (DEEP_LINK_PARAMS.major) {
+    const wantMajor = slugifyName(DEEP_LINK_PARAMS.major);
+    major = visibleMajors(school).find((m) =>
+      m.id === DEEP_LINK_PARAMS.major || slugifyName(m.name) === wantMajor ||
+      m.id.slice(school.id.length + 1) === wantMajor);
+    if (!major) track("deeplink_invalid", { school_param: wantSchool.slice(0, 60), major_param: wantMajor.slice(0, 60) });
+  }
+  pendingTarget = {
+    schoolId: school.id, majorId: major ? major.id : null,
+    schoolName: school.name, majorName: major ? major.name : null,
+    verified: major ? isVerifiedMajor(major.id) : null
+  };
+  track("deeplink_landing", {
+    school_id: school.id, major_id: major ? major.id : "",
+    verified: major ? String(isVerifiedMajor(major.id)) : "unknown"
+  });
+  if (parseRoute().name === "home") render();
 }
 
 /* ---------- verified metadata ---------- */
@@ -1154,6 +1419,7 @@ function cleanStatValue(value) {
   if (value === null || value === undefined) return null;
   let s = String(value).trim();
   if (!s || /^n\/?a/i.test(s)) return null;
+  if (/미공개|미게시|undisclosed|not disclosed|not published|未公开|未公布/i.test(s)) return null;
   if (lang !== "ko") {
     s = s.replace(/\([^)]*[\u3131-\uD79D][^)]*\)/g, "").replace(/[\u3131-\uD79D]+/g, "")
          .replace(/\s{2,}/g, " ").replace(/\s+([,.;])/g, "$1").trim();
@@ -1163,7 +1429,11 @@ function cleanStatValue(value) {
 }
 function statsFor(schoolId) {
   const all = window.transferStats || {};
-  return all[schoolId] || null;
+  const stats = all[schoolId] || null;
+  /* P0 trust rule: no source, no rendered claim. Residency-split admit
+     rates are never rendered (unverified/template-suspect values). */
+  if (!stats || !cleanStatValue(stats.source)) return null;
+  return stats;
 }
 function waitlistHref() {
   const subject = encodeURIComponent(t("waitlist_subject"));
@@ -1225,6 +1495,88 @@ function fromLabel(v) {
   return { cc: t("from_cc"), "4yr": t("from_4yr"), kr: t("from_kr"), other: t("from_other") }[v] || t("r_none");
 }
 
+
+/* ---------- P0 coverage preflight + waitlist ---------- */
+function adjacentVerifiedMajors(school, excludeMajorId) {
+  return visibleMajors(school)
+    .filter((m) => m.id !== excludeMajorId && isVerifiedMajor(m.id))
+    .slice(0, 5);
+}
+function preflightHtml(school) {
+  if (!state.majorId) return "";
+  const major = visibleMajors(school).find((m) => m.id === state.majorId);
+  if (!major) return "";
+  if (isVerifiedMajor(major.id)) {
+    return `<div class="preflight ok" role="status">
+      <b>✓ ${esc(t("pf_verified_title"))}</b>
+      <p>${esc(t("pf_verified_body", { date: verifiedDateFor(major.id) || "" }))}</p>
+    </div>`;
+  }
+  const adjacent = adjacentVerifiedMajors(school, major.id);
+  return `<div class="preflight warn" role="status">
+    <b>${esc(t("pf_unverified_title"))}</b>
+    <p>${esc(t("pf_unverified_body"))}</p>
+    ${adjacent.length ? `<div class="pf-adjacent"><span>${esc(t("pf_adjacent"))}</span>
+      ${adjacent.map((m) => `<button class="chip" data-action="select-major" data-value="${esc(m.id)}">${esc(m.name)}</button>`).join("")}
+    </div>` : ""}
+    <div class="pf-alert">
+      <b>${esc(t("pf_alert_title"))}</b>
+      <p>${esc(t("pf_alert_body"))}</p>
+      <div class="form-row">
+        <label class="sr-only" for="pfEmail">${esc(t("pf_email_ph"))}</label>
+        <input id="pfEmail" type="email" inputmode="email" autocomplete="email" placeholder="${esc(t("pf_email_ph"))}">
+        <button class="btn-ghost" data-action="verify-alert">${esc(t("pf_alert_cta"))}</button>
+      </div>
+      <div class="flow-error" id="pfError" role="alert"></div>
+      <div class="form-done" id="pfDone" role="status"></div>
+    </div>
+  </div>`;
+}
+function waitlistFormHtml(context) {
+  const targetValue = state.schoolId
+    ? ((schoolById(state.schoolId) || {}).name || "") +
+      (state.majorId ? " / " + (((visibleMajors(schoolById(state.schoolId) || { majors: [] }).find((m) => m.id === state.majorId) || {}).name) || "") : "")
+    : "";
+  const priceOptions = ["29900", "34900", "39900", "monthly14900", "none", "skip"];
+  const priceLabel = (v) => {
+    if (v === "none") return t("wl_price_none");
+    if (v === "skip") return t("wl_price_skip");
+    const amount = v === "monthly14900" ? "14,900" : Number(v).toLocaleString("en-US");
+    const suffix = v === "monthly14900" ? (lang === "ko" ? "원 / 월" : lang === "zh" ? " 韩元 / 月" : " (KRW) / month") : "";
+    if (lang === "ko") return amount + "원" + (v === "monthly14900" ? " / 월" : "");
+    if (lang === "zh") return amount + " 韩元" + (v === "monthly14900" ? " / 月" : "");
+    return "₩" + amount + " (KRW)" + (v === "monthly14900" ? " / month" : "");
+  };
+  return `<div class="waitlist-form" data-context="${esc(context)}">
+    <h2>${esc(t("wl_title"))}</h2>
+    <p>${esc(t("wl_body"))}</p>
+    <label class="form-label" for="wlEmail-${esc(context)}">${esc(t("wl_email_ph"))}</label>
+    <input id="wlEmail-${esc(context)}" type="email" inputmode="email" autocomplete="email" placeholder="${esc(t("wl_email_ph"))}">
+    <fieldset class="form-fieldset"><legend>${esc(t("wl_payer_q"))}</legend>
+      ${[["student", "wl_payer_student"], ["parent", "wl_payer_parent"], ["other", "wl_payer_other"]].map(([v, k]) =>
+        `<label class="radio-row"><input type="radio" name="wlPayer-${esc(context)}" value="${v}"> ${esc(t(k))}</label>`).join("")}
+    </fieldset>
+    <fieldset class="form-fieldset"><legend>${esc(t("wl_price_q"))}</legend>
+      ${priceOptions.map((v) =>
+        `<label class="radio-row"><input type="radio" name="wlPrice-${esc(context)}" value="${v}"> ${esc(priceLabel(v))}</label>`).join("")}
+    </fieldset>
+    <label class="form-label" for="wlTarget-${esc(context)}">${esc(t("wl_target_q"))}</label>
+    <input id="wlTarget-${esc(context)}" type="text" value="${esc(targetValue)}" autocomplete="off">
+    <div class="flow-error" id="wlError-${esc(context)}" role="alert"></div>
+    <button class="btn-primary" data-action="waitlist-submit" data-value="${esc(context)}">${esc(t("wl_cta"))}</button>
+    <div class="form-done" id="wlDone-${esc(context)}" role="status"></div>
+  </div>`;
+}
+function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || "").trim()); }
+function demandLog(entry) {
+  try {
+    const key = "tc_demand_log";
+    const log = JSON.parse(localStorage.getItem(key) || "[]");
+    log.push(Object.assign({ at: new Date().toISOString() }, entry));
+    localStorage.setItem(key, JSON.stringify(log.slice(-200)));
+  } catch (e) { /* demand log is best-effort; GA event is primary */ }
+}
+
 /* ---------- home ---------- */
 function screenHome() {
   const canResume = snapshotHasData(savedSnapshot);
@@ -1242,6 +1594,11 @@ function screenHome() {
         <p class="lead">${esc(t("home_lead"))}</p>
       </div>
       <div class="cta-zone">
+        ${pendingTarget ? `<div class="deeplink-chip" role="status">
+          <span><b>${esc(t("dl_chip_label"))}</b> ${esc(pendingTarget.schoolName)}${pendingTarget.majorName ? " · " + esc(pendingTarget.majorName) : ""} ${pendingTarget.majorId ? badgeHtml(pendingTarget.verified) : ""}
+          <small>${esc(t("dl_chip_note"))}</small></span>
+          <button class="chip-clear" data-action="clear-deeplink">${esc(t("dl_chip_clear"))}</button>
+        </div>` : ""}
         <button class="btn-primary" data-action="start-diagnosis">${esc(t("home_cta"))}</button>
         <p class="trust-line">${t("home_trust")}</p>
         ${canResume ? `<button class="action-card resume-card" data-action="resume-diagnosis">
@@ -1254,6 +1611,7 @@ function screenHome() {
       ${actionCard("explore", "home_explore_link", "home_explore_desc")}
       ${actionCard("pricing", "home_pricing_link", "home_pricing_desc")}
       ${actionCard("essay", "nav_essay", "home_essay_desc")}
+      ${actionCard("method", "home_method_link", "home_method_desc")}
     </nav>
   </div>
   <section class="how">
@@ -1336,6 +1694,7 @@ function screenQ3() {
       ${sortedMajors(school).map((m) => majorOptionHtml(school, m)).join("")}
     </div>
     <div class="empty-state" id="majorEmpty" hidden>${esc(t("major_no_result"))}</div>
+    ${preflightHtml(school)}
     ${flowFoot("q4", t("next"))}
   </div>`;
 }
@@ -1579,10 +1938,9 @@ function screenFreeLimit() {
       <h1>${esc(t("free_limit_title"))}</h1>
       <p>${esc(t("free_limit_body"))}</p>
     </div>
+    ${waitlistFormHtml("freelimit")}
     <div class="result-actions">
-      <a class="btn-primary" href="${waitlistHref()}">${esc(t("waitlist_cta"))}</a>
       <button class="btn-ghost" data-action="go" data-route="result">${esc(t("home_resume"))}</button>
-      <button class="btn-ghost" data-action="go" data-route="pricing">${esc(t("home_pricing_link"))}</button>
     </div>
     <div class="page-foot"></div>
   </div>`;
@@ -1747,16 +2105,17 @@ function screenPricing() {
         <h3>${esc(t("plan_season"))}</h3>
         <div class="amount">${t("season_amount")}</div>
         <ul><li>${esc(t("season_f1"))}</li><li>${esc(t("season_f2"))}</li><li>${esc(t("season_f3"))}</li><li>${esc(t("season_f4"))}</li><li>${esc(t("season_f5"))}</li></ul>
-        <a class="btn-primary" href="${waitlistHref()}">${esc(t("waitlist_cta"))}</a>
+        <button class="btn-primary" data-action="go" data-route="pricing">${esc(t("waitlist_cta"))}</button>
       </div>
       <div class="plan">
         <h3>${esc(t("plan_monthly"))}</h3>
         <div class="amount">${t("monthly_amount")}</div>
         <ul><li>${esc(t("monthly_f1"))}</li><li>${esc(t("monthly_f2"))}</li></ul>
-        <a class="btn-ghost" href="${waitlistHref()}">${esc(t("waitlist_cta"))}</a>
+        <button class="btn-ghost" data-action="go" data-route="pricing">${esc(t("waitlist_cta"))}</button>
       </div>
     </div>
     <div class="price-note">${t("pricing_note")}</div>
+    ${waitlistFormHtml("pricing")}
     <div class="faq"><h2>${esc(t("faq_title"))}</h2>${faqs}</div>
     <div class="page-foot">
       <button class="btn-primary" data-action="start-diagnosis">${esc(t("home_cta"))}</button>
@@ -1784,7 +2143,22 @@ function screenEssay() {
     </div>
     <div class="result-actions">
       <button class="btn-primary" data-action="go" data-route="q1">${esc(t("essay_cta_diag"))}</button>
-      <a class="btn-ghost" href="${waitlistHref()}">${esc(t("waitlist_cta"))}</a>
+      <button class="btn-ghost" data-action="go" data-route="pricing">${esc(t("waitlist_cta"))}</button>
+    </div>
+    <div class="page-foot"></div>
+  </div>`;
+}
+
+
+function screenMethod() {
+  const sections = [1, 2, 3, 4, 5].map((i) =>
+    `<div class="section"><h2>${esc(t("m" + i + "_t"))}</h2><p class="method-body">${esc(t("m" + i + "_b"))}</p></div>`).join("");
+  return `<div class="wrap">
+    <div class="page-head"><h1>${esc(t("method_title"))}</h1><p>${esc(t("method_sub"))}</p></div>
+    ${sections}
+    <div class="result-actions">
+      <a class="btn-ghost" data-action="error-report" href="mailto:kimhamin060307@gmail.com?subject=${encodeURIComponent("[TransferCheck] Error report")}">${esc(t("error_report"))}</a>
+      <button class="btn-primary" data-action="start-diagnosis">${esc(t("home_cta"))}</button>
     </div>
     <div class="page-foot"></div>
   </div>`;
@@ -1825,6 +2199,7 @@ const DATA_ROUTES = new Set(["q2", "q3", "q5", "review", "result", "roadmap", "e
 function navKeyFor(routeName) {
   if (["q1", "q2", "q3", "q4", "q5", "review", "result", "roadmap", "freelimit"].includes(routeName)) return "diagnosis";
   if (["explore", "major"].includes(routeName)) return "explore";
+  if (routeName === "method") return "method";
   return routeName;
 }
 function render(preserveScroll) {
@@ -1871,14 +2246,16 @@ function render(preserveScroll) {
       if (state.currentTarget < 0 || !state.targets[state.currentTarget]) { go("q1"); return; }
       html = screenResult();
       if (!html) { go("q1"); return; }
+      trackOnce("result_view_" + state.targets[state.currentTarget].majorId, "result_view", { school_id: state.targets[state.currentTarget].schoolId, major_id: state.targets[state.currentTarget].majorId });
       break;
     }
     case "roadmap": html = screenRoadmap(); if (!html) { go("q1"); return; } break;
-    case "explore": html = args[0] ? screenExploreSchool(args[0]) : screenExplore(); if (!html) { go("explore"); return; } break;
-    case "major": html = screenMajorDetail(args[0], args[1]); if (!html) { go("explore"); return; } break;
-    case "pricing": html = screenPricing(); break;
+    case "explore": html = args[0] ? screenExploreSchool(args[0]) : screenExplore(); if (!html) { go("explore"); return; } if (args[0]) track("explore_school_view", { school_id: args[0] }); break;
+    case "major": html = screenMajorDetail(args[0], args[1]); if (!html) { go("explore"); return; } track("major_detail_view", { school_id: args[0], major_id: args[1], verified: String(isVerifiedMajor(args[1])) }); break;
+    case "pricing": html = screenPricing(); trackOnce("pricing_view", "pricing_view", {}); trackOnce("waitlist_view_pricing", "waitlist_view", { context: "pricing" }); break;
     case "essay": html = screenEssay(); break;
-    case "freelimit": html = screenFreeLimit(); break;
+    case "method": html = screenMethod(); trackOnce("method_view", "method_view", {}); break;
+    case "freelimit": html = screenFreeLimit(); trackOnce("waitlist_view_freelimit", "waitlist_view", { context: "freelimit" }); break;
     default: html = screenHome();
   }
   app().innerHTML = html;
@@ -1928,13 +2305,82 @@ document.addEventListener("click", (event) => {
   const route = el.getAttribute("data-route");
   switch (action) {
     case "go": go(route); break;
-    case "start-diagnosis":
+    case "start-diagnosis": {
+      const preset = pendingTarget;
       resetDiagnosis();
+      if (preset) {
+        state.schoolId = preset.schoolId;
+        state.majorId = preset.majorId;
+        saveState();
+      }
+      track("diagnosis_start", {
+        school_id: state.schoolId || "", major_id: state.majorId || "",
+        verified: state.majorId ? String(isVerifiedMajor(state.majorId)) : "unknown",
+        entry: preset ? "deeplink" : "direct"
+      });
       if (parseRoute().name === "q1") render();
       else go("q1");
       break;
+    }
+    case "clear-deeplink":
+      pendingTarget = null; render(true); break;
+    case "error-report":
+      track("error_report_click", {}); break;
+    case "verify-alert": {
+      const emailEl = document.getElementById("pfEmail");
+      const errEl = document.getElementById("pfError");
+      const doneEl = document.getElementById("pfDone");
+      const email = emailEl ? emailEl.value.trim() : "";
+      if (!validEmail(email)) {
+        if (errEl) { errEl.textContent = t("pf_email_err"); errEl.classList.add("show"); }
+        break;
+      }
+      const school = schoolById(state.schoolId);
+      const major = school ? visibleMajors(school).find((m) => m.id === state.majorId) : null;
+      track("verification_alert_submit", { school_id: state.schoolId || "", major_id: state.majorId || "" });
+      demandLog({ type: "verification_alert", school_id: state.schoolId, major_id: state.majorId });
+      const subject = encodeURIComponent("[TransferCheck] Verification alert: " + (school ? school.name : "") + " / " + (major ? major.name : ""));
+      const body = encodeURIComponent("Email: " + email + "\nSchool: " + (school ? school.name : "") + "\nMajor: " + (major ? major.name : ""));
+      if (doneEl) doneEl.textContent = t("pf_alert_done");
+      location.href = "mailto:kimhamin060307@gmail.com?subject=" + subject + "&body=" + body;
+      break;
+    }
+    case "waitlist-submit": {
+      const context = value || "pricing";
+      const emailEl = document.getElementById("wlEmail-" + context);
+      const errEl = document.getElementById("wlError-" + context);
+      const doneEl = document.getElementById("wlDone-" + context);
+      const email = emailEl ? emailEl.value.trim() : "";
+      if (!validEmail(email)) {
+        if (errEl) { errEl.textContent = t("wl_email_err"); errEl.classList.add("show"); }
+        break;
+      }
+      const payerEl = document.querySelector('input[name="wlPayer-' + context + '"]:checked');
+      const priceEl = document.querySelector('input[name="wlPrice-' + context + '"]:checked');
+      const targetEl = document.getElementById("wlTarget-" + context);
+      const payer = payerEl ? payerEl.value : "";
+      const price = priceEl ? priceEl.value : "";
+      track("waitlist_submit", { context, payer, price_hypothesis: price });
+      demandLog({ type: "waitlist", context, payer, price_hypothesis: price });
+      const subject = encodeURIComponent(t("waitlist_subject"));
+      const body = encodeURIComponent(
+        t("waitlist_body") + "\nEmail: " + email +
+        "\nPayer: " + (payer || "-") +
+        "\nPrice hypothesis: " + (price || "-") +
+        "\nTarget: " + (targetEl ? targetEl.value : "-"));
+      if (doneEl) doneEl.textContent = t("wl_done");
+      location.href = "mailto:kimhamin060307@gmail.com?subject=" + subject + "&body=" + body;
+      break;
+    }
     case "resume-diagnosis": go(resumeDiagnosis()); break;
-    case "next": if (validateNext(route)) go(route); break;
+    case "next":
+      if (validateNext(route)) {
+        track("diagnosis_step_complete", { step: parseRoute().name, next_step: route,
+          school_id: state.schoolId || "", major_id: state.majorId || "",
+          verified: state.majorId ? String(isVerifiedMajor(state.majorId)) : "unknown" });
+        go(route);
+      }
+      break;
     case "retry-data": ensureData().then(render).catch(() => { app().innerHTML = dataErrorHtml(route); }); break;
     case "select-from":
       state.from = value; saveState(); render(true); break;
@@ -1944,7 +2390,9 @@ document.addEventListener("click", (event) => {
       if (state.schoolId !== value) { state.schoolId = value; state.majorId = null; }
       saveState(); render(true); break;
     case "select-major":
-      state.majorId = value; saveState(); render(true); break;
+      state.majorId = value; saveState();
+      track("preflight_view", { school_id: state.schoolId || "", major_id: value, verified: String(isVerifiedMajor(value)) });
+      render(true); break;
     case "chip": {
       const raw = decodeURIComponent(value);
       if (state.takenRaw.has(raw)) {
@@ -1970,6 +2418,14 @@ document.addEventListener("click", (event) => {
     }
     case "finish-review": {
       const idx = upsertTarget(state.schoolId, state.majorId);
+      const program = currentProgram();
+      const d = program ? diagnose(program, []) : null;
+      track("diagnosis_complete", {
+        school_id: state.schoolId || "", major_id: state.majorId || "",
+        verified: state.majorId ? String(isVerifiedMajor(state.majorId)) : "unknown",
+        gpa_range: state.gpa || "",
+        missing_bucket: d ? (d.missing.length === 0 ? "0" : d.missing.length <= 2 ? "1-2" : d.missing.length <= 5 ? "3-5" : "6+") : "unknown"
+      });
       if (idx === -1) go("freelimit");
       else go("result");
       break;
@@ -2033,3 +2489,15 @@ loadState();
 applyStaticI18n();
 render();
 preloadDataIdle();
+if (DEEP_LINK_PARAMS.school) ensureData().then(resolveDeepLink).catch(() => { /* invalid/unavailable: home stays clean */ });
+let abandonSent = false;
+function maybeTrackAbandon() {
+  if (abandonSent) return;
+  const name = parseRoute().name;
+  if (["q1", "q2", "q3", "q4", "q5", "review"].includes(name) && (state.from || state.schoolId)) {
+    abandonSent = true;
+    track("diagnosis_abandon", { step: name, school_id: state.schoolId || "", major_id: state.majorId || "" });
+  }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") maybeTrackAbandon(); });
+window.addEventListener("pagehide", maybeTrackAbandon);
