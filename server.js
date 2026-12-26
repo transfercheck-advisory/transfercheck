@@ -551,11 +551,12 @@ ${message}
 
   // SSR for /schools/:schoolId for SEO purposes.
   // P2 (2026-12-25): only the verified island (UCLA, UC Berkeley, UC San
-  // Diego, UC Irvine, Georgia Tech, Michigan) is indexable. Every other school page
-  // stays noindex and carries a not-yet-verified notice instead of
-  // requirements. Verified majors below mirror app.js
-  // VERIFIED_REQUIREMENT_OVERRIDES (verified !== false) and VERIFIED_DATES
-  // as of 2026-12-25; keep the two in sync when verification expands.
+  // Diego, UC Irvine, Georgia Tech, Michigan, University of Washington)
+  // is indexable. Every other school page stays noindex and carries a
+  // not-yet-verified notice instead of requirements. Verified majors
+  // below mirror app.js VERIFIED_REQUIREMENT_OVERRIDES
+  // (verified !== false) and VERIFIED_DATES as of 2026-12-26; keep the
+  // two in sync when verification expands.
   // Rules: no statistic without a source, no residency-split admit rates,
   // no admission-probability or exaggerated claims, no freshman-only rules
   // applied to transfer, no language mixing (English-only data fields are
@@ -667,6 +668,36 @@ ${message}
         ["Mechanical Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
         ["Naval Architecture and Marine Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
         ["Nuclear Eng. & Radiological Sci.", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"]
+      ] },
+      "university-of-washington-2fde0bf4": { date: "2026-12-26", majors: [
+        ["Aeronautics & Astronautics", "https://admit.washington.edu/majors/aeronautics-astronautics/"],
+        ["Applied Mathematics", "https://admit.washington.edu/majors/applied-mathematics/"],
+        ["Biochemistry", "https://admit.washington.edu/majors/biochemistry/"],
+        ["Bioengineering", "https://admit.washington.edu/majors/bioengineering/"],
+        ["Biology", "https://admit.washington.edu/majors/biology/"],
+        ["Business Administration", "https://foster.uw.edu/academics/degree-programs/undergraduate-programs/admissions/standard-admission/"],
+        ["Chemical Engineering", "https://admit.washington.edu/majors/chemical-engineering/"],
+        ["Chemistry", "https://chem.washington.edu/undergraduate-admissions-chemistry"],
+        ["Civil Engineering", "https://admit.washington.edu/majors/civil-engineering/"],
+        ["Communication", "https://admit.washington.edu/majors/communication/"],
+        ["Computer Engineering", "https://admit.washington.edu/majors/computer-engineering/"],
+        ["Computer Science", "https://admit.washington.edu/majors/computer-science/"],
+        ["Economics", "https://admit.washington.edu/majors/economics/"],
+        ["Electrical & Computer Engineering", "https://admit.washington.edu/majors/electrical-and-computer-engineering/"],
+        ["English", "https://admit.washington.edu/majors/english/"],
+        ["Environmental Engineering", "https://admit.washington.edu/majors/environmental-engineering/"],
+        ["History", "https://admit.washington.edu/majors/history/"],
+        ["Human Centered Design & Engineering", "https://admit.washington.edu/majors/hcde/"],
+        ["Industrial Engineering", "https://admit.washington.edu/majors/industrial-systems-engineering/"],
+        ["Informatics", "https://admit.washington.edu/majors/informatics/"],
+        ["Materials Science & Engineering", "https://admit.washington.edu/majors/materials-science-engineering/"],
+        ["Mathematics", "https://admit.washington.edu/majors/mathematics/"],
+        ["Mechanical Engineering", "https://admit.washington.edu/majors/mechanical-engineering/"],
+        ["Philosophy", "https://admit.washington.edu/majors/philosophy/"],
+        ["Physics", "https://admit.washington.edu/majors/physics/"],
+        ["Political Science", "https://admit.washington.edu/majors/political-science/"],
+        ["Psychology", "https://admit.washington.edu/majors/psychology/"],
+        ["Sociology", "https://admit.washington.edu/majors/sociology/"]
       ] }
     };
     const island = VERIFIED_ISLAND[schoolId] || null;
@@ -738,9 +769,14 @@ ${message}
         out = out.replace(/Spring\s+(\d{4})/g, schoolLang === 'ko' ? '$1년 봄' : '$1年春季');
         return out;
       };
-      const deadlineFall = hasSource && schoolData.deadlineFall && !String(schoolData.deadlineFall).startsWith('N/A') ? localizeDates(String(schoolData.deadlineFall)) : null;
+      const isUW = schoolId === 'university-of-washington-2fde0bf4';
+      const deadlineFall = isUW && hasSource
+        ? { ko:'2월 15일', en:'February 15', zh:'2月15日' }[schoolLang]
+        : hasSource && schoolData.deadlineFall && !String(schoolData.deadlineFall).startsWith('N/A') ? localizeDates(String(schoolData.deadlineFall)) : null;
       const deadlineSpringRaw = hasSource ? String(schoolData.deadlineSpring || '') : '';
-      const deadlineSpring = deadlineSpringRaw && !deadlineSpringRaw.startsWith('N/A') ? localizeDates(deadlineSpringRaw) : null;
+      const deadlineSpring = isUW && hasSource
+        ? { ko:'12월 15일 (봄학기, 공학·CS 특정 학과만) · 겨울학기 9월 1일 (미국 지원자만) · 여름학기 2월 15일', en:'December 15 (Spring, specific engineering/CS departments only); Winter September 1 (U.S. applicants only); Summer February 15', zh:'12月15日（春季，仅限部分工程·CS 学系）；冬季 9月1日（仅限美国申请者）；夏季 2月15日' }[schoolLang]
+        : deadlineSpringRaw && !deadlineSpringRaw.startsWith('N/A') ? localizeDates(deadlineSpringRaw) : null;
       const fallOnly = /fall only/i.test(deadlineSpringRaw);
 
       // Island-only editorial sections. Every fact below comes from
@@ -787,20 +823,36 @@ ${message}
              'Ross 商学院（BBA）需要一门微积分、微观经济学与 First-Year Writing，最多认可 45 学分。信息学院（BSI）需要 First-Year Writing 与至少 24 个可转学分。',
              'LSA 专业没有官方转学先修课清单，因此本页不标为已核实。按居住区分的录取率官方未公布，不予展示。']
       };
+      const UW_POLICY = {
+        ko: ['UW 편입은 전공별 선발 방식이 다릅니다. 정원 제한(capacity-constrained) 전공 중 direct option 전공은 UW 지원과 별도로 학과 지원을 해야 하고, 일부 정원 제한 전공은 입학 후 지원합니다. 최소 요건(minimum-requirements) 전공은 정해진 학점·GPA 기준을 채우면 선언할 수 있습니다. 편입 심사 최소 GPA는 2.50입니다.',
+             '공학 정원 제한 전공은 선수과목을 과목별 2.0 이상, 선수과목 누적 GPA 2.5 이상으로 마쳐야 하며, 실제 합격 GPA는 이보다 높다고 대학이 안내합니다.',
+             '거주 구분 합격률은 이 페이지에 표시하지 않습니다. Statistics 전공은 공식 페이지 간 요건 표기가 달라 검증 전공으로 표시하지 않습니다.'],
+        en: ['UW transfer admission differs by major. Many capacity-constrained majors (direct option) require a separate department application in addition to the UW application, while some capacity-constrained majors are applied to after enrollment. Minimum-requirements majors can be declared once the stated credit and GPA standards are met. The minimum transfer GPA for comprehensive review is 2.50.',
+             'Capacity-constrained engineering majors require each prerequisite at 2.0 or higher with a prerequisite cumulative GPA of 2.5 or higher, and the university notes that admitted GPAs are higher than this floor.',
+             'Residency-split admit rates are not shown on this page. Statistics is not marked verified because official pages state its requirements differently.'],
+        zh: ['UW 转学录取方式因专业而异。许多容量受限（capacity-constrained）专业（direct option）除 UW 申请外还需单独向学系申请，部分容量受限专业则在入学后申请。最低要求（minimum-requirements）专业达到规定的学分与 GPA 标准即可申报。转学综合审查最低 GPA 为 2.50。',
+             '容量受限的工程专业要求每门先修课 2.0 以上、先修课累计 GPA 2.5 以上，大学同时说明实际录取 GPA 高于这一底线。',
+             '本页不展示按居住区分的录取率。Statistics 专业因官方页面之间的要求表述不一致，未标为已核实。']
+      };
       const ENGLISH_NOTE = {
         'ucla': { ko:'전공 준비 요건으로 인정 학점 English composition 2과목을 C 이상으로 이수해야 합니다. 시험 점수 기준은 공식 페이지에서 확인하세요.', en:'Major preparation requires two transferable English composition courses with a grade of C or better. Check the official page for test-score standards.', zh:'专业准备要求修完两门可转学分的 English composition 课程且成绩 C 以上。考试分数标准请查看官方页面。' },
         'uc-berkeley-362f972e': { ko:'7-course pattern을 이수하면 TOEFL/IELTS가 필요 없습니다. 이수하지 않은 경우 TOEFL iBT 90(신척도 4.5), IELTS 6.5, Duolingo English Test 115 기준이 적용됩니다.', en:'TOEFL/IELTS is not required if the 7-course pattern is completed. Otherwise TOEFL iBT 90 (4.5 on the new scale), IELTS 6.5, or Duolingo English Test 115 applies.', zh:'完成 7-course pattern 则无需 TOEFL/IELTS。未完成者适用 TOEFL iBT 90（新量表 4.5）、IELTS 6.5 或 Duolingo English Test 115。' },
         'uc-san-diego-bc540bcb': { ko:'UC 인정 English composition에서 B 이상을 받거나, TOEFL iBT 4.5(2026년 1월 이전 83), IELTS 7.0, Duolingo English Test 115 중 하나로 충족합니다.', en:'Satisfied by a B or better in UC-transferable English composition, or TOEFL iBT 4.5 (83 before January 2026), IELTS 7.0, or Duolingo English Test 115.', zh:'UC 可转 English composition 成绩 B 以上，或 TOEFL iBT 4.5（2026 年 1 月前为 83）、IELTS 7.0、Duolingo English Test 115 之一即可满足。' },
         'uc-irvine-a176fec7': { ko:'UC 인정 English composition 2과목을 C 이상으로 이수하거나, TOEFL iBT 4.5(2026년 1월 이전 80), IELTS 6.5, Duolingo English Test 115 중 하나로 충족합니다.', en:'Satisfied by two UC-transferable English composition courses with a C or better, or TOEFL iBT 4.5 (80 before January 2026), IELTS 6.5, or Duolingo English Test 115.', zh:'修完两门 UC 可转 English composition 且成绩 C 以上，或 TOEFL iBT 4.5（2026 年 1 月前为 80）、IELTS 6.5、Duolingo English Test 115 之一即可满足。' },
         'university-of-michigan-cc40378b': { ko:'공학대학은 English Composition 동등 과목, Ross와 School of Information은 First-Year Writing 이수를 요구합니다. 국제학생 영어 시험 기준은 공식 페이지에서 확인하세요.', en:'Engineering requires an English Composition equivalent; Ross and the School of Information require First-Year Writing. Check the official page for international English test standards.', zh:'工程学院要求英语写作等同课程，Ross 与信息学院要求 First-Year Writing。国际学生英语考试标准请查看官方页面。' },
-        'georgia-tech-776cb90e': { ko:'모든 전공이 English Composition I·II 동등 과목(ENGL 1101/1102, 총 6 semester 학점)을 성적표로 확인합니다. TOEFL/IELTS 점수로는 이 요건을 대신할 수 없습니다.', en:'All majors require English Composition I and II equivalents (ENGL 1101/1102, 6 semester hours) on the transcript. TOEFL/IELTS scores do not satisfy this requirement.', zh:'所有专业都要求成绩单上有 English Composition I·II 等同课程（ENGL 1101/1102，共 6 学期学分）。TOEFL/IELTS 分数不能替代此要求。' }
+        'georgia-tech-776cb90e': { ko:'모든 전공이 English Composition I·II 동등 과목(ENGL 1101/1102, 총 6 semester 학점)을 성적표로 확인합니다. TOEFL/IELTS 점수로는 이 요건을 대신할 수 없습니다.', en:'All majors require English Composition I and II equivalents (ENGL 1101/1102, 6 semester hours) on the transcript. TOEFL/IELTS scores do not satisfy this requirement.', zh:'所有专业都要求成绩单上有 English Composition I·II 等同课程（ENGL 1101/1102，共 6 学期学分）。TOEFL/IELTS 分数不能替代此要求。' },
+        'university-of-washington-2fde0bf4': { ko:'국제학생 영어 기준은 TOEFL iBT 76(2026년 1월 21일부터 신척도 4.0), IELTS 6.0, Duolingo English Test 110입니다. 면제는 지정된 영어권 국가에서 초·중등 교육을 모두 마친 경우에만 적용됩니다. 여러 전공이 별도로 English Composition 이수를 요구합니다.', en:'The international English standard is TOEFL iBT 76 (4.0 on the new scale from January 21, 2026), IELTS 6.0, or Duolingo English Test 110. Exemption applies only if all primary and secondary education was completed in a listed English-speaking country. Several majors separately require English Composition coursework.', zh:'国际学生英语标准为 TOEFL iBT 76（2026 年 1 月 21 日起新量表 4.0）、IELTS 6.0 或 Duolingo English Test 110。仅当小学与中学教育全部在指定英语国家完成时才可豁免。多个专业还另行要求修完 English Composition 课程。' }
       };
-      const policyBullets = island ? (isUC ? [...UC_POLICY[schoolLang], TAG_NOTE[schoolId][schoolLang]] : schoolId === 'university-of-michigan-cc40378b' ? MICH_POLICY[schoolLang] : GT_POLICY[schoolLang]) : [];
+      const policyBullets = island ? (isUC ? [...UC_POLICY[schoolLang], TAG_NOTE[schoolId][schoolLang]] : schoolId === 'university-of-michigan-cc40378b' ? MICH_POLICY[schoolLang] : isUW ? UW_POLICY[schoolLang] : GT_POLICY[schoolLang]) : [];
       const englishNote = island && ENGLISH_NOTE[schoolId] ? ENGLISH_NOTE[schoolId][schoolLang] : null;
       const deadlineBullets = [];
       if (deadlineFall) deadlineBullets.push(SL.fall + ': ' + deadlineFall);
-      if (deadlineSpring) deadlineBullets.push(SL.spring + ': ' + deadlineSpring);
+      const springLabel = isUW ? { ko:'기타 학기 마감', en:'Other quarter deadlines', zh:'其他学期截止日期' }[schoolLang] : SL.spring;
+      if (deadlineSpring) deadlineBullets.push(springLabel + ': ' + deadlineSpring);
       if (fallOnly) deadlineBullets.push(SL.fallOnly);
+      if (isUW && hasSource) {
+        deadlineBullets.push({ ko:'학과별 마감이 별도로 있습니다. 공학 정원 제한 전공은 입학 학기에 따라 가을 입학 학과 마감 4월 5일 또는 봄 입학 학과 마감 1월 15일이며, Allen School 컴퓨터과학·컴퓨터공학 학과 마감도 4월 5일(가을)·1월 15일(봄)입니다. Foster 경영대는 가을·여름 4월 5일, 겨울 10월 5일입니다', en:'Department deadlines apply separately. Capacity-constrained engineering majors close April 5 for autumn entry or January 15 for spring entry, depending on the major; Allen School Computer Science and Computer Engineering use the same April 5 (autumn) and January 15 (spring) department deadlines. Foster School of Business closes April 5 for autumn/summer and October 5 for winter', zh:'各学系另有截止日期。容量受限的工程专业按入学学期秋季入学学系截止 4月5日或春季入学截止 1月15日；Allen School 计算机科学与计算机工程的学系截止同为 4月5日（秋季）·1月15日（春季）。Foster 商学院秋季·夏季截止 4月5日、冬季截止 10月5日' }[schoolLang]);
+      }
       if (schoolId === 'georgia-tech-776cb90e' && hasSource) {
         deadlineBullets.push({ ko:'여름학기 지원 마감: 1월 15일 · 필수 과목 이수 마감(가을): 5월 30일', en:'Summer application deadline: January 15 · Course-requirement deadline (fall): May 30', zh:'夏季申请截止：1月15日 · 必修课完成截止（秋季）：5月30日' }[schoolLang]);
       }
@@ -813,13 +865,15 @@ ${message}
             ? { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. CCC 과목의 인정 여부는 ASSIST.org 연계표가 기준이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. CCC course articulation follows ASSIST.org, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。CCC 课程认定以 ASSIST.org 衔接表为准，最终认定由大学决定。' }[schoolLang]
             : schoolId === 'university-of-michigan-cc40378b'
             ? { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 Michigan 공학대학·Ross·School of Information의 편입 요건 페이지이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standards are the Michigan College of Engineering, Ross, and School of Information transfer requirement pages, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 Michigan 工程学院、Ross 与信息学院的转学要求页面，最终认定由大学决定。' }[schoolLang]
+            : isUW
+            ? { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 UW 입학처 전공 페이지(admit.washington.edu)와 각 학과 페이지이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standards are the UW Admissions major pages (admit.washington.edu) and each department page, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 UW 招生办专业页面（admit.washington.edu）与各学系页面，最终认定由大学决定。' }[schoolLang]
             : { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 Georgia Tech의 전공별 Course Requirements 표이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standard is Georgia Tech\'s Course Requirements by Major table, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 Georgia Tech 各专业 Course Requirements 表，最终认定由大学决定。' }[schoolLang] },
         { q: { ko:'검증 완료 표시는 무슨 뜻인가요?', en:'What does the verified mark mean?', zh:'“已核实”标记是什么意思？' }[schoolLang],
           a: { ko:'공식 대학 페이지와 직접 대조한 전공 요건에만 표시하며, 출처 링크와 검증일(' + island.date + ')을 함께 보여드립니다. 합격 보장이 아니며, 요건은 바뀔 수 있어 지원 전 공식 확인이 필요합니다.', en:'It is shown only for major requirements checked directly against official university pages, with the source link and verification date (' + island.date + '). It is not an admission guarantee, and requirements can change, so confirm on the official page before applying.', zh:'仅标示已与大学官方页面直接核对的专业要求，并附来源链接与核实日期（' + island.date + '）。这不是录取保证，要求可能变化，申请前请在官方页面确认。' }[schoolLang] },
-        ...(deadlineBullets.length ? [{ q: { ko:'지원 마감은 언제인가요?', en:'When are the application deadlines?', zh:'申请截止日期是什么时候？' }[schoolLang], a: deadlineBullets.join(' · ') + '. ' + SL.checkOfficial }] : [])
+        ...(deadlineBullets.length ? [{ q: { ko:'지원 마감은 언제인가요?', en:'When are the application deadlines?', zh:'申请截止日期是什么时候？' }[schoolLang], a: deadlineBullets.join(' · ') + (schoolLang === 'zh' ? '。' : '. ') + SL.checkOfficial }] : [])
       ] : [];
 
-      const islandLinks = [['ucla','UCLA'],['uc-berkeley-362f972e','UC Berkeley'],['uc-san-diego-bc540bcb','UC San Diego'],['uc-irvine-a176fec7','UC Irvine'],['georgia-tech-776cb90e','Georgia Tech'],['university-of-michigan-cc40378b','University of Michigan']]
+      const islandLinks = [['ucla','UCLA'],['uc-berkeley-362f972e','UC Berkeley'],['uc-san-diego-bc540bcb','UC San Diego'],['uc-irvine-a176fec7','UC Irvine'],['georgia-tech-776cb90e','Georgia Tech'],['university-of-michigan-cc40378b','University of Michigan'],['university-of-washington-2fde0bf4','University of Washington']]
         .filter(([id]) => id !== schoolId)
         .map(([id, name]) => `<a href="/schools/${id}${langSuffix}" style="color:#818cf8;">${name} ${SL.transferReq}</a>`).join(' · ');
 
@@ -833,7 +887,7 @@ ${message}
       const detailItems = (hasSource && island) ? [
         schoolData.rateOverall ? `<li><strong>${SL.overall}:</strong> ${escHtml(localizeDates(schoolData.rateOverall))}</li>` : '',
         deadlineFall ? `<li><strong>${SL.fall}:</strong> ${escHtml(deadlineFall)}</li>` : '',
-        deadlineSpring ? `<li><strong>${SL.spring}:</strong> ${escHtml(deadlineSpring)}</li>` : '',
+        deadlineSpring ? `<li><strong>${springLabel}:</strong> ${escHtml(deadlineSpring)}</li>` : '',
         fallOnly ? `<li>${SL.fallOnly}</li>` : ''
       ].join('') : '';
 
@@ -860,7 +914,7 @@ ${message}
     <div class="content-text"><ul>
       ${hasSource ? `<li>${escHtml(schoolData.source)}</li>` : ''}
       ${uniqueSources.map(s => `<li><a href="${escHtml(s)}" rel="noopener" style="color:#818cf8;">${escHtml(s)}</a></li>`).join('')}
-      ${isUC ? `<li><a href="https://assist.org" rel="noopener" style="color:#818cf8;">ASSIST.org</a></li><li><a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/" rel="noopener" style="color:#818cf8;">UC Transfer Requirements</a></li>` : schoolId === 'university-of-michigan-cc40378b' ? `<li><a href="https://admissions.umich.edu/apply/transfer-applicants" rel="noopener" style="color:#818cf8;">Michigan Transfer Admission</a></li>` : `<li><a href="https://admission.gatech.edu/transfer" rel="noopener" style="color:#818cf8;">Georgia Tech Transfer Admission</a></li>`}
+      ${isUC ? `<li><a href="https://assist.org" rel="noopener" style="color:#818cf8;">ASSIST.org</a></li><li><a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/" rel="noopener" style="color:#818cf8;">UC Transfer Requirements</a></li>` : schoolId === 'university-of-michigan-cc40378b' ? `<li><a href="https://admissions.umich.edu/apply/transfer-applicants" rel="noopener" style="color:#818cf8;">Michigan Transfer Admission</a></li>` : isUW ? `<li><a href="https://admit.washington.edu/apply/transfer/" rel="noopener" style="color:#818cf8;">UW Transfer Admission</a></li>` : `<li><a href="https://admission.gatech.edu/transfer" rel="noopener" style="color:#818cf8;">Georgia Tech Transfer Admission</a></li>`}
     </ul><p>${SL.checkOfficial}</p></div>` : '';
 
       const unverifiedSections = island ? '' : `
@@ -904,7 +958,8 @@ ${message}
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     .school-seo-container { max-width: 800px; margin: 24px auto; padding: 32px; background: #1e1b4b; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); box-sizing: border-box; }
-    .back-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #818cf8; font-weight: 700; margin-bottom: 24px; }
+    .back-btn:hover { background: none; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; width: auto; height: auto; border: none; background: none; text-decoration: none; color: #818cf8; font-size: 15px; font-weight: 700; margin-bottom: 24px; }
     .school-title { font-size: clamp(24px, 4vw, 36px); font-weight: 900; color: #ffffff; margin-bottom: 20px; line-height: 1.3; }
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
     .stat-card { padding: 16px; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
