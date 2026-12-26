@@ -78,7 +78,7 @@ ko: {
   p2_module_save: "저장하고 결과 보기", p2_feedback_changed: "반영했어요. 등급이 {before}에서 {after}로 바뀌었어요.", p2_feedback_same: "반영했어요. 등급은 그대로지만 근거가 더 또렷해졌어요.", p2_feedback_firm: "반영했어요. 범위로 보이던 등급이 {after} 하나로 좁혀졌어요.",
   p2_compare_title: "검증 완료 학교끼리 비교하기", p2_compare_desc: "같은 전공이 검증 완료된 학교만 나란히 비교해요. 검증 상태가 다른 학교는 과목 비교에서 빼요.",
   p2_compare_cta: "비교표 보기", p2_compare_missing: "빠진 필수", p2_compare_grade: "준비 상태", p2_compare_blocked: "검증 완료 전공이 없어 비교할 수 없어요. 검증이 끝나면 알려드릴게요.",
-  p2_unlocks_title: "여러 학교에서 함께 필요한 과목", p2_unlocks_body: "{course}은(는) {n}개 학교에서 아직 빠진 필수 과목이에요.",
+  p2_unlocks_title: "여러 학교에서 함께 필요한 과목", p2_unlocks_body: "{course} 과목은 {n}개 학교에서 아직 빠진 필수 과목이에요.",
   p2_whatif_title: "이 과목을 들으면 어떻게 될까요?", p2_whatif_desc: "빠진 필수 과목을 눌러 예정으로 바꿔보세요. 등급 변화 미리보기예요. 실제 입력은 바뀌지 않아요.",
   p2_whatif_result: "{course} 예정으로 바꾸면 등급이 {before}에서 {after}로 보여요.",
   p2_transcript_title: "성적표 텍스트로 채우기", p2_transcript_desc: "학생 포털 성적표에서 과목 줄을 복사해 붙여넣으세요. 학번·생년월일처럼 보이는 숫자는 이 기기에서 가린 뒤 읽고, 원본은 저장하지 않아요.",
@@ -101,7 +101,7 @@ ko: {
   p2_ics_title: "마감 캘린더에 넣기", p2_ics_desc: "목표 학기 시작 전 점검 일정을 캘린더 파일로 내려받아요. 학교 공식 마감일이 아니니 공식 페이지에서 꼭 확인하세요.",
   p2_ics_btn: "캘린더 파일 받기", p2_alert_title: "출시 알림 신청하기", p2_alert_desc: "유료 기능이 열리면 알려드릴게요. 요건 변경 감시는 아직 제공하지 않아요.",
   reason_ec_weak: "활동 준비가 아직 얇아요. 기간이나 역할이 쌓이면 근거가 강해져요.", reason_ec_ok: "활동 기간과 역할이 확인돼요.",
-  reason_essay_weak: "에세이 소재와 초안 준비가 아직이에요.", reason_essay_ok: "에세이 준비 상태가 확인돼요.",
+  reason_essay_weak: "에세이 소재와 초안 준비가 아직이에요.", reason_essay_ok: "에세이 준비 상태가 확인돼요.", reason_gpa_competitive: "공학 계열 경쟁 지원자 GPA 기준({min})보다 낮아요.",
   reason_rec_weak: "추천서 준비가 아직이에요.", reason_grades_below: "B보다 낮은 필수 과목이 {n}개 있어요.",
 
   diff_only_note: "이전 진단에서 완료로 확인된 과목은 접어뒀어요. 다른 과목만 확인하면 됩니다.",
@@ -218,7 +218,7 @@ ko: {
   act_explore_major: "이 학교 전공 요건 더 보기", act_redo_courses: "들은 과목 바꿔서 다시 진단",
   result_saved_note: "결과는 이 기기에만 저장됩니다.",
   free_limit_title: "무료 진단은 목표 3곳까지입니다",
-  free_limit_body: "이미 3곳을 진단하셨어요. 유료 기능가 출시되면 무제한으로 진단할 수 있습니다. 지금은 아래에서 출시 알림을 신청할 수 있어요.",
+  free_limit_body: "이미 3곳을 진단하셨어요. 유료 기능이 출시되면 무제한으로 진단할 수 있습니다. 지금은 아래에서 출시 알림을 신청할 수 있어요.",
   explore_title: "학교·전공 탐색",
   explore_sub: "학교를 고르면 그 학교의 전공만 보여드려요. 검증 완료 배지는 공식 출처와 대조한 전공에만 붙습니다.",
   explore_search_ph: "학교 이름 검색",
@@ -248,9 +248,9 @@ ko: {
   season_f3: "에세이 전략 1개 학교 포함", season_f4: "지원 마감 알림, 검증 업데이트 알림",
   season_f5: "신청 과목 체크리스트 PDF",
   plan_monthly: "월 구독", monthly_amount: "<b>가격 미확정</b>",
-  monthly_f1: "유료 기능와 같은 기능", monthly_f2: "장기 준비생용, 언제든 해지",
+  monthly_f1: "유료 기능과 같은 기능", monthly_f2: "장기 준비생용, 언제든 해지",
   waitlist_cta: "출시 알림 신청하기 (이메일)",
-  pricing_note: "유료 기능은 출시 준비 중입니다. 지금은 무료 진단만 이용할 수 있고, 결제는 진행되지 않습니다.<br>합격 보장은 하지 않습니다. 검증 완료로 표시한 정보는 공식 출처와 대조한 날짜를 함께 보여드리며, 요건 변경 시 업데이트 알림을 보냅니다.",
+  pricing_note: "유료 기능은 출시 준비 중입니다. 지금은 무료 진단만 이용할 수 있고, 결제는 진행되지 않습니다.<br>합격 보장은 하지 않습니다. 검증 완료로 표시한 정보는 공식 출처와 대조한 날짜를 함께 보여드리며, 요건 변경 감시는 아직 제공하지 않습니다.",
   faq_title: "자주 묻는 질문",
   faq1_q: "ASSIST랑 뭐가 다른가요?",
   faq1_a: "ASSIST는 캘리포니아 CC에서 UC/CSU로 가는 과목 연계표가 중심입니다. TransferCheck는 UC 외 대학까지 포함해 목표 학교·전공별 필수/권장 과목을 한 화면에서 비교하고, 내가 들은 과목 기준으로 빠진 것을 계산해 학기 로드맵까지 만듭니다. 검증된 항목은 공식 출처 링크를 함께 표시하니 원문 대조도 바로 됩니다.",
@@ -367,7 +367,7 @@ en: {
   p2_ics_title: "Add a calendar check-in", p2_ics_desc: "Download a calendar file for a check-in before your target term. It is not the school's official deadline, so confirm dates on the official page.",
   p2_ics_btn: "Download calendar file", p2_alert_title: "Get launch updates", p2_alert_desc: "We will let you know when paid features open. Requirement-change monitoring is not available yet.",
   reason_ec_weak: "Activity preparation is still thin. More duration or responsibility would strengthen the evidence.", reason_ec_ok: "Activity duration and role are confirmed.",
-  reason_essay_weak: "Essay topic and draft preparation are not there yet.", reason_essay_ok: "Essay preparation status is confirmed.",
+  reason_essay_weak: "Essay topic and draft preparation are not there yet.", reason_essay_ok: "Essay preparation status is confirmed.", reason_gpa_competitive: "Below the competitive GPA guideline ({min}) for engineering applicants.",
   reason_rec_weak: "Recommendation preparation is not there yet.", reason_grades_below: "{n} required courses are below a B.",
 
   diff_only_note: "Courses you already confirmed are hidden. Just check the new ones.",
@@ -516,7 +516,7 @@ en: {
   plan_monthly: "Monthly plan", monthly_amount: "<b>Price not final</b>",
   monthly_f1: "Same features as the paid features", monthly_f2: "For longer prep timelines; cancel anytime",
   waitlist_cta: "Join the launch list (email)",
-  pricing_note: "Paid features are in preparation. Only the free check is available now, and no payment is processed.<br>Admission is not guaranteed. Verified information shows the date it was checked against the official source, and requirement changes trigger update alerts.",
+  pricing_note: "Paid features are in preparation. Only the free check is available now, and no payment is processed.<br>Admission is not guaranteed. Verified information shows the date it was checked against the official source, and requirement-change monitoring is not available yet.",
   faq_title: "Frequently asked questions",
   faq1_q: "How is this different from ASSIST?",
   faq1_a: "ASSIST centers on course articulation from California community colleges to UC/CSU. TransferCheck covers universities beyond the UC system, compares required and recommended courses by school and major on one screen, calculates what's missing from the courses you've taken, and builds a term roadmap. Verified items link to the official source so you can compare directly.",
@@ -633,7 +633,7 @@ zh: {
   p2_ics_title: "加入日历提醒", p2_ics_desc: "下载目标学期前的检查日程文件。这不是学校官方截止日，请在官方页面确认日期。",
   p2_ics_btn: "下载日历文件", p2_alert_title: "申请上线通知", p2_alert_desc: "付费功能开放时会通知你。要求变更监测尚未提供。",
   reason_ec_weak: "活动准备还比较薄，时长或角色积累后依据会更强。", reason_ec_ok: "活动时长与角色已确认。",
-  reason_essay_weak: "文书素材与初稿准备还没到位。", reason_essay_ok: "文书准备状态已确认。",
+  reason_essay_weak: "文书素材与初稿准备还没到位。", reason_essay_ok: "文书准备状态已确认。", reason_gpa_competitive: "低于工程类竞争申请者 GPA 参考线（{min}）。",
   reason_rec_weak: "推荐信准备还没到位。", reason_grades_below: "有 {n} 门必修课低于 B。",
 
   diff_only_note: "之前诊断已确认完成的课程已折叠。只需确认不同的课程。",
@@ -782,7 +782,7 @@ zh: {
   plan_monthly: "月订阅", monthly_amount: "<b>价格未定</b>",
   monthly_f1: "与申请季方案功能相同", monthly_f2: "适合长期准备，可随时取消",
   waitlist_cta: "申请上线通知（邮件）",
-  pricing_note: "付费功能正在准备中。目前只能使用免费诊断，不会进行任何付款。<br>不保证录取。标有“已核实”的信息附有与官方来源核对的日期，要求变更时会发送更新提醒。",
+  pricing_note: "付费功能正在准备中。目前只能使用免费诊断，不会进行任何付款。<br>不保证录取。标有“已核实”的信息附有与官方来源核对的日期，要求变更监测尚未提供。",
   faq_title: "常见问题",
   faq1_q: "与 ASSIST 有什么不同？",
   faq1_a: "ASSIST 以加州社区学院转入 UC/CSU 的课程对照表为中心。TransferCheck 涵盖 UC 以外的大学，在同一页面对比各学校·专业的必修/推荐课，根据已修课程计算缺少的课程，并生成学期路线图。已核实项目附官方来源链接，可直接核对原文。",
@@ -1217,11 +1217,12 @@ const VERIFIED_REQUIREMENT_OVERRIDES = {
   "uc-san-diego-electrical-computer-engineering-electrical-engi-51099247": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","Minimum of one programming course in Java, C, or C++"],"recommendedCourses":["CHEM 6A - General Chemistry I","Programming course articulating to CSE 8A or CSE 11 (ASSIST)"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
   "uc-san-diego-electrical-computer-engineering-ee-society-4f6bed05": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","Minimum of one programming course in Java, C, or C++"],"recommendedCourses":["CHEM 6A - General Chemistry I","Programming course articulating to CSE 8A or CSE 11 (ASSIST)"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
   "uc-san-diego-electrical-computer-engineering-engineering-phy-dbdac339": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","Minimum of one programming course in Java, C, or C++"],"recommendedCourses":["CHEM 6A - General Chemistry I","Programming course articulating to CSE 8A or CSE 11 (ASSIST)"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
-  "uc-san-diego-mechanical-aerospace-engineering-aerospace-engi-5f5111a8": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","CHEM 6A - General Chemistry I","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics"],"recommendedCourses":["MAE 8 - MATLAB Programming for Engineering Analysis","MAE 20 - Elements of Materials Science","MAE 40 - Linear Circuits"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
-  "uc-san-diego-mechanical-aerospace-engineering-mechanical-eng-2638f5fd": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","CHEM 6A - General Chemistry I","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","PHYS 2CL - Physics Laboratory: Electricity and Magnetism"],"recommendedCourses":["MAE 8 - MATLAB Programming for Engineering Analysis"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-mechanical-aerospace-engineering-aerospace-engi-5f5111a8": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","CHEM 6A - General Chemistry I","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","PHYS 2CL - Physics Laboratory: Electricity and Magnetism"],"recommendedCourses":["MAE 8 - MATLAB Programming for Engineering Analysis"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-mechanical-aerospace-engineering-mechanical-eng-2638f5fd": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","CHEM 6A - General Chemistry I","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics"],"recommendedCourses":["MAE 8 - MATLAB Programming for Engineering Analysis","MAE 20 - Elements of Materials Science","MAE 40 - Linear Circuits"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
   "uc-san-diego-bioengineering-bioengineering-8f825fea": {"requiredCourses":["MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","CHEM 6A - General Chemistry I","CHEM 6B - General Chemistry II","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2BL - Physics Laboratory: Mechanics","PHYS 2CL - Physics Laboratory: Electricity and Magnetism"],"recommendedCourses":["BILD 1 - The Cell","MAE 8 - MATLAB Programming for Engineering Analysis","MATH 18 - Linear Algebra","MATH 20E - Vector Calculus","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","CHEM 7L - General Chemistry Laboratory"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
   "uc-san-diego-chemical-nanoengineering-chemical-engineering-9da2aabe": {"requiredCourses":["CHEM 6A - General Chemistry I","CHEM 6B - General Chemistry II","CHEM 6C - General Chemistry III","MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","PHYS 2CL - Physics Laboratory: Electricity and Magnetism"],"recommendedCourses":[],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
   "uc-san-diego-bc540bcb-chemical-engineering-genuine": {"requiredCourses":["CHEM 6A - General Chemistry I","CHEM 6B - General Chemistry II","CHEM 6C - General Chemistry III","MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","PHYS 2CL - Physics Laboratory: Electricity and Magnetism"],"recommendedCourses":[],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
+  "uc-san-diego-electrical-computer-engineering-computer-engine-e098993b": {"requiredCourses":["MATH 18 - Linear Algebra","MATH 20A - Calculus I for Science and Engineering","MATH 20B - Calculus II for Science and Engineering","MATH 20C - Calculus and Analytic Geometry for Science and Engineering","MATH 20D - Introduction to Differential Equations","PHYS 2A - Physics: Mechanics","PHYS 2B - Physics: Electricity and Magnetism","PHYS 2C - Physics: Fluids, Waves, Thermodynamics, and Optics","CSE 11 - Introduction to Programming and Computational Problem-Solving: Accelerated Pace","CSE 12 - Basic Data Structures and Object-Oriented Design"],"recommendedCourses":["CSE 30 - Computer Organization and Systems Programming"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
   "uc-san-diego-bc540bcb-economics": {"requiredCourses":["ECON 1 - Principles of Microeconomics","ECON 3 - Principles of Macroeconomics","MATH 20A (or 10A) - Calculus I","MATH 20B (or 10B) - Calculus II","Each course C- or better; minimum 2.3 GPA in these courses"],"recommendedCourses":["MATH 20C (or 10C) - Calculus III","Math 20 series (STEM calculus) recommended"],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
   "uc-san-diego-bc540bcb-psychology": {"requiredCourses":["No screening courses required for transfer admission (UCSD official transfer preparation page lists no Psychology screening); major preparation recommended"],"recommendedCourses":[],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
   "uc-san-diego-bc540bcb-biology": {"requiredCourses":["BILD 1 - The Cell","BILD 3 - Organismic and Evolutionary Biology","CHEM 6A - General Chemistry I","CHEM 6B - General Chemistry II","CHEM 6C - General Chemistry III","CHEM 7L - General Chemistry Laboratory","MATH 10A and 10B (or MATH 20A and 20B) - Calculus I and II","Each course C- or better; minimum 2.5 GPA in these courses (Biological Sciences majors; no single Biology major)"],"recommendedCourses":[],"source":"https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"},
@@ -1266,7 +1267,37 @@ const VERIFIED_REQUIREMENT_OVERRIDES = {
   "georgia-tech-776cb90e-business-administration-genuine": {"requiredCourses":["Minimum transfer GPA 3.0 (Scheller College of Business); all required courses C or better, completed by the course-requirement deadline; minimum 30 semester hours","English Composition I (ENGL 1101)","English Composition II (ENGL 1102)","Calculus I (MATH 1551)","Calculus II (MATH 1552)","Lab Science Elective I with Lab (biology, chemistry, calculus-based physics, earth & atmospheric sciences, or environmental sciences; min. 4 semester hours)","Lab Science Elective II with Lab (sequence optional; biology, chemistry, calculus-based physics, earth & atmospheric sciences, or environmental sciences; min. 4 semester hours)"],"recommendedCourses":[],"source":"https://admission.gatech.edu/transfer/course-requirements-major"},
   "georgia-tech-776cb90e-economics-genuine": {"requiredCourses":["Minimum transfer GPA 3.0 (Ivan Allen College of Liberal Arts); all required courses C or better, completed by the course-requirement deadline; minimum 30 semester hours","English Composition I (ENGL 1101)","English Composition II (ENGL 1102)","Calculus I (MATH 1551)","Lab Science Elective I with Lab (biology, chemistry, calculus-based physics, earth & atmospheric sciences, or environmental sciences; min. 4 semester hours)","Lab Science Elective II with Lab (sequence optional; biology, chemistry, calculus-based physics, earth & atmospheric sciences, or environmental sciences; min. 4 semester hours)"],"recommendedCourses":[],"source":"https://admission.gatech.edu/transfer/course-requirements-major"},
   "georgia-tech-chemical-biomolecular-engineering-1cc43832": {"requiredCourses":["Minimum transfer GPA 3.3 (College of Engineering); all required courses C or better, completed by the course-requirement deadline; minimum 30 semester hours","English Composition I (ENGL 1101)","English Composition II (ENGL 1102)","Calculus I (MATH 1551)","Calculus II (MATH 1552)","General Chemistry I with Lab (CHEM 1211K or CHEM 1310)","Physics I with Lab (PHYS 2211)"],"recommendedCourses":[],"source":"https://admission.gatech.edu/transfer/course-requirements-major"},
-  "georgia-tech-nuclear-radiological-engineering-84f0c1cf": {"requiredCourses":["Minimum transfer GPA 3.3 (College of Engineering); all required courses C or better, completed by the course-requirement deadline; minimum 30 semester hours","English Composition I (ENGL 1101)","English Composition II (ENGL 1102)","Calculus I (MATH 1551)","Calculus II (MATH 1552)","General Chemistry I with Lab (CHEM 1211K or CHEM 1310)","Physics I with Lab (PHYS 2211)"],"recommendedCourses":[],"source":"https://admission.gatech.edu/transfer/course-requirements-major"}
+  "georgia-tech-nuclear-radiological-engineering-84f0c1cf": {"requiredCourses":["Minimum transfer GPA 3.3 (College of Engineering); all required courses C or better, completed by the course-requirement deadline; minimum 30 semester hours","English Composition I (ENGL 1101)","English Composition II (ENGL 1102)","Calculus I (MATH 1551)","Calculus II (MATH 1552)","General Chemistry I with Lab (CHEM 1211K or CHEM 1310)","Physics I with Lab (PHYS 2211)"],"recommendedCourses":[],"source":"https://admission.gatech.edu/transfer/course-requirements-major"},
+  // Georgia Tech Mathematics (B.S., College of Sciences), checked
+  // 2026-12-25 against the official transfer course-requirements-by-major
+  // table. The raw-data entry was misnamed "Applied Mathematics" (that is
+  // a concentration of the Mathematics B.S., not a separate major); it is
+  // renamed to Mathematics via MAJOR_DISPLAY_FIXES below.
+  "georgia-tech-776cb90e-applied-mathematics-genuine": {"requiredCourses":["Minimum transfer GPA 3.0 (College of Sciences); all required courses C or better, completed by the course-requirement deadline; minimum 30 semester hours","English Composition I (ENGL 1101)","English Composition II (ENGL 1102)","Calculus I (MATH 1551)","Calculus II (MATH 1552)","Physics I with Lab (PHYS 2211)","Lab Science Elective with Lab (biology, chemistry, calculus-based physics, earth & atmospheric sciences, or environmental sciences; min. 4 semester hours)"],"recommendedCourses":[],"source":"https://admission.gatech.edu/transfer/course-requirements-major"},
+  // University of Michigan (checked 2026-12-25). College of Engineering
+  // majors share the official CoE transfer prerequisites; Ross BBA and
+  // School of Information BSI have their own official transfer lists.
+  // LSA majors have no official transfer prerequisite list (declaration
+  // requirements only), so they stay unverified rather than being
+  // marked verified with an empty course list.
+  "university-of-michigan-computer-science-coe-2c16a5ea": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-computer-engineering-a66fb383": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-electrical-engineering-e2dba27a": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-mechanical-engineering-45e972af": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-biomedical-engineering-eb5d5d25": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-chemical-engineering-8970fd1b": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-civil-engineering-f9b61134": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-aerospace-engineering-719ceea1": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-cc40378b-industrial-and-operations-engineering-genuine": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-cc40378b-materials-science-and-engineering-genuine": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-cc40378b-business-administration-genuine": {"requiredCourses":["One of Calculus I, II, or III","ECON 101 - Principles of Microeconomics","First-Year Writing","Each course C- or better; C or better to transfer credit; maximum 45 transfer credits recognized; full-time enrollment in the most recent year required"],"recommendedCourses":[],"source":"https://michiganross.umich.edu/undergraduate/bba/admissions/transfer-applicants"},
+  "university-of-michigan-cc40378b-information-genuine": {"requiredCourses":["First-Year Writing","Each course C or better; minimum 24 transferable credits completed or in progress; recommendation letter required"],"recommendedCourses":["Introductory Computer Programming, Python strongly recommended"],"source":"https://www.si.umich.edu/admissions-aid/apply/bachelor-science-information/new-transfer-students-bsi"},
+  "university-of-michigan-cc40378b-naval-architecture-and-marine-engineering-genuine": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-environmental-engineering-3a67eecb": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-nuclear-eng-radiological-sci-5a6a32ec": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-engineering-physics-82b87f71": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-earth-systems-science-eng-4c063e80": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"},
+  "university-of-michigan-cc40378b-climate-and-meteorology-genuine": {"requiredCourses":["Competitive applicants have GPA 3.0 or higher; each prerequisite C or better (College of Engineering)","Calculus I (MATH 115 equivalent)","Calculus II (MATH 116 equivalent)","Calculus-based Physics I with Lab (PHYSICS 140 + 141 equivalent)","General Chemistry with Labs (CHEM 130 + 125/126, or CHEM 210 + 211 equivalent)","Computing (ENGR 101, C++ preferred, or EECS 183 equivalent)","English Composition (ENGLISH 125 equivalent)"],"recommendedCourses":[],"source":"https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"}
 };
 
 // Majors confirmed not offered as bachelor degrees at that school
@@ -1275,7 +1306,10 @@ const VERIFIED_REQUIREMENT_OVERRIDES = {
 // Finance, Marketing, Communications, International Relations, Biology,
 // Biochemistry are not UCI bachelor majors, Accounting/Management/
 // Statistics are minors only); never shown as selectable.
-const HIDDEN_NONEXISTENT_MAJORS = new Set(["uc-san-diego-bc540bcb-business-administration","uc-san-diego-bc540bcb-nursing-genuine","uc-san-diego-bc540bcb-finance-genuine","uc-san-diego-bc540bcb-accounting-genuine","uc-san-diego-bc540bcb-marketing-genuine","uc-san-diego-bc540bcb-management-genuine","uc-san-diego-bc540bcb-civil-engineering-genuine","uc-san-diego-bc540bcb-industrial-engineering-genuine","uc-san-diego-bc540bcb-information-technology-genuine","uc-irvine-a176fec7-information-technology-genuine","uc-irvine-a176fec7-industrial-engineering-genuine","uc-irvine-a176fec7-finance-genuine","uc-irvine-a176fec7-accounting-genuine","uc-irvine-a176fec7-marketing-genuine","uc-irvine-a176fec7-management-genuine","uc-irvine-a176fec7-communications-genuine","uc-irvine-a176fec7-international-relations-genuine","uc-irvine-a176fec7-biology-genuine","uc-irvine-a176fec7-biochemistry-genuine","uc-irvine-a176fec7-statistics-genuine","georgia-tech-776cb90e-data-science-genuine","georgia-tech-776cb90e-chemical-engineering-genuine","georgia-tech-776cb90e-applied-mathematics-genuine","georgia-tech-776cb90e-technical-communication-genuine"]);
+/* Hidden entries: nonexistent majors plus duplicate variants of the same
+   major (department-specific entry kept, generic duplicate hidden) so the
+   verified-major count equals distinct major names. */
+const HIDDEN_NONEXISTENT_MAJORS = new Set(["uc-san-diego-bc540bcb-business-administration","uc-san-diego-bc540bcb-nursing-genuine","uc-san-diego-bc540bcb-finance-genuine","uc-san-diego-bc540bcb-accounting-genuine","uc-san-diego-bc540bcb-marketing-genuine","uc-san-diego-bc540bcb-management-genuine","uc-san-diego-bc540bcb-civil-engineering-genuine","uc-san-diego-bc540bcb-industrial-engineering-genuine","uc-san-diego-bc540bcb-information-technology-genuine","uc-irvine-a176fec7-information-technology-genuine","uc-irvine-a176fec7-industrial-engineering-genuine","uc-irvine-a176fec7-finance-genuine","uc-irvine-a176fec7-accounting-genuine","uc-irvine-a176fec7-marketing-genuine","uc-irvine-a176fec7-management-genuine","uc-irvine-a176fec7-communications-genuine","uc-irvine-a176fec7-international-relations-genuine","uc-irvine-a176fec7-biology-genuine","uc-irvine-a176fec7-biochemistry-genuine","uc-irvine-a176fec7-statistics-genuine","georgia-tech-776cb90e-data-science-genuine","georgia-tech-776cb90e-chemical-engineering-genuine","georgia-tech-776cb90e-technical-communication-genuine","uc-san-diego-bc540bcb-computer-science","uc-san-diego-bc540bcb-computer-engineering","uc-san-diego-bc540bcb-chemical-engineering-genuine","university-of-michigan-industrial-operations-eng-85b41ed0","university-of-michigan-materials-science-engineering-ffe8812d","university-of-michigan-naval-architecture-marine-eng-c0e957d3"]);
 
 /* ---------- language ---------- */
 const LANGS = ["ko", "en", "zh"];
@@ -1352,9 +1386,15 @@ function resolveDeepLink() {
   let major = null;
   if (DEEP_LINK_PARAMS.major) {
     const wantMajor = slugifyName(DEEP_LINK_PARAMS.major);
-    major = visibleMajors(school).find((m) =>
+    const majors = visibleMajors(school);
+    const keyOf = (m) => slugifyName(m.name).replace(/-cse-dept$/, "").replace(/-coe$/, "").replace(/-lsa$/, "");
+    major = majors.find((m) =>
       m.id === DEEP_LINK_PARAMS.major || slugifyName(m.name) === wantMajor ||
-      m.id.slice(school.id.length + 1) === wantMajor);
+      m.id.slice(school.id.length + 1) === wantMajor)
+      || majors.find((m) => keyOf(m) === wantMajor && isVerifiedMajor(m.id))
+      || majors.find((m) => keyOf(m).endsWith("-" + wantMajor) && isVerifiedMajor(m.id))
+      || majors.find((m) => keyOf(m) === wantMajor)
+      || majors.find((m) => keyOf(m).endsWith("-" + wantMajor));
     if (!major) track("deeplink_invalid", { school_param: wantSchool.slice(0, 60), major_param: wantMajor.slice(0, 60) });
   }
   pendingTarget = {
@@ -1378,7 +1418,8 @@ const VERIFIED_DATES = [
   [/^uc-berkeley-/, "2026-12-22"],
   [/^uc-san-diego-/, "2026-12-23"],
   [/^uc-irvine-/, "2026-12-24"],
-  [/^georgia-tech-/, "2026-12-25"]
+  [/^georgia-tech-/, "2026-12-25"],
+  [/^university-of-michigan-/, "2026-12-25"]
 ];
 function verifiedDateFor(majorId) {
   for (const [re, d] of VERIFIED_DATES) if (re.test(majorId)) return d;
@@ -1523,8 +1564,20 @@ function preloadDataIdle() {
 /* ---------- data access ---------- */
 function schools() { return (window.transferDatabase && window.transferDatabase.schools) || []; }
 function schoolById(id) { return schools().find((s) => s.id === id) || null; }
+
+/* Display-name corrections for raw-data entries whose name does not match
+   the major id (verified against official major lists 2026-12-25). */
+const MAJOR_DISPLAY_FIXES = {
+  "uc-san-diego-mechanical-aerospace-engineering-aerospace-engi-5f5111a8": "Mechanical & Aerospace Engineering — Aerospace Engineering",
+  "uc-san-diego-mechanical-aerospace-engineering-mechanical-eng-2638f5fd": "Mechanical & Aerospace Engineering — Mechanical Engineering",
+  "uc-san-diego-electrical-computer-engineering-computer-engine-e098993b": "Electrical & Computer Engineering — Computer Engineering",
+  "georgia-tech-776cb90e-applied-mathematics-genuine": "Mathematics",
+  "university-of-michigan-cc40378b-computer-science-genuine": "Computer Science (LSA)"
+};
 function visibleMajors(school) {
-  return (school.majors || []).filter((m) => !HIDDEN_NONEXISTENT_MAJORS.has(m.id));
+  return (school.majors || [])
+    .filter((m) => !HIDDEN_NONEXISTENT_MAJORS.has(m.id))
+    .map((m) => MAJOR_DISPLAY_FIXES[m.id] ? { ...m, name: MAJOR_DISPLAY_FIXES[m.id] } : m);
 }
 function verifiedMajorCount(school) {
   return visibleMajors(school).filter((m) => isVerifiedMajor(m.id)).length;
@@ -1539,7 +1592,7 @@ function sortedSchools() {
 }
 
 const PLACEHOLDER_RE = /holistic|지정되지|not specified|공식 필수|미게시|no explicit prerequisite/i;
-const CONDITION_RE = /(minimum|최소).{0,30}(gpa|학점|credit|semester|quarter)|gpa.{0,20}(minimum|이상|or better|required)|each course .{0,12}or better|all (required )?courses .{0,20}or better|no screening courses|no (specific )?prerequisite courses (are )?required|completed by the .* deadline|minimum \d+ (semester|quarter|transferable)|c-? or better/i;
+const CONDITION_RE = /(minimum|최소).{0,30}(gpa|학점|credit|semester|quarter)|gpa.{0,20}(minimum|이상|or better|required)|each course .{0,12}or better|all (required )?courses .{0,20}or better|no screening courses|no (specific )?prerequisite courses (are )?required|completed by the .* deadline|minimum \d+ (semester|quarter|transferable)|c-? or better|maximum \d+ transfer credits/i;
 
 function splitRequirements(lines) {
   const courses = [], conditions = [];
@@ -1856,7 +1909,7 @@ function preflightHtml(school) {
     </div>
   </div>`;
 }
-function waitlistFormHtml(context) {
+function waitlistFormHtml(context, hideHead) {
   const targetValue = state.schoolId
     ? ((schoolById(state.schoolId) || {}).name || "") +
       (state.majorId ? " / " + (((visibleMajors(schoolById(state.schoolId) || { majors: [] }).find((m) => m.id === state.majorId) || {}).name) || "") : "")
@@ -1872,8 +1925,7 @@ function waitlistFormHtml(context) {
     return "₩" + amount + " (KRW)" + (v === "monthly14900" ? " / month" : "");
   };
   return `<div class="waitlist-form" data-context="${esc(context)}">
-    <h2>${esc(t("wl_title"))}</h2>
-    <p>${esc(t("wl_body"))}</p>
+    ${hideHead ? "" : `<h2>${esc(t("wl_title"))}</h2><p>${esc(t("wl_body"))}</p>`}
     <label class="form-label" for="wlEmail-${esc(context)}">${esc(t("wl_email_ph"))}</label>
     <input id="wlEmail-${esc(context)}" type="email" inputmode="email" autocomplete="email" placeholder="${esc(t("wl_email_ph"))}">
     <fieldset class="form-fieldset"><legend>${esc(t("wl_payer_q"))}</legend>
@@ -2099,7 +2151,7 @@ const SCHOOL_CONTRACTS = {
   "georgia-tech-776cb90e": { weight_profile: "public_flagship", structure: "screening", essay: 5, ec: 5, rec: 0,
     residency_policy: { gate_gpa: 3.0, gate_gpa_eng_comp: 3.3, note: "Residency among largest factors (official)" },
     priority_rules: { residency_priority_official: true } },
-  "university-of-michigan-cc40378b": { weight_profile: "public_flagship", structure: "holistic", essay: 15, ec: 10, rec: 5, residency_policy: {}, priority_rules: {} },
+  "university-of-michigan-cc40378b": { weight_profile: "public_flagship", structure: "holistic", essay: 15, ec: 10, rec: 5, competitive_gpa_eng: 3.0, residency_policy: {}, priority_rules: {} },
   "unc-chapel-hill-d480815f": { weight_profile: "public_flagship", structure: "holistic", essay: 15, ec: 10, rec: 10,
     residency_policy: { freshman_only_rules: ["NC resident 82% cap is freshman-only, not transfer"] },
     priority_rules: { guarantee: "C-STEP (NC CC)" } },
@@ -2329,8 +2381,10 @@ function evaluate(program, opts) {
     essayStrength = pts >= 3 ? "ok" : "weak";
     if (w && w.essay > 0) reasons.push({ key: essayStrength === "weak" ? "reason_essay_weak" : "reason_essay_ok", vars: {} });
     if (w && w.rec > 0) {
-      recStrength = mod.recStatus === "yes" ? "ok" : "weak";
+      /* Unanswered is unknown, never punished as weak. */
+      recStrength = mod.recStatus === "yes" ? "ok" : mod.recStatus ? "weak" : "unknown";
       if (recStrength === "weak") reasons.push({ key: "reason_rec_weak", vars: {} });
+      if (recStrength === "unknown" && w.rec > 5) unknowns++;
     }
   }
   if (state.cBelow === "yes") reasons.push({ key: "reason_cbelow", vars: {} });
@@ -2359,10 +2413,10 @@ function evaluate(program, opts) {
        academic profile down. */
     if (mod.ecDone && w.ec > 5) applyWeak(ecStrength, w.ec, false);
     if (mod.essayDone && w.essay > 5) {
-      if (w.essay >= 15 && mod.essayTopic === "no" && mod.essayStatus === "none") weakCaps.push("D");
+      if (w.essay >= 15 && mod.essayTopic !== "yes" && mod.essayStatus === "none") weakCaps.push("D"); /* unanswered topic does not dodge the cap */
       else applyWeak(essayStrength, w.essay, false);
     }
-    if (mod.essayDone && w.rec > 5) applyWeak(recStrength, w.rec, false);
+    if (mod.essayDone && w.rec > 5 && recStrength !== "unknown") applyWeak(recStrength, w.rec, false);
     let essayEcUnknown = false;
     const modulesMeasured = mod.ecDone && mod.essayDone;
     if (!modulesMeasured) {
@@ -2371,6 +2425,10 @@ function evaluate(program, opts) {
     }
     for (const cap of weakCaps) grade = capGrade(grade, cap);
     if (weakCaps.filter((c) => c === "B").length >= 2) grade = capGrade(grade, "C");
+    if (contract.competitive_gpa_eng && (program.conditions || []).some((c) => /Competitive applicants have GPA/i.test(c)) && gpa !== null && gpa < contract.competitive_gpa_eng) {
+      grade = capGrade(grade, "C"); /* official competitive guideline, not a hard gate */
+      reasons.unshift({ key: "reason_gpa_competitive", vars: { min: contract.competitive_gpa_eng } });
+    }
     if (reqPlanned.length) grade = capGrade(grade, "B"); /* planned is not completed */
     if (state.cBelow === "yes") grade = capGrade(grade, "B");
     if (trapBad) grade = capGrade(grade, "C");
@@ -2757,7 +2815,7 @@ function screenResult() {
       <button class="btn-ghost" data-action="ics-download">${esc(t("p2_ics_btn"))}</button>
       <h2 style="margin-top:20px">${esc(t("p2_alert_title"))}</h2>
       <p class="sec-sub">${esc(t("p2_alert_desc"))}</p>
-      ${waitlistFormHtml("result")}
+      ${waitlistFormHtml("result", true)}
     </div>
     <div class="section"><h2>${esc(t("source_title"))}</h2>
       <div class="source-box">
@@ -2862,14 +2920,20 @@ function screenM4() {
 /* Verified bundle comparison: same major name across the verified island.
    Schools without a verified version of the major are excluded from the
    course comparison entirely (never shown as "easier"). */
-const BUNDLE_SCHOOL_IDS = ["ucla", "uc-berkeley-362f972e", "uc-san-diego-bc540bcb", "uc-irvine-a176fec7", "georgia-tech-776cb90e"];
+const BUNDLE_SCHOOL_IDS = ["ucla", "uc-berkeley-362f972e", "uc-san-diego-bc540bcb", "uc-irvine-a176fec7", "georgia-tech-776cb90e", "university-of-michigan-cc40378b"];
+function majorSlugKey(name) {
+  return slugifyName(name).replace(/-cse-dept$/, "").replace(/-coe$/, "").replace(/-lsa$/, "");
+}
 function bundlePrograms(program) {
-  const want = slugifyName(program.major.name);
+  const want = majorSlugKey(program.major.name);
   const out = [];
   for (const sid of BUNDLE_SCHOOL_IDS) {
     const school = schoolById(sid);
     if (!school) continue;
-    const major = visibleMajors(school).find((m) => slugifyName(m.name) === want && isVerifiedMajor(m.id));
+    const majors = visibleMajors(school).filter((m) => isVerifiedMajor(m.id));
+    const major = majors.find((m) => majorSlugKey(m.name) === want)
+      || majors.find((m) => majorSlugKey(m.name).endsWith("-" + want))
+      || majors.find((m) => want.endsWith("-" + majorSlugKey(m.name)));
     if (!major) continue;
     const p = resolveProgram(sid, major.id);
     if (p && p.hasData) out.push(p);

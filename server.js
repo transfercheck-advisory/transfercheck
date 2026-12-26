@@ -551,7 +551,7 @@ ${message}
 
   // SSR for /schools/:schoolId for SEO purposes.
   // P2 (2026-12-25): only the verified island (UCLA, UC Berkeley, UC San
-  // Diego, UC Irvine, Georgia Tech) is indexable. Every other school page
+  // Diego, UC Irvine, Georgia Tech, Michigan) is indexable. Every other school page
   // stays noindex and carries a not-yet-verified notice instead of
   // requirements. Verified majors below mirror app.js
   // VERIFIED_REQUIREMENT_OVERRIDES (verified !== false) and VERIFIED_DATES
@@ -597,22 +597,20 @@ ${message}
         ["Sociology", "https://sociology.berkeley.edu/3-requirements-how-declare-sociology"]
       ] },
       "uc-san-diego-bc540bcb": { date: "2026-12-23", majors: [
-        ["Aerospace Engineering", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Bioengineering", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Biology", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Chemical & NanoEngineering — Chemical Engineering", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
-        ["Chemical Engineering", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
-        ["Computer Engineering", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
-        ["Computer Science", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Computer Science & Engineering — Artificial Intelligence", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Computer Science & Engineering — Computer Engineering (CSE dept)", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Computer Science & Engineering — Computer Science", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Data Science", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Economics", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
+        ["Electrical & Computer Engineering — Computer Engineering", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Electrical & Computer Engineering — EE & Society", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Electrical & Computer Engineering — Electrical Engineering", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Electrical & Computer Engineering — Engineering Physics", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
-        ["Mechanical Engineering", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
+        ["Mechanical & Aerospace Engineering — Aerospace Engineering", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
+        ["Mechanical & Aerospace Engineering — Mechanical Engineering", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"],
         ["Psychology", "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html"]
       ] },
       "uc-irvine-a176fec7": { date: "2026-12-24", majors: [
@@ -645,9 +643,30 @@ ${message}
         ["Environmental Engineering", "https://admission.gatech.edu/transfer/course-requirements-major"],
         ["Industrial Engineering", "https://admission.gatech.edu/transfer/course-requirements-major"],
         ["Materials Science & Engineering", "https://admission.gatech.edu/transfer/course-requirements-major"],
+        ["Mathematics", "https://admission.gatech.edu/transfer/course-requirements-major"],
         ["Mechanical Engineering", "https://admission.gatech.edu/transfer/course-requirements-major"],
         ["Nuclear & Radiological Engineering", "https://admission.gatech.edu/transfer/course-requirements-major"],
         ["Physics", "https://admission.gatech.edu/transfer/course-requirements-major"]
+      ] }      ,
+      "university-of-michigan-cc40378b": { date: "2026-12-25", majors: [
+        ["Aerospace Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Biomedical Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Business Administration", "https://michiganross.umich.edu/undergraduate/bba/admissions/transfer-applicants"],
+        ["Chemical Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Civil Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Climate and Meteorology", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Computer Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Computer Science (CoE)", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Earth Systems Science & Eng.", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Electrical Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Engineering Physics", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Environmental Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Industrial and Operations Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Information", "https://www.si.umich.edu/admissions-aid/apply/bachelor-science-information/new-transfer-students-bsi"],
+        ["Materials Science and Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Mechanical Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Naval Architecture and Marine Engineering", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"],
+        ["Nuclear Eng. & Radiological Sci.", "https://www.engin.umich.edu/admissions/undergraduate-admissions/transfer-admissions/"]
       ] }
     };
     const island = VERIFIED_ISLAND[schoolId] || null;
@@ -756,15 +775,28 @@ ${message}
              '最低转学 GPA：工程与计算机类 3.3，其他学院 3.0。',
              '是否为佐治亚州居民会影响学费类别及居民专属路径。按居住区分的录取率官方未公布，因此本页不予展示。']
       };
+
+      const MICH_POLICY = {
+        ko: ['공학대학(CoE) 편입은 미적분 I·II, 미적분 기반 물리 I(실험 포함), 일반화학(실험 포함), 컴퓨팅, 영어 작문 선수과목을 각 C 이상으로 마쳐야 하며, 경쟁 지원자 GPA 기준은 3.0 이상으로 안내됩니다.',
+             'Ross 경영대(BBA)는 미적분 중 1과목, 미시경제학, First-Year Writing이 필요하고 최대 45학점까지 인정됩니다. School of Information(BSI)은 First-Year Writing과 편입 가능 24학점 이상이 필요합니다.',
+             'LSA 전공은 공식 편입 선수과목 목록이 없어 이 페이지에서 검증 전공으로 표시하지 않습니다. 거주 구분 합격률은 공식 공개되지 않아 표시하지 않습니다.'],
+        en: ['College of Engineering transfer requires Calculus I and II, calculus-based Physics I with lab, General Chemistry with labs, Computing, and English Composition, each with a C or better; competitive applicants have a GPA of 3.0 or higher.',
+             'Ross BBA requires one calculus course, Microeconomics, and First-Year Writing, with a maximum of 45 transfer credits. The School of Information BSI requires First-Year Writing and at least 24 transferable credits.',
+             'LSA majors have no official transfer prerequisite list, so they are not marked verified here. Residency-split admit rates are not officially published and are not shown.'],
+        zh: ['工程学院（CoE）转学需完成微积分 I·II、微积分基础物理 I（含实验）、普通化学（含实验）、计算机与英语写作先修课，每门 C 以上；竞争申请者 GPA 参考线为 3.0 以上。',
+             'Ross 商学院（BBA）需要一门微积分、微观经济学与 First-Year Writing，最多认可 45 学分。信息学院（BSI）需要 First-Year Writing 与至少 24 个可转学分。',
+             'LSA 专业没有官方转学先修课清单，因此本页不标为已核实。按居住区分的录取率官方未公布，不予展示。']
+      };
       const ENGLISH_NOTE = {
         'ucla': { ko:'전공 준비 요건으로 인정 학점 English composition 2과목을 C 이상으로 이수해야 합니다. 시험 점수 기준은 공식 페이지에서 확인하세요.', en:'Major preparation requires two transferable English composition courses with a grade of C or better. Check the official page for test-score standards.', zh:'专业准备要求修完两门可转学分的 English composition 课程且成绩 C 以上。考试分数标准请查看官方页面。' },
         'uc-berkeley-362f972e': { ko:'7-course pattern을 이수하면 TOEFL/IELTS가 필요 없습니다. 이수하지 않은 경우 TOEFL iBT 90(신척도 4.5), IELTS 6.5, Duolingo English Test 115 기준이 적용됩니다.', en:'TOEFL/IELTS is not required if the 7-course pattern is completed. Otherwise TOEFL iBT 90 (4.5 on the new scale), IELTS 6.5, or Duolingo English Test 115 applies.', zh:'完成 7-course pattern 则无需 TOEFL/IELTS。未完成者适用 TOEFL iBT 90（新量表 4.5）、IELTS 6.5 或 Duolingo English Test 115。' },
         'uc-san-diego-bc540bcb': { ko:'UC 인정 English composition에서 B 이상을 받거나, TOEFL iBT 4.5(2026년 1월 이전 83), IELTS 7.0, Duolingo English Test 115 중 하나로 충족합니다.', en:'Satisfied by a B or better in UC-transferable English composition, or TOEFL iBT 4.5 (83 before January 2026), IELTS 7.0, or Duolingo English Test 115.', zh:'UC 可转 English composition 成绩 B 以上，或 TOEFL iBT 4.5（2026 年 1 月前为 83）、IELTS 7.0、Duolingo English Test 115 之一即可满足。' },
         'uc-irvine-a176fec7': { ko:'UC 인정 English composition 2과목을 C 이상으로 이수하거나, TOEFL iBT 4.5(2026년 1월 이전 80), IELTS 6.5, Duolingo English Test 115 중 하나로 충족합니다.', en:'Satisfied by two UC-transferable English composition courses with a C or better, or TOEFL iBT 4.5 (80 before January 2026), IELTS 6.5, or Duolingo English Test 115.', zh:'修完两门 UC 可转 English composition 且成绩 C 以上，或 TOEFL iBT 4.5（2026 年 1 月前为 80）、IELTS 6.5、Duolingo English Test 115 之一即可满足。' },
+        'university-of-michigan-cc40378b': { ko:'공학대학은 English Composition 동등 과목, Ross와 School of Information은 First-Year Writing 이수를 요구합니다. 국제학생 영어 시험 기준은 공식 페이지에서 확인하세요.', en:'Engineering requires an English Composition equivalent; Ross and the School of Information require First-Year Writing. Check the official page for international English test standards.', zh:'工程学院要求英语写作等同课程，Ross 与信息学院要求 First-Year Writing。国际学生英语考试标准请查看官方页面。' },
         'georgia-tech-776cb90e': { ko:'모든 전공이 English Composition I·II 동등 과목(ENGL 1101/1102, 총 6 semester 학점)을 성적표로 확인합니다. TOEFL/IELTS 점수로는 이 요건을 대신할 수 없습니다.', en:'All majors require English Composition I and II equivalents (ENGL 1101/1102, 6 semester hours) on the transcript. TOEFL/IELTS scores do not satisfy this requirement.', zh:'所有专业都要求成绩单上有 English Composition I·II 等同课程（ENGL 1101/1102，共 6 学期学分）。TOEFL/IELTS 分数不能替代此要求。' }
       };
-      const policyBullets = island ? (isUC ? [...UC_POLICY[schoolLang], TAG_NOTE[schoolId][schoolLang]] : GT_POLICY[schoolLang]) : [];
-      const englishNote = island ? ENGLISH_NOTE[schoolId][schoolLang] : null;
+      const policyBullets = island ? (isUC ? [...UC_POLICY[schoolLang], TAG_NOTE[schoolId][schoolLang]] : schoolId === 'university-of-michigan-cc40378b' ? MICH_POLICY[schoolLang] : GT_POLICY[schoolLang]) : [];
+      const englishNote = island && ENGLISH_NOTE[schoolId] ? ENGLISH_NOTE[schoolId][schoolLang] : null;
       const deadlineBullets = [];
       if (deadlineFall) deadlineBullets.push(SL.fall + ': ' + deadlineFall);
       if (deadlineSpring) deadlineBullets.push(SL.spring + ': ' + deadlineSpring);
@@ -779,13 +811,15 @@ ${message}
         { q: { ko:'필수 과목은 어디서 확인하나요?', en:'Where do I check the required courses?', zh:'在哪里查看必修课要求？' }[schoolLang],
           a: isUC
             ? { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. CCC 과목의 인정 여부는 ASSIST.org 연계표가 기준이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. CCC course articulation follows ASSIST.org, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。CCC 课程认定以 ASSIST.org 衔接表为准，最终认定由大学决定。' }[schoolLang]
+            : schoolId === 'university-of-michigan-cc40378b'
+            ? { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 Michigan 공학대학·Ross·School of Information의 편입 요건 페이지이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standards are the Michigan College of Engineering, Ross, and School of Information transfer requirement pages, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 Michigan 工程学院、Ross 与信息学院的转学要求页面，最终认定由大学决定。' }[schoolLang]
             : { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 Georgia Tech의 전공별 Course Requirements 표이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standard is Georgia Tech\'s Course Requirements by Major table, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 Georgia Tech 各专业 Course Requirements 表，最终认定由大学决定。' }[schoolLang] },
         { q: { ko:'검증 완료 표시는 무슨 뜻인가요?', en:'What does the verified mark mean?', zh:'“已核实”标记是什么意思？' }[schoolLang],
           a: { ko:'공식 대학 페이지와 직접 대조한 전공 요건에만 표시하며, 출처 링크와 검증일(' + island.date + ')을 함께 보여드립니다. 합격 보장이 아니며, 요건은 바뀔 수 있어 지원 전 공식 확인이 필요합니다.', en:'It is shown only for major requirements checked directly against official university pages, with the source link and verification date (' + island.date + '). It is not an admission guarantee, and requirements can change, so confirm on the official page before applying.', zh:'仅标示已与大学官方页面直接核对的专业要求，并附来源链接与核实日期（' + island.date + '）。这不是录取保证，要求可能变化，申请前请在官方页面确认。' }[schoolLang] },
         ...(deadlineBullets.length ? [{ q: { ko:'지원 마감은 언제인가요?', en:'When are the application deadlines?', zh:'申请截止日期是什么时候？' }[schoolLang], a: deadlineBullets.join(' · ') + '. ' + SL.checkOfficial }] : [])
       ] : [];
 
-      const islandLinks = [['ucla','UCLA'],['uc-berkeley-362f972e','UC Berkeley'],['uc-san-diego-bc540bcb','UC San Diego'],['uc-irvine-a176fec7','UC Irvine'],['georgia-tech-776cb90e','Georgia Tech']]
+      const islandLinks = [['ucla','UCLA'],['uc-berkeley-362f972e','UC Berkeley'],['uc-san-diego-bc540bcb','UC San Diego'],['uc-irvine-a176fec7','UC Irvine'],['georgia-tech-776cb90e','Georgia Tech'],['university-of-michigan-cc40378b','University of Michigan']]
         .filter(([id]) => id !== schoolId)
         .map(([id, name]) => `<a href="/schools/${id}${langSuffix}" style="color:#818cf8;">${name} ${SL.transferReq}</a>`).join(' · ');
 
@@ -826,7 +860,7 @@ ${message}
     <div class="content-text"><ul>
       ${hasSource ? `<li>${escHtml(schoolData.source)}</li>` : ''}
       ${uniqueSources.map(s => `<li><a href="${escHtml(s)}" rel="noopener" style="color:#818cf8;">${escHtml(s)}</a></li>`).join('')}
-      ${isUC ? `<li><a href="https://assist.org" rel="noopener" style="color:#818cf8;">ASSIST.org</a></li><li><a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/" rel="noopener" style="color:#818cf8;">UC Transfer Requirements</a></li>` : `<li><a href="https://admission.gatech.edu/transfer" rel="noopener" style="color:#818cf8;">Georgia Tech Transfer Admission</a></li>`}
+      ${isUC ? `<li><a href="https://assist.org" rel="noopener" style="color:#818cf8;">ASSIST.org</a></li><li><a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/" rel="noopener" style="color:#818cf8;">UC Transfer Requirements</a></li>` : schoolId === 'university-of-michigan-cc40378b' ? `<li><a href="https://admissions.umich.edu/apply/transfer-applicants" rel="noopener" style="color:#818cf8;">Michigan Transfer Admission</a></li>` : `<li><a href="https://admission.gatech.edu/transfer" rel="noopener" style="color:#818cf8;">Georgia Tech Transfer Admission</a></li>`}
     </ul><p>${SL.checkOfficial}</p></div>` : '';
 
       const unverifiedSections = island ? '' : `
