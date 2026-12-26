@@ -8,17 +8,73 @@
 
 const I18N = {
 ko: {
+
+  p1_term_q: "편입 희망 학기", term_2027_fall: "2027 가을", term_2028_spring: "2028 봄", term_2028_fall: "2028 가을", term_later: "그 이후 / 미정",
+  p1_origin_title: "지금 다니는 학교를 알려주세요", p1_origin_sub: "지금 다니는 학교와 거주 여부에 따라 기준이 달라져요. 모르면 모르겠음을 골라도 됩니다.",
+  p1_origin_school: "지금 다니는 학교 이름 (선택)", p1_origin_school_ph: "예: Santa Monica College",
+  p1_origin_state: "지금 학교가 있는 주", state_ca: "캘리포니아", state_tx: "텍사스", state_other_us: "미국 다른 주", state_outside: "미국 밖",
+  p1_residency_q: "목표 학교가 있는 주의 거주자인가요?", res_in: "그 주 거주자", res_out: "타주 거주자", res_intl: "국제학생 (F-1 등)", res_unknown: "모르겠음",
+  p1_credits_q: "이수 학점 (예정 포함, 선택)", p1_credits_ph: "예: 60",
+  p1_gpa_exact_q: "GPA 정확한 숫자 (선택, 모르면 구간 선택)", p1_gpa_exact_ph: "예: 3.72",
+  p1_gpa_or_range: "정확한 숫자를 모르면 구간을 고르세요",
+  p1_seg_direct: "직접 체크", p1_seg_transcript: "성적표로 채우기",
+  p1_transcript_soon: "성적표 첨부는 준비 중입니다. 지금은 직접 체크로 진행해 주세요. 첨부가 열리면 확인 표에서 본인이 확인한 과목만 반영됩니다.",
+  st_done: "완료", st_planned: "예정", st_missing: "미이수", st_unknown: "모르겠음",
+  p1_course_sub: "과목마다 완료·예정·미이수·모르겠음 중 하나를 고르세요. 안 고른 과목은 미확인으로 남습니다.",
+  p1_ladder_q: "어디까지 들었나요?", p1_ladder_none: "아직 안 들음",
+  p1_search_add_q: "목록에 없는 과목 추가", p1_search_add_ph: "과목 이름 입력", p1_search_add_btn: "완료 과목으로 추가",
+  p1_trap_title: "과목 종류를 한 번만 확인할게요", trap_physics: "물리 과목이 미적분 기반(calculus-based)이었나요?", trap_chem: "화학 과목에 실험(lab)이 포함됐나요?", trap_cs: "프로그래밍 과목 언어가 C++ 또는 Java였나요?", trap_stats: "통계 과목이 미적분 기반이었나요?",
+  ans_yes: "예", ans_no: "아니요", ans_unknown: "모르겠음",
+  p1_cbelow_q: "필수 과목 중 C 이하 성적이 있나요?",
+  p1_english_title: "영어·시험 조건을 확인할게요", p1_english_sub: "국제학생은 작문 과목 이수로 영어 시험이 대체될 수 있어, 그 여부부터 묻습니다.",
+  p1_comp_q: "영어 작문 과목(English Composition)을 기준 성적 이상으로 이수했나요?", comp_two: "2과목 이수", comp_one: "1과목 이수", comp_none: "이수 안 함",
+  p1_test_q: "영어 시험 점수 (있으면)", test_none: "없음 / 아직 안 봄",
+  p1_sat_q: "SAT 점수 (이 학교는 편입에도 요구할 수 있어요)", sat_none: "없음",
+  grade_A: "합격자 스펙에 부합해요", grade_B: "충분히 지원해볼 만해요", grade_C: "쉽진 않지만 도전해볼 가치가 있어요", grade_D: "현실적으로는 희박해요", grade_E: "지금 상태로는 자격 요건부터 채워야 해요",
+  grade_range: "{a}~{b} 사이로 보여요", grade_none_title: "아직 등급을 내리지 않아요",
+  grade_none_body: "이 전공은 아직 공식 출처 대조가 끝나지 않아 등급을 내지 않아요. 아래 항목만 참고해 주세요.",
+  grade_not_prob: "이 등급은 합격 확률이 아니라, 공식 요건과 공개된 합격 수준에 비춘 준비 상태입니다.",
+  sched_possible: "일정: 가능", sched_tight: "일정: 빡빡함", sched_impossible: "일정: 이번 사이클 불가", sched_unknown: "일정: 학기 미정이라 판단 보류",
+  aha_deadline: "마감까지 남은 학기가 약 {terms}개예요. 빠진 필수 {n}개 중 {course}부터 시작해야 순서가 맞아요.",
+  aha_all_met: "필수 과목은 채워졌어요. 이제 GPA 위치와 권장 과목이 경쟁력을 가릅니다.",
+  aha_gate: "지원 자격 조건부터 확인하세요: {reason}",
+  gate_title: "지원 자격 조건", gate_gpa: "최소 GPA", gate_required: "필수 과목", gate_english: "영어 조건", gate_credits: "이수 학점",
+  gate_ok: "충족", gate_planned: "예정 충족", gate_fail: "미충족", gate_unknown: "미확인",
+  reason_gpa_below_range: "GPA가 공개된 합격 중간 범위({range}) 아래예요.",
+  reason_gpa_in_range: "GPA가 공개된 합격 중간 범위({range}) 안에 있어요.",
+  reason_gpa_above_range: "GPA가 공개된 합격 중간 범위({range}) 위예요.",
+  reason_gpa_gate_fail: "GPA가 이 학교 최소 기준 {min} 아래예요.",
+  reason_required_missing: "필수 과목 {n}개가 아직 미이수예요.",
+  reason_required_planned: "필수 과목은 예정까지 포함하면 채워져요.",
+  reason_required_done: "필수 과목을 모두 이수했어요.",
+  reason_rec_gap: "권장·심화 과목 {done}/{total}개만 채워졌어요.",
+  reason_rec_done: "권장·심화 과목까지 잘 채워졌어요.",
+  reason_ccc: "캘리포니아 CC 출신은 UC 편입에서 우선 심사 대상이에요.",
+  reason_unknown: "미확인 항목 {n}개가 등급을 바꿀 수 있어요.",
+  reason_cbelow: "필수 과목 중 C 이하 성적이 있어 재수강 검토가 필요해요.",
+  reason_trap: "과목 종류 확인이 안 된 항목이 있어 인정 여부가 갈릴 수 있어요.",
+  up_gpa: "GPA를 합격 중간 범위까지 올리면 한 단계 오를 수 있어요.",
+  up_required: "빠진 필수 과목을 예정으로 확정하면 한 단계 오를 수 있어요.",
+  up_rec: "권장·심화 과목을 채우면 한 단계 오를 수 있어요.",
+  up_unknown: "미확인 항목을 확인하면 등급이 확정돼요.",
+  up_none: "지금은 예정 과목을 실제로 이수하는 것이 가장 중요해요.",
+  unknown_n: "미확인 {n}개", m1_title: "권장·심화 과목까지 확인하기", m1_desc: "권장 과목 이수 상태를 채우면 경쟁력을 더 정확히 볼 수 있어요.", m1_cta: "이어서 확인하기", m1_back: "결과로 돌아가기",
+  module_soon: "다음 단계 안내", module_soon_desc: "성적·활동·에세이 확인은 다음 단계에서 열립니다.",
+  diff_only_note: "이전 진단에서 완료로 확인된 과목은 접어뒀어요. 다른 과목만 확인하면 됩니다.",
+  done_folded: "이미 완료 확인된 과목 {n}개",
+  r_term: "희망 학기", r_origin: "현재 학교", r_residency: "거주 여부", r_credits: "이수 학점",
+  err_gpa_exact: "GPA는 0~4.0 사이 숫자로 입력해 주세요.",
   skip: "본문으로 건너뛰기",
   nav_diagnosis: "무료 진단", nav_explore: "학교·전공 탐색", nav_pricing: "가격", nav_essay: "에세이 안내",
   lang_label: "언어 선택",
   footer_schools: "학교별 편입 요건", footer_terms: "이용약관", footer_privacy: "개인정보처리방침",
   footer_refund: "환불 및 해지 정책", footer_contact: "문의: kimhamin060307@gmail.com",
   footer_note: "TransferCheck은 참고용 도구이며 합격을 보장하지 않습니다. 검증 완료로 표시한 요건은 공식 출처와 대조한 날짜를 함께 보여드리며, 그 외 항목은 공식 확인 필요로 표시합니다. 지원 전에는 반드시 목표 대학 공식 페이지에서 최종 요건을 확인하세요. 모든 대학 이름은 해당 소유자의 상표이며, TransferCheck은 이들 대학과 공식 제휴 관계가 없습니다.",
-  home_eyebrow: "미국 대학 편입 선수과목 진단",
-  home_h1: "빠진 선수과목 때문에<br><em>지원 자격</em>을 놓치지 않게.",
+  home_eyebrow: "미국 대학 편입 필수 과목 진단",
+  home_h1: "빠진 필수 과목 때문에<br><em>지원 자격</em>을 놓치지 않게.",
   home_lead: "목표 대학·전공에 필요한 과목 중 내가 아직 안 들은 게 몇 개인지.",
   home_cta: "무료 진단 시작하기",
-  home_trust: "가입 없이 결과 확인 · 목표 대학 최대 3곳 무료<br><b>검증 완료</b> 표시는 공식 출처와 대조한 전공에만 붙습니다",
+  home_trust: "가입 없이 바로 확인 · 목표 대학 3곳까지 무료<br><b>검증 완료</b> 표시는 공식 출처와 대조한 전공에만 붙습니다",
   home_explore_link: "학교별 요건 먼저 보기", home_pricing_link: "가격 보기", home_resume: "이전 진단 결과 다시 보기",
   home_explore_desc: "진단 전에 학교·전공별 필수 과목과 검증 상태를 살펴보세요",
   home_pricing_desc: "무료 진단 범위와 지원 사이클 패스 구성을 확인하세요",
@@ -29,16 +85,16 @@ ko: {
   ex_calc3: "Calculus 3 / Multivariable Calculus", ex_linordiff: "Linear Algebra or Differential Equations",
   ex_calc12: "Calculus 1 · 2", ex_cpp: "Introduction to Programming (C++)",
   tag_req_missing: "필수 · 미이수", tag_met: "충족", tag_rec: "권장",
-  how_title: "이렇게 동작합니다",
-  how1_t: "목표 대학·전공 선택", how1_d: "학교를 고르면 그 학교의 전공만 보여드립니다. 검증 상태도 함께 표시됩니다.",
+  how_title: "이렇게 확인해요",
+  how1_t: "목표 대학·전공 선택", how1_d: "학교를 고르면 그 학교 전공만 나와요. 검증 상태도 함께 표시돼요.",
   how2_t: "들은 과목 체크", how2_d: "목표 전공 요건과 관련된 과목만 추려서 보여드리니, 들은 것만 고르면 됩니다.",
   how3_t: "빠진 과목과 다음 행동 확인", how3_d: "필수·권장·충족을 나눠 보여주고, 공식 출처 링크와 검증 날짜를 함께 제공합니다.",
-  verify_explain: "<b>검증 완료</b> 배지는 공식 대학 페이지와 직접 대조한 전공 요건에만 붙고, 출처 링크와 검증 날짜를 함께 보여드립니다. 아직 대조하지 않은 전공은 <b>공식 확인 필요</b>로 표시하며, 없는 요건을 지어내지 않습니다.",
+  verify_explain: "<b>검증 완료</b> 배지는 공식 대학 페이지와 직접 대조한 전공 요건에만 붙고, 출처 링크와 검증 날짜를 함께 보여드려요. 아직 대조하지 않은 전공은 <b>공식 확인 필요</b>로 표시하며, 확인한 것만 보여드려요.",
   badge_verified: "검증 완료", badge_needs: "공식 확인 필요",
   verified_majors_exist: "검증 완료 전공 있음",
   back: "뒤로", next: "다음",
-  chapter_situation: "내 상황", chapter_target: "목표", chapter_courses: "들은 과목", chapter_review: "결과 보기 전",
-  q1_title: "지금 어디서 공부하고 있나요?", q1_sub: "학교 이름은 묻지 않아요. 유형만 고르면 됩니다.",
+  chapter_situation: "내 상황", chapter_target: "목표", chapter_courses: "들은 과목", chapter_review: "입력 확인",
+  q1_title: "지금 어디서 공부하고 있나요?", q1_sub: "유형만 먼저 고르면 됩니다. 학교 이름은 다음 단계에서 선택 입력이에요.",
   from_cc: "미국 커뮤니티칼리지", from_4yr: "미국 4년제 대학", from_kr: "한국 대학", from_other: "그 외",
   q2_title: "어느 대학으로 편입하고 싶나요?",
   q2_sub: "검증 상태는 전공마다 다릅니다. 학교를 고른 뒤 전공 화면에서 확인하세요.",
@@ -48,42 +104,42 @@ ko: {
   data_error: "데이터를 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.",
   retry: "다시 시도",
   q3_title: "목표 전공은 무엇인가요?",
-  q3_sub: "{school} 전공만 보여드립니다. 검증 상태를 함께 확인하세요.",
+  q3_sub: "{school} 전공만 보여드려요. 검증 상태를 함께 확인하세요.",
   major_search_ph: "전공 이름 검색 (예: Computer Science)",
   major_no_result: "이 학교에서 검색 결과가 없습니다. 다른 이름으로 검색해 보세요.",
   major_verified_on: "공식 출처 대조 완료 · {date}",
   major_needs: "아직 공식 출처와 대조 전입니다",
   q4_title: "현재 GPA는 어느 구간인가요?",
   gpa_why_q: "왜 묻나요?",
-  gpa_why: "빠진 과목 개수와는 별개로, 결과 화면에서 목표 학교 합격자 GPA 구간(공개된 경우)과 비교해 지금 위치를 보여드리기 위해서예요. 정확한 숫자는 필요 없습니다.",
+  gpa_why: "빠진 과목 개수와는 별개로, 결과 화면에서 목표 학교 합격자 GPA 구간(공개된 경우)과 비교해 지금 위치를 보여드리기 위해서예요. 정확한 숫자를 넣으면 위치가 더 또렷해져요.",
   gpa_none: "아직 없음",
   q5_title: "이미 들은 과목을 골라주세요",
   q5_sub: "{school} {major} 요건과 관련된 과목만 추렸어요. 수강 중인 과목도 포함하세요.",
   chip_required: "필수", chip_recommended: "권장",
-  live_none: "고른 과목이 없어요. 하나도 안 들었으면 그대로 다음을 눌러도 됩니다.",
+  live_none: "아직 고른 과목이 없어요. 없으면 그대로 다음으로 가도 돼요.",
   live_met: "지금까지 <b>필수 요건 {total}개 중 {met}개</b>를 충족했어요. 결과 화면에서 빠진 과목을 확인할 수 있습니다.",
   q5_no_data_title: "이 전공은 아직 요건 데이터가 없습니다",
-  q5_no_data_body: "공식 출처와 대조한 과목 목록이 없어서, 들은 과목을 묻지 않고 결과 화면에서 확인 방법만 안내합니다. 없는 요건을 지어내지 않기 위해서입니다.",
+  q5_no_data_body: "공식 출처와 대조한 과목 목록이 아직 없어서, 결과 화면에서 확인 방법을 안내해요.",
   to_review: "입력 확인하기",
   err_pick_one: "하나를 선택해 주세요.", err_pick_school: "목표 대학을 선택해 주세요.", err_pick_major: "목표 전공을 선택해 주세요.",
   review_title: "이대로 진단할까요?", review_sub: "틀린 항목이 있으면 수정해서 다시 계산할 수 있어요.",
   r_from: "현재 학교", r_school: "목표 대학", r_major: "목표 전공", r_gpa: "GPA", r_taken: "들은 과목",
   r_none: "없음", edit: "수정", review_cta: "진단 결과 보기",
-  review_trust: "결과는 가입·결제 없이 바로 보여드립니다",
+  review_trust: "결과는 가입·결제 없이 바로 보여드려요",
   result_kicker: "{school} · {major} 진단 결과",
   result_missing: "빠진 필수 과목 <span class=\"num\">{n}개</span>",
   result_all_met: "필수 과목은 <span class=\"num zero\">모두 충족</span>했어요",
   result_no_data_big: "아직 요건 데이터가 없는 전공입니다",
-  status_need: "지원 전 보완 필요", status_done: "핵심 선수과목 충족", status_nodata: "공식 확인 필요",
-  result_limit: "공식 요건과 대조한 결과이며, 입학 심사와는 다릅니다. 합격을 보장하지 않습니다. 필수 과목을 채우는 것이 지원 자격의 기본 조건입니다.",
+  status_need: "지원 전 보완 필요", status_done: "핵심 필수 과목 충족", status_nodata: "공식 확인 필요",
+  result_limit: "공식 요건과 대조한 결과예요. 합격 여부는 심사 전체로 결정됩니다.",
   result_limit_nodata: "이 전공은 공식 출처와 대조한 요건 목록이 아직 없습니다. 아래 공식 링크에서 직접 확인해 주세요. 합격을 보장하지 않습니다.",
-  verify_ok_title: "검증 완료 · {school} {major} 선수과목",
+  verify_ok_title: "검증 완료 · {school} {major} 필수 과목",
   verify_ok_body: "공식 출처와 대조했습니다. 검증일 {date}. 요건은 바뀔 수 있으니 지원 전 공식 페이지를 한 번 더 확인하세요.",
   verify_warn_title: "공식 확인 필요 · {school} {major}",
   verify_warn_body: "이 전공 요건은 아직 공식 출처와 대조를 마치지 않았습니다. 아래 목록은 참고용이며, 지원 전 학교 공식 페이지에서 반드시 확인하세요.",
   official_source: "공식 출처 보기",
   sec_required: "필수 과목",
-  sec_required_sub: "지원 전까지 이수해야 하는 과목입니다. 수강 예정으로 표시하면 남은 개수가 다시 계산됩니다.",
+  sec_required_sub: "지원 전까지 이수해야 하는 과목이에요.",
   sec_recommended: "권장 과목",
   sec_recommended_sub: "필수는 아니지만, 들으면 전공 준비도를 보여줄 수 있는 과목입니다.",
   sec_conditions: "그 외 조건",
@@ -111,7 +167,7 @@ ko: {
   source_date: "<b>검증일</b> — {date} 공식 출처와 대조했습니다.",
   pass_kicker: "지원 사이클 패스",
   pass_title: "목표 학교가 늘어나도, 요건이 바뀌어도.",
-  pass_body: "진단 무제한, 학기별 코스 로드맵, 학교 비교, 에세이 전략 1개 학교, 마감 알림, 내 목표 전공 검증 업데이트 알림, 신청 과목 체크리스트 PDF까지 한 번에.",
+  pass_body: "진단 무제한, 학교 비교, 학기별 로드맵, 마감·변경 알림, 에세이 전략 1곳.",
   pass_price: "<b>가격 미확정</b>",
   pass_cta: "가격 자세히 보기",
   act_roadmap: "학기별 로드맵 보기", act_other_school: "다른 학교도 진단하기 (무료 최대 3곳)",
@@ -120,7 +176,7 @@ ko: {
   free_limit_title: "무료 진단은 목표 3곳까지입니다",
   free_limit_body: "이미 3곳을 진단하셨어요. 유료 기능가 출시되면 무제한으로 진단할 수 있습니다. 지금은 아래에서 출시 알림을 신청할 수 있어요.",
   explore_title: "학교·전공 탐색",
-  explore_sub: "학교를 고르면 그 학교의 전공만 보여드립니다. 검증 완료 배지는 공식 출처와 대조한 전공에만 붙습니다.",
+  explore_sub: "학교를 고르면 그 학교의 전공만 보여드려요. 검증 완료 배지는 공식 출처와 대조한 전공에만 붙습니다.",
   explore_search_ph: "학교 이름 검색",
   explore_empty: "검색 결과가 없습니다. 다른 이름으로 검색해 보세요.",
   explore_verified_sub: "검증 완료 전공 {n}개",
@@ -129,7 +185,7 @@ ko: {
   detail_deadline: "가을 학기 지원 마감", detail_rate: "편입 합격률", detail_gpa: "합격자 GPA",
   detail_source: "통계 출처", detail_official_page: "이 학교 요건 페이지 보기",
   detail_diagnose: "이 전공으로 무료 진단하기",
-  detail_no_req_data: "이 전공은 공식 출처와 대조한 과목 목록이 아직 없습니다. 없는 요건을 지어내지 않으니, 학교 공식 페이지에서 확인해 주세요.",
+  detail_no_req_data: "이 전공은 공식 출처와 대조한 과목 목록이 아직 없습니다. 학교 공식 페이지에서 확인해 주세요.",
   stats_note: "합격률·GPA는 학교가 공개한 통계 기준이며, 전공별 수치는 다를 수 있습니다. 공개되지 않은 항목은 표시하지 않습니다.",
   roadmap_title: "학기별 로드맵",
   roadmap_sub: "{school} {major} 기준, 빠진 필수 과목을 먼저 배치한 예시입니다.",
@@ -157,13 +213,13 @@ ko: {
   faq2_q: "데이터가 틀리면 어떻게 되나요?",
   faq2_a: "검증 완료로 표시한 항목은 공식 출처와 대조한 날짜를 함께 보여줍니다. 표시 내용과 공식 출처가 다르면 문의 이메일로 알려주세요. 재대조 후 수정합니다. \"공식 확인 필요\"로 표시된 항목은 아직 대조 전이니 지원 전 학교 공식 페이지 확인이 필요합니다.",
   faq3_q: "합격을 보장하나요?",
-  faq3_a: "보장하지 않습니다. 이 서비스가 하는 일은 빠진 선수과목 때문에 지원 자격을 놓치는 일을 막는 것입니다. 합격 여부는 GPA, 에세이, 전체 지원자 풀 등 여러 요소로 결정됩니다.",
+  faq3_a: "보장하지 않습니다. 이 서비스가 하는 일은 빠진 필수 과목 때문에 지원 자격을 놓치는 일을 막는 것입니다. 합격 여부는 GPA, 에세이, 전체 지원자 풀 등 여러 요소로 결정됩니다.",
   faq4_q: "무료 진단만으로 충분하지 않나요?",
   faq4_a: "목표가 1~2곳이고 이미 과목 계획을 세웠다면 무료로 충분할 수 있습니다. 유료 기능는 목표 학교가 여러 곳이거나, 학기별 로드맵·마감 알림·요건 변경 알림까지 한 번에 관리하고 싶을 때를 위한 것입니다.",
   essay_title: "에세이 전략 안내",
-  essay_sub: "에세이 기능은 유료 기능에 포함되어 출시될 예정입니다. 지금은 무료 진단으로 선수과목부터 확인하세요.",
+  essay_sub: "에세이 기능은 유료 기능에 포함되어 출시될 예정입니다. 지금은 무료 진단으로 필수 과목부터 확인하세요.",
   essay_status_title: "현재 상태: 출시 준비 중",
-  essay_status_body: "아직 에세이 생성·첨삭 기능을 제공하지 않습니다. 동작하지 않는 기능을 동작하는 것처럼 보여드리지 않기 위해, 이 페이지에서는 포함 예정 내용만 안내합니다.",
+  essay_status_body: "아직 제공하지 않는 기능이라, 포함 예정 내용만 안내해요.",
   essay_included_title: "유료 기능에 포함 예정",
   essay_i1: "목표 학교 1곳 에세이 전략 (주제 선정과 구조 설계)",
   essay_i2: "학교·전공 요건과 연결한 소재 점검",
@@ -174,6 +230,62 @@ ko: {
   waitlist_body: "안녕하세요. 유료 기능 출시 알림을 신청합니다.\n목표 대학/전공: \n지원 예정 시기: "
 },
 en: {
+
+  p1_term_q: "Target transfer term", term_2027_fall: "Fall 2027", term_2028_spring: "Spring 2028", term_2028_fall: "Fall 2028", term_later: "Later / undecided",
+  p1_origin_title: "Your current school and residency", p1_origin_sub: "Requirements differ by your current school and residency. You can choose 'Not sure'.",
+  p1_origin_school: "Current school name (optional)", p1_origin_school_ph: "e.g. Santa Monica College",
+  p1_origin_state: "State of your current school", state_ca: "California", state_tx: "Texas", state_other_us: "Another U.S. state", state_outside: "Outside the U.S.",
+  p1_residency_q: "Residency for the target school's state", res_in: "Resident of that state", res_out: "Out-of-state", res_intl: "International student (F-1 etc.)", res_unknown: "Not sure",
+  p1_credits_q: "Credits completed incl. planned (optional)", p1_credits_ph: "e.g. 60",
+  p1_gpa_exact_q: "Exact GPA (optional; or pick a range)", p1_gpa_exact_ph: "e.g. 3.72",
+  p1_gpa_or_range: "If you don't know the exact number, pick a range",
+  p1_seg_direct: "Check manually", p1_seg_transcript: "Fill from transcript",
+  p1_transcript_soon: "Transcript upload is in preparation. Please check manually for now. When it opens, only courses you confirm in the review table will count.",
+  st_done: "Done", st_planned: "Planned", st_missing: "Not taken", st_unknown: "Not sure",
+  p1_course_sub: "For each course pick Done, Planned, Not taken, or Not sure. Unanswered courses stay unconfirmed.",
+  p1_ladder_q: "How far have you gone?", p1_ladder_none: "Not started",
+  p1_search_add_q: "Add a course not in the list", p1_search_add_ph: "Course name", p1_search_add_btn: "Add as completed",
+  p1_trap_title: "One quick check on course types", trap_physics: "Was your physics calculus-based?", trap_chem: "Did your chemistry include a lab?", trap_cs: "Was your programming course in C++ or Java?", trap_stats: "Was your statistics calculus-based?",
+  ans_yes: "Yes", ans_no: "No", ans_unknown: "Not sure",
+  p1_cbelow_q: "Any grade of C or below in a required course?",
+  p1_english_title: "English and test requirements", p1_english_sub: "For international students, composition courses can replace an English test, so we ask that first.",
+  p1_comp_q: "Have you completed English Composition with the required grade?", comp_two: "Two courses done", comp_one: "One course done", comp_none: "Not completed",
+  p1_test_q: "English test score (if any)", test_none: "None / not taken yet",
+  p1_sat_q: "SAT score (this school may require it for transfers)", sat_none: "None",
+  grade_A: "Your profile matches admitted students", grade_B: "Well worth applying", grade_C: "Not easy, but worth a shot", grade_D: "Realistically a long shot", grade_E: "Meet the eligibility requirements first",
+  grade_range: "Between {a} and {b} for now", grade_none_title: "No readiness level yet",
+  grade_none_body: "We haven't finished checking this major against official sources, so there's no readiness level yet. Use the checks below.",
+  grade_not_prob: "This level is not an admission probability. It is your readiness against official requirements and published admitted-student levels.",
+  sched_possible: "Timeline: feasible", sched_tight: "Timeline: tight", sched_impossible: "Timeline: not feasible this cycle", sched_unknown: "Timeline: term undecided",
+  aha_deadline: "About {terms} terms left until the deadline. Of the {n} missing required courses, start with {course} to keep the sequence.",
+  aha_all_met: "Required courses are covered. GPA position and recommended courses now decide competitiveness.",
+  aha_gate: "Check the eligibility requirements first: {reason}",
+  gate_title: "Eligibility requirements", gate_gpa: "Minimum GPA", gate_required: "Required courses", gate_english: "English requirement", gate_credits: "Credits",
+  gate_ok: "Met", gate_planned: "Met if planned", gate_fail: "Not met", gate_unknown: "Unconfirmed",
+  reason_gpa_below_range: "Your GPA is below the published admitted middle range ({range}).",
+  reason_gpa_in_range: "Your GPA is inside the published admitted middle range ({range}).",
+  reason_gpa_above_range: "Your GPA is above the published admitted middle range ({range}).",
+  reason_gpa_gate_fail: "Your GPA is below this school's minimum of {min}.",
+  reason_required_missing: "{n} required courses are still not taken.",
+  reason_required_planned: "Required courses are covered including planned ones.",
+  reason_required_done: "All required courses are completed.",
+  reason_rec_gap: "Only {done}/{total} recommended/upper courses are covered.",
+  reason_rec_done: "Recommended and upper courses are well covered.",
+  reason_ccc: "California community college students get priority review for UC transfer.",
+  reason_unknown: "Unconfirmed items ({n}) could change the level.",
+  reason_cbelow: "A C-or-below grade in a required course may need a retake review.",
+  reason_trap: "Some course-type checks are unresolved, so recognition could differ.",
+  up_gpa: "Raising your GPA into the admitted middle range could lift you one grade.",
+  up_required: "Locking the missing required courses into your plan could lift you one grade.",
+  up_rec: "Covering recommended/upper courses could lift you one grade.",
+  up_unknown: "Confirming the unconfirmed items will pin down the grade.",
+  up_none: "Completing your planned courses as scheduled matters most now.",
+  unknown_n: "{n} unconfirmed", m1_title: "Check recommended courses too", m1_desc: "Fill in recommended-course status to sharpen the competitiveness check.", m1_cta: "Continue", m1_back: "Back to result",
+  module_soon: "Coming next", module_soon_desc: "Grade, activity, and essay checks open in the next stage.",
+  diff_only_note: "Courses you already confirmed are hidden. Just check the new ones.",
+  done_folded: "{n} courses already confirmed",
+  r_term: "Target term", r_origin: "Current school", r_residency: "Residency", r_credits: "Credits",
+  err_gpa_exact: "Enter GPA as a number between 0 and 4.0.",
   skip: "Skip to content",
   nav_diagnosis: "Free check", nav_explore: "Explore schools", nav_pricing: "Pricing", nav_essay: "Essay guide",
   lang_label: "Language",
@@ -197,14 +309,14 @@ en: {
   tag_req_missing: "Required · missing", tag_met: "Met", tag_rec: "Recommended",
   how_title: "How it works",
   how1_t: "Pick a target school and major", how1_d: "Choosing a school shows only that school's majors, with each major's verification status.",
-  how2_t: "Check the courses you've taken", how2_d: "We only list courses related to your target major's requirements — just tick what you've taken.",
+  how2_t: "Check the courses you've taken", how2_d: "We only list courses related to your target major's requirements — just check what you've taken.",
   how3_t: "See what's missing and what's next", how3_d: "Required, recommended, and met courses are separated, with the official source link and verification date.",
-  verify_explain: "The <b>Verified</b> badge only appears on major requirements checked directly against official university pages, together with the source link and verification date. Majors not yet checked are marked <b>Official check needed</b> — we never invent requirements.",
+  verify_explain: "The <b>Verified</b> badge only appears on major requirements checked directly against official university pages, together with the source link and verification date. Majors not yet checked are marked <b>Official check needed</b> — we show only what we checked.",
   badge_verified: "Verified", badge_needs: "Official check needed",
   verified_majors_exist: "Has verified majors",
   back: "Back", next: "Next",
-  chapter_situation: "Your situation", chapter_target: "Target", chapter_courses: "Courses taken", chapter_review: "Before your result",
-  q1_title: "Where are you studying now?", q1_sub: "We don't ask for the school name — just the type.",
+  chapter_situation: "Your situation", chapter_target: "Target", chapter_courses: "Courses taken", chapter_review: "Review",
+  q1_title: "Where are you studying now?", q1_sub: "Just pick the type first. The school name is optional in a later step.",
   from_cc: "U.S. community college", from_4yr: "U.S. four-year university", from_kr: "University in Korea", from_other: "Other",
   q2_title: "Which university do you want to transfer to?",
   q2_sub: "Verification status differs by major. Check it on the major screen after picking a school.",
@@ -221,7 +333,7 @@ en: {
   major_needs: "Not yet checked against the official source",
   q4_title: "What's your current GPA range?",
   gpa_why_q: "Why do we ask?",
-  gpa_why: "Separate from missing courses, the result compares your range with the admitted-student GPA range when the school publishes one. An exact number isn't needed.",
+  gpa_why: "Separate from missing courses, the result compares your range with the admitted-student GPA range when the school publishes one. An exact number makes your position clearer.",
   gpa_none: "Not yet",
   q5_title: "Which courses have you already taken?",
   q5_sub: "Only courses related to {school} {major} requirements. Include courses in progress.",
@@ -229,7 +341,7 @@ en: {
   live_none: "Nothing selected yet. If you haven't taken any, just continue.",
   live_met: "So far you've met <b>{met} of {total} required</b> items. Your result shows what's missing.",
   q5_no_data_title: "No requirement data for this major yet",
-  q5_no_data_body: "We don't have a course list checked against the official source, so instead of asking about your courses, the result page explains how to verify directly. We won't invent requirements.",
+  q5_no_data_body: "We don't have a course list checked against the official source, so instead of asking about your courses, the result page explains how to verify directly. We show only what we checked.",
   to_review: "Review my answers",
   err_pick_one: "Please select one option.", err_pick_school: "Please select a target university.", err_pick_major: "Please select a target major.",
   review_title: "Run the check with these answers?", review_sub: "If anything is wrong, edit it and we'll recalculate.",
@@ -277,7 +389,7 @@ en: {
   source_date: "<b>Verified</b> — checked against the official source on {date}.",
   pass_kicker: "Application cycle pass",
   pass_title: "More target schools, changing requirements — covered.",
-  pass_body: "Unlimited checks, term-by-term roadmap, school comparison, essay strategy for one school, deadline alerts, verification-update alerts for your major, and a course checklist PDF.",
+  pass_body: "Unlimited checks, term-by-term roadmap, school comparison, essay strategy for one school, deadline alerts, verification-update alerts for your major, and a course checklist.",
   pass_price: "<b>Price not final</b>",
   pass_cta: "See pricing",
   act_roadmap: "View term-by-term roadmap", act_other_school: "Check another school (up to 3 free)",
@@ -295,7 +407,7 @@ en: {
   detail_deadline: "Fall application deadline", detail_rate: "Transfer admit rate", detail_gpa: "Admitted-student GPA",
   detail_source: "Statistics source", detail_official_page: "View this school's requirements page",
   detail_diagnose: "Run the free check for this major",
-  detail_no_req_data: "We don't yet have a course list for this major checked against the official source. We won't invent requirements — please check the university's official page.",
+  detail_no_req_data: "We don't yet have a course list for this major checked against the official source. We show only what we checked — please check the university's official page.",
   stats_note: "Admit rates and GPA come from statistics the school publishes; figures can differ by major. Unpublished items are not shown.",
   roadmap_title: "Term-by-term roadmap",
   roadmap_sub: "An example layout for {school} {major}, missing required courses first.",
@@ -305,7 +417,7 @@ en: {
   roadmap_need_target: "The roadmap is built from a check result. Run the free check first.",
   pricing_title: "The check is free.<br>Pay only for the prep season.",
   pricing_sub: "Transfer prep has a season. Use the pass for the 3 application months instead of subscribing all year.",
-  plan_free: "Free check", plan_free_amount: "<b>₩0</b>",
+  plan_free: "Free check", plan_free_amount: "<b>$0</b>",
   free_f1: "Check up to 3 target school/major pairs", free_f2: "See missing required & recommended courses",
   free_f3: "Verified badges with official source links", free_f4: "Start without sign-up or payment info",
   plan_season: "Application cycle pass", season_badge: "Recommended for application season",
@@ -329,7 +441,7 @@ en: {
   essay_title: "Essay strategy guide",
   essay_sub: "Essay features will be included in the paid features at launch. For now, check your prerequisites with the free check.",
   essay_status_title: "Current status: in preparation",
-  essay_status_body: "We don't offer essay generation or editing yet. Rather than pretend a non-working feature works, this page only explains what will be included.",
+  essay_status_body: "This isn't available yet, so here's only what's planned.",
   essay_included_title: "Planned for the paid features",
   essay_i1: "Essay strategy for one target school (topic and structure)",
   essay_i2: "Material review connected to school/major requirements",
@@ -340,6 +452,62 @@ en: {
   waitlist_body: "Hello, I'd like to be notified when paid features launch.\nTarget university/major: \nPlanned application term: "
 },
 zh: {
+
+  p1_term_q: "目标转学学期", term_2027_fall: "2027 秋季", term_2028_spring: "2028 春季", term_2028_fall: "2028 秋季", term_later: "更晚 / 未定",
+  p1_origin_title: "告诉我们你现在就读的学校", p1_origin_sub: "要求与优先顺序因现在就读的学校和居民身份而异。不确定可选“不确定”。",
+  p1_origin_school: "现在就读学校名称（可选）", p1_origin_school_ph: "例如 Santa Monica College",
+  p1_origin_state: "现在学校所在州", state_ca: "加利福尼亚", state_tx: "德克萨斯", state_other_us: "美国其他州", state_outside: "美国以外",
+  p1_residency_q: "相对于目标学校所在州，你的居民身份是？", res_in: "该州居民", res_out: "外州居民", res_intl: "国际学生（F-1 等）", res_unknown: "不确定",
+  p1_credits_q: "已修学分（含计划，可选）", p1_credits_ph: "例如 60",
+  p1_gpa_exact_q: "GPA 精确数字（可选；或选区间）", p1_gpa_exact_ph: "例如 3.72",
+  p1_gpa_or_range: "不知道精确数字就选区间",
+  p1_seg_direct: "手动勾选", p1_seg_transcript: "用成绩单填充",
+  p1_transcript_soon: "成绩单上传正在准备中。现在请手动勾选。开放后，只有你在确认表中确认的课程才会计入。",
+  st_done: "已完成", st_planned: "计划中", st_missing: "未修", st_unknown: "不确定",
+  p1_course_sub: "每门课选已完成、计划中、未修或不确定。未选的课程保持未确认。",
+  p1_ladder_q: "你修到哪一步了？", p1_ladder_none: "还没开始",
+  p1_search_add_q: "添加列表中没有的课程", p1_search_add_ph: "课程名称", p1_search_add_btn: "添加为已完成",
+  p1_trap_title: "确认一下课程类型", trap_physics: "你的物理是微积分基础（calculus-based）吗？", trap_chem: "你的化学包含实验（lab）吗？", trap_cs: "你的编程课语言是 C++ 或 Java 吗？", trap_stats: "你的统计是微积分基础吗？",
+  ans_yes: "是", ans_no: "否", ans_unknown: "不确定",
+  p1_cbelow_q: "必修课中有 C 或以下成绩吗？",
+  p1_english_title: "英语与考试条件确认", p1_english_sub: "国际学生可用写作课替代英语考试，所以先问这一项。",
+  p1_comp_q: "你是否以达标成绩修完英语写作（English Composition）？", comp_two: "已修 2 门", comp_one: "已修 1 门", comp_none: "未修",
+  p1_test_q: "英语考试分数（如有）", test_none: "无 / 还没考",
+  p1_sat_q: "SAT 分数（该校转学也可能要求）", sat_none: "无",
+  grade_A: "与录取学生水平相符", grade_B: "很值得申请", grade_C: "不容易，但值得一试", grade_D: "现实来看希望较小", grade_E: "先补齐资格要求",
+  grade_range: "看起来在 {a}~{b} 之间", grade_none_title: "暂不给出等级",
+  grade_none_body: "该专业尚未完成官方来源核对，因此暂不给出等级。请参考下方各项。",
+  grade_not_prob: "该等级不是录取概率，而是相对于官方要求和已公布录取水平的准备状态。",
+  sched_possible: "日程：可行", sched_tight: "日程：紧张", sched_impossible: "日程：本周期不可行", sched_unknown: "日程：学期未定",
+  aha_deadline: "距离截止约剩 {terms} 个学期。缺的 {n} 门必修中，先从 {course} 开始才能保持顺序。",
+  aha_all_met: "必修课已补齐。现在 GPA 位置和推荐课决定竞争力。",
+  aha_gate: "先确认资格要求：{reason}",
+  gate_title: "资格要求", gate_gpa: "最低 GPA", gate_required: "必修课", gate_english: "英语条件", gate_credits: "学分",
+  gate_ok: "已满足", gate_planned: "计划满足", gate_fail: "未满足", gate_unknown: "未确认",
+  reason_gpa_below_range: "你的 GPA 低于已公布的录取中间区间（{range}）。",
+  reason_gpa_in_range: "你的 GPA 在已公布的录取中间区间（{range}）内。",
+  reason_gpa_above_range: "你的 GPA 高于已公布的录取中间区间（{range}）。",
+  reason_gpa_gate_fail: "你的 GPA 低于该校最低标准 {min}。",
+  reason_required_missing: "还有 {n} 门必修课未修。",
+  reason_required_planned: "含计划课程在内，必修课已覆盖。",
+  reason_required_done: "必修课已全部修完。",
+  reason_rec_gap: "推荐/高阶课只覆盖了 {done}/{total} 门。",
+  reason_rec_done: "推荐和高阶课覆盖得很好。",
+  reason_ccc: "加州社区学院学生在 UC 转学中享有优先审核。",
+  reason_unknown: "{n} 个未确认项可能改变等级。",
+  reason_cbelow: "必修课有 C 或以下成绩，可能需要重修评估。",
+  reason_trap: "有些课程类型未确认，认可与否可能不同。",
+  up_gpa: "把 GPA 提升到录取中间区间，可能上升一级。",
+  up_required: "把缺的必修课确定进计划，可能上升一级。",
+  up_rec: "补齐推荐/高阶课，可能上升一级。",
+  up_unknown: "确认未确认项后等级即可确定。",
+  up_none: "现在最重要的是按计划修完计划课程。",
+  unknown_n: "未确认 {n} 项", m1_title: "继续确认推荐课程", m1_desc: "填写推荐课状态，让竞争力判定更精确。", m1_cta: "继续", m1_back: "返回结果",
+  module_soon: "接下来开放", module_soon_desc: "成绩、活动、文书确认将在下一阶段开放。",
+  diff_only_note: "之前诊断已确认完成的课程已折叠。只需确认不同的课程。",
+  done_folded: "已确认完成 {n} 门课",
+  r_term: "目标学期", r_origin: "现在学校", r_residency: "居民身份", r_credits: "学分",
+  err_gpa_exact: "GPA 请输入 0~4.0 之间的数字。",
   skip: "跳到正文",
   nav_diagnosis: "免费诊断", nav_explore: "学校·专业探索", nav_pricing: "价格", nav_essay: "文书指南",
   lang_label: "语言选择",
@@ -353,8 +521,8 @@ zh: {
   home_trust: "无需注册即可查看结果 · 最多免费诊断 3 所目标大学<br><b>已核实</b>标记只出现在与官方来源核对过的专业上",
   home_explore_link: "先查看各学校要求", home_pricing_link: "查看价格", home_resume: "查看上次诊断结果",
   home_explore_desc: "诊断前先查看各学校·专业的必修课与核实状态",
-  home_pricing_desc: "查看免费诊断范围与申请周期通行证内容",
-  home_essay_desc: "查看申请周期通行证计划包含的文书策略",
+  home_pricing_desc: "查看免费诊断范围与申请季方案内容",
+  home_essay_desc: "查看申请季方案计划包含的文书策略",
   home_resume_desc: "载入保存在此设备上的上次输入与结果",
   ex_label: "诊断结果示例", ex_school: "UCLA · Mathematics",
   ex_big: "缺少必修课 <b>2 门</b>",
@@ -365,12 +533,12 @@ zh: {
   how1_t: "选择目标大学·专业", how1_d: "选择学校后只显示该校的专业，并同时显示核实状态。",
   how2_t: "勾选已修课程", how2_d: "只列出与目标专业要求相关的课程，勾选已修的即可。",
   how3_t: "确认缺少的课程与下一步", how3_d: "必修、推荐、已满足分开显示，并提供官方来源链接与核实日期。",
-  verify_explain: "<b>已核实</b>标记只出现在与大学官方页面直接核对过的专业要求上，并附来源链接与核实日期。尚未核对的专业标为<b>需官方确认</b>，我们不会编造不存在的要求。",
+  verify_explain: "<b>已核实</b>标记只出现在与大学官方页面直接核对过的专业要求上，并附来源链接与核实日期。尚未核对的专业标为<b>需官方确认</b>，只展示已核实的内容。",
   badge_verified: "已核实", badge_needs: "需官方确认",
   verified_majors_exist: "有已核实专业",
   back: "返回", next: "下一步",
-  chapter_situation: "我的情况", chapter_target: "目标", chapter_courses: "已修课程", chapter_review: "查看结果前",
-  q1_title: "你现在在哪里学习？", q1_sub: "不询问学校名称，只需选择类型。",
+  chapter_situation: "我的情况", chapter_target: "目标", chapter_courses: "已修课程", chapter_review: "确认输入",
+  q1_title: "你现在在哪里学习？", q1_sub: "先选类型即可。学校名称在后续步骤可选填。",
   from_cc: "美国社区学院", from_4yr: "美国四年制大学", from_kr: "韩国大学", from_other: "其他",
   q2_title: "你想转学到哪所大学？",
   q2_sub: "核实状态因专业而异。选择学校后请在专业页面确认。",
@@ -387,7 +555,7 @@ zh: {
   major_needs: "尚未与官方来源核对",
   q4_title: "你现在的 GPA 在哪个区间？",
   gpa_why_q: "为什么问这个？",
-  gpa_why: "与缺少的课程无关，结果页会把你的区间与目标学校公布的录取者 GPA 区间（如有）对比。不需要精确数字。",
+  gpa_why: "与缺少的课程无关，结果页会把你的区间与目标学校公布的录取者 GPA 区间（如有）对比。填精确数字，位置会更清楚。",
   gpa_none: "暂无",
   q5_title: "请选择你已经修过的课程",
   q5_sub: "只列出与 {school} {major} 要求相关的课程，正在修的也请包含。",
@@ -395,7 +563,7 @@ zh: {
   live_none: "尚未选择课程。如果一门都没修过，直接点下一步即可。",
   live_met: "目前已满足 <b>{total} 项必修要求中的 {met} 项</b>。结果页会显示缺少的课程。",
   q5_no_data_title: "该专业尚无要求数据",
-  q5_no_data_body: "我们还没有与官方来源核对过的课程清单，因此不询问已修课程，结果页只说明如何自行确认。我们不会编造不存在的要求。",
+  q5_no_data_body: "我们还没有与官方来源核对过的课程清单，因此不询问已修课程，结果页只说明如何自行确认。只展示已核实的内容。",
   to_review: "确认输入",
   err_pick_one: "请选择一项。", err_pick_school: "请选择目标大学。", err_pick_major: "请选择目标专业。",
   review_title: "按以上内容诊断吗？", review_sub: "如有错误，可以修改后重新计算。",
@@ -441,16 +609,16 @@ zh: {
   source_basis: "<b>判定标准</b> — 将 {school} {major} 官方要求清单与你输入的已修课程按课程名核对。当前学校课程是否被认可为同一门课，因原学校而异。",
   source_basis_unverified: "<b>判定标准</b> — 这是将尚未核实的清单与你输入的已修课程按课程名核对的参考结果。认可与否因原学校而异。",
   source_date: "<b>核实日期</b> — {date} 与官方来源核对。",
-  pass_kicker: "申请周期通行证",
+  pass_kicker: "申请季方案",
   pass_title: "目标学校增加、要求变更，都能应对。",
-  pass_body: "无限次诊断、学期课程路线图、学校对比、1 所学校文书策略、截止提醒、目标专业核实更新提醒、申请课程清单 PDF，一次包含。",
+  pass_body: "无限次诊断、学期课程路线图、学校对比、1 所学校文书策略、截止提醒、目标专业核实更新提醒、申请课程清单，一次包含。",
   pass_price: "<b>价格未定</b>",
   pass_cta: "查看价格详情",
   act_roadmap: "查看学期路线图", act_other_school: "再诊断其他学校（免费最多 3 所）",
   act_explore_major: "查看该校更多专业要求", act_redo_courses: "修改已修课程重新诊断",
   result_saved_note: "结果只保存在此设备上。",
   free_limit_title: "免费诊断最多 3 个目标",
-  free_limit_body: "你已诊断 3 个目标。申请周期通行证上线后可无限诊断。现在可在下方申请上线通知。",
+  free_limit_body: "你已诊断 3 个目标。申请季方案上线后可无限诊断。现在可在下方申请上线通知。",
   explore_title: "学校·专业探索",
   explore_sub: "选择学校后只显示该校专业。“已核实”标记只出现在与官方来源核对过的专业上。",
   explore_search_ph: "搜索学校名称",
@@ -461,7 +629,7 @@ zh: {
   detail_deadline: "秋季申请截止", detail_rate: "转学录取率", detail_gpa: "录取者 GPA",
   detail_source: "统计来源", detail_official_page: "查看该校要求页面",
   detail_diagnose: "用该专业免费诊断",
-  detail_no_req_data: "该专业尚无与官方来源核对过的课程清单。我们不会编造要求，请在学校官方页面确认。",
+  detail_no_req_data: "该专业尚无与官方来源核对过的课程清单。只展示已核实的内容，请在学校官方页面确认。",
   stats_note: "录取率与 GPA 来自学校公布的统计，各专业数值可能不同。未公布的项目不显示。",
   roadmap_title: "学期路线图",
   roadmap_sub: "以 {school} {major} 为准，优先安排缺少必修课的示例。",
@@ -471,16 +639,16 @@ zh: {
   roadmap_need_target: "路线图需基于诊断结果生成，请先进行免费诊断。",
   pricing_title: "诊断免费，<br>只为准备季付费。",
   pricing_sub: "转学准备有明确的季节。不必订阅一整年，只用申请季的 3 个月即可。",
-  plan_free: "免费诊断", plan_free_amount: "<b>0 韩元</b>",
+  plan_free: "免费诊断", plan_free_amount: "<b>免费</b>",
   free_f1: "最多诊断 3 个目标学校·专业", free_f2: "查看缺少的必修·推荐课",
   free_f3: "已核实标记与官方来源链接", free_f4: "无需注册或付款信息即可开始",
-  plan_season: "申请周期通行证", season_badge: "申请季推荐",
+  plan_season: "申请季方案", season_badge: "申请季推荐",
   season_amount: "<b>价格未定</b>",
   season_f1: "目标学校·专业无限次诊断", season_f2: "学期课程路线图与学校对比",
   season_f3: "包含 1 所学校文书策略", season_f4: "申请截止提醒、核实更新提醒",
-  season_f5: "申请课程清单 PDF",
+  season_f5: "申请课程清单",
   plan_monthly: "月订阅", monthly_amount: "<b>价格未定</b>",
-  monthly_f1: "与申请周期通行证功能相同", monthly_f2: "适合长期准备，可随时取消",
+  monthly_f1: "与申请季方案功能相同", monthly_f2: "适合长期准备，可随时取消",
   waitlist_cta: "申请上线通知（邮件）",
   pricing_note: "付费功能正在准备中。目前只能使用免费诊断，不会进行任何付款。<br>不保证录取。标有“已核实”的信息附有与官方来源核对的日期，要求变更时会发送更新提醒。",
   faq_title: "常见问题",
@@ -491,18 +659,18 @@ zh: {
   faq3_q: "保证录取吗？",
   faq3_a: "不保证。本服务的作用是防止因漏修先修课而失去申请资格。录取与否取决于 GPA、文书、申请者整体水平等多种因素。",
   faq4_q: "只用免费诊断不够吗？",
-  faq4_a: "如果目标只有 1~2 所且已制定课程计划，免费版可能足够。申请周期通行证适合目标学校较多，或想一并管理学期路线图、截止提醒与要求变更提醒的用户。",
+  faq4_a: "如果目标只有 1~2 所且已制定课程计划，免费版可能足够。申请季方案适合目标学校较多，或想一并管理学期路线图、截止提醒与要求变更提醒的用户。",
   essay_title: "文书策略指南",
-  essay_sub: "文书功能将包含在申请周期通行证中上线。现在请先用免费诊断确认先修课。",
+  essay_sub: "文书功能将包含在申请季方案中上线。现在请先用免费诊断确认先修课。",
   essay_status_title: "当前状态：准备中",
-  essay_status_body: "目前尚不提供文书生成或修改功能。为了不把不能用的功能装作能用，本页只说明计划包含的内容。",
-  essay_included_title: "申请周期通行证计划包含",
+  essay_status_body: "该功能尚未开放，这里只介绍计划包含的内容。",
+  essay_included_title: "申请季方案计划包含",
   essay_i1: "1 所目标学校文书策略（选题与结构设计）",
   essay_i2: "结合学校·专业要求的素材检查",
   essay_i3: "与申请截止日程一并管理",
   essay_honest: "这不是代写文书的服务，只帮助你用自己的话组织自己的经历。不保证录取。",
   essay_cta_diag: "先进行免费诊断",
-  waitlist_subject: "[TransferCheck] 申请周期通行证上线通知申请",
+  waitlist_subject: "[TransferCheck] 申请季方案上线通知申请",
   waitlist_body: "您好，我想申请付费功能上线通知。\n目标大学/专业：\n计划申请时间："
 }
 };
@@ -516,11 +684,11 @@ Object.assign(I18N.ko, {
   home_essay_desc: "준비 중인 에세이 전략 안내를 확인하세요",
   nav_pricing: "무료·출시 알림", nav_method: "검증 방법",
   home_method_link: "검증 방법과 운영자 소개", home_method_desc: "검증 완료 배지의 기준, 출처 확인 방법, 한계를 공개합니다",
-  pass_kicker: "준비 중인 유료 기능", pass_price: "가격은 아직 확정되지 않았습니다. 출시 알림에서 가격 가설 설문에 참여할 수 있어요.",
+  pass_kicker: "준비 중인 유료 기능", pass_price: "가격은 아직 확정되지 않았습니다. 출시 알림에서 적당한 가격을 알려줄 수 있어요.",
   pass_cta: "출시 알림과 설문 보기",
   free_limit_body: "이미 3곳을 진단하셨어요. 유료 기능이 출시되면 더 많은 목표를 관리할 수 있습니다. 지금은 아래에서 출시 알림을 신청할 수 있어요.",
   pricing_title: "진단은 무료입니다.<br>유료 기능은 준비 중이에요.",
-  pricing_sub: "지금은 무료 진단만 이용할 수 있고 결제는 진행되지 않습니다. 아래에서 출시 알림을 신청하고, 가격 가설 설문에 참여해 주세요. 설문 가격은 확정가가 아닙니다.",
+  pricing_sub: "지금은 무료 진단만 이용할 수 있고 결제는 진행되지 않습니다. 아래에서 출시 알림을 신청하고, 적당한 가격을 알려주세요. 아직 확정된 가격은 아니에요.",
   plan_season: "지원 사이클 패스 (준비 중)", season_badge: "출시 준비 중",
   season_amount: "<b>가격 미확정</b>",
   season_f1: "목표 학교·전공 진단 무제한", season_f2: "다학교 비교와 학기별 로드맵",
@@ -528,16 +696,16 @@ Object.assign(I18N.ko, {
   season_f5: "신청 과목 체크리스트",
   plan_monthly: "학부모 리포트 (준비 중)", monthly_amount: "<b>가격 미확정</b>",
   monthly_f1: "목표·부족 과목·일정을 한 장으로 정리한 공유용 리포트", monthly_f2: "학생 진단 결과를 바탕으로 생성",
-  pricing_note: "유료 기능은 출시 준비 중이며, 지금 신청하는 것은 출시 알림뿐입니다. 예약·우선권·할인은 제공하지 않고, 결제도 진행되지 않습니다.<br>합격 보장은 하지 않습니다. 검증 완료로 표시한 정보는 공식 출처와 대조한 날짜를 함께 보여드립니다.",
+  pricing_note: "유료 기능은 출시 준비 중이며, 지금 신청하는 것은 출시 알림뿐입니다. 예약·우선권·할인은 제공하지 않고, 결제도 진행되지 않습니다.<br>합격 보장은 하지 않습니다. 검증 완료로 표시한 정보는 공식 출처와 대조한 날짜를 함께 보여드려요.",
   faq4_a: "목표가 1~2곳이고 이미 과목 계획을 세웠다면 무료로 충분할 수 있습니다. 준비 중인 유료 기능은 목표 학교가 여러 곳이거나, 비교·로드맵·마감 알림까지 한 번에 관리하고 싶을 때를 위한 것입니다.",
-  essay_sub: "에세이 전략은 준비 중인 유료 기능에 포함될 예정입니다. 지금은 무료 진단으로 선수과목부터 확인하세요.",
+  essay_sub: "에세이 전략은 준비 중인 유료 기능에 포함될 예정입니다. 지금은 무료 진단으로 필수 과목부터 확인하세요.",
   essay_included_title: "유료 기능에 포함 예정",
   waitlist_subject: "[TransferCheck] 출시 알림 신청",
   waitlist_body: "안녕하세요. 유료 기능 출시 알림을 신청합니다.",
   pf_verified_title: "검증 완료 전공이에요",
   pf_verified_body: "공식 출처와 대조를 마친 요건으로 진단합니다. 검증일 {date}.",
   pf_unverified_title: "이 전공은 아직 공식 출처 대조 전이에요",
-  pf_unverified_body: "아래 목록은 참고용이며 없는 요건을 지어내지 않습니다. 그대로 진행하거나, 검증 완료된 인접 전공으로 바꾸거나, 검증이 끝나면 알림을 받을 수 있어요.",
+  pf_unverified_body: "아래 목록은 참고용이에요. 그대로 진행하거나, 검증 완료된 인접 전공으로 바꾸거나, 검증이 끝나면 알림을 받을 수 있어요.",
   pf_proceed: "그래도 이 전공으로 진행하기",
   pf_adjacent: "검증 완료된 인접 전공",
   pf_alert_title: "검증 완료 알림 받기",
@@ -554,7 +722,7 @@ Object.assign(I18N.ko, {
   wl_email_ph: "이메일 주소",
   wl_payer_q: "주로 누가 비용을 낼 것 같나요? (선택)",
   wl_payer_student: "학생 본인", wl_payer_parent: "학부모", wl_payer_other: "그 외",
-  wl_price_q: "만약 출시된다면, 지원 사이클 패스 가격으로 어느 쪽이 적당한가요? (가설 설문, 확정가 아님)",
+  wl_price_q: "출시되면 어느 정도 가격이 적당할까요? (아직 확정된 가격은 아니에요)",
   wl_price_none: "안 산다", wl_price_skip: "건너뛰기",
   wl_target_q: "목표 대학·전공 (선택)",
   wl_cta: "출시 알림 신청하기",
@@ -563,7 +731,7 @@ Object.assign(I18N.ko, {
   method_title: "검증 방법과 운영자 소개",
   method_sub: "TransferCheck이 어떤 정보를 어떻게 확인하고, 무엇을 하지 못하는지 공개합니다.",
   m1_t: "검증 완료 배지의 기준",
-  m1_b: "공식 대학 페이지나 ASSIST 같은 공식 출처와 직접 대조한 전공 요건에만 검증 완료 배지를 붙이고, 출처 링크와 검증 날짜를 함께 보여드립니다. 아직 대조하지 않은 전공은 공식 확인 필요로 표시하며, 없는 요건을 지어내거나 템플릿 값으로 채우지 않습니다.",
+  m1_b: "공식 대학 페이지나 ASSIST 같은 공식 출처와 직접 대조한 전공 요건에만 검증 완료 배지를 붙이고, 출처 링크와 검증 날짜를 함께 보여드려요. 아직 대조하지 않은 전공은 공식 확인 필요로 표시하며, 없는 요건을 지어내거나 템플릿 값으로 채우지 않습니다.",
   m2_t: "검증 순서",
   m2_b: "수요가 많은 학교·전공부터 검증합니다. 검증 완료 알림 신청이 많은 전공은 순서를 앞당깁니다. 요건은 학년도마다 바뀔 수 있어 주기적으로 다시 대조합니다.",
   m3_t: "진단이 하는 일과 못 하는 일",
@@ -581,11 +749,11 @@ Object.assign(I18N.en, {
   home_essay_desc: "See the essay strategy planned for paid features",
   nav_pricing: "Free & launch list", nav_method: "How we verify",
   home_method_link: "How we verify & who runs this", home_method_desc: "Our verification standard, sources, and limits, in the open",
-  pass_kicker: "Paid features in preparation", pass_price: "Pricing is not final yet. Join the launch list to answer a short price-hypothesis survey.",
+  pass_kicker: "Paid features in preparation", pass_price: "Pricing is not final yet. Join the launch list to answer a short price survey.",
   pass_cta: "See launch list & survey",
   free_limit_body: "You've already checked 3 targets. Paid features in preparation will let you manage more targets. Join the launch list below.",
   pricing_title: "The check is free.<br>Paid features are in preparation.",
-  pricing_sub: "Only the free check is available now and no payment is processed. Join the launch list below and answer a price-hypothesis survey. Survey prices are not final prices.",
+  pricing_sub: "Only the free check is available now and no payment is processed. Join the launch list below and answer a price survey. Survey prices are not final prices.",
   plan_season: "Application cycle pass (in preparation)", season_badge: "In preparation",
   season_amount: "<b>Price not final</b>",
   season_f1: "Unlimited school/major checks", season_f2: "Multi-school comparison and term roadmap",
@@ -602,7 +770,7 @@ Object.assign(I18N.en, {
   pf_verified_title: "This major is verified",
   pf_verified_body: "We check against requirements compared with the official source. Verified {date}.",
   pf_unverified_title: "This major has not been checked against official sources yet",
-  pf_unverified_body: "The list below is for reference only; we do not invent requirements. You can proceed anyway, switch to a verified related major, or get notified when verification is done.",
+  pf_unverified_body: "The list below is for reference only. You can proceed anyway, switch to a verified related major, or get notified when verification is done.",
   pf_proceed: "Proceed with this major anyway",
   pf_adjacent: "Verified related majors",
   pf_alert_title: "Get notified when verified",
@@ -619,7 +787,7 @@ Object.assign(I18N.en, {
   wl_email_ph: "Email address",
   wl_payer_q: "Who would most likely pay? (optional)",
   wl_payer_student: "The student", wl_payer_parent: "A parent", wl_payer_other: "Someone else",
-  wl_price_q: "If it launches, which price for an application cycle pass feels right? (hypothesis survey, not a final price)",
+  wl_price_q: "If it launches, what price would feel right? (not a final price yet)",
   wl_price_none: "Would not buy", wl_price_skip: "Skip",
   wl_target_q: "Target university/major (optional)",
   wl_cta: "Join the launch list",
@@ -628,7 +796,7 @@ Object.assign(I18N.en, {
   method_title: "How we verify & who runs this",
   method_sub: "How TransferCheck checks information, and what it cannot do.",
   m1_t: "What the Verified badge means",
-  m1_b: "Only major requirements checked directly against official university pages or official sources such as ASSIST get the Verified badge, with a source link and verification date. Majors not yet checked are marked as needing an official check; we never invent requirements or fill them with template values.",
+  m1_b: "Only major requirements checked directly against official university pages or official sources such as ASSIST get the Verified badge, with a source link and verification date. Majors not yet checked are marked as needing an official check; we show only what we checked and never fill them with template values.",
   m2_t: "Verification order",
   m2_b: "We verify high-demand schools and majors first. Majors with many verification-alert signups move up the queue. Requirements can change each academic year, so we re-check periodically.",
   m3_t: "What the check does and does not do",
@@ -646,12 +814,12 @@ Object.assign(I18N.zh, {
   home_essay_desc: "查看准备中的文书策略说明",
   nav_pricing: "免费·上线通知", nav_method: "核实方法",
   home_method_link: "核实方法与运营者介绍", home_method_desc: "公开已核实徽章的标准、来源确认方式与局限",
-  pass_kicker: "准备中的付费功能", pass_price: "价格尚未确定。申请上线通知时可参与价格假设问卷。",
+  pass_kicker: "准备中的付费功能", pass_price: "价格尚未确定。申请上线通知时可参与价格意向调查。",
   pass_cta: "查看上线通知与问卷",
   free_limit_body: "你已经诊断了 3 个目标。付费功能上线后可管理更多目标。现在可在下方申请上线通知。",
   pricing_title: "诊断免费。<br>付费功能正在准备中。",
-  pricing_sub: "目前只能使用免费诊断，不会进行任何付款。请在下方申请上线通知，并参与价格假设问卷。问卷价格不是最终价格。",
-  plan_season: "申请周期通行证（准备中）", season_badge: "准备中",
+  pricing_sub: "目前只能使用免费诊断，不会进行任何付款。请在下方申请上线通知，并参与价格意向调查。问卷价格不是最终价格。",
+  plan_season: "申请季方案（准备中）", season_badge: "准备中",
   season_amount: "<b>价格未定</b>",
   season_f1: "目标学校·专业无限次诊断", season_f2: "多学校对比与学期路线图",
   season_f3: "包含 1 所学校文书策略", season_f4: "截止、要求变更与核实更新提醒",
@@ -667,7 +835,7 @@ Object.assign(I18N.zh, {
   pf_verified_title: "该专业已核实",
   pf_verified_body: "将按与官方来源核对过的要求诊断。核实日期 {date}。",
   pf_unverified_title: "该专业尚未与官方来源核对",
-  pf_unverified_body: "下方清单仅供参考，我们不会编造要求。你可以继续、改选已核实的相关专业，或在核实完成后收到通知。",
+  pf_unverified_body: "下方清单仅供参考。你可以继续、改选已核实的相关专业，或在核实完成后收到通知。",
   pf_proceed: "仍用该专业继续",
   pf_adjacent: "已核实的相关专业",
   pf_alert_title: "核实完成时通知我",
@@ -684,7 +852,7 @@ Object.assign(I18N.zh, {
   wl_email_ph: "邮箱地址",
   wl_payer_q: "主要由谁付费？（可选）",
   wl_payer_student: "学生本人", wl_payer_parent: "家长", wl_payer_other: "其他",
-  wl_price_q: "如果上线，申请周期通行证什么价格合适？（假设问卷，不是最终价格）",
+  wl_price_q: "如果上线，什么价格比较合适？（还不是最终价格）",
   wl_price_none: "不会买", wl_price_skip: "跳过",
   wl_target_q: "目标大学·专业（可选）",
   wl_cta: "申请上线通知",
@@ -693,7 +861,7 @@ Object.assign(I18N.zh, {
   method_title: "核实方法与运营者介绍",
   method_sub: "公开 TransferCheck 如何核实信息，以及做不到什么。",
   m1_t: "“已核实”徽章的标准",
-  m1_b: "只有与官方大学页面或 ASSIST 等官方来源直接核对过的专业要求才带“已核实”徽章，并附来源链接与核实日期。尚未核对的专业标为“需官方确认”；我们不会编造要求，也不会用模板值填充。",
+  m1_b: "只有与官方大学页面或 ASSIST 等官方来源直接核对过的专业要求才带“已核实”徽章，并附来源链接与核实日期。尚未核对的专业标为“需官方确认”；只展示已核实的内容，也不会用模板值填充。",
   m2_t: "核实顺序",
   m2_b: "先核实需求高的学校·专业。核实完成通知申请多的专业会提前。要求可能随学年变化，因此会定期重新核对。",
   m3_t: "诊断能做与不能做的",
@@ -1094,6 +1262,10 @@ const FREE_TARGET_LIMIT = 3;
 const state = {
   from: null,            // 'cc' | '4yr' | 'kr' | 'other'
   gpa: null,             // range label key value, e.g. '3.5-3.8' | 'none'
+  gpaExact: null, credits: null, targetTerm: null,
+  originSchool: "", originState: null, residency: null,
+  courseStatus: {}, traps: {}, cBelow: null, comp: null, testScore: "", satScore: "",
+  courseSeg: "direct",
   schoolId: null,
   majorId: null,
   takenRaw: new Set(),   // raw course strings the user checked
@@ -1109,7 +1281,11 @@ const state = {
 let savedSnapshot = null;
 function snapshotOfState() {
   return {
-    from: state.from, gpa: state.gpa, schoolId: state.schoolId, majorId: state.majorId,
+    from: state.from, gpa: state.gpa, gpaExact: state.gpaExact, credits: state.credits,
+    targetTerm: state.targetTerm, originSchool: state.originSchool, originState: state.originState,
+    residency: state.residency, courseStatus: state.courseStatus, traps: state.traps,
+    cBelow: state.cBelow, comp: state.comp, testScore: state.testScore, satScore: state.satScore,
+    schoolId: state.schoolId, majorId: state.majorId,
     takenRaw: [...state.takenRaw], targets: state.targets, currentTarget: state.currentTarget
   };
 }
@@ -1134,7 +1310,10 @@ function loadState() {
   } catch (e) { /* corrupted state: start fresh */ }
 }
 function resetDiagnosis() {
-  state.from = null; state.gpa = null;
+  state.from = null; state.gpa = null; state.gpaExact = null; state.credits = null;
+  state.targetTerm = null; state.originSchool = ""; state.originState = null; state.residency = null;
+  state.courseStatus = {}; state.traps = {}; state.cBelow = null; state.comp = null;
+  state.testScore = ""; state.satScore = ""; state.courseSeg = "direct";
   state.schoolId = null; state.majorId = null;
   state.takenRaw = new Set();
   state.targets = []; state.currentTarget = -1;
@@ -1150,6 +1329,12 @@ function resumeDiagnosis() {
   const snap = savedSnapshot;
   state.from = snap.from || null;
   state.gpa = snap.gpa || null;
+  state.gpaExact = snap.gpaExact || null; state.credits = snap.credits || null;
+  state.targetTerm = snap.targetTerm || null; state.originSchool = snap.originSchool || "";
+  state.originState = snap.originState || null; state.residency = snap.residency || null;
+  state.courseStatus = snap.courseStatus || {}; state.traps = snap.traps || {};
+  state.cBelow = snap.cBelow || null; state.comp = snap.comp || null;
+  state.testScore = snap.testScore || ""; state.satScore = snap.satScore || "";
   state.schoolId = snap.schoolId || null;
   state.majorId = snap.majorId || null;
   state.takenRaw = new Set(Array.isArray(snap.takenRaw) ? snap.takenRaw : []);
@@ -1161,10 +1346,10 @@ function resumeDiagnosis() {
     state.schoolId = target.schoolId; state.majorId = target.majorId;
     return "result";
   }
-  if (!state.from) return "q1";
-  if (!state.schoolId) return "q2";
-  if (!state.majorId) return "q3";
-  if (!state.gpa) return "q4";
+  if (!state.schoolId) return "q1";
+  if (!state.majorId) return "q2";
+  if (!state.from) return "q3";
+  if (!state.gpa && !state.gpaExact) return "q4";
   return "q5";
 }
 
@@ -1320,7 +1505,7 @@ function diagnose(program, plannedRaw) {
   const req = program.requiredCourses.map((raw) => ({
     raw,
     met: requirementMet(raw, takenIds),
-    planned: planned.has(raw)
+    planned: planned.has(raw) || (state.courseStatus && state.courseStatus[raw] === "planned")
   }));
   const rec = program.recommendedCourses.map((raw) => ({
     raw,
@@ -1626,17 +1811,6 @@ function screenHome() {
 }
 
 /* ---------- question flow ---------- */
-function screenQ1() {
-  const opts = [["cc", "from_cc"], ["4yr", "from_4yr"], ["kr", "from_kr"], ["other", "from_other"]];
-  return `<div class="wrap flow">
-    ${flowHead(1, 5, "chapter_situation", esc(t("q1_title")), esc(t("q1_sub")), "home")}
-    <div class="options" role="radiogroup" aria-label="${esc(t("q1_title"))}">
-      ${opts.map(([v, k]) => `<button class="opt ${state.from === v ? "selected" : ""}" role="radio" aria-checked="${state.from === v}" data-action="select-from" data-value="${v}">${esc(t(k))}<span class="check" aria-hidden="true">✓</span></button>`).join("")}
-    </div>
-    ${flowFoot("q2", t("next"))}
-  </div>`;
-}
-
 function schoolOptionHtml(school) {
   const vc = verifiedMajorCount(school);
   const selected = state.schoolId === school.id;
@@ -1645,20 +1819,6 @@ function schoolOptionHtml(school) {
     <span>${esc(school.name)}${vc > 0 ? `<span class="opt-sub">${esc(t("explore_verified_sub", { n: vc }))}</span>` : ""}</span>
     ${vc > 0 ? `<span class="badge ok">${esc(t("verified_majors_exist"))}</span>` : ""}<span class="check" aria-hidden="true">✓</span>
   </button>`;
-}
-function screenQ2() {
-  return `<div class="wrap flow">
-    ${flowHead(2, 5, "chapter_target", esc(t("q2_title")), esc(t("q2_sub")), "q1")}
-    <div class="search-box">
-      <label class="sr-only" for="schoolSearch">${esc(t("school_search_ph"))}</label>
-      <input id="schoolSearch" type="search" placeholder="${esc(t("school_search_ph"))}" autocomplete="off">
-    </div>
-    <div class="list-scroll" id="schoolList" role="radiogroup" aria-label="${esc(t("q2_title"))}">
-      ${sortedSchools().map(schoolOptionHtml).join("")}
-    </div>
-    <div class="empty-state" id="schoolEmpty" hidden>${esc(t("school_no_result"))}</div>
-    ${flowFoot("q3", t("next"))}
-  </div>`;
 }
 
 function majorOptionHtml(school, major) {
@@ -1673,6 +1833,7 @@ function majorOptionHtml(school, major) {
     ${badgeHtml(verified)}<span class="check" aria-hidden="true">✓</span>
   </button>`;
 }
+
 function sortedMajors(school) {
   return [...visibleMajors(school)].sort((a, b) => {
     const va = isVerifiedMajor(a.id) ? 0 : 1;
@@ -1681,42 +1842,12 @@ function sortedMajors(school) {
     return a.name.localeCompare(b.name);
   });
 }
-function screenQ3() {
-  const school = schoolById(state.schoolId);
-  if (!school) return null;
-  return `<div class="wrap flow">
-    ${flowHead(3, 5, "chapter_target", esc(t("q3_title")), esc(t("q3_sub", { school: school.name })), "q2")}
-    <div class="search-box">
-      <label class="sr-only" for="majorSearch">${esc(t("major_search_ph"))}</label>
-      <input id="majorSearch" type="search" placeholder="${esc(t("major_search_ph"))}" autocomplete="off">
-    </div>
-    <div class="list-scroll" id="majorList" role="radiogroup" aria-label="${esc(t("q3_title"))}">
-      ${sortedMajors(school).map((m) => majorOptionHtml(school, m)).join("")}
-    </div>
-    <div class="empty-state" id="majorEmpty" hidden>${esc(t("major_no_result"))}</div>
-    ${preflightHtml(school)}
-    ${flowFoot("q4", t("next"))}
-  </div>`;
-}
-
-function screenQ4() {
-  return `<div class="wrap flow">
-    ${flowHead(4, 5, "chapter_situation", esc(t("q4_title")), "", "q3")}
-    <details class="why">
-      <summary>${esc(t("gpa_why_q"))}</summary>
-      <p>${esc(t("gpa_why"))}</p>
-    </details>
-    <div class="options" role="radiogroup" aria-label="${esc(t("q4_title"))}">
-      ${GPA_OPTIONS.map((v) => `<button class="opt ${state.gpa === v ? "selected" : ""}" role="radio" aria-checked="${state.gpa === v}" data-action="select-gpa" data-value="${v}">${esc(gpaLabel(v))}<span class="check" aria-hidden="true">✓</span></button>`).join("")}
-    </div>
-    ${flowFoot("q5", t("next"))}
-  </div>`;
-}
 
 function currentProgram() {
   if (!state.schoolId || !state.majorId) return null;
   return resolveProgram(state.schoolId, state.majorId);
 }
+
 function liveCountHtml(program) {
   if (!program || !program.hasCourseData) return "";
   const d = diagnose(program, []);
@@ -1724,70 +1855,7 @@ function liveCountHtml(program) {
   if (state.takenRaw.size === 0) return esc(t("live_none"));
   return t("live_met", { total: program.requiredCourses.length, met });
 }
-function screenQ5() {
-  const program = currentProgram();
-  if (!program) return null;
-  const head = flowHead(5, 5, "chapter_courses", esc(t("q5_title")),
-    esc(t("q5_sub", { school: program.school.name, major: program.major.name })), "q4");
-  if (!program.hasCourseData) {
-    return `<div class="wrap flow">${head}
-      <div class="empty-state">
-        <p><b>${esc(t("q5_no_data_title"))}</b></p>
-        <p style="margin-top:8px">${esc(t("q5_no_data_body"))}</p>
-        <p style="margin-top:12px">${badgeHtml(program.verified)}</p>
-      </div>
-      ${flowFoot("review", t("to_review"))}
-    </div>`;
-  }
-  const seen = new Set();
-  const chips = [];
-  for (const raw of program.requiredCourses) if (!seen.has(raw)) { seen.add(raw); chips.push({ raw, kind: "required" }); }
-  for (const raw of program.recommendedCourses) if (!seen.has(raw)) { seen.add(raw); chips.push({ raw, kind: "recommended" }); }
-  const takenIds = takenCatalogIds();
-  return `<div class="wrap flow">${head}
-    <div class="chips" id="takenChips">
-      ${chips.map(({ raw, kind }) => {
-        const on = requirementMet(raw, takenIds);
-        return `<button class="chip ${on ? "selected" : ""}" aria-pressed="${on}"
-          data-action="chip" data-value="${encodeURIComponent(raw)}">
-          <span class="chip-kind">${esc(t(kind === "required" ? "chip_required" : "chip_recommended"))}</span>${esc(raw)}
-        </button>`;
-      }).join("")}
-    </div>
-    <div class="live-count" id="liveCount" role="status">${liveCountHtml(program)}</div>
-    ${flowFoot("review", t("to_review"))}
-  </div>`;
-}
 
-function screenReview() {
-  const program = currentProgram();
-  if (!program) return null;
-  const takenNames = [...state.takenRaw];
-  const rows = [
-    [t("r_from"), fromLabel(state.from), "q1"],
-    [t("r_school"), program.school.name, "q2"],
-    [t("r_major"), program.major.name, "q3"],
-    [t("r_gpa"), gpaLabel(state.gpa), "q4"],
-    [t("r_taken"), program.hasCourseData ? (takenNames.length ? takenNames.join(", ") : t("r_none")) : t("q5_no_data_title"), "q5"]
-  ];
-  return `<div class="wrap flow">
-    ${flowHead(5, 5, "chapter_review", esc(t("review_title")), esc(t("review_sub")), "q5")}
-    <div class="review-list">
-      ${rows.map(([label, value, route]) => `<div class="review-row">
-        <span class="r-label">${esc(label)}</span>
-        <span class="r-value">${esc(value)}</span>
-        <button data-action="go" data-route="${route}">${esc(t("edit"))}</button>
-      </div>`).join("")}
-    </div>
-    <div class="flow-foot">
-      <div class="flow-error" id="flowError" role="alert"></div>
-      <button class="btn-primary" data-action="finish-review">${esc(t("review_cta"))}</button>
-      <p class="trust-line">${esc(t("review_trust"))}</p>
-    </div>
-  </div>`;
-}
-
-/* ---------- result ---------- */
 function courseRowHtml(item, kind) {
   let stateHtml, toggle = "";
   if (item.met) {
@@ -1807,6 +1875,7 @@ function courseRowHtml(item, kind) {
     <div class="course-bottom"><span class="c-why">${esc(why)}</span>${toggle}</div>
   </div>`;
 }
+
 function verifyCardHtml(program) {
   const vars = { school: program.school.name, major: program.major.name, date: program.verifiedDate || "" };
   if (program.verified) {
@@ -1820,6 +1889,7 @@ function verifyCardHtml(program) {
     <p>${esc(t("verify_warn_body", vars))}${program.source ? `<br><a href="${esc(program.source)}" target="_blank" rel="noopener">${esc(t("official_source"))}</a>` : ""}</p>
   </div>`;
 }
+
 function conditionsHtml(program) {
   if (!program.conditions.length) return "";
   return `<div class="section">
@@ -1830,6 +1900,7 @@ function conditionsHtml(program) {
     </div>
   </div>`;
 }
+
 function gpaCompareHtml(program) {
   if (!state.gpa || state.gpa === "none") return "";
   const stats = statsFor(program.school.id);
@@ -1844,76 +1915,657 @@ function gpaCompareHtml(program) {
     }))}</div>
   </div>`;
 }
+
+/* ================= P1: core diagnosis + grade engine =================
+   Grade = readiness against official requirements and published admitted
+   levels, derived by cap rules (never a weighted score, never a
+   probability). Grades are issued only for verified majors whose school
+   has a complete data contract; everything else gets element checks. */
+const WEIGHT_PROFILES = {
+  uc:            { gpa: 30, required: 30, upper: 15, essay: 10, ec: 10, rec: 0,  structure: "comprehensive" },
+  csu:           { gpa: 45, required: 40, upper: 10, essay: 0,  ec: 0,  rec: 0,  structure: "screening" },
+  public_large:  { gpa: 35, required: 35, upper: 10, essay: 5,  ec: 5,  rec: 0,  structure: "screening" },
+  public_flagship:{ gpa: 30, required: 30, upper: 15, essay: 10, ec: 10, rec: 5, structure: "holistic" },
+  private_top:   { gpa: 25, required: 15, upper: 10, essay: 20, ec: 15, rec: 10, structure: "holistic" },
+  private:       { gpa: 30, required: 20, upper: 10, essay: 15, ec: 10, rec: 10,  structure: "holistic" }
+};
+/* School data contracts. Only entries backed by official sources get
+   overrides; unknown fields stay unknown and downgrade the grade. */
+const SCHOOL_CONTRACTS = {
+  "ucla": { weight_profile: "uc", structure: "comprehensive", essay: 10, ec: 10, rec: 0,
+    residency_policy: { gate_gpa_resident: 2.4, gate_gpa_nonresident: 2.8, note: "UC minimum; CCC priority review" },
+    priority_rules: { ccc_priority: true, guarantee: "TAG (participating campuses/majors)" } },
+  "uc-berkeley-362f972e": { weight_profile: "uc", structure: "comprehensive", essay: 10, ec: 10, rec: 0,
+    residency_policy: { gate_gpa_resident: 2.4, gate_gpa_nonresident: 2.8 },
+    priority_rules: { ccc_priority: true } },
+  "uc-san-diego-bc540bcb": { weight_profile: "uc", structure: "screening", essay: 5, ec: 5, rec: 0,
+    residency_policy: { gate_gpa_resident: 2.4, gate_gpa_nonresident: 2.8 },
+    priority_rules: { ccc_priority: true, selective_screening: true } },
+  "uc-irvine-a176fec7": { weight_profile: "uc", structure: "comprehensive", essay: 5, ec: 5, rec: 0,
+    residency_policy: { gate_gpa_resident: 2.4, gate_gpa_nonresident: 2.8 },
+    priority_rules: { ccc_priority: true, guarantee: "TAG" } },
+  "uc-davis": { weight_profile: "uc", structure: "comprehensive", essay: 10, ec: 10, rec: 0,
+    residency_policy: { gate_gpa_resident: 2.4, gate_gpa_nonresident: 2.8 }, priority_rules: { ccc_priority: true, guarantee: "TAG" } },
+  "uc-santa-barbara": { weight_profile: "uc", structure: "comprehensive", essay: 10, ec: 10, rec: 0,
+    residency_policy: { gate_gpa_resident: 2.4, gate_gpa_nonresident: 2.8 }, priority_rules: { ccc_priority: true, guarantee: "TAG" } },
+  "uc-santa-cruz": { weight_profile: "uc", structure: "comprehensive", essay: 10, ec: 10, rec: 0,
+    residency_policy: { gate_gpa_resident: 2.4, gate_gpa_nonresident: 2.8 }, priority_rules: { ccc_priority: true, guarantee: "TAG" } },
+  "uc-riverside": { weight_profile: "uc", structure: "comprehensive", essay: 10, ec: 10, rec: 0,
+    residency_policy: { gate_gpa_resident: 2.4, gate_gpa_nonresident: 2.8 }, priority_rules: { ccc_priority: true, guarantee: "TAG" } },
+  "uc-merced": { weight_profile: "uc", structure: "comprehensive", essay: 10, ec: 10, rec: 0,
+    residency_policy: { gate_gpa_resident: 2.4, gate_gpa_nonresident: 2.8 }, priority_rules: { ccc_priority: true, guarantee: "TAG" } },
+  "georgia-tech-776cb90e": { weight_profile: "public_flagship", structure: "screening", essay: 5, ec: 5, rec: 0,
+    residency_policy: { gate_gpa: 3.0, gate_gpa_eng_comp: 3.3, note: "Residency among largest factors (official)" },
+    priority_rules: { residency_priority_official: true } },
+  "university-of-michigan-cc40378b": { weight_profile: "public_flagship", structure: "holistic", essay: 15, ec: 10, rec: 5, residency_policy: {}, priority_rules: {} },
+  "unc-chapel-hill-d480815f": { weight_profile: "public_flagship", structure: "holistic", essay: 15, ec: 10, rec: 10,
+    residency_policy: { freshman_only_rules: ["NC resident 82% cap is freshman-only, not transfer"] },
+    priority_rules: { guarantee: "C-STEP (NC CC)" } },
+  "university-of-virginia-uva-d1b41986": { weight_profile: "public_flagship", structure: "holistic", essay: 15, ec: 10, rec: 5,
+    residency_policy: {}, priority_rules: { guarantee: "VCCS guaranteed admission (conditions apply)" } },
+  "university-of-texas-at-austin-ed8d09cf": { weight_profile: "public_flagship", structure: "holistic", essay: 12, ec: 10, rec: 0,
+    residency_policy: { freshman_only_rules: ["Texas Top 10% auto-admit and 90% resident structure are freshman-only"] }, priority_rules: {} },
+  "uiuc-766d754c": { weight_profile: "public_flagship", structure: "holistic", essay: 12, ec: 10, rec: 0,
+    residency_policy: {}, priority_rules: { residency_priority_official: true } },
+  "uw-madison-951baa16": { weight_profile: "public_flagship", structure: "holistic", essay: 12, ec: 10, rec: 0, residency_policy: {}, priority_rules: {} },
+  "ohio-state-university-58aaadd5": { weight_profile: "public_large", structure: "screening", essay: 0, ec: 5, rec: 0, residency_policy: {}, priority_rules: {} },
+  "arizona-state-university-4e79aa20": { weight_profile: "public_large", structure: "screening", essay: 5, ec: 5, rec: 0, residency_policy: {}, priority_rules: {} },
+  "michigan-state-university-f9a5c361": { weight_profile: "public_large", structure: "screening", essay: 5, ec: 5, rec: 0,
+    residency_policy: { gate_gpa: 2.5 }, priority_rules: {} },
+  "harvard-university-cdd16461": { weight_profile: "private_top", structure: "holistic", essay: 20, ec: 15, rec: 10, sat_required: true, residency_policy: {}, priority_rules: {} },
+  "mit-7abc1a23": { weight_profile: "private_top", structure: "holistic", essay: 20, ec: 15, rec: 10, residency_policy: {}, priority_rules: {} },
+  "stanford-university-269fc60a": { weight_profile: "private_top", structure: "holistic", essay: 20, ec: 15, rec: 10, residency_policy: {}, priority_rules: {} },
+  "yale-university-af30ac76": { weight_profile: "private_top", structure: "holistic", essay: 20, ec: 15, rec: 10, residency_policy: {}, priority_rules: {} }
+};
+const PRIVATE_TOP_IDS = new Set(["columbia-university-fafc3474","cornell-university-30aa90f4","northwestern-university-4a946cb3","university-of-chicago-f7a9cb32","university-of-notre-dame-e9fb210a","vanderbilt-university-b8a7c293","carnegie-mellon-university-3ce86f57","johns-hopkins-university-6f689cc1","california-institute-of-technology-80ddec2a","duke-university-296f426b","rice-university-b1fd17d1","washington-university-in-st-louis-washu-e309faa1","usc-university-of-southern-california-608be272","boston-college-76a3e937"]);
+const PRIVATE_IDS = new Set(["new-york-university-4665a194","stevens-institute-of-technology-81d6689e","worcester-polytechnic-institute-169dc5bf","rensselaer-polytechnic-institute-837c9cb0","university-of-rochester-87b71d5f","northeastern-university-56c02dd8","boston-university-d78d362e","drexel-university-5a6b7c8d"]);
+const PUBLIC_LARGE_IDS = new Set(["texas-a-m-6e734225","penn-state-f1c5c43f","virginia-tech-d6de387d","purdue-39671bc6","university-of-florida-9e7ab214","university-of-maryland-college-park-umd-6f986a9a","university-of-minnesota-twin-cities-0222c69b","rutgers-university-fb5dfe1c","university-of-colorado-boulder-c326b5a0","cal-poly-san-luis-obispo-060450c5","stony-brook-university-6ae372f8","university-of-georgia-9fd24e81","university-at-buffalo-3cd4e2a8","north-carolina-state-university-1b2c3d4e","university-of-pittsburgh-4e7a892b","university-of-utah-1b3c5d7e","iowa-state-university-7a8b9c0d","university-of-washington-2fde0bf4"]);
+function contractFor(schoolId) {
+  if (SCHOOL_CONTRACTS[schoolId]) return SCHOOL_CONTRACTS[schoolId];
+  if (PRIVATE_TOP_IDS.has(schoolId)) return { weight_profile: "private_top", structure: "holistic", residency_policy: {}, priority_rules: {} };
+  if (PRIVATE_IDS.has(schoolId)) return { weight_profile: "private", structure: "holistic", residency_policy: {}, priority_rules: {} };
+  if (PUBLIC_LARGE_IDS.has(schoolId)) return { weight_profile: "public_large", structure: "screening", residency_policy: {}, priority_rules: {} };
+  return null; /* unknown profile: no grade */
+}
+function weightsFor(contract) {
+  const base = WEIGHT_PROFILES[contract.weight_profile] || WEIGHT_PROFILES.public_large;
+  return { ...base,
+    essay: contract.essay !== undefined ? contract.essay : base.essay,
+    ec: contract.ec !== undefined ? contract.ec : base.ec,
+    rec: contract.rec !== undefined ? contract.rec : base.rec,
+    structure: contract.structure || base.structure };
+}
+function parseAdmitGpaRange(schoolId) {
+  const stats = statsFor(schoolId);
+  if (!stats) return null;
+  const raw = String(stats.avgGpa || "");
+  if (/미공개|undisclosed/i.test(raw)) return null;
+  const m = raw.match(/(\d\.\d{1,2})\s*[-–]\s*(\d\.\d{1,2})/);
+  if (m) return { lo: parseFloat(m[1]), hi: parseFloat(m[2]), label: m[1] + "–" + m[2], source: cleanStatValue(stats.source) };
+  /* A published median/average alone is not a range. Half of admitted
+     students are below the median, so it must not act as a floor. */
+  return null;
+}
+function gpaNumeric() {
+  if (state.gpaExact !== null && state.gpaExact !== undefined && state.gpaExact !== "") {
+    const v = parseFloat(state.gpaExact);
+    if (!isNaN(v)) return v;
+  }
+  const mid = { "3.8+": 3.9, "3.5-3.8": 3.65, "3.2-3.5": 3.35, "3.2-": 3.0 };
+  return mid[state.gpa] !== undefined ? mid[state.gpa] : null;
+}
+function courseStatusOf(raw) {
+  if (state.courseStatus && state.courseStatus[raw]) return state.courseStatus[raw];
+  if (state.takenRaw.has(raw)) return "done";
+  /* canonical reuse: a done course from another target satisfies this raw */
+  const ids = canonicalIds(raw);
+  if (ids.length) {
+    const takenIds = takenCatalogIds();
+    if (ids.some((id) => takenIds.has(id))) return "done";
+  }
+  const target = state.targets[state.currentTarget];
+  if (target && target.planned && target.planned.includes(raw)) return "planned";
+  return null; /* unanswered = unconfirmed, never assumed missing */
+}
+function setCourseStatus(raw, status) {
+  if (!state.courseStatus) state.courseStatus = {};
+  state.courseStatus[raw] = status;
+  if (status === "done") state.takenRaw.add(raw); else state.takenRaw.delete(raw);
+  const target = state.targets[state.currentTarget];
+  if (target) {
+    target.planned = (target.planned || []).filter((r) => r !== raw);
+    if (status === "planned") target.planned.push(raw);
+  }
+  saveState();
+}
+function termsLeft() {
+  const target = { "2027-fall": [2027, 8], "2028-spring": [2028, 0], "2028-fall": [2028, 8] }[state.targetTerm];
+  if (!target) return null;
+  const now = new Date();
+  const months = (target[0] - now.getFullYear()) * 12 + (target[1] - now.getMonth());
+  return Math.max(0, Math.ceil(months / 4)); /* spring+summer before fall */
+}
+const GRADE_ORDER = ["A", "B", "C", "D", "E"];
+function capGrade(grade, cap) {
+  return GRADE_ORDER.indexOf(grade) < GRADE_ORDER.indexOf(cap) ? cap : grade;
+}
+function evaluate(program, opts) {
+  opts = opts || {};
+  const contract = opts.contract !== undefined ? opts.contract : contractFor(program.school.id);
+  const verified = opts.verified !== undefined ? opts.verified : program.verified;
+  const w = contract ? weightsFor(contract) : null;
+  const gpa = opts.gpa !== undefined ? opts.gpa : gpaNumeric();
+  const statusOf = opts.statusOf || courseStatusOf;
+  const req = program.requiredCourses.map((raw) => ({ raw, status: statusOf(raw) }));
+  const rec = program.recommendedCourses.map((raw) => ({ raw, status: statusOf(raw) }));
+  const reqDone = req.filter((r) => r.status === "done");
+  const reqPlanned = req.filter((r) => r.status === "planned");
+  const reqMissing = req.filter((r) => r.status === "missing");
+  const reqUnknown = req.filter((r) => !r.status || r.status === "unknown");
+  const recDone = rec.filter((r) => r.status === "done" || r.status === "planned");
+  const reasons = [], gates = [];
+  let unknowns = reqUnknown.length;
+  /* --- GPA gate (residency-aware) --- */
+  let gateGpa = null, gateStatus = "unknown";
+  if (contract && contract.residency_policy) {
+    const rp = contract.residency_policy;
+    if (rp.gate_gpa_resident !== undefined) {
+      gateGpa = state.residency === "in" ? rp.gate_gpa_resident : (state.residency === "out" || state.residency === "intl") ? rp.gate_gpa_nonresident : null; /* unknown residency: neutral, no penalty */
+    } else if (rp.gate_gpa_eng_comp !== undefined) {
+      gateGpa = /engineer|computer/i.test(program.major.name) ? rp.gate_gpa_eng_comp : rp.gate_gpa;
+    } else if (rp.gate_gpa !== undefined) gateGpa = rp.gate_gpa;
+  }
+  if (gateGpa !== null && gpa !== null) gateStatus = gpa >= gateGpa ? "ok" : "fail";
+  else if (gateGpa !== null) { gateStatus = "unknown"; unknowns++; }
+  else gateStatus = "unknown";
+  gates.push({ key: "gate_gpa", status: gateStatus, detail: gateGpa !== null ? String(gateGpa) : "" });
+  if (gateStatus === "fail") reasons.push({ key: "reason_gpa_gate_fail", vars: { min: gateGpa } });
+  /* --- required gate --- */
+  let reqGate = "ok";
+  if (reqMissing.length) reqGate = "fail";
+  else if (reqUnknown.length) reqGate = "unknown";
+  else if (reqPlanned.length) reqGate = "planned";
+  gates.push({ key: "gate_required", status: reqGate, detail: reqDone.length + "/" + req.length });
+  if (contract && contract.weight_profile === "uc") {
+    const credits = parseFloat(state.credits);
+    gates.push({ key: "gate_credits", status: isNaN(credits) ? "unknown" : credits >= 60 ? "ok" : "planned", detail: isNaN(credits) ? "60" : credits + "/60" });
+  }
+  if (contract && contract.sat_required) {
+    gates.push({ key: "gate_english", status: state.satScore ? "ok" : "unknown", detail: "SAT" });
+    if (!state.satScore) unknowns++;
+  }
+  /* --- english gate --- */
+  const intl = state.residency === "intl" || state.from === "kr";
+  let engGate = "ok";
+  if (intl) {
+    if (state.comp === "two") engGate = "ok";
+    else if (state.testScore) engGate = "ok";
+    else if (state.comp === "one" || state.comp === "none") engGate = "fail";
+    else { engGate = "unknown"; unknowns++; }
+    gates.push({ key: "gate_english", status: engGate, detail: "" });
+  }
+  /* --- schedule --- */
+  const left = termsLeft();
+  let schedule = "unknown";
+  if (reqMissing.length === 0 && reqUnknown.length === 0) schedule = "possible";
+  else if (left !== null) {
+    /* Required courses only — recommended courses never make a timeline
+       impossible. Need = longest prerequisite chain among missing/unknown
+       required courses, or capacity at 4 courses per term. */
+    const pending = [...reqMissing, ...reqUnknown];
+    let chainNeed = 1;
+    for (const chain of PREREQ_CHAINS) {
+      const idxs = pending.map((r) => {
+        const ids = canonicalIds(r.raw).filter((id) => chain.includes(id));
+        return ids.length ? Math.max(...ids.map((id) => chain.indexOf(id))) : -1;
+      }).filter((i) => i >= 0);
+      if (idxs.length) chainNeed = Math.max(chainNeed, Math.max(...idxs) - Math.min(...idxs) + 1, idxs.length);
+    }
+    const need = Math.max(chainNeed, Math.ceil(pending.length / 4));
+    schedule = need <= left - 1 ? "possible" : need === left ? "tight" : "impossible";
+  }
+
+  /* --- element strengths --- */
+  const admit = opts.admit !== undefined ? opts.admit : parseAdmitGpaRange(program.school.id);
+  let gpaStrength = "unknown";
+  if (gpa !== null && admit) {
+    if (gpa < admit.lo - 0.15) gpaStrength = "critical";
+    else if (gpa < admit.lo) gpaStrength = "weak";
+    else if (gpa <= admit.hi) gpaStrength = "ok";
+    else gpaStrength = "strong";
+    reasons.push({ key: gpaStrength === "weak" || gpaStrength === "critical" ? "reason_gpa_below_range" : gpaStrength === "strong" ? "reason_gpa_above_range" : "reason_gpa_in_range", vars: { range: admit.label } });
+  } else if (gpa !== null && gateGpa !== null) {
+    gpaStrength = gpa >= gateGpa + 0.4 ? "ok" : gpa >= gateGpa ? "weak" : "critical";
+  } else if (gpa === null) unknowns++;
+  if (!state.gpaExact && state.gpa && state.gpa !== "none") unknowns++; /* range input: grade is a range */
+  let reqStrength = "ok";
+  if (reqMissing.length >= 3) reqStrength = "critical";
+  else if (reqMissing.length >= 1) reqStrength = "weak";
+  else if (reqUnknown.length) reqStrength = "unknown";
+  if (reqMissing.length) reasons.push({ key: "reason_required_missing", vars: { n: reqMissing.length } });
+  else if (reqPlanned.length) reasons.push({ key: "reason_required_planned", vars: {} });
+  else if (req.length) reasons.push({ key: "reason_required_done", vars: {} });
+  let upperStrength = "unknown";
+  const recAnswered = rec.filter((r) => r.status).length;
+  if (rec.length && recAnswered === 0) { unknowns++; }
+  else if (rec.length) {
+    const ratio = recDone.length / rec.length;
+    upperStrength = ratio >= 0.8 ? "strong" : ratio >= 0.5 ? "ok" : "weak";
+    reasons.push({ key: upperStrength === "weak" ? "reason_rec_gap" : "reason_rec_done", vars: { done: recDone.length, total: rec.length } });
+  }
+  const ccc = state.from === "cc" && state.originState === "ca";
+  if (ccc && contract && contract.priority_rules && contract.priority_rules.ccc_priority) {
+    reasons.push({ key: "reason_ccc", vars: {} });
+  }
+  if (state.cBelow === "yes") reasons.push({ key: "reason_cbelow", vars: {} });
+  const trapBad = Object.values(state.traps || {}).includes("no");
+  const trapUnknown = Object.values(state.traps || {}).includes("unknown");
+  if (trapBad || trapUnknown) reasons.push({ key: "reason_trap", vars: {} });
+  if (unknowns > 0) reasons.push({ key: "reason_unknown", vars: { n: unknowns } });
+  /* --- grade by cap rules --- */
+  let grade = null, gradeRange = null, upKey = "up_none";
+  const canGrade = verified && contract && program.hasData;
+  if (canGrade) {
+    grade = "A";
+    const weakCaps = [];
+    const applyWeak = (strength, weight, isCore) => {
+      if (strength === "critical") weakCaps.push(weight >= 20 ? "D" : "C");
+      else if (strength === "weak") weakCaps.push(weight >= 20 ? "C" : "B");
+    };
+    applyWeak(gpaStrength, w.gpa, true);
+    applyWeak(reqStrength, w.required, true);
+    applyWeak(upperStrength, w.upper, false);
+    /* essay/EC unmeasured in P1: holistic => unknown range; comprehensive
+       => A blocked only; screening => ignored. */
+    let essayEcUnknown = false;
+    if (w.structure === "holistic" && (w.essay + w.ec) >= 20) essayEcUnknown = true;
+    else if (w.structure === "comprehensive" && (w.essay + w.ec) >= 15) essayEcUnknown = true;
+    for (const cap of weakCaps) grade = capGrade(grade, cap);
+    if (weakCaps.filter((c) => c === "B").length >= 2) grade = capGrade(grade, "C");
+    if (state.cBelow === "yes") grade = capGrade(grade, "B");
+    if (trapBad) grade = capGrade(grade, "C");
+    if (!admit) grade = capGrade(grade, "B"); /* no published range: no A */
+    if (gpa === null || reqUnknown.length) grade = capGrade(grade, "B");
+    /* gates */
+    /* E only when the gate cannot be met this cycle. A currently-unmet
+       gate that can still be fixed caps the grade instead. */
+    if (schedule === "impossible" && (reqMissing.length || gateStatus === "fail" || engGate === "fail")) grade = "E";
+    else if (gateStatus === "fail") grade = capGrade(grade, "D");
+    else if (engGate === "fail") grade = capGrade(grade, "C");
+    else if (reqMissing.length && schedule === "tight") grade = capGrade(grade, "C");
+    /* CCC priority is shown as a reason only. It never overrides a cap:
+       the grade doc's worked example keeps UCLA at C despite CCC priority. */
+    /* range for user-unknowns */
+    if (grade !== "E" && (unknowns > 0 || essayEcUnknown)) {
+      const down = GRADE_ORDER[Math.min(3, GRADE_ORDER.indexOf(grade) + (essayEcUnknown && w.structure === "holistic" ? 2 : unknowns >= 3 ? 2 : 1))];
+      if (down !== grade) gradeRange = [grade, down];
+      if (gradeRange && GRADE_ORDER.indexOf(down) - GRADE_ORDER.indexOf(grade) >= 2 && unknowns >= 3) grade = null; /* too wide: hold */
+    }
+    if (gpaStrength === "weak" || gpaStrength === "critical") upKey = "up_gpa";
+    else if (reqMissing.length) upKey = "up_required";
+    else if (upperStrength === "weak") upKey = "up_rec";
+    else if (unknowns > 0) upKey = "up_unknown";
+  }
+  return { grade, gradeRange, canGrade, gates, reasons: reasons.slice(0, 4), upKey,
+    schedule, unknowns, admit, weights: w, contract,
+    counts: { reqTotal: req.length, reqDone: reqDone.length, reqPlanned: reqPlanned.length,
+      reqMissing: reqMissing.length, reqUnknown: reqUnknown.length,
+      recTotal: rec.length, recDone: recDone.length },
+    missingRaws: reqMissing.map((r) => r.raw), unknownRaws: reqUnknown.map((r) => r.raw) };
+}
+if (typeof window !== "undefined") window.__tcEvaluate = evaluate;
+
+/* ---------- P1 screens ---------- */
+function optBtn(action, value, label, selected) {
+  return `<button class="opt ${selected ? "selected" : ""}" role="radio" aria-checked="${!!selected}" data-action="${action}" data-value="${esc(value)}">${esc(label)}<span class="check" aria-hidden="true">✓</span></button>`;
+}
+function screenQ1() {
+  return `<div class="wrap flow">
+    ${flowHead(1, 6, "chapter_target", esc(t("q2_title")), esc(t("q2_sub")), "home")}
+    <div class="search-box">
+      <label class="sr-only" for="schoolSearch">${esc(t("school_search_ph"))}</label>
+      <input id="schoolSearch" type="search" placeholder="${esc(t("school_search_ph"))}" autocomplete="off">
+    </div>
+    <div class="list-scroll" id="schoolList" role="radiogroup" aria-label="${esc(t("q2_title"))}">
+      ${sortedSchools().map(schoolOptionHtml).join("")}
+    </div>
+    <div class="empty-state" id="schoolEmpty" hidden>${esc(t("school_no_result"))}</div>
+    ${flowFoot("q2", t("next"))}
+  </div>`;
+}
+function screenQ2() {
+  const school = schoolById(state.schoolId);
+  if (!school) return null;
+  const terms = [["2027-fall", "term_2027_fall"], ["2028-spring", "term_2028_spring"], ["2028-fall", "term_2028_fall"], ["later", "term_later"]];
+  return `<div class="wrap flow">
+    ${flowHead(2, 6, "chapter_target", esc(t("q3_title")), esc(t("q3_sub", { school: school.name })), "q1")}
+    <div class="search-box">
+      <label class="sr-only" for="majorSearch">${esc(t("major_search_ph"))}</label>
+      <input id="majorSearch" type="search" placeholder="${esc(t("major_search_ph"))}" autocomplete="off">
+    </div>
+    <div class="list-scroll" id="majorList" role="radiogroup" aria-label="${esc(t("q3_title"))}">
+      ${sortedMajors(school).map((m) => majorOptionHtml(school, m)).join("")}
+    </div>
+    <div class="empty-state" id="majorEmpty" hidden>${esc(t("major_no_result"))}</div>
+    ${preflightHtml(school)}
+    <h2 class="sub-q">${esc(t("p1_term_q"))}</h2>
+    <div class="options" role="radiogroup" aria-label="${esc(t("p1_term_q"))}">
+      ${terms.map(([v, k]) => optBtn("select-term", v, t(k), state.targetTerm === v)).join("")}
+    </div>
+    ${flowFoot("q3", t("next"))}
+  </div>`;
+}
+function screenQ3() {
+  const fromOpts = [["cc", "from_cc"], ["4yr", "from_4yr"], ["kr", "from_kr"], ["other", "from_other"]];
+  const stateOpts = [["ca", "state_ca"], ["tx", "state_tx"], ["other", "state_other_us"], ["outside", "state_outside"]];
+  const resOpts = [["in", "res_in"], ["out", "res_out"], ["intl", "res_intl"], ["unknown", "res_unknown"]];
+  return `<div class="wrap flow">
+    ${flowHead(3, 6, "chapter_situation", esc(t("p1_origin_title")), esc(t("p1_origin_sub")), "q2")}
+    <div class="options" role="radiogroup" aria-label="${esc(t("q1_title"))}">
+      ${fromOpts.map(([v, k]) => optBtn("select-from", v, t(k), state.from === v)).join("")}
+    </div>
+    <label class="form-label" for="originSchool">${esc(t("p1_origin_school"))}</label>
+    <input id="originSchool" type="text" value="${esc(state.originSchool || "")}" placeholder="${esc(t("p1_origin_school_ph"))}" autocomplete="off">
+    <h2 class="sub-q">${esc(t("p1_origin_state"))}</h2>
+    <div class="options" role="radiogroup" aria-label="${esc(t("p1_origin_state"))}">
+      ${stateOpts.map(([v, k]) => optBtn("select-origin-state", v, t(k), state.originState === v)).join("")}
+    </div>
+    <h2 class="sub-q">${esc(t("p1_residency_q"))}</h2>
+    <div class="options" role="radiogroup" aria-label="${esc(t("p1_residency_q"))}">
+      ${resOpts.map(([v, k]) => optBtn("select-residency", v, t(k), state.residency === v)).join("")}
+    </div>
+    ${flowFoot("q4", t("next"))}
+  </div>`;
+}
+function screenQ4() {
+  return `<div class="wrap flow">
+    ${flowHead(4, 6, "chapter_situation", esc(t("q4_title")), "", "q3")}
+    <details class="why"><summary>${esc(t("gpa_why_q"))}</summary><p>${esc(t("gpa_why"))}</p></details>
+    <label class="form-label" for="gpaExact">${esc(t("p1_gpa_exact_q"))}</label>
+    <input id="gpaExact" type="number" inputmode="decimal" step="0.01" min="0" max="4" value="${esc(state.gpaExact || "")}" placeholder="${esc(t("p1_gpa_exact_ph"))}">
+    <h2 class="sub-q">${esc(t("p1_gpa_or_range"))}</h2>
+    <div class="options" role="radiogroup" aria-label="${esc(t("q4_title"))}">
+      ${GPA_OPTIONS.map((v) => optBtn("select-gpa", v, gpaLabel(v), state.gpa === v)).join("")}
+    </div>
+    <label class="form-label" for="credits">${esc(t("p1_credits_q"))}</label>
+    <input id="credits" type="number" inputmode="numeric" min="0" max="200" value="${esc(state.credits || "")}" placeholder="${esc(t("p1_credits_ph"))}">
+    ${flowFoot("q5", t("next"))}
+  </div>`;
+}
+function statusChipsHtml(raw) {
+  const cur = courseStatusOf(raw);
+  return `<div class="status-chips" role="radiogroup" aria-label="${esc(raw)}">
+    ${[["done", "st_done"], ["planned", "st_planned"], ["missing", "st_missing"], ["unknown", "st_unknown"]].map(([v, k]) =>
+      `<button class="status-chip ${cur === v ? "selected" : ""}" role="radio" aria-checked="${cur === v}" data-action="course-status" data-value="${esc(v)}" data-raw="${encodeURIComponent(raw)}">${esc(t(k))}</button>`).join("")}
+  </div>`;
+}
+function ladderGroups(program) {
+  const groups = [], used = new Set();
+  for (const chain of PREREQ_CHAINS) {
+    const raws = program.requiredCourses.filter((raw) => {
+      const ids = canonicalIds(raw);
+      return ids.some((id) => chain.includes(id));
+    });
+    const levels = raws.map((raw) => ({ raw, idx: Math.max(...canonicalIds(raw).filter((id) => chain.includes(id)).map((id) => chain.indexOf(id))) }))
+      .sort((a, b) => a.idx - b.idx);
+    const uniq = levels.filter((l, i) => i === 0 || l.idx !== levels[i - 1].idx);
+    if (uniq.length >= 2) {
+      groups.push({ chain, levels: uniq });
+      uniq.forEach((l) => used.add(l.raw));
+    }
+  }
+  return { groups, used };
+}
+function trapQuestions(program) {
+  const text = program.requiredCourses.join(" ").toLowerCase();
+  const qs = [];
+  if (/physics/.test(text)) qs.push(["physics", "trap_physics"]);
+  if (/chemistry/.test(text)) qs.push(["chem", "trap_chem"]);
+  if (/programming|computer science|c\+\+/.test(text)) qs.push(["cs", "trap_cs"]);
+  if (/statistics/.test(text)) qs.push(["stats", "trap_stats"]);
+  return qs;
+}
+function courseRowP1(raw, kind) {
+  return `<div class="course p1-course">
+    <div class="course-top"><span class="c-name">${esc(raw)}</span><span class="chip-kind">${esc(t(kind === "required" ? "chip_required" : "chip_recommended"))}</span></div>
+    ${statusChipsHtml(raw)}
+  </div>`;
+}
+function screenQ5() {
+  const program = currentProgram();
+  if (!program) return null;
+  const head = flowHead(5, 6, "chapter_courses", esc(t("q5_title")),
+    esc(t("q5_sub", { school: program.school.name, major: program.major.name })), "q4");
+  if (!program.hasCourseData) {
+    return `<div class="wrap flow">${head}
+      <div class="empty-state"><p><b>${esc(t("q5_no_data_title"))}</b></p>
+      <p style="margin-top:8px">${esc(t("q5_no_data_body"))}</p>
+      <p style="margin-top:12px">${badgeHtml(program.verified)}</p></div>
+      ${flowFoot("review", t("to_review"))}</div>`;
+  }
+  const seg = state.courseSeg || "direct";
+  const segHtml = `<div class="segment-tabs" role="tablist">
+    <button class="segment-tab ${seg === "direct" ? "active" : ""}" role="tab" aria-selected="${seg === "direct"}" data-action="course-seg" data-value="direct">${esc(t("p1_seg_direct"))}</button>
+    <button class="segment-tab ${seg === "transcript" ? "active" : ""}" role="tab" aria-selected="${seg === "transcript"}" data-action="course-seg" data-value="transcript">${esc(t("p1_seg_transcript"))}</button>
+  </div>`;
+  if (seg === "transcript") {
+    return `<div class="wrap flow">${head}${segHtml}
+      <div class="empty-state"><p>${esc(t("p1_transcript_soon"))}</p></div>
+      ${flowFoot("review", t("to_review"))}</div>`;
+  }
+  const { groups, used } = ladderGroups(program);
+  const doneFold = [], restReq = [];
+  for (const raw of program.requiredCourses) {
+    if (used.has(raw)) continue;
+    if (courseStatusOf(raw) === "done" && state.targets.length > 0) doneFold.push(raw);
+    else restReq.push(raw);
+  }
+  const ladderHtml = groups.map((g, gi) => {
+    const doneIdx = g.levels.reduce((acc, l, i) => courseStatusOf(l.raw) === "done" ? i : acc, -1);
+    return `<div class="course p1-course ladder">
+      <div class="course-top"><span class="c-name">${esc(g.levels.map((l) => l.raw).join(" → "))}</span></div>
+      <div class="ladder-q">${esc(t("p1_ladder_q"))}</div>
+      <div class="status-chips" role="radiogroup" aria-label="${esc(t("p1_ladder_q"))}">
+        <button class="status-chip ${doneIdx === -1 ? "selected" : ""}" data-action="ladder" data-value="${gi}|-1">${esc(t("p1_ladder_none"))}</button>
+        ${g.levels.map((l, i) => `<button class="status-chip ${doneIdx === i ? "selected" : ""}" data-action="ladder" data-value="${gi}|${i}">${esc(l.raw)}</button>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+  const traps = trapQuestions(program);
+  const trapHtml = traps.length ? `<div class="section"><h2>${esc(t("p1_trap_title"))}</h2>
+    ${traps.map(([key, labelKey]) => `<div class="course p1-course">
+      <div class="course-top"><span class="c-name">${esc(t(labelKey))}</span></div>
+      <div class="status-chips" role="radiogroup" aria-label="${esc(t(labelKey))}">
+        ${[["yes", "ans_yes"], ["no", "ans_no"], ["unknown", "ans_unknown"]].map(([v, k]) =>
+          `<button class="status-chip ${(state.traps || {})[key] === v ? "selected" : ""}" data-action="trap" data-value="${key}|${v}">${esc(t(k))}</button>`).join("")}
+      </div></div>`).join("")}
+    <div class="course p1-course">
+      <div class="course-top"><span class="c-name">${esc(t("p1_cbelow_q"))}</span></div>
+      <div class="status-chips" role="radiogroup" aria-label="${esc(t("p1_cbelow_q"))}">
+        ${[["yes", "ans_yes"], ["no", "ans_no"], ["unknown", "ans_unknown"]].map(([v, k]) =>
+          `<button class="status-chip ${state.cBelow === v ? "selected" : ""}" data-action="cbelow" data-value="${v}">${esc(t(k))}</button>`).join("")}
+      </div>
+    </div></div>` : "";
+  const nextRoute = needsQ6(program) ? "q6" : "review";
+  return `<div class="wrap flow">${head}${segHtml}
+    <p class="q-sub">${esc(t("p1_course_sub"))}</p>
+    ${doneFold.length ? `<p class="diff-note">${esc(t("diff_only_note"))}</p>
+      <details class="why"><summary>${esc(t("done_folded", { n: doneFold.length }))}</summary>
+      ${doneFold.map((raw) => courseRowP1(raw, "required")).join("")}</details>` : ""}
+    <div class="course-list">${ladderHtml}${restReq.map((raw) => courseRowP1(raw, "required")).join("")}</div>
+    <div class="live-count" id="liveCount" role="status">${liveCountHtml(program)}</div>
+    <label class="form-label" for="addCourse">${esc(t("p1_search_add_q"))}</label>
+    <div class="form-row">
+      <input id="addCourse" type="text" placeholder="${esc(t("p1_search_add_ph"))}" autocomplete="off">
+      <button class="btn-ghost" data-action="add-course">${esc(t("p1_search_add_btn"))}</button>
+    </div>
+    ${trapHtml}
+    ${flowFoot(nextRoute, t("next"))}
+  </div>`;
+}
+function needsQ6(program) {
+  const contract = contractFor(program.school.id);
+  return state.residency === "intl" || state.from === "kr" || !!(contract && contract.sat_required);
+}
+function screenQ6() {
+  const program = currentProgram();
+  if (!program) return null;
+  const contract = contractFor(program.school.id);
+  const intl = state.residency === "intl" || state.from === "kr";
+  return `<div class="wrap flow">
+    ${flowHead(6, 6, "chapter_situation", esc(t("p1_english_title")), esc(t("p1_english_sub")), "q5")}
+    ${intl ? `<h2 class="sub-q">${esc(t("p1_comp_q"))}</h2>
+    <div class="options" role="radiogroup" aria-label="${esc(t("p1_comp_q"))}">
+      ${[["two", "comp_two"], ["one", "comp_one"], ["none", "comp_none"], ["unknown", "ans_unknown"]].map(([v, k]) => optBtn("select-comp", v, t(k), state.comp === v)).join("")}
+    </div>
+    <label class="form-label" for="testScore">${esc(t("p1_test_q"))}</label>
+    <input id="testScore" type="text" value="${esc(state.testScore || "")}" placeholder="TOEFL 100 / IELTS 7.0 / Duolingo 120" autocomplete="off">` : ""}
+    ${contract && contract.sat_required ? `<label class="form-label" for="satScore">${esc(t("p1_sat_q"))}</label>
+    <input id="satScore" type="text" value="${esc(state.satScore || "")}" placeholder="SAT 1500" autocomplete="off">` : ""}
+    ${flowFoot("review", t("to_review"))}
+  </div>`;
+}
+function termLabel(v) {
+  return { "2027-fall": t("term_2027_fall"), "2028-spring": t("term_2028_spring"), "2028-fall": t("term_2028_fall"), later: t("term_later") }[v] || t("r_none");
+}
+function residencyLabel(v) {
+  return { in: t("res_in"), out: t("res_out"), intl: t("res_intl"), unknown: t("res_unknown") }[v] || t("r_none");
+}
+function screenReview() {
+  const program = currentProgram();
+  if (!program) return null;
+  const ev = evaluate(program);
+  const rows = [
+    [t("r_school"), program.school.name, "q1"],
+    [t("r_major"), program.major.name, "q2"],
+    [t("r_term"), termLabel(state.targetTerm), "q2"],
+    [t("r_origin"), (state.originSchool || fromLabel(state.from)), "q3"],
+    [t("r_residency"), residencyLabel(state.residency), "q3"],
+    [t("r_gpa"), state.gpaExact ? String(state.gpaExact) : gpaLabel(state.gpa), "q4"],
+    [t("r_credits"), state.credits ? String(state.credits) : t("r_none"), "q4"],
+    [t("r_taken"), program.hasCourseData ? (ev.counts.reqDone + "/" + ev.counts.reqTotal) : t("q5_no_data_title"), "q5"]
+  ];
+  return `<div class="wrap flow">
+    ${flowHead(6, 6, "chapter_review", esc(t("review_title")), esc(t("review_sub")), needsQ6(program) ? "q6" : "q5")}
+    <div class="review-list">
+      ${rows.map(([label, value, route]) => `<div class="review-row">
+        <span class="r-label">${esc(label)}</span><span class="r-value">${esc(value)}</span>
+        <button data-action="go" data-route="${route}">${esc(t("edit"))}</button></div>`).join("")}
+    </div>
+    <div class="flow-foot">
+      <div class="flow-error" id="flowError" role="alert"></div>
+      <button class="btn-primary" data-action="finish-review">${esc(t("review_cta"))}</button>
+      <p class="trust-line">${esc(t("review_trust"))}</p>
+    </div>
+  </div>`;
+}
+function gradeCardHtml(program, ev) {
+  if (!ev.canGrade || !ev.grade) {
+    return `<div class="grade-card none">
+      <div class="grade-title">${esc(t("grade_none_title"))}</div>
+      <p>${esc(t("grade_none_body"))}</p>
+      <p class="grade-not-prob">${esc(t("grade_not_prob"))}</p>
+    </div>`;
+  }
+  const title = ev.gradeRange
+    ? t("grade_range", { a: ev.gradeRange[0], b: ev.gradeRange[1] })
+    : t("grade_" + ev.grade);
+  const schedKey = { possible: "sched_possible", tight: "sched_tight", impossible: "sched_impossible", unknown: "sched_unknown" }[ev.schedule];
+  return `<div class="grade-card grade-${ev.grade.toLowerCase()}">
+    <div class="grade-top"><span class="grade-badge">${esc(ev.gradeRange ? ev.gradeRange[0] + "~" + ev.gradeRange[1] : ev.grade)}</span>
+    <span class="sched-label">${esc(t(schedKey))}</span></div>
+    <div class="grade-title">${esc(title)}</div>
+    <ul class="grade-reasons">${ev.reasons.map((r) => `<li>${esc(t(r.key, r.vars))}</li>`).join("")}</ul>
+    <p class="grade-up">↑ ${esc(t(ev.upKey))}</p>
+    <p class="grade-not-prob">${esc(t("grade_not_prob"))}</p>
+  </div>`;
+}
+function gateChecklistHtml(ev) {
+  const statusLabel = { ok: "gate_ok", planned: "gate_planned", fail: "gate_fail", unknown: "gate_unknown" };
+  return `<div class="section"><h2>${esc(t("gate_title"))}</h2>
+    <div class="gate-list">${ev.gates.map((g) => `<div class="gate-row gate-${g.status}">
+      <span>${esc(t(g.key))}${g.detail ? ` <small>${esc(g.detail)}</small>` : ""}</span>
+      <span class="c-state ${g.status === "ok" ? "ok" : g.status === "fail" ? "miss" : "rec"}">${esc(t(statusLabel[g.status]))}</span>
+    </div>`).join("")}</div></div>`;
+}
+function screenM1() {
+  const target = state.targets[state.currentTarget];
+  if (!target) return null;
+  const program = resolveProgram(target.schoolId, target.majorId);
+  if (!program) return null;
+  return `<div class="wrap flow">
+    <div class="flow-head"><h1 class="q-title">${esc(t("m1_title"))}</h1><p class="q-sub">${esc(t("m1_desc"))}</p></div>
+    <div class="course-list">${program.recommendedCourses.length
+      ? program.recommendedCourses.map((raw) => courseRowP1(raw, "recommended")).join("")
+      : `<div class="empty-state">${esc(t("roadmap_empty"))}</div>`}</div>
+    <div class="flow-foot"><button class="btn-primary" data-action="go" data-route="result">${esc(t("m1_back"))}</button></div>
+  </div>`;
+}
 function screenResult() {
   const target = state.targets[state.currentTarget];
   if (!target) return null;
   const program = resolveProgram(target.schoolId, target.majorId);
   if (!program) return null;
   const d = diagnose(program, target.planned);
-  const miss = d.missing.length;
+  const ev = evaluate(program);
+  const miss = ev.counts.reqMissing + ev.counts.reqUnknown;
   const noData = !program.hasData;
-  let big, statusClass, statusText;
-  if (noData) {
-    big = esc(t("result_no_data_big")); statusClass = ""; statusText = t("status_nodata");
-  } else if (miss === 0) {
-    big = t("result_all_met"); statusClass = "done"; statusText = t("status_done");
-  } else {
-    big = t("result_missing", { n: miss }); statusClass = ""; statusText = t("status_need");
-  }
-  let whatif = "";
-  if (!noData && program.requiredCourses.length) {
-    if (miss === 0) whatif = t("whatif_all_met");
-    else if (d.missingAfterPlan.length < miss) {
-      whatif = t("whatif_after", { n: d.missingAfterPlan.length }) +
-        (d.missingAfterPlan.length === 0 ? t("whatif_done_plan") : t("whatif_more_plan"));
-    } else whatif = t("whatif_none");
+  let aha;
+  if (noData) aha = esc(t("result_no_data_big"));
+  else if (ev.grade === "E") aha = esc(t("aha_gate", { reason: t("sched_impossible") }));
+  else if (miss === 0) aha = esc(t("aha_all_met"));
+  else {
+    const first = (ev.missingRaws[0] || ev.unknownRaws[0] || "");
+    aha = esc(t("aha_deadline", { n: miss, terms: termsLeft() !== null ? termsLeft() : "?", course: first }));
   }
   const tabs = state.targets.length > 1 ? `<div class="target-tabs" role="tablist">
     ${state.targets.map((tg, i) => {
       const s = schoolById(tg.schoolId);
-      return `<button class="target-tab ${i === state.currentTarget ? "active" : ""}" role="tab" aria-selected="${i === state.currentTarget}"
-        data-action="target-tab" data-value="${i}">${esc(s ? s.name : tg.schoolId)}</button>`;
-    }).join("")}
-  </div>` : "";
-  const reqSorted = [...d.required].sort((a, b) => Number(a.met) - Number(b.met));
+      return `<button class="target-tab ${i === state.currentTarget ? "active" : ""}" role="tab" aria-selected="${i === state.currentTarget}" data-action="target-tab" data-value="${i}">${esc(s ? s.name : tg.schoolId)}</button>`;
+    }).join("")}</div>` : "";
+  const reqItems = program.requiredCourses.map((raw) => ({ raw, status: courseStatusOf(raw) }));
+  const reqSorted = [...reqItems].sort((a, b) => (a.status === "done" ? 1 : 0) - (b.status === "done" ? 1 : 0));
+  const statusState = { done: ["state_met", "ok"], planned: ["state_planned", "rec"], missing: ["state_missing", "miss"], unknown: ["st_unknown", "rec"] };
+  const nextActions = [];
+  if (ev.missingRaws.length) nextActions.push([t("next1_t"), ev.missingRaws.slice(0, 3).join(", ")]);
+  nextActions.push([t("next2_t"), t("next2_d")]);
+  nextActions.push([t("next3_t"), t("next3_d")]);
   return `<div class="wrap">
     ${tabs}
     <div class="result-head">
       <div class="result-kicker">${esc(t("result_kicker", { school: program.school.name, major: program.major.name }))} ${badgeHtml(program.verified)}</div>
-      <h1 class="result-big">${big}</h1>
-      <span class="status-label ${statusClass}">${esc(statusText)}</span>
+      <h1 class="result-big aha">${aha}</h1>
       <p class="result-limit">${esc(t(noData ? "result_limit_nodata" : "result_limit"))}</p>
     </div>
+    ${gradeCardHtml(program, ev)}
     ${verifyCardHtml(program)}
+    ${gateChecklistHtml(ev)}
     ${program.requiredCourses.length ? `<div class="section">
       <h2>${esc(t("sec_required"))}</h2>
-      <p class="sec-sub">${esc(t("sec_required_sub"))}</p>
-      <div class="course-list">${reqSorted.map((r) => courseRowHtml(r, "required")).join("")}</div>
-      ${whatif ? `<div class="whatif" role="status">${whatif}</div>` : ""}
+      <p class="sec-sub">${esc(t("sec_required_sub"))} ${ev.unknowns ? esc(t("unknown_n", { n: ev.unknowns })) : ""}</p>
+      <div class="course-list">${reqSorted.map((r) => {
+        const [labelKey, cls] = statusState[r.status || "unknown"];
+        return `<div class="course"><div class="course-top"><span class="c-name">${esc(r.raw)}</span>
+          <span class="c-state ${cls}">${esc(t(labelKey))}</span></div>
+          <div class="course-bottom"><span class="c-why">${esc(t("why_required"))}</span></div></div>`;
+      }).join("")}</div>
     </div>` : ""}
-    ${program.recommendedCourses.length ? `<div class="section">
-      <h2>${esc(t("sec_recommended"))}</h2>
-      <p class="sec-sub">${esc(t("sec_recommended_sub"))}</p>
-      <div class="course-list">${d.recommended.map((r) => courseRowHtml(r, "recommended")).join("")}</div>
-    </div>` : ""}
-    ${conditionsHtml(program)}
     ${gpaCompareHtml(program)}
-    <div class="section">
-      <h2>${esc(t("next_title"))}</h2>
-      <div class="checklist">
-        <div class="check-item"><span class="box" aria-hidden="true"></span><div>${esc(t("next1_t"))}<small>${esc(t("next1_d"))}</small></div></div>
-        <div class="check-item"><span class="box" aria-hidden="true"></span><div>${esc(t("next2_t"))}<small>${esc(t("next2_d"))}</small></div></div>
-        <div class="check-item"><span class="box" aria-hidden="true"></span><div>${esc(t("next3_t"))}<small>${esc(t("next3_d"))}</small></div></div>
-      </div>
+    <div class="section"><h2>${esc(t("next_title"))}</h2>
+      <div class="checklist">${nextActions.slice(0, 3).map(([title, desc]) =>
+        `<div class="check-item"><span class="box" aria-hidden="true"></span><div>${esc(title)}<small>${esc(desc)}</small></div></div>`).join("")}
+      </div></div>
+    <div class="section"><h2>${esc(t("m1_title"))}</h2>
+      <p class="sec-sub">${esc(t("m1_desc"))}</p>
+      <button class="btn-ghost" data-action="go" data-route="m1">${esc(t("m1_cta"))}</button>
+      <p class="sec-sub" style="margin-top:12px"><b>${esc(t("module_soon"))}</b> — ${esc(t("module_soon_desc"))}</p>
     </div>
-    <div class="section">
-      <h2>${esc(t("source_title"))}</h2>
+    <div class="section"><h2>${esc(t("source_title"))}</h2>
       <div class="source-box">
         ${t(program.verified ? "source_basis" : "source_basis_unverified", { school: program.school.name, major: program.major.name })}
         ${program.verified && program.verifiedDate ? `<br>${t("source_date", { date: program.verifiedDate })}` : ""}
         ${program.source ? `<br><a href="${esc(program.source)}" target="_blank" rel="noopener">${esc(program.source)}</a>` : ""}
-      </div>
-    </div>
+      </div></div>
     <div class="result-actions">
       ${program.hasCourseData ? `<button class="btn-primary" data-action="go" data-route="roadmap">${esc(t("act_roadmap"))}</button>` : ""}
       <button class="btn-ghost" data-action="other-school">${esc(t("act_other_school"))}</button>
@@ -1921,17 +2573,16 @@ function screenResult() {
     </div>
     <div class="pass-card">
       <div class="p-kicker">${esc(t("pass_kicker"))}</div>
-      <h3>${esc(t("pass_title"))}</h3>
-      <p>${esc(t("pass_body"))}</p>
+      <h3>${esc(t("pass_title"))}</h3><p>${esc(t("pass_body"))}</p>
       <div class="p-price">${t("pass_price")}</div>
       <button class="btn-primary" data-action="go" data-route="pricing">${esc(t("pass_cta"))}</button>
     </div>
-    <div class="result-foot">
-      ${esc(t("result_saved_note"))}<br>
+    <div class="result-foot">${esc(t("result_saved_note"))}<br>
       <button data-action="go" data-route="q5">${esc(t("act_redo_courses"))}</button>
     </div>
   </div>`;
 }
+
 function screenFreeLimit() {
   return `<div class="wrap">
     <div class="page-head">
@@ -2166,12 +2817,12 @@ function screenMethod() {
 
 /* ---------- router & actions ---------- */
 const TITLES = {
-  ko: "미국 대학 편입 선수과목 무료 진단 | TransferCheck",
+  ko: "미국 대학 편입 필수 과목 무료 진단 | TransferCheck",
   en: "Free U.S. College Transfer Prerequisite Check | TransferCheck",
   zh: "美国大学转学先修课免费诊断 | TransferCheck"
 };
 const DESCRIPTIONS = {
-  ko: "목표 대학·전공에 필요한 선수과목 중 내가 빠뜨린 과목이 몇 개인지 무료로 확인하세요. 검증 완료로 표시한 요건은 공식 출처와 검증 날짜를 함께 보여주고, 미검증 전공은 공식 확인 필요로 표시합니다.",
+  ko: "목표 대학·전공에 필요한 필수 과목 중 내가 빠뜨린 과목이 몇 개인지 무료로 확인하세요. 검증 완료로 표시한 요건은 공식 출처와 검증 날짜를 함께 보여주고, 미검증 전공은 공식 확인 필요로 표시합니다.",
   en: "Check which required transfer prerequisite courses you are still missing for your target university and major. Verified requirements show their official source and verification date.",
   zh: "免费确认目标大学·专业必修课中你还缺几门。标有“已核实”的要求附官方来源与核实日期，未核实专业标为“需官方确认”。"
 };
@@ -2195,9 +2846,9 @@ function go(route) {
   if (location.hash === "#" + route) render();
   else location.hash = route;
 }
-const DATA_ROUTES = new Set(["q2", "q3", "q5", "review", "result", "roadmap", "explore", "major"]);
+const DATA_ROUTES = new Set(["q1", "q2", "q5", "q6", "review", "result", "m1", "roadmap", "explore", "major"]);
 function navKeyFor(routeName) {
-  if (["q1", "q2", "q3", "q4", "q5", "review", "result", "roadmap", "freelimit"].includes(routeName)) return "diagnosis";
+  if (["q1", "q2", "q3", "q4", "q5", "q6", "review", "result", "m1", "roadmap", "freelimit"].includes(routeName)) return "diagnosis";
   if (["explore", "major"].includes(routeName)) return "explore";
   if (routeName === "method") return "method";
   return routeName;
@@ -2225,20 +2876,25 @@ function render(preserveScroll) {
   /* Flow guards: a fresh visit starts with no inputs, so deep links into
      later steps (or a result) route back to the first missing answer
      instead of showing pre-filled choices or a result. */
-  if (name === "q2" && !state.from) { go("q1"); return; }
-  if (name === "q3" && (!state.from || !state.schoolId)) { go(state.from ? "q2" : "q1"); return; }
-  if (name === "q4" && !state.majorId) { go(state.schoolId ? "q3" : state.from ? "q2" : "q1"); return; }
-  if ((name === "q5" || name === "review") && !state.gpa) {
-    go(state.majorId ? "q4" : state.schoolId ? "q3" : state.from ? "q2" : "q1"); return;
+  if (name === "q2" && !state.schoolId) { go("q1"); return; }
+  if (name === "q3" && !state.majorId) { go(state.schoolId ? "q2" : "q1"); return; }
+  if (name === "q4" && !state.from) { go(state.majorId ? "q3" : state.schoolId ? "q2" : "q1"); return; }
+  if ((name === "q5" || name === "q6" || name === "review") && !state.gpa && !state.gpaExact) {
+    go(state.from ? "q4" : state.majorId ? "q3" : state.schoolId ? "q2" : "q1"); return;
   }
   let html = null;
   switch (name) {
     case "home": html = screenHome(); break;
     case "q1": html = screenQ1(); break;
-    case "q2": html = screenQ2(); break;
-    case "q3": html = screenQ3(); if (!html) { go("q2"); return; } break;
+    case "q2": html = screenQ2(); if (!html) { go("q1"); return; } break;
+    case "q3": html = screenQ3(); break;
     case "q4": html = screenQ4(); break;
-    case "q5": html = screenQ5(); if (!html) { go(state.schoolId ? "q3" : "q2"); return; } break;
+    case "q5": html = screenQ5(); if (!html) { go(state.schoolId ? "q2" : "q1"); return; } break;
+    case "q6": html = screenQ6(); if (!html) { go("q5"); return; } break;
+    case "m1": {
+      if (state.currentTarget < 0 || !state.targets[state.currentTarget]) { go("q1"); return; }
+      html = screenM1(); if (!html) { go("result"); return; } break;
+    }
     case "review": html = screenReview(); if (!html) { go("q2"); return; } break;
     case "result": {
       /* Result exists only after the review step creates a target
@@ -2289,12 +2945,27 @@ function bindSearchFilters() {
     });
   }
 }
+function captureInputs() {
+  const get = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : null; };
+  const origin = get("originSchool"); if (origin !== null) state.originSchool = origin;
+  const gpaExact = get("gpaExact"); if (gpaExact !== null) state.gpaExact = gpaExact === "" ? null : gpaExact;
+  const credits = get("credits"); if (credits !== null) state.credits = credits === "" ? null : credits;
+  const test = get("testScore"); if (test !== null) state.testScore = test;
+  const sat = get("satScore"); if (sat !== null) state.satScore = sat;
+  saveState();
+}
 function validateNext(route) {
   const { name } = parseRoute();
-  if (name === "q1" && !state.from) { showFlowError(t("err_pick_one")); return false; }
-  if (name === "q2" && !state.schoolId) { showFlowError(t("err_pick_school")); return false; }
-  if (name === "q3" && !state.majorId) { showFlowError(t("err_pick_major")); return false; }
-  if (name === "q4" && !state.gpa) { showFlowError(t("err_pick_one")); return false; }
+  captureInputs();
+  if (name === "q1" && !state.schoolId) { showFlowError(t("err_pick_school")); return false; }
+  if (name === "q2" && !state.majorId) { showFlowError(t("err_pick_major")); return false; }
+  if (name === "q3" && !state.from) { showFlowError(t("err_pick_one")); return false; }
+  if (name === "q4") {
+    if (state.gpaExact !== null && state.gpaExact !== "") {
+      const v = parseFloat(state.gpaExact);
+      if (isNaN(v) || v < 0 || v > 4) { showFlowError(t("err_gpa_exact")); return false; }
+    } else if (!state.gpa) { showFlowError(t("err_pick_one")); return false; }
+  }
   return true;
 }
 document.addEventListener("click", (event) => {
@@ -2382,10 +3053,49 @@ document.addEventListener("click", (event) => {
       }
       break;
     case "retry-data": ensureData().then(render).catch(() => { app().innerHTML = dataErrorHtml(route); }); break;
+    case "select-term":
+      state.targetTerm = value; saveState(); render(true); break;
+    case "select-origin-state":
+      captureInputs(); state.originState = value; saveState(); render(true); break;
+    case "select-residency":
+      captureInputs(); state.residency = value; saveState(); render(true); break;
+    case "select-comp":
+      captureInputs(); state.comp = value; saveState(); render(true); break;
+    case "course-seg":
+      state.courseSeg = value; saveState(); render(true); break;
+    case "course-status": {
+      const raw = decodeURIComponent(el.getAttribute("data-raw") || "");
+      setCourseStatus(raw, value);
+      render(true);
+      break;
+    }
+    case "ladder": {
+      const program = currentProgram();
+      if (!program) break;
+      const [gi, idx] = value.split("|").map(Number);
+      const { groups } = ladderGroups(program);
+      const g = groups[gi];
+      if (g) g.levels.forEach((l, i) => setCourseStatus(l.raw, i <= idx ? "done" : "missing"));
+      render(true);
+      break;
+    }
+    case "trap": {
+      const [key, v] = value.split("|");
+      if (!state.traps) state.traps = {};
+      state.traps[key] = v; saveState(); render(true); break;
+    }
+    case "cbelow":
+      state.cBelow = value; saveState(); render(true); break;
+    case "add-course": {
+      const input = document.getElementById("addCourse");
+      const name = input ? input.value.trim() : "";
+      if (name) { setCourseStatus(name, "done"); render(true); }
+      break;
+    }
     case "select-from":
-      state.from = value; saveState(); render(true); break;
+      captureInputs(); state.from = value; saveState(); render(true); break;
     case "select-gpa":
-      state.gpa = value; saveState(); render(true); break;
+      captureInputs(); state.gpa = value; saveState(); render(true); break;
     case "select-school":
       if (state.schoolId !== value) { state.schoolId = value; state.majorId = null; }
       saveState(); render(true); break;
@@ -2423,7 +3133,8 @@ document.addEventListener("click", (event) => {
       track("diagnosis_complete", {
         school_id: state.schoolId || "", major_id: state.majorId || "",
         verified: state.majorId ? String(isVerifiedMajor(state.majorId)) : "unknown",
-        gpa_range: state.gpa || "",
+        gpa_range: state.gpa || (state.gpaExact ? "exact" : ""),
+        grade: (() => { const p = currentProgram(); if (!p) return "none"; const e = evaluate(p); return e.gradeRange ? e.gradeRange.join("-") : (e.grade || "none"); })(),
         missing_bucket: d ? (d.missing.length === 0 ? "0" : d.missing.length <= 2 ? "1-2" : d.missing.length <= 5 ? "3-5" : "6+") : "unknown"
       });
       if (idx === -1) go("freelimit");
@@ -2452,7 +3163,7 @@ document.addEventListener("click", (event) => {
     case "other-school":
       if (state.targets.length >= FREE_TARGET_LIMIT) { go("freelimit"); break; }
       state.schoolId = null; state.majorId = null; saveState();
-      go("q2");
+      go("q1");
       break;
     case "explore-school": go("explore/" + encodeURIComponent(value)); break;
     case "explore-major": {
@@ -2463,8 +3174,8 @@ document.addEventListener("click", (event) => {
     case "diagnose-preset": {
       const [sid, mid] = value.split("|");
       state.schoolId = sid; state.majorId = mid; saveState();
-      if (!state.from) go("q1");
-      else if (!state.gpa) go("q4");
+      if (!state.from) go("q3");
+      else if (!state.gpa && !state.gpaExact) go("q4");
       else go("q5");
       break;
     }
@@ -2494,7 +3205,7 @@ let abandonSent = false;
 function maybeTrackAbandon() {
   if (abandonSent) return;
   const name = parseRoute().name;
-  if (["q1", "q2", "q3", "q4", "q5", "review"].includes(name) && (state.from || state.schoolId)) {
+  if (["q1", "q2", "q3", "q4", "q5", "q6", "review"].includes(name) && (state.from || state.schoolId)) {
     abandonSent = true;
     track("diagnosis_abandon", { step: name, school_id: state.schoolId || "", major_id: state.majorId || "" });
   }
