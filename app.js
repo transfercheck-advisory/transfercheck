@@ -32,7 +32,7 @@ ko: {
   p1_sat_q: "SAT 점수 (이 학교는 편입에도 요구할 수 있어요)", sat_none: "없음",
   grade_A: "합격자 스펙에 부합해요", grade_B: "충분히 지원해볼 만해요", grade_C: "쉽진 않지만 도전해볼 가치가 있어요", grade_D: "현실적으로는 희박해요", grade_E: "지금 상태로는 자격 요건부터 채워야 해요",
   grade_range: "{a}~{b} 사이로 보여요", grade_none_title: "아직 등급을 내리지 않아요",
-  grade_none_body: "이 전공은 아직 공식 출처 대조가 끝나지 않아 등급을 내지 않아요. 아래 항목만 참고해 주세요.",
+  grade_none_body: "이 전공은 아직 공식 출처 대조가 끝나지 않아 등급을 내지 않아요. 아래 항목만 참고해 주세요.", grade_hold_title: "미확인 항목이 많아 등급을 보류해요", grade_hold_body: "검증이 끝난 전공이에요. 미확인 항목을 확인하면 등급 범위가 좁혀져요.", p2_grade_hold: "미확인 많아 보류",
   grade_not_prob: "이 등급은 합격 확률이 아니라, 공식 요건과 공개된 합격 수준에 비춘 준비 상태입니다.",
   sched_possible: "일정: 가능", sched_tight: "일정: 빡빡함", sched_impossible: "일정: 이번 사이클 불가", sched_unknown: "일정: 학기 미정이라 판단 보류",
   aha_deadline: "마감까지 남은 학기가 약 {terms}개예요. 빠진 필수 {n}개 중 {course}부터 시작해야 순서가 맞아요.",
@@ -56,10 +56,54 @@ ko: {
   up_gpa: "GPA를 합격 중간 범위까지 올리면 한 단계 오를 수 있어요.",
   up_required: "빠진 필수 과목을 예정으로 확정하면 한 단계 오를 수 있어요.",
   up_rec: "권장·심화 과목을 채우면 한 단계 오를 수 있어요.",
-  up_unknown: "미확인 항목을 확인하면 등급이 확정돼요.",
+  up_unknown: "미확인 항목을 확인하면 등급 범위가 좁혀져요.",
   up_none: "지금은 예정 과목을 실제로 이수하는 것이 가장 중요해요.",
   unknown_n: "미확인 {n}개", m1_title: "권장·심화 과목까지 확인하기", m1_desc: "권장 과목 이수 상태를 채우면 경쟁력을 더 정확히 볼 수 있어요.", m1_cta: "이어서 확인하기", m1_back: "결과로 돌아가기",
   module_soon: "다음 단계 안내", module_soon_desc: "성적·활동·에세이 확인은 다음 단계에서 열립니다.",
+  p2_modules_title: "이어서 확인하면 근거가 더 또렷해져요", p2_modules_sub: "채울 때마다 등급과 근거가 어떻게 바뀌는지 알려드려요.",
+  p2_m2_title: "과목 성적 확인하기", p2_m2_desc: "B보다 낮은 과목만 골라주세요. 나머지는 B 이상으로 보고 선수과목 GPA를 어림해요.",
+  p2_m2_none: "B보다 낮은 과목 없어요", p2_m2_done: "성적 확인 완료", p2_prereq_gpa: "선수과목 GPA 어림값 {gpa} (고른 과목은 C, 나머지는 B로 계산한 어림이에요)",
+  p2_m3_title: "활동 확인하기", p2_m3_desc: "해온 활동의 종류와 기간, 맡은 역할만 알려주세요. 잘하고 못하고를 판단하지 않아요.",
+  p2_m3_not_needed: "이 학교는 활동 목록을 심사 요소로 쓰지 않아요. 확인하지 않아도 등급에 영향이 없어요.",
+  p2_ec_q: "어떤 활동을 해왔나요? (여러 개 선택 가능)", ec_research: "연구·실험", ec_tutor: "튜터링·교육", ec_club: "동아리·학생회", ec_work: "일·인턴", ec_volunteer: "봉사", ec_competition: "대회·프로젝트", ec_none: "특별한 활동 없음",
+  p2_ec_duration_q: "가장 오래 한 활동 기간", ec_dur_short: "한 학기 미만", ec_dur_term: "한 학기~1년", ec_dur_long: "1년 이상",
+  p2_ec_role_q: "맡은 역할", ec_role_member: "참여자", ec_role_leader: "리더·운영", ec_role_founder: "창립·주도",
+  p2_ec_related_q: "목표 전공과 관련 있는 활동이 있나요?",
+  p2_m4_title: "에세이·추천서 준비 확인하기", p2_m4_title_essay: "에세이 준비 확인하기", p2_m4_desc: "글의 좋고 나쁨은 판단하지 않아요. 소재와 준비 상태만 확인해요.",
+  p2_essay_topic_q: "에세이 소재를 정했나요?", essay_topic_yes: "소재 정함", essay_topic_no: "아직 못 정함",
+  p2_essay_why_q: "이 학교를 고른 이유를 구체적으로 쓸 수 있나요?",
+  p2_essay_status_q: "작성 상태", essay_st_none: "아직 시작 안 함", essay_st_draft: "초안 있음", essay_st_revised: "다듬는 중·완성",
+  p2_essay_feedback_q: "다른 사람에게 읽어봐 달라고 했나요?",
+  p2_rec_q: "추천서를 써줄 분이 정해졌나요?", rec_yes: "정해졌어요", rec_asking: "부탁하는 중", rec_no: "아직 없어요",
+  p2_module_save: "저장하고 결과 보기", p2_feedback_changed: "반영했어요. 등급이 {before}에서 {after}로 바뀌었어요.", p2_feedback_same: "반영했어요. 등급은 그대로지만 근거가 더 또렷해졌어요.", p2_feedback_firm: "반영했어요. 범위로 보이던 등급이 {after} 하나로 좁혀졌어요.",
+  p2_compare_title: "검증 완료 학교끼리 비교하기", p2_compare_desc: "같은 전공이 검증 완료된 학교만 나란히 비교해요. 검증 상태가 다른 학교는 과목 비교에서 빼요.",
+  p2_compare_cta: "비교표 보기", p2_compare_missing: "빠진 필수", p2_compare_grade: "준비 상태", p2_compare_blocked: "검증 완료 전공이 없어 비교할 수 없어요. 검증이 끝나면 알려드릴게요.",
+  p2_unlocks_title: "여러 학교에서 함께 필요한 과목", p2_unlocks_body: "{course}은(는) {n}개 학교에서 아직 빠진 필수 과목이에요.",
+  p2_whatif_title: "이 과목을 들으면 어떻게 될까요?", p2_whatif_desc: "빠진 필수 과목을 눌러 예정으로 바꿔보세요. 등급 변화 미리보기예요. 실제 입력은 바뀌지 않아요.",
+  p2_whatif_result: "{course} 예정으로 바꾸면 등급이 {before}에서 {after}로 보여요.",
+  p2_transcript_title: "성적표 텍스트로 채우기", p2_transcript_desc: "학생 포털 성적표에서 과목 줄을 복사해 붙여넣으세요. 학번·생년월일처럼 보이는 숫자는 이 기기에서 가린 뒤 읽고, 원본은 저장하지 않아요.",
+  p2_transcript_ph: "예: MATH 151 Calculus I 4.0 A", p2_transcript_parse: "과목 읽기", p2_transcript_confirm_title: "읽은 과목을 확인해 주세요",
+  p2_transcript_confirm_desc: "맞는 줄만 골라 반영하세요. 자동으로 적용하지 않아요.", p2_transcript_apply: "고른 과목 반영하기",
+  p2_transcript_none: "과목 줄을 찾지 못했어요. 과목 코드와 성적이 있는 줄을 붙여넣어 보세요.",
+  p2_transcript_file_note: "파일 첨부는 아직 열지 않았어요. 앱 안 브라우저에서 파일 선택이 제대로 되는지 확인한 뒤 열게요. 지금은 텍스트 붙여넣기를 써주세요.",
+  p2_transcript_applied: "{n}개 과목을 완료로 반영했어요. 과목 종류 확인은 직접 체크 화면에서 마저 해주세요.",
+  p2_micro_title: "빠르게 먼저 볼까요?", p2_micro_sub: "세 가지만 고르면 대략적인 위치를 먼저 알려드려요. 정확한 등급은 전체 진단에서 나와요.",
+  p2_micro_gpa_q: "현재 GPA 구간", p2_micro_req_q: "목표 전공 필수 과목은 얼마나 들었나요?", micro_req_all: "거의 다 들음", micro_req_half: "절반쯤 들음", micro_req_few: "아직 많이 남음", micro_req_unknown: "잘 모르겠음",
+  p2_micro_term_q: "편입 희망 학기", p2_micro_cta: "대략적인 위치 보기", p2_micro_result_title: "대략적인 위치예요",
+  p2_micro_strong: "GPA와 과목 준비가 목표 학교 수준에 가까워 보여요. 빠진 과목이 있는지 전체 진단으로 확인해 보세요.",
+  p2_micro_mid: "지원을 노려볼 만한 구간으로 보여요. 빠진 필수 과목이 몇 개인지가 관건이에요.",
+  p2_micro_weak: "지금 구간에서는 준비를 더 채우는 게 먼저예요. 무엇부터 채울지 전체 진단이 알려줘요.",
+  p2_micro_unknown: "정보가 부족해 대략적인 위치도 말하기 어려워요. 전체 진단에서 하나씩 확인해 보세요.",
+  p2_micro_full: "전체 진단으로 자세히 확인하기", p2_micro_note: "이건 세 문항만으로 본 어림이에요. 등급이 아니에요.",
+  p2_share_title: "준비 상태 카드 공유하기", p2_share_desc: "목표 학교와 필수 과목 진행 상황만 담아요. GPA·등급·빠진 과목 이름은 넣지 않아요.",
+  p2_share_optin: "공유 카드 만들기에 동의해요", p2_share_make: "카드 만들기", p2_share_copy: "문구 복사하기", p2_share_copied: "복사했어요.",
+  p2_share_text: "{school} {major} 편입 준비 중 · 필수 과목 {done}/{total}개 완료 · TransferCheck에서 확인했어요",
+  p2_ics_title: "마감 캘린더에 넣기", p2_ics_desc: "목표 학기 시작 전 점검 일정을 캘린더 파일로 내려받아요. 학교 공식 마감일이 아니니 공식 페이지에서 꼭 확인하세요.",
+  p2_ics_btn: "캘린더 파일 받기", p2_alert_title: "출시 알림 신청하기", p2_alert_desc: "유료 기능이 열리면 알려드릴게요. 요건 변경 감시는 아직 제공하지 않아요.",
+  reason_ec_weak: "활동 준비가 아직 얇아요. 기간이나 역할이 쌓이면 근거가 강해져요.", reason_ec_ok: "활동 기간과 역할이 확인돼요.",
+  reason_essay_weak: "에세이 소재와 초안 준비가 아직이에요.", reason_essay_ok: "에세이 준비 상태가 확인돼요.",
+  reason_rec_weak: "추천서 준비가 아직이에요.", reason_grades_below: "B보다 낮은 필수 과목이 {n}개 있어요.",
+
   diff_only_note: "이전 진단에서 완료로 확인된 과목은 접어뒀어요. 다른 과목만 확인하면 됩니다.",
   done_folded: "이미 완료 확인된 과목 {n}개",
   r_term: "희망 학기", r_origin: "현재 학교", r_residency: "거주 여부", r_credits: "이수 학점",
@@ -254,7 +298,7 @@ en: {
   p1_sat_q: "SAT score (this school may require it for transfers)", sat_none: "None",
   grade_A: "Your profile matches admitted students", grade_B: "Well worth applying", grade_C: "Not easy, but worth a shot", grade_D: "Realistically a long shot", grade_E: "Meet the eligibility requirements first",
   grade_range: "Between {a} and {b} for now", grade_none_title: "No readiness level yet",
-  grade_none_body: "We haven't finished checking this major against official sources, so there's no readiness level yet. Use the checks below.",
+  grade_none_body: "We haven't finished checking this major against official sources, so there's no readiness level yet. Use the checks below.", grade_hold_title: "Too many unconfirmed items for a grade yet", grade_hold_body: "This major is verified. Confirming the open items will narrow your result.", p2_grade_hold: "Held: items unconfirmed",
   grade_not_prob: "This level is not an admission probability. It is your readiness against official requirements and published admitted-student levels.",
   sched_possible: "Timeline: feasible", sched_tight: "Timeline: tight", sched_impossible: "Timeline: not feasible this cycle", sched_unknown: "Timeline: term undecided",
   aha_deadline: "About {terms} terms left until the deadline. Of the {n} missing required courses, start with {course} to keep the sequence.",
@@ -282,6 +326,50 @@ en: {
   up_none: "Completing your planned courses as scheduled matters most now.",
   unknown_n: "{n} unconfirmed", m1_title: "Check recommended courses too", m1_desc: "Fill in recommended-course status to sharpen the competitiveness check.", m1_cta: "Continue", m1_back: "Back to result",
   module_soon: "Coming next", module_soon_desc: "Grade, activity, and essay checks open in the next stage.",
+  p2_modules_title: "Keep going to sharpen your result", p2_modules_sub: "We show how your result and its evidence change as you fill them in.",
+  p2_m2_title: "Check course grades", p2_m2_desc: "Pick only courses below a B. We estimate your prerequisite GPA treating the rest as B or better.",
+  p2_m2_none: "No courses below a B", p2_m2_done: "Grades checked", p2_prereq_gpa: "Estimated prerequisite GPA {gpa} (an estimate: picked courses count as C, the rest as B)",
+  p2_m3_title: "Check activities", p2_m3_desc: "Tell us the kind, duration, and your role. We do not judge how good they are.",
+  p2_m3_not_needed: "This school does not use an activity list in review, so skipping this does not affect your result.",
+  p2_ec_q: "What have you done? (pick any)", ec_research: "Research / lab", ec_tutor: "Tutoring / teaching", ec_club: "Clubs / student government", ec_work: "Work / internship", ec_volunteer: "Volunteering", ec_competition: "Competitions / projects", ec_none: "Nothing notable yet",
+  p2_ec_duration_q: "Longest activity duration", ec_dur_short: "Under one term", ec_dur_term: "One term to a year", ec_dur_long: "Over a year",
+  p2_ec_role_q: "Your role", ec_role_member: "Participant", ec_role_leader: "Leader / organizer", ec_role_founder: "Founder / lead",
+  p2_ec_related_q: "Is any activity related to your target major?",
+  p2_m4_title: "Check essay and recommendation readiness", p2_m4_title_essay: "Check essay readiness", p2_m4_desc: "We do not judge writing quality. We only check topic and preparation status.",
+  p2_essay_topic_q: "Have you picked an essay topic?", essay_topic_yes: "Topic picked", essay_topic_no: "Not yet",
+  p2_essay_why_q: "Can you write specifically about why this school?",
+  p2_essay_status_q: "Writing status", essay_st_none: "Not started", essay_st_draft: "Draft exists", essay_st_revised: "Revising / done",
+  p2_essay_feedback_q: "Has someone read it and given feedback?",
+  p2_rec_q: "Do you have a recommender lined up?", rec_yes: "Yes", rec_asking: "Asking now", rec_no: "Not yet",
+  p2_module_save: "Save and see result", p2_feedback_changed: "Saved. Your result moved from {before} to {after}.", p2_feedback_same: "Saved. The result is the same, with clearer evidence behind it.", p2_feedback_firm: "Saved. Your result range has narrowed to {after}.",
+  p2_compare_title: "Compare verified schools", p2_compare_desc: "We only compare schools where this major is verified. Schools with a different verification status are left out of the course comparison.",
+  p2_compare_cta: "See comparison", p2_compare_missing: "Missing required", p2_compare_grade: "Readiness", p2_compare_blocked: "No verified version of this major to compare yet. We can let you know when verification finishes.",
+  p2_unlocks_title: "Courses that unlock schools", p2_unlocks_body: "{course} is still a missing required course at {n} schools.",
+  p2_whatif_title: "What if you take this course?", p2_whatif_desc: "Tap a missing required course to preview it as planned. Your actual answers do not change.",
+  p2_whatif_result: "With {course} planned, your result shows {after} instead of {before}.",
+  p2_transcript_title: "Fill from transcript text", p2_transcript_desc: "Paste course lines copied from your student portal. Number patterns that look like student IDs or birthdates are masked on this device first, and the original is never stored.",
+  p2_transcript_ph: "e.g. MATH 151 Calculus I 4.0 A", p2_transcript_parse: "Read courses", p2_transcript_confirm_title: "Confirm the courses we read",
+  p2_transcript_confirm_desc: "Pick only the lines that are correct. Nothing is applied automatically.", p2_transcript_apply: "Apply picked courses",
+  p2_transcript_none: "We could not find course lines. Paste lines that include a course code and a grade.",
+  p2_transcript_file_note: "File upload is not open yet. We will open it after verifying file picking inside in-app browsers. Please use text paste for now.",
+  p2_transcript_applied: "Applied {n} courses as completed. Please finish the course-type questions on the direct-check screen.",
+  p2_micro_title: "Want a quick first look?", p2_micro_sub: "Answer three things for a rough position. Your detailed result comes from the full check.",
+  p2_micro_gpa_q: "Current GPA range", p2_micro_req_q: "How much of the required coursework have you done?", micro_req_all: "Almost all", micro_req_half: "About half", micro_req_few: "A lot remains", micro_req_unknown: "Not sure",
+  p2_micro_term_q: "Target transfer term", p2_micro_cta: "See my rough position", p2_micro_result_title: "Your rough position",
+  p2_micro_strong: "Your GPA and coursework look close to this school's level. Run the full check to see if anything is missing.",
+  p2_micro_mid: "You look within range to aim for it. How many required courses are missing is the key question.",
+  p2_micro_weak: "At this range, building preparation comes first. The full check shows what to fill first.",
+  p2_micro_unknown: "There is not enough information even for a rough position. The full check walks through it step by step.",
+  p2_micro_full: "Run the full check", p2_micro_note: "This is an estimate from three answers. It is not a grade.",
+  p2_share_title: "Share a progress card", p2_share_desc: "It only includes your target school and required-course progress. No GPA, no grade, no missing course names.",
+  p2_share_optin: "I agree to create a share card", p2_share_make: "Create card", p2_share_copy: "Copy text", p2_share_copied: "Copied.",
+  p2_share_text: "Preparing to transfer to {school} {major} · {done}/{total} required courses done · Checked with TransferCheck",
+  p2_ics_title: "Add a calendar check-in", p2_ics_desc: "Download a calendar file for a check-in before your target term. It is not the school's official deadline, so confirm dates on the official page.",
+  p2_ics_btn: "Download calendar file", p2_alert_title: "Get launch updates", p2_alert_desc: "We will let you know when paid features open. Requirement-change monitoring is not available yet.",
+  reason_ec_weak: "Activity preparation is still thin. More duration or responsibility would strengthen the evidence.", reason_ec_ok: "Activity duration and role are confirmed.",
+  reason_essay_weak: "Essay topic and draft preparation are not there yet.", reason_essay_ok: "Essay preparation status is confirmed.",
+  reason_rec_weak: "Recommendation preparation is not there yet.", reason_grades_below: "{n} required courses are below a B.",
+
   diff_only_note: "Courses you already confirmed are hidden. Just check the new ones.",
   done_folded: "{n} courses already confirmed",
   r_term: "Target term", r_origin: "Current school", r_residency: "Residency", r_credits: "Credits",
@@ -476,7 +564,7 @@ zh: {
   p1_sat_q: "SAT 分数（该校转学也可能要求）", sat_none: "无",
   grade_A: "与录取学生水平相符", grade_B: "很值得申请", grade_C: "不容易，但值得一试", grade_D: "现实来看希望较小", grade_E: "先补齐资格要求",
   grade_range: "看起来在 {a}~{b} 之间", grade_none_title: "暂不给出等级",
-  grade_none_body: "该专业尚未完成官方来源核对，因此暂不给出等级。请参考下方各项。",
+  grade_none_body: "该专业尚未完成官方来源核对，因此暂不给出等级。请参考下方各项。", grade_hold_title: "未确认项较多，暂不给出等级", grade_hold_body: "该专业已完成核实。确认未确认项后，结果范围会缩小。", p2_grade_hold: "暂缓：未确认项较多",
   grade_not_prob: "该等级不是录取概率，而是相对于官方要求和已公布录取水平的准备状态。",
   sched_possible: "日程：可行", sched_tight: "日程：紧张", sched_impossible: "日程：本周期不可行", sched_unknown: "日程：学期未定",
   aha_deadline: "距离截止约剩 {terms} 个学期。缺的 {n} 门必修中，先从 {course} 开始才能保持顺序。",
@@ -504,6 +592,50 @@ zh: {
   up_none: "现在最重要的是按计划修完计划课程。",
   unknown_n: "未确认 {n} 项", m1_title: "继续确认推荐课程", m1_desc: "填写推荐课状态，让竞争力判定更精确。", m1_cta: "继续", m1_back: "返回结果",
   module_soon: "接下来开放", module_soon_desc: "成绩、活动、文书确认将在下一阶段开放。",
+  p2_modules_title: "继续确认，结果会更准确", p2_modules_sub: "填写后会告诉你结果与依据如何变化。",
+  p2_m2_title: "确认课程成绩", p2_m2_desc: "只选低于 B 的课程，其余按 B 以上估算先修课 GPA。",
+  p2_m2_none: "没有低于 B 的课程", p2_m2_done: "成绩已确认", p2_prereq_gpa: "先修课 GPA 估算值 {gpa}（估算：所选课程按 C，其余按 B）",
+  p2_m3_title: "确认活动经历", p2_m3_desc: "只需告诉我们活动类型、时长和你的角色，不评判好坏。",
+  p2_m3_not_needed: "这所学校不把活动列表作为审核要素，不填也不影响结果。",
+  p2_ec_q: "你参加过哪些活动？（可多选）", ec_research: "研究·实验", ec_tutor: "辅导·教学", ec_club: "社团·学生会", ec_work: "工作·实习", ec_volunteer: "志愿服务", ec_competition: "竞赛·项目", ec_none: "暂无特别活动",
+  p2_ec_duration_q: "持续最久的活动时长", ec_dur_short: "不到一学期", ec_dur_term: "一学期到一年", ec_dur_long: "一年以上",
+  p2_ec_role_q: "担任的角色", ec_role_member: "参与者", ec_role_leader: "负责人·组织者", ec_role_founder: "创办·主导",
+  p2_ec_related_q: "有与目标专业相关的活动吗？",
+  p2_m4_title: "确认文书与推荐信准备情况", p2_m4_title_essay: "确认文书准备情况", p2_m4_desc: "不评判文笔，只确认素材与准备状态。",
+  p2_essay_topic_q: "文书素材定了吗？", essay_topic_yes: "已定素材", essay_topic_no: "还没定",
+  p2_essay_why_q: "能具体写出选择这所学校的理由吗？",
+  p2_essay_status_q: "写作状态", essay_st_none: "还没开始", essay_st_draft: "已有初稿", essay_st_revised: "修改中·已完成",
+  p2_essay_feedback_q: "请别人读过并给意见了吗？",
+  p2_rec_q: "推荐人定了吗？", rec_yes: "已定", rec_asking: "正在沟通", rec_no: "还没有",
+  p2_module_save: "保存并查看结果", p2_feedback_changed: "已保存。结果从 {before} 变为 {after}。", p2_feedback_same: "已保存。结果不变，但依据更清楚了。", p2_feedback_firm: "已保存。结果范围已缩小为 {after}。",
+  p2_compare_title: "比较已核实的学校", p2_compare_desc: "只比较该专业已完成官方核实的学校，核实状态不同的学校不纳入课程比较。",
+  p2_compare_cta: "查看比较表", p2_compare_missing: "缺少的必修课", p2_compare_grade: "准备状态", p2_compare_blocked: "该专业尚无已核实版本可比较。核实完成后可通知你。",
+  p2_unlocks_title: "多所学校共同缺少的课程", p2_unlocks_body: "{course} 是 {n} 所学校仍缺少的必修课。",
+  p2_whatif_title: "如果修这门课会怎样？", p2_whatif_desc: "点一门缺少的必修课，预览设为计划修读后的变化。实际答案不会改变。",
+  p2_whatif_result: "把 {course} 设为计划修读后，结果显示为 {after}（原来是 {before}）。",
+  p2_transcript_title: "用成绩单文本填写", p2_transcript_desc: "粘贴从学生系统复制的课程行。疑似学号·出生日期的数字会先在本机遮蔽，原文不保存。",
+  p2_transcript_ph: "例：MATH 151 Calculus I 4.0 A", p2_transcript_parse: "读取课程", p2_transcript_confirm_title: "请确认读取的课程",
+  p2_transcript_confirm_desc: "只选正确的行，不会自动应用。", p2_transcript_apply: "应用所选课程",
+  p2_transcript_none: "没有找到课程行。请粘贴包含课程代码和成绩的行。",
+  p2_transcript_file_note: "文件上传尚未开放。确认应用内浏览器选文件无误后再开放，现在请用文本粘贴。",
+  p2_transcript_applied: "已把 {n} 门课设为已完成。请在直接勾选页面补完课程类型问题。",
+  p2_micro_title: "先快速看一下？", p2_micro_sub: "回答三项即可先看大致位置，详细结果来自完整诊断。",
+  p2_micro_gpa_q: "当前 GPA 区间", p2_micro_req_q: "目标专业必修课修了多少？", micro_req_all: "几乎修完", micro_req_half: "大约一半", micro_req_few: "还剩很多", micro_req_unknown: "不太清楚",
+  p2_micro_term_q: "目标转学学期", p2_micro_cta: "查看大致位置", p2_micro_result_title: "你的大致位置",
+  p2_micro_strong: "GPA 与课程准备看起来接近该校水平。用完整诊断确认是否还有缺口。",
+  p2_micro_mid: "看起来在可冲刺的区间，关键是还缺几门必修课。",
+  p2_micro_weak: "以目前区间，先补准备更重要。完整诊断会告诉你先补什么。",
+  p2_micro_unknown: "信息不足，连大致位置也难判断。完整诊断会一步步确认。",
+  p2_micro_full: "用完整诊断详细确认", p2_micro_note: "这是三项回答的估算，不是等级。",
+  p2_share_title: "分享准备状态卡片", p2_share_desc: "只包含目标学校与必修课进度，不含 GPA、等级和缺少课程名称。",
+  p2_share_optin: "同意创建分享卡片", p2_share_make: "创建卡片", p2_share_copy: "复制文字", p2_share_copied: "已复制。",
+  p2_share_text: "正在准备转学 {school} {major} · 必修课完成 {done}/{total} · 用 TransferCheck 确认",
+  p2_ics_title: "加入日历提醒", p2_ics_desc: "下载目标学期前的检查日程文件。这不是学校官方截止日，请在官方页面确认日期。",
+  p2_ics_btn: "下载日历文件", p2_alert_title: "申请上线通知", p2_alert_desc: "付费功能开放时会通知你。要求变更监测尚未提供。",
+  reason_ec_weak: "活动准备还比较薄，时长或角色积累后依据会更强。", reason_ec_ok: "活动时长与角色已确认。",
+  reason_essay_weak: "文书素材与初稿准备还没到位。", reason_essay_ok: "文书准备状态已确认。",
+  reason_rec_weak: "推荐信准备还没到位。", reason_grades_below: "有 {n} 门必修课低于 B。",
+
   diff_only_note: "之前诊断已确认完成的课程已折叠。只需确认不同的课程。",
   done_folded: "已确认完成 {n} 门课",
   r_term: "目标学期", r_origin: "现在学校", r_residency: "居民身份", r_credits: "学分",
@@ -1266,6 +1398,9 @@ const state = {
   originSchool: "", originState: null, residency: null,
   courseStatus: {}, traps: {}, cBelow: null, comp: null, testScore: "", satScore: "",
   courseSeg: "direct",
+  modules: { gradesDone: false, belowB: [], ecDone: false, ecCats: [], ecDuration: null, ecRole: null, ecRelated: null,
+    essayDone: false, essayTopic: null, essayWhy: null, essayStatus: null, essayFeedback: null, recStatus: null },
+  moduleFeedback: "", micro: { gpa: null, req: null, term: null }, shareOptIn: false,
   schoolId: null,
   majorId: null,
   takenRaw: new Set(),   // raw course strings the user checked
@@ -1285,7 +1420,7 @@ function snapshotOfState() {
     targetTerm: state.targetTerm, originSchool: state.originSchool, originState: state.originState,
     residency: state.residency, courseStatus: state.courseStatus, traps: state.traps,
     cBelow: state.cBelow, comp: state.comp, testScore: state.testScore, satScore: state.satScore,
-    schoolId: state.schoolId, majorId: state.majorId,
+    schoolId: state.schoolId, majorId: state.majorId, modules: state.modules,
     takenRaw: [...state.takenRaw], targets: state.targets, currentTarget: state.currentTarget
   };
 }
@@ -1314,6 +1449,9 @@ function resetDiagnosis() {
   state.targetTerm = null; state.originSchool = ""; state.originState = null; state.residency = null;
   state.courseStatus = {}; state.traps = {}; state.cBelow = null; state.comp = null;
   state.testScore = ""; state.satScore = ""; state.courseSeg = "direct";
+  state.modules = { gradesDone: false, belowB: [], ecDone: false, ecCats: [], ecDuration: null, ecRole: null, ecRelated: null,
+    essayDone: false, essayTopic: null, essayWhy: null, essayStatus: null, essayFeedback: null, recStatus: null };
+  state.moduleFeedback = ""; state.micro = { gpa: null, req: null, term: null }; state.shareOptIn = false;
   state.schoolId = null; state.majorId = null;
   state.takenRaw = new Set();
   state.targets = []; state.currentTarget = -1;
@@ -1335,6 +1473,7 @@ function resumeDiagnosis() {
   state.courseStatus = snap.courseStatus || {}; state.traps = snap.traps || {};
   state.cBelow = snap.cBelow || null; state.comp = snap.comp || null;
   state.testScore = snap.testScore || ""; state.satScore = snap.satScore || "";
+  if (snap.modules) state.modules = Object.assign(state.modules, snap.modules);
   state.schoolId = snap.schoolId || null;
   state.majorId = snap.majorId || null;
   state.takenRaw = new Set(Array.isArray(snap.takenRaw) ? snap.takenRaw : []);
@@ -1785,6 +1924,9 @@ function screenHome() {
           <button class="chip-clear" data-action="clear-deeplink">${esc(t("dl_chip_clear"))}</button>
         </div>` : ""}
         <button class="btn-primary" data-action="start-diagnosis">${esc(t("home_cta"))}</button>
+        ${pendingTarget && pendingTarget.majorId ? `<button class="action-card" data-action="go" data-route="micro">
+          <span class="action-text"><b>${esc(t("p2_micro_title"))}</b><small>${esc(t("p2_micro_sub"))}</small></span>
+          <span class="action-arrow" aria-hidden="true">›</span></button>` : ""}
         <p class="trust-line">${t("home_trust")}</p>
         ${canResume ? `<button class="action-card resume-card" data-action="resume-diagnosis">
           <span class="action-text"><b>${esc(t("home_resume"))}</b><small>${esc(t("home_resume_desc"))}</small></span>
@@ -1920,7 +2062,7 @@ function gpaCompareHtml(program) {
    Grade = readiness against official requirements and published admitted
    levels, derived by cap rules (never a weighted score, never a
    probability). Grades are issued only for verified majors whose school
-   has a complete data contract; everything else gets element checks. */
+   has a complete verified data; everything else gets element checks. */
 const WEIGHT_PROFILES = {
   uc:            { gpa: 30, required: 30, upper: 15, essay: 10, ec: 10, rec: 0,  structure: "comprehensive" },
   csu:           { gpa: 45, required: 40, upper: 10, essay: 0,  ec: 0,  rec: 0,  structure: "screening" },
@@ -1929,7 +2071,7 @@ const WEIGHT_PROFILES = {
   private_top:   { gpa: 25, required: 15, upper: 10, essay: 20, ec: 15, rec: 10, structure: "holistic" },
   private:       { gpa: 30, required: 20, upper: 10, essay: 15, ec: 10, rec: 10,  structure: "holistic" }
 };
-/* School data contracts. Only entries backed by official sources get
+/* School verified datas. Only entries backed by official sources get
    overrides; unknown fields stay unknown and downgrade the grade. */
 const SCHOOL_CONTRACTS = {
   "ucla": { weight_profile: "uc", structure: "comprehensive", essay: 10, ec: 10, rec: 0,
@@ -2157,6 +2299,40 @@ function evaluate(program, opts) {
   if (ccc && contract && contract.priority_rules && contract.priority_rules.ccc_priority) {
     reasons.push({ key: "reason_ccc", vars: {} });
   }
+  /* --- P2 precision modules (observable facts only) --- */
+  const mod = (opts.modules !== undefined ? opts.modules : state.modules) || {};
+  let belowCount = 0, prereqGpa = null;
+  if (mod.gradesDone) {
+    const doneReq = reqDone.map((r) => r.raw);
+    belowCount = (mod.belowB || []).filter((raw) => doneReq.includes(raw)).length;
+    if (doneReq.length) prereqGpa = Math.round(((doneReq.length - belowCount) * 3 + belowCount * 2) / doneReq.length * 100) / 100;
+    if (belowCount) reasons.push({ key: "reason_grades_below", vars: { n: belowCount } });
+  }
+  let ecStrength = "unknown", essayStrength = "unknown", recStrength = "unknown";
+  if (mod.ecDone) {
+    const cats = (mod.ecCats || []).filter((c) => c !== "none");
+    let pts = 0;
+    if (cats.length) pts++;
+    if (mod.ecDuration === "term" || mod.ecDuration === "long") pts++;
+    if (mod.ecDuration === "long") pts++;
+    if (mod.ecRole === "leader" || mod.ecRole === "founder") pts++;
+    if (mod.ecRelated === "yes") pts++;
+    ecStrength = pts >= 3 ? "ok" : "weak";
+    if (w && w.ec > 0) reasons.push({ key: ecStrength === "weak" ? "reason_ec_weak" : "reason_ec_ok", vars: {} });
+  }
+  if (mod.essayDone) {
+    let pts = 0;
+    if (mod.essayTopic === "yes") pts++;
+    if (mod.essayWhy === "yes") pts++;
+    if (mod.essayStatus === "draft" || mod.essayStatus === "revised") pts++;
+    if (mod.essayFeedback === "yes") pts++;
+    essayStrength = pts >= 3 ? "ok" : "weak";
+    if (w && w.essay > 0) reasons.push({ key: essayStrength === "weak" ? "reason_essay_weak" : "reason_essay_ok", vars: {} });
+    if (w && w.rec > 0) {
+      recStrength = mod.recStatus === "yes" ? "ok" : "weak";
+      if (recStrength === "weak") reasons.push({ key: "reason_rec_weak", vars: {} });
+    }
+  }
   if (state.cBelow === "yes") reasons.push({ key: "reason_cbelow", vars: {} });
   const trapBad = Object.values(state.traps || {}).includes("no");
   const trapUnknown = Object.values(state.traps || {}).includes("unknown");
@@ -2175,13 +2351,27 @@ function evaluate(program, opts) {
     applyWeak(gpaStrength, w.gpa, true);
     applyWeak(reqStrength, w.required, true);
     applyWeak(upperStrength, w.upper, false);
-    /* essay/EC unmeasured in P1: holistic => unknown range; comprehensive
-       => A blocked only; screening => ignored. */
+    /* Essay/EC: measured modules cap by weight; unmeasured holistic =>
+       unknown range; comprehensive => A blocked only; screening => ignored. */
+    if (mod.gradesDone && belowCount >= 2 && reqDone.length && belowCount / reqDone.length >= 0.25) weakCaps.push("B");
+    /* Screening-level weights (<=5) never cap the grade: those schools
+       barely use essay/EC, so preparation there must not drag a strong
+       academic profile down. */
+    if (mod.ecDone && w.ec > 5) applyWeak(ecStrength, w.ec, false);
+    if (mod.essayDone && w.essay > 5) {
+      if (w.essay >= 15 && mod.essayTopic === "no" && mod.essayStatus === "none") weakCaps.push("D");
+      else applyWeak(essayStrength, w.essay, false);
+    }
+    if (mod.essayDone && w.rec > 5) applyWeak(recStrength, w.rec, false);
     let essayEcUnknown = false;
-    if (w.structure === "holistic" && (w.essay + w.ec) >= 20) essayEcUnknown = true;
-    else if (w.structure === "comprehensive" && (w.essay + w.ec) >= 15) essayEcUnknown = true;
+    const modulesMeasured = mod.ecDone && mod.essayDone;
+    if (!modulesMeasured) {
+      if (w.structure === "holistic" && (w.essay + w.ec) >= 20) essayEcUnknown = true;
+      else if (w.structure === "comprehensive" && (w.essay + w.ec) >= 15) essayEcUnknown = true;
+    }
     for (const cap of weakCaps) grade = capGrade(grade, cap);
     if (weakCaps.filter((c) => c === "B").length >= 2) grade = capGrade(grade, "C");
+    if (reqPlanned.length) grade = capGrade(grade, "B"); /* planned is not completed */
     if (state.cBelow === "yes") grade = capGrade(grade, "B");
     if (trapBad) grade = capGrade(grade, "C");
     if (!admit) grade = capGrade(grade, "B"); /* no published range: no A */
@@ -2204,6 +2394,7 @@ function evaluate(program, opts) {
     if (gpaStrength === "weak" || gpaStrength === "critical") upKey = "up_gpa";
     else if (reqMissing.length) upKey = "up_required";
     else if (upperStrength === "weak") upKey = "up_rec";
+    else if (essayStrength === "weak" || ecStrength === "weak") upKey = "up_unknown";
     else if (unknowns > 0) upKey = "up_unknown";
   }
   return { grade, gradeRange, canGrade, gates, reasons: reasons.slice(0, 4), upKey,
@@ -2211,7 +2402,8 @@ function evaluate(program, opts) {
     counts: { reqTotal: req.length, reqDone: reqDone.length, reqPlanned: reqPlanned.length,
       reqMissing: reqMissing.length, reqUnknown: reqUnknown.length,
       recTotal: rec.length, recDone: recDone.length },
-    missingRaws: reqMissing.map((r) => r.raw), unknownRaws: reqUnknown.map((r) => r.raw) };
+    missingRaws: reqMissing.map((r) => r.raw), unknownRaws: reqUnknown.map((r) => r.raw),
+    prereqGpa, belowCount, ecStrength, essayStrength, recStrength };
 }
 if (typeof window !== "undefined") window.__tcEvaluate = evaluate;
 
@@ -2350,8 +2542,8 @@ function screenQ5() {
   </div>`;
   if (seg === "transcript") {
     return `<div class="wrap flow">${head}${segHtml}
-      <div class="empty-state"><p>${esc(t("p1_transcript_soon"))}</p></div>
-      ${flowFoot("review", t("to_review"))}</div>`;
+      ${transcriptHtml()}
+      ${flowFoot(needsQ6(program) ? "q6" : "review", t("next"))}</div>`;
   }
   const { groups, used } = ladderGroups(program);
   const doneFold = [], restReq = [];
@@ -2388,6 +2580,7 @@ function screenQ5() {
     </div></div>` : "";
   const nextRoute = needsQ6(program) ? "q6" : "review";
   return `<div class="wrap flow">${head}${segHtml}
+    ${state.moduleFeedback ? `<p class="module-feedback" role="status">${esc(state.moduleFeedback)}</p>` : ""}
     <p class="q-sub">${esc(t("p1_course_sub"))}</p>
     ${doneFold.length ? `<p class="diff-note">${esc(t("diff_only_note"))}</p>
       <details class="why"><summary>${esc(t("done_folded", { n: doneFold.length }))}</summary>
@@ -2461,9 +2654,10 @@ function screenReview() {
 }
 function gradeCardHtml(program, ev) {
   if (!ev.canGrade || !ev.grade) {
+    const hold = ev.canGrade && !ev.grade;
     return `<div class="grade-card none">
-      <div class="grade-title">${esc(t("grade_none_title"))}</div>
-      <p>${esc(t("grade_none_body"))}</p>
+      <div class="grade-title">${esc(t(hold ? "grade_hold_title" : "grade_none_title"))}</div>
+      <p>${esc(t(hold ? "grade_hold_body" : "grade_none_body"))}</p>
       <p class="grade-not-prob">${esc(t("grade_not_prob"))}</p>
     </div>`;
   }
@@ -2555,10 +2749,15 @@ function screenResult() {
       <div class="checklist">${nextActions.slice(0, 3).map(([title, desc]) =>
         `<div class="check-item"><span class="box" aria-hidden="true"></span><div>${esc(title)}<small>${esc(desc)}</small></div></div>`).join("")}
       </div></div>
-    <div class="section"><h2>${esc(t("m1_title"))}</h2>
-      <p class="sec-sub">${esc(t("m1_desc"))}</p>
-      <button class="btn-ghost" data-action="go" data-route="m1">${esc(t("m1_cta"))}</button>
-      <p class="sec-sub" style="margin-top:12px"><b>${esc(t("module_soon"))}</b> — ${esc(t("module_soon_desc"))}</p>
+    ${modulesSectionHtml(program, ev)}
+    ${whatifHtml(program, ev)}
+    ${shareCardHtml(program, ev)}
+    <div class="section"><h2>${esc(t("p2_ics_title"))}</h2>
+      <p class="sec-sub">${esc(t("p2_ics_desc"))}</p>
+      <button class="btn-ghost" data-action="ics-download">${esc(t("p2_ics_btn"))}</button>
+      <h2 style="margin-top:20px">${esc(t("p2_alert_title"))}</h2>
+      <p class="sec-sub">${esc(t("p2_alert_desc"))}</p>
+      ${waitlistFormHtml("result")}
     </div>
     <div class="section"><h2>${esc(t("source_title"))}</h2>
       <div class="source-box">
@@ -2581,6 +2780,289 @@ function screenResult() {
       <button data-action="go" data-route="q5">${esc(t("act_redo_courses"))}</button>
     </div>
   </div>`;
+}
+
+
+/* ================= P2: precision modules, compare, transcript, micro ================= */
+function gradeLabelOf(ev) {
+  if (!ev || !ev.grade) return "—";
+  return ev.gradeRange ? ev.gradeRange[0] + "~" + ev.gradeRange[1] : ev.grade;
+}
+function moduleProgram() {
+  const target = state.targets[state.currentTarget];
+  if (!target) return null;
+  return resolveProgram(target.schoolId, target.majorId);
+}
+function moduleHead(titleKey, descKey) {
+  return `<div class="flow-head"><h1 class="q-title">${esc(t(titleKey))}</h1><p class="q-sub">${esc(t(descKey))}</p></div>`;
+}
+function moduleFoot() {
+  return `<div class="flow-foot"><button class="btn-primary" data-action="module-save">${esc(t("p2_module_save"))}</button></div>`;
+}
+function screenM2() {
+  const program = moduleProgram();
+  if (!program) return null;
+  const done = [...program.requiredCourses]
+    .filter((raw, i, arr) => arr.indexOf(raw) === i && courseStatusOf(raw) === "done");
+  const ev = evaluate(program);
+  return `<div class="wrap flow">${moduleHead("p2_m2_title", "p2_m2_desc")}
+    <div class="course-list">${done.map((raw) => `
+      <button class="opt ${(state.modules.belowB || []).includes(raw) ? "selected" : ""}" aria-pressed="${(state.modules.belowB || []).includes(raw)}"
+        data-action="below-toggle" data-raw="${esc(encodeURIComponent(raw))}"><span>${esc(raw)}</span><span class="check" aria-hidden="true">✓</span></button>`).join("")}
+    </div>
+    <button class="opt ${state.modules.gradesDone && !(state.modules.belowB || []).length ? "selected" : ""}" data-action="below-none">${esc(t("p2_m2_none"))}<span class="check" aria-hidden="true">✓</span></button>
+    ${ev.prereqGpa !== null ? `<p class="sec-sub" style="margin-top:12px">${esc(t("p2_prereq_gpa", { gpa: ev.prereqGpa.toFixed(2) }))}</p>` : ""}
+    ${moduleFoot()}</div>`;
+}
+function screenM3() {
+  const program = moduleProgram();
+  if (!program) return null;
+  const contract = contractFor(program.school.id);
+  const w = contract ? weightsFor(contract) : null;
+  if (w && w.ec === 0) {
+    return `<div class="wrap flow">${moduleHead("p2_m3_title", "p2_m3_not_needed")}
+      <div class="flow-foot"><button class="btn-primary" data-action="go" data-route="result">${esc(t("m1_back"))}</button></div></div>`;
+  }
+  const cats = [["research", "ec_research"], ["tutor", "ec_tutor"], ["club", "ec_club"], ["work", "ec_work"], ["volunteer", "ec_volunteer"], ["competition", "ec_competition"], ["none", "ec_none"]];
+  const chipRow = (action, options, current) => `<div class="status-chips" role="radiogroup">${options.map(([v, k]) =>
+    `<button class="status-chip ${current === v ? "selected" : ""}" data-action="${action}" data-value="${v}">${esc(t(k))}</button>`).join("")}</div>`;
+  return `<div class="wrap flow">${moduleHead("p2_m3_title", "p2_m3_desc")}
+    <h2 class="sub-q">${esc(t("p2_ec_q"))}</h2>
+    <div class="options">${cats.map(([v, k]) => `
+      <button class="opt ${(state.modules.ecCats || []).includes(v) ? "selected" : ""}" aria-pressed="${(state.modules.ecCats || []).includes(v)}"
+        data-action="ec-cat" data-value="${v}"><span>${esc(t(k))}</span><span class="check" aria-hidden="true">✓</span></button>`).join("")}
+    </div>
+    <h2 class="sub-q">${esc(t("p2_ec_duration_q"))}</h2>
+    ${chipRow("ec-duration", [["short", "ec_dur_short"], ["term", "ec_dur_term"], ["long", "ec_dur_long"]], state.modules.ecDuration)}
+    <h2 class="sub-q">${esc(t("p2_ec_role_q"))}</h2>
+    ${chipRow("ec-role", [["member", "ec_role_member"], ["leader", "ec_role_leader"], ["founder", "ec_role_founder"]], state.modules.ecRole)}
+    <h2 class="sub-q">${esc(t("p2_ec_related_q"))}</h2>
+    ${chipRow("ec-related", [["yes", "ans_yes"], ["no", "ans_no"], ["unknown", "ans_unknown"]], state.modules.ecRelated)}
+    ${moduleFoot()}</div>`;
+}
+function screenM4() {
+  const program = moduleProgram();
+  if (!program) return null;
+  const contract = contractFor(program.school.id);
+  const w = contract ? weightsFor(contract) : null;
+  const chipRow = (action, options, current) => `<div class="status-chips" role="radiogroup">${options.map(([v, k]) =>
+    `<button class="status-chip ${current === v ? "selected" : ""}" data-action="${action}" data-value="${v}">${esc(t(k))}</button>`).join("")}</div>`;
+  const yn = [["yes", "ans_yes"], ["no", "ans_no"], ["unknown", "ans_unknown"]];
+  return `<div class="wrap flow">${moduleHead(w && w.rec > 0 ? "p2_m4_title" : "p2_m4_title_essay", "p2_m4_desc")}
+    <h2 class="sub-q">${esc(t("p2_essay_topic_q"))}</h2>
+    ${chipRow("essay-topic", [["yes", "essay_topic_yes"], ["no", "essay_topic_no"]], state.modules.essayTopic)}
+    ${w && w.structure === "holistic" ? `<h2 class="sub-q">${esc(t("p2_essay_why_q"))}</h2>${chipRow("essay-why", yn, state.modules.essayWhy)}` : ""}
+    <h2 class="sub-q">${esc(t("p2_essay_status_q"))}</h2>
+    ${chipRow("essay-status", [["none", "essay_st_none"], ["draft", "essay_st_draft"], ["revised", "essay_st_revised"]], state.modules.essayStatus)}
+    <h2 class="sub-q">${esc(t("p2_essay_feedback_q"))}</h2>
+    ${chipRow("essay-feedback", yn, state.modules.essayFeedback)}
+    ${w && w.rec > 0 ? `<h2 class="sub-q">${esc(t("p2_rec_q"))}</h2>${chipRow("rec-status", [["yes", "rec_yes"], ["asking", "rec_asking"], ["no", "rec_no"]], state.modules.recStatus)}` : ""}
+    ${moduleFoot()}</div>`;
+}
+/* Verified bundle comparison: same major name across the verified island.
+   Schools without a verified version of the major are excluded from the
+   course comparison entirely (never shown as "easier"). */
+const BUNDLE_SCHOOL_IDS = ["ucla", "uc-berkeley-362f972e", "uc-san-diego-bc540bcb", "uc-irvine-a176fec7", "georgia-tech-776cb90e"];
+function bundlePrograms(program) {
+  const want = slugifyName(program.major.name);
+  const out = [];
+  for (const sid of BUNDLE_SCHOOL_IDS) {
+    const school = schoolById(sid);
+    if (!school) continue;
+    const major = visibleMajors(school).find((m) => slugifyName(m.name) === want && isVerifiedMajor(m.id));
+    if (!major) continue;
+    const p = resolveProgram(sid, major.id);
+    if (p && p.hasData) out.push(p);
+  }
+  return out;
+}
+function screenCompare() {
+  const program = moduleProgram();
+  if (!program) return null;
+  const bundle = bundlePrograms(program);
+  if (bundle.length < 2) {
+    return `<div class="wrap flow">${moduleHead("p2_compare_title", "p2_compare_blocked")}
+      ${waitlistFormHtml("compare")}
+      <div class="flow-foot"><button class="btn-ghost" data-action="go" data-route="result">${esc(t("m1_back"))}</button></div></div>`;
+  }
+  const rows = bundle.map((p) => ({ p, ev: evaluate(p) }));
+  const unlockMap = new Map();
+  for (const { ev } of rows) {
+    for (const raw of ev.missingRaws) {
+      const ids = canonicalIds(raw);
+      const key = ids.length ? ids[0] : normalizeText(raw);
+      if (!unlockMap.has(key)) unlockMap.set(key, { raw, schools: new Set() });
+      unlockMap.get(key).schools.add(ev.contract ? p_schoolKey(rows, ev) : raw);
+    }
+  }
+  const unlocks = [...unlockMap.values()]
+    .map((u) => ({ raw: u.raw, n: u.schools.size }))
+    .filter((u) => u.n >= 2).sort((a, b) => b.n - a.n).slice(0, 5);
+  return `<div class="wrap">${moduleHead("p2_compare_title", "p2_compare_desc")}
+    <div class="compare-table" role="table">
+      ${rows.map(({ p, ev }) => `<div class="compare-row" role="row">
+        <span class="compare-school">${esc(p.school.name)} ${badgeHtml(true)}</span>
+        <span>${esc(t("p2_compare_missing"))} <b>${ev.counts.reqMissing}</b>/${ev.counts.reqTotal}${ev.counts.reqPlanned ? " · " + esc(t("state_planned")) + " " + ev.counts.reqPlanned : ""}${ev.counts.reqUnknown ? " · " + esc(t("unknown_n", { n: ev.counts.reqUnknown })) : ""}</span>
+        <span>${esc(t("p2_compare_grade"))} <b>${esc(ev.grade ? gradeLabelOf(ev) : ev.canGrade ? t("p2_grade_hold") : t("grade_none_title"))}</b></span>
+      </div>`).join("")}
+    </div>
+    ${unlocks.length ? `<div class="section"><h2>${esc(t("p2_unlocks_title"))}</h2>
+      ${unlocks.map((u) => `<p class="sec-sub">${esc(t("p2_unlocks_body", { course: u.raw, n: u.n }))}</p>`).join("")}</div>` : ""}
+    <div class="flow-foot"><button class="btn-ghost" data-action="go" data-route="result">${esc(t("m1_back"))}</button></div>
+  </div>`;
+}
+function p_schoolKey(rows, ev) {
+  const row = rows.find((r) => r.ev === ev);
+  return row ? row.p.school.id : "?";
+}
+/* Transcript text paste: mask ID/birthdate-like patterns on-device first,
+   parse course lines, confirm table, never auto-apply, never store raw. */
+let transcriptRows = [];
+function maskSensitive(text) {
+  return String(text || "")
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[masked]")
+    .replace(/\b\d{3}-\d{2}-\d{4}\b/g, "[masked]")
+    .replace(/\b\d{4}[-/.]\d{1,2}[-/.]\d{1,2}\b/g, "[masked]")
+    .replace(/\b\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}\b/g, "[masked]")
+    .replace(/\b\d{2,4}-\d{2,4}-\d{2,4}\b/g, "[masked]")
+    .replace(/\b\d{6,}\b/g, "[masked]");
+}
+function parseTranscriptText(text) {
+  const masked = maskSensitive(text);
+  const rows = [];
+  for (const line of masked.split(/\n+/)) {
+    const clean = line.trim();
+    if (!clean) continue;
+    const code = clean.match(/\b([A-Z]{2,5})\s?(\d{2,4}[A-Z]?)\b/);
+    const grade = clean.match(/(A\+|A-|A|B\+|B-|B|C\+|C-|C|D\+|D|F|P|NP)\s*$/i) ||
+      clean.match(/(A\+|A-|A|B\+|B-|B|C\+|C-|C|D\+|D|F)(?=\s+\d)/i);
+    if (!code && !grade) continue;
+    const name = clean.replace(/\s+/g, " ").trim();
+    rows.push({ raw: name, code: code ? code[1] + " " + code[2] : "", grade: grade ? grade[1].toUpperCase() : "", picked: false });
+    if (rows.length >= 60) break;
+  }
+  return rows;
+}
+function transcriptHtml() {
+  return `<div class="section">
+    <h2>${esc(t("p2_transcript_title"))}</h2>
+    <p class="sec-sub">${esc(t("p2_transcript_desc"))}</p>
+    <label class="sr-only" for="transcriptText">${esc(t("p2_transcript_title"))}</label>
+    <textarea id="transcriptText" rows="6" placeholder="${esc(t("p2_transcript_ph"))}" autocomplete="off"></textarea>
+    <p class="sec-sub">${esc(t("p2_transcript_file_note"))}</p>
+    <button class="btn-ghost" data-action="transcript-parse">${esc(t("p2_transcript_parse"))}</button>
+    <div id="transcriptConfirm">${transcriptRows.length ? transcriptConfirmHtml() : ""}</div>
+  </div>`;
+}
+function transcriptConfirmHtml() {
+  if (!transcriptRows.length) return `<p class="sec-sub">${esc(t("p2_transcript_none"))}</p>`;
+  return `<h2 class="sub-q">${esc(t("p2_transcript_confirm_title"))}</h2>
+    <p class="sec-sub">${esc(t("p2_transcript_confirm_desc"))}</p>
+    <div class="course-list">${transcriptRows.map((r, i) => `
+      <button class="opt ${r.picked ? "selected" : ""}" aria-pressed="${r.picked}" data-action="transcript-toggle" data-value="${i}">
+        <span>${esc(r.raw)}${r.grade ? `<span class="opt-sub">${esc(r.grade)}</span>` : ""}</span>
+        <span class="check" aria-hidden="true">✓</span></button>`).join("")}
+    </div>
+    <button class="btn-primary" data-action="transcript-apply">${esc(t("p2_transcript_apply"))}</button>`;
+}
+function screenTranscript() {
+  const program = moduleProgram();
+  if (!program) return null;
+  return `<div class="wrap flow">${transcriptHtml()}
+    <div class="flow-foot"><button class="btn-ghost" data-action="go" data-route="result">${esc(t("m1_back"))}</button></div></div>`;
+}
+function microVerdict() {
+  const gpaMid = { "3.8+": 3.9, "3.5-3.8": 3.65, "3.2-3.5": 3.35, "3.2-": 3.0 }[state.micro.gpa];
+  if (!state.micro.gpa || !state.micro.req || state.micro.req === "unknown") return "p2_micro_unknown";
+  /* No school-level claim without a verified major and a published
+     admitted GPA range to compare against. */
+  if (!pendingTarget || !pendingTarget.verified) return "p2_micro_unknown";
+  const admit = parseAdmitGpaRange(pendingTarget.schoolId);
+  if (!admit) return "p2_micro_unknown";
+  let pts = 0;
+  if (gpaMid >= admit.lo) pts += 2; else if (gpaMid >= admit.lo - 0.3) pts += 1;
+  if (state.micro.req === "all") pts += 2; else if (state.micro.req === "half") pts += 1;
+  return pts >= 3 ? "p2_micro_strong" : pts >= 2 ? "p2_micro_mid" : "p2_micro_weak";
+}
+function screenMicro() {
+  const target = pendingTarget;
+  const chipRow = (action, options, current) => `<div class="status-chips" role="radiogroup">${options.map(([v, k]) =>
+    `<button class="status-chip ${current === v ? "selected" : ""}" data-action="${action}" data-value="${v}">${esc(t(k))}</button>`).join("")}</div>`;
+  const done = state.micro.gpa && state.micro.req && state.micro.term;
+  return `<div class="wrap flow">
+    <div class="flow-head"><h1 class="q-title">${esc(t("p2_micro_title"))}</h1>
+    <p class="q-sub">${target ? esc(target.schoolName + (target.majorName ? " · " + target.majorName : "")) + " — " : ""}${esc(t("p2_micro_sub"))}</p></div>
+    <h2 class="sub-q">${esc(t("p2_micro_gpa_q"))}</h2>
+    ${chipRow("micro-gpa", [["3.8+", "3.8+"], ["3.5-3.8", "3.5–3.8"], ["3.2-3.5", "3.2–3.5"], ["3.2-", "3.2–"]], state.micro.gpa)}
+    <h2 class="sub-q">${esc(t("p2_micro_req_q"))}</h2>
+    ${chipRow("micro-req", [["all", "micro_req_all"], ["half", "micro_req_half"], ["few", "micro_req_few"], ["unknown", "micro_req_unknown"]], state.micro.req)}
+    <h2 class="sub-q">${esc(t("p2_micro_term_q"))}</h2>
+    ${chipRow("micro-term", [["2027-fall", "term_2027_fall"], ["2028-spring", "term_2028_spring"], ["2028-fall", "term_2028_fall"], ["later", "term_later"]], state.micro.term)}
+    ${done ? `<div class="grade-card"><div class="grade-title">${esc(t("p2_micro_result_title"))}</div>
+      <p>${esc(t(microVerdict()))}</p><p class="grade-not-prob">${esc(t("p2_micro_note"))}</p></div>
+      <div class="flow-foot"><button class="btn-primary" data-action="micro-full">${esc(t("p2_micro_full"))}</button></div>`
+    : `<div class="flow-foot"><button class="btn-primary" disabled aria-disabled="true">${esc(t("p2_micro_cta"))}</button></div>`}
+  </div>`;
+}
+function shareCardHtml(program, ev) {
+  const text = t("p2_share_text", { school: program.school.name, major: program.major.name, done: ev.counts.reqDone, total: ev.counts.reqTotal });
+  return `<div class="section"><h2>${esc(t("p2_share_title"))}</h2>
+    <p class="sec-sub">${esc(t("p2_share_desc"))}</p>
+    <button class="opt ${state.shareOptIn ? "selected" : ""}" aria-pressed="${state.shareOptIn}" data-action="share-optin">
+      <span>${esc(t("p2_share_optin"))}</span><span class="check" aria-hidden="true">✓</span></button>
+    ${state.shareOptIn ? `<div class="share-card" id="shareCard"><b>${esc(program.school.name)}</b>
+      <span>${esc(program.major.name)}</span>
+      <span>${ev.counts.reqDone}/${ev.counts.reqTotal}</span>
+      <small>TransferCheck</small></div>
+      <div class="result-actions">
+        <button class="btn-ghost" data-action="share-copy" data-text="${esc(text)}">${esc(t("p2_share_copy"))}</button>
+        <button class="btn-ghost" data-action="share-download">${esc(t("p2_share_make"))}</button>
+      </div><p class="sec-sub" id="shareDone" role="status"></p>` : ""}
+  </div>`;
+}
+function downloadIcs(program) {
+  const termDate = { "2027-fall": "20270801", "2028-spring": "20280101", "2028-fall": "20280801" }[state.targetTerm] || "20270801";
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TransferCheck//EN", "BEGIN:VEVENT",
+    "UID:" + Date.now() + "@transfercheck", "DTSTAMP:" + termDate + "T120000Z",
+    "DTSTART:" + termDate + "T120000Z", "DTEND:" + termDate + "T130000Z",
+    "SUMMARY:TransferCheck check-in: " + program.school.name + " " + program.major.name,
+    "DESCRIPTION:Confirm official deadlines and requirements on the school page. This is not an official deadline.",
+    "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const blob = new Blob([ics], { type: "text/calendar" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "transfercheck-checkin.ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  track("calendar_download", { school_id: program.school.id, major_id: program.major.id });
+}
+function modulesSectionHtml(program, ev) {
+  const contract = contractFor(program.school.id);
+  const w = contract ? weightsFor(contract) : null;
+  const card = (route, titleKey, descKey, doneFlag) => `
+    <button class="action-card" data-action="go" data-route="${route}">
+      <span class="action-text"><b>${esc(t(titleKey))}${doneFlag ? " ✓" : ""}</b><small>${esc(t(descKey))}</small></span>
+      <span class="action-arrow" aria-hidden="true">›</span></button>`;
+  return `<div class="section"><h2>${esc(t("p2_modules_title"))}</h2>
+    <p class="sec-sub">${esc(t("p2_modules_sub"))}</p>
+    ${state.moduleFeedback ? `<p class="module-feedback" role="status">${esc(state.moduleFeedback)}</p>` : ""}
+    <div class="action-stack">
+      ${card("m1", "m1_title", "m1_desc", ev.counts.recTotal > 0 && ev.counts.recDone > 0)}
+      ${card("m2", "p2_m2_title", "p2_m2_desc", state.modules.gradesDone)}
+      ${w && w.ec > 5 ? card("m3", "p2_m3_title", "p2_m3_desc", state.modules.ecDone) : ""}
+      ${w && w.essay > 5 ? card("m4", w.rec > 0 ? "p2_m4_title" : "p2_m4_title_essay", "p2_m4_desc", state.modules.essayDone) : ""}
+      ${card("compare", "p2_compare_title", "p2_compare_desc", false)}
+      ${card("transcript", "p2_transcript_title", "p2_transcript_desc", false)}
+    </div></div>`;
+}
+function whatifHtml(program, ev) {
+  const missing = ev.missingRaws.slice(0, 6);
+  if (!missing.length || !ev.canGrade) return "";
+  return `<div class="section"><h2>${esc(t("p2_whatif_title"))}</h2>
+    <p class="sec-sub">${esc(t("p2_whatif_desc"))}</p>
+    <div class="status-chips">${missing.map((raw) =>
+      `<button class="status-chip" data-action="whatif" data-raw="${esc(encodeURIComponent(raw))}">${esc(raw)}</button>`).join("")}
+    </div><p class="sec-sub" id="whatifResult" role="status"></p></div>`;
 }
 
 function screenFreeLimit() {
@@ -2846,9 +3328,9 @@ function go(route) {
   if (location.hash === "#" + route) render();
   else location.hash = route;
 }
-const DATA_ROUTES = new Set(["q1", "q2", "q5", "q6", "review", "result", "m1", "roadmap", "explore", "major"]);
+const DATA_ROUTES = new Set(["q1", "q2", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "explore", "major"]);
 function navKeyFor(routeName) {
-  if (["q1", "q2", "q3", "q4", "q5", "q6", "review", "result", "m1", "roadmap", "freelimit"].includes(routeName)) return "diagnosis";
+  if (["q1", "q2", "q3", "q4", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "freelimit"].includes(routeName)) return "diagnosis";
   if (["explore", "major"].includes(routeName)) return "explore";
   if (routeName === "method") return "method";
   return routeName;
@@ -2891,10 +3373,14 @@ function render(preserveScroll) {
     case "q4": html = screenQ4(); break;
     case "q5": html = screenQ5(); if (!html) { go(state.schoolId ? "q2" : "q1"); return; } break;
     case "q6": html = screenQ6(); if (!html) { go("q5"); return; } break;
-    case "m1": {
+    case "m1": case "m2": case "m3": case "m4": case "compare": case "transcript": {
       if (state.currentTarget < 0 || !state.targets[state.currentTarget]) { go("q1"); return; }
-      html = screenM1(); if (!html) { go("result"); return; } break;
+      html = { m1: screenM1, m2: screenM2, m3: screenM3, m4: screenM4, compare: screenCompare, transcript: screenTranscript }[name]();
+      if (!html) { go("result"); return; }
+      trackOnce("module_view_" + name, "module_start", { module: name });
+      break;
     }
+    case "micro": html = screenMicro(); trackOnce("micro_view", "micro_start", {}); break;
     case "review": html = screenReview(); if (!html) { go("q2"); return; } break;
     case "result": {
       /* Result exists only after the review step creates a target
@@ -3169,6 +3655,149 @@ document.addEventListener("click", (event) => {
     case "explore-major": {
       const [sid, mid] = value.split("|");
       go("major/" + encodeURIComponent(sid) + "/" + encodeURIComponent(mid));
+      break;
+    }
+
+    case "below-toggle": {
+      const raw = decodeURIComponent(el.getAttribute("data-raw") || "");
+      const arr = state.modules.belowB || (state.modules.belowB = []);
+      const i = arr.indexOf(raw);
+      if (i === -1) arr.push(raw); else arr.splice(i, 1);
+      state.modules.gradesDone = true; saveState(); render(true); break;
+    }
+    case "below-none":
+      state.modules.belowB = []; state.modules.gradesDone = true; saveState(); render(true); break;
+    case "ec-cat": {
+      const arr = state.modules.ecCats || (state.modules.ecCats = []);
+      const i = arr.indexOf(value);
+      if (i === -1) arr.push(value); else arr.splice(i, 1);
+      if (value === "none" && arr.includes("none")) state.modules.ecCats = ["none"];
+      else state.modules.ecCats = arr.filter((c) => c !== "none");
+      saveState(); render(true); break;
+    }
+    case "ec-duration": state.modules.ecDuration = value; saveState(); render(true); break;
+    case "ec-role": state.modules.ecRole = value; saveState(); render(true); break;
+    case "ec-related": state.modules.ecRelated = value; saveState(); render(true); break;
+    case "essay-topic": state.modules.essayTopic = value; saveState(); render(true); break;
+    case "essay-why": state.modules.essayWhy = value; saveState(); render(true); break;
+    case "essay-status": state.modules.essayStatus = value; saveState(); render(true); break;
+    case "essay-feedback": state.modules.essayFeedback = value; saveState(); render(true); break;
+    case "rec-status": state.modules.recStatus = value; saveState(); render(true); break;
+    case "module-save": {
+      const program = moduleProgram();
+      const before = program ? gradeLabelOf(evaluate(program)) : "—";
+      const routeName = parseRoute().name;
+      if (routeName === "m2" && (state.modules.gradesDone || (state.modules.belowB || []).length)) state.modules.gradesDone = true;
+      if (routeName === "m3" && ((state.modules.ecCats || []).length || state.modules.ecDuration || state.modules.ecRole)) state.modules.ecDone = true;
+      if (routeName === "m4" && (state.modules.essayTopic || state.modules.essayStatus || state.modules.recStatus)) state.modules.essayDone = true;
+      saveState();
+      const afterEv = program ? evaluate(program) : null;
+      const after = gradeLabelOf(afterEv);
+      state.moduleFeedback = before !== after
+        ? (before.includes("~") && !after.includes("~")
+            ? t("p2_feedback_firm", { after })
+            : t("p2_feedback_changed", { before, after }))
+        : t("p2_feedback_same");
+      track("module_complete", { module: routeName, grade_before: before, grade_after: after });
+      go("result"); break;
+    }
+    case "whatif": {
+      const program = moduleProgram();
+      if (!program) break;
+      const raw = decodeURIComponent(el.getAttribute("data-raw") || "");
+      const before = gradeLabelOf(evaluate(program));
+      const ev2 = evaluate(program, { statusOf: (r) => r === raw ? "planned" : courseStatusOf(r) });
+      const out = document.getElementById("whatifResult");
+      if (out) out.textContent = t("p2_whatif_result", { course: raw, before, after: gradeLabelOf(ev2) });
+      track("whatif_preview", { school_id: program.school.id, major_id: program.major.id });
+      break;
+    }
+    case "transcript-parse": {
+      const ta = document.getElementById("transcriptText");
+      transcriptRows = parseTranscriptText(ta ? ta.value : "");
+      if (ta) ta.value = "";
+      const box = document.getElementById("transcriptConfirm");
+      if (box) box.innerHTML = transcriptConfirmHtml();
+      track("transcript_parse", { rows_bucket: transcriptRows.length === 0 ? "0" : transcriptRows.length <= 10 ? "1-10" : "11+" });
+      break;
+    }
+    case "transcript-toggle": {
+      const i = Number(value);
+      if (transcriptRows[i]) transcriptRows[i].picked = !transcriptRows[i].picked;
+      const box = document.getElementById("transcriptConfirm");
+      if (box) box.innerHTML = transcriptConfirmHtml();
+      break;
+    }
+    case "transcript-apply": {
+      const program = moduleProgram() || currentProgram();
+      let applied = 0;
+      const below = state.modules.belowB || (state.modules.belowB = []);
+      for (const row of transcriptRows) {
+        if (!row.picked) continue;
+        if (!/^(A|B|C|P)/.test(row.grade)) continue; /* D/F/NP/W never count as completed */
+        const match = program ? [...program.requiredCourses, ...program.recommendedCourses]
+          .find((raw) => canonicalIds(raw).some((id) => canonicalIds(row.raw).includes(id))) : null;
+        if (!match) continue; /* unmatched rows are never stored */
+        setCourseStatus(match, "done");
+        if (/^C/.test(row.grade) && !below.includes(match)) below.push(match);
+        applied++;
+      }
+      if (applied) state.modules.gradesDone = true;
+      transcriptRows = [];
+      saveState();
+      track("transcript_apply", { applied_bucket: applied === 0 ? "0" : applied <= 10 ? "1-10" : "11+" });
+      state.moduleFeedback = t("p2_transcript_applied", { n: applied });
+      state.courseSeg = "direct"; saveState();
+      go("q5"); /* course-type questions are never skipped */
+      break;
+    }
+    case "micro-gpa": state.micro.gpa = value; render(true); break;
+    case "micro-req": state.micro.req = value; render(true); break;
+    case "micro-term": state.micro.term = value; render(true); break;
+    case "micro-full": {
+      const preset = pendingTarget;
+      const microGpa = state.micro.gpa, microTerm = state.micro.term;
+      resetDiagnosis();
+      if (preset) { state.schoolId = preset.schoolId; state.majorId = preset.majorId; }
+      state.gpa = microGpa; state.targetTerm = microTerm;
+      saveState();
+      track("micro_complete", { school_id: state.schoolId || "", major_id: state.majorId || "" });
+      go(state.majorId ? "q3" : "q1"); break;
+    }
+    case "share-optin":
+      state.shareOptIn = !state.shareOptIn; render(true); break;
+    case "share-copy": {
+      const text = el.getAttribute("data-text") || "";
+      const done = document.getElementById("shareDone");
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { if (done) done.textContent = t("p2_share_copied"); });
+      track("share_card_copy", {}); break;
+    }
+    case "share-download": {
+      const program = moduleProgram();
+      if (!program) break;
+      const ev = evaluate(program);
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080; canvas.height = 1080;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#1D4ED8"; ctx.fillRect(0, 0, 1080, 1080);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 64px sans-serif";
+      ctx.fillText(program.school.name, 80, 300);
+      ctx.font = "48px sans-serif";
+      ctx.fillText(program.major.name, 80, 400);
+      ctx.font = "bold 120px sans-serif";
+      ctx.fillText(ev.counts.reqDone + "/" + ev.counts.reqTotal, 80, 600);
+      ctx.font = "40px sans-serif";
+      ctx.fillText("TransferCheck", 80, 950);
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "transfercheck-progress.png";
+      a.click();
+      track("share_card_create", { school_id: program.school.id, major_id: program.major.id });
+      break;
+    }
+    case "ics-download": {
+      const program = moduleProgram();
+      if (program) downloadIcs(program);
       break;
     }
     case "diagnose-preset": {
