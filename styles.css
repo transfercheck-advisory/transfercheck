@@ -430,3 +430,26 @@ textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--li
 .pf-unverified-card { display: block; width: 100%; text-align: left; cursor: pointer; }
 .pf-optional { margin-top: 16px; }
 .pf-gpa-span { position: absolute; top: 1px; height: 6px; background: #1d4ed8; border-radius: 3px; opacity: .85; }
+
+/* round2: trust block, preview, next action, explore filters */
+.trust-block{margin-top:16px;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft,#f2f6ff);box-sizing:border-box;max-width:100%}
+.trust-block ul{margin:8px 0 0;padding-left:18px}
+.trust-block li{margin:6px 0;line-height:1.5;overflow-wrap:break-word}
+.preview-block{margin-top:28px}
+.preview-card{max-width:560px}
+.next-action-card{margin-top:14px;padding:16px;border:1.5px solid var(--brand);border-radius:14px;background:var(--brand-soft,#eef4ff);box-sizing:border-box;max-width:100%}
+.next-action-card .btn-primary{width:100%;margin-top:10px;min-height:48px;white-space:normal;overflow-wrap:break-word}
+.explore-filters{margin:12px 0}
+.explore-filters .status-chips{flex-wrap:wrap;margin-bottom:8px}
+.status-chip{min-height:40px}
+.chip-link{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.pf-unverified-card .status-chips{flex-wrap:wrap;margin-top:8px}
+.flow-foot .btn-ghost,.flow-foot .btn-primary{white-space:normal;overflow-wrap:break-word}
+
+/* round3: portfolio folds + smaller repeated card CTA */
+.pf-fold{border-top:1px solid var(--line);padding-top:14px;box-sizing:border-box;max-width:100%}
+.pf-fold summary{cursor:pointer;font-size:17.5px;font-weight:800;letter-spacing:-.02em;padding:6px 0;overflow-wrap:break-word}
+.pf-fold summary::marker{color:var(--sub)}
+.pf-card .pf-card-cta{min-height:40px;padding:8px 14px;font-size:14px}
+.how-step>div{min-width:0}
+.how-step p{overflow-wrap:break-word}
