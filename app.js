@@ -36,7 +36,7 @@ ko: {
   comp_title: "경쟁력 점검", comp_sub: "필수 요건을 넘어 학점·상위 과목·활동·에세이 준비 상태를 봅니다. 공식 합격자 범위가 있는 항목만 그 범위와 비교해요.",
   comp_gpa: "평점 (GPA)", comp_upper: "상위·권장 과목", comp_ec: "활동 (EC)", comp_essay: "에세이 준비",
   comp_strong: "강함", comp_ok: "무난", comp_weak: "보완 필요", comp_unknown: "미확인", comp_na: "해당 없음",
-  comp_gpa_range: "내 GPA {mine} · 합격자 범위 {range}", comp_gpa_no_range: "이 학교는 합격자 GPA 범위를 공식 공개하지 않아 위치를 표시하지 않아요. 최소 기준 {min}과만 비교합니다.",
+  comp_gpa_range: "내 GPA {mine} · 합격자 중간 50% {range}", comp_gpa_no_range: "이 학교는 합격자 GPA 범위를 공식 공개하지 않아 위치를 표시하지 않아요. 최소 기준 {min}과만 비교합니다.",
   comp_gpa_no_range_nomin: "이 학교는 합격자 GPA 범위를 공식 공개하지 않아 위치를 표시하지 않아요.",
   comp_gpa_next: "남은 학기 성적을 올리는 게 가장 직접적인 보완이에요.",
   comp_upper_count: "{done}/{total}개 이수·예정", comp_upper_missing: "아직 안 들은 상위 과목: {list}",
@@ -147,7 +147,7 @@ ko: {
   home_h1: "빠진 필수 과목 때문에<br><em>지원 자격</em>을 놓치지 않게.",
   home_lead: "목표 대학·전공에 필요한 과목 중 내가 아직 안 들은 게 몇 개인지.",
   home_cta: "무료 진단 시작하기",
-  home_trust: "가입 없이 바로 확인 · 목표 대학 3곳까지 무료<br><b>검증 완료</b> 표시는 공식 출처와 대조한 전공에만 붙습니다",
+  home_trust: "가입 없이 바로 확인 · 지금은 진단과 학교 추천을 무료로 볼 수 있어요<br><b>검증 완료</b> 표시는 공식 출처와 대조한 전공에만 붙습니다",
   home_explore_link: "학교별 요건 먼저 보기", home_pricing_link: "가격 보기", home_resume: "이전 진단 결과 다시 보기",
   home_explore_desc: "진단 전에 학교·전공별 필수 과목과 검증 상태를 살펴보세요",
   home_pricing_desc: "무료 진단 범위와 지원 사이클 패스 구성을 확인하세요",
@@ -331,7 +331,7 @@ en: {
   comp_title: "Competitiveness check", comp_sub: "Beyond the requirements: your GPA, upper courses, activities, and essay preparation. Only items with a published admitted range are compared with it.",
   comp_gpa: "GPA", comp_upper: "Upper / recommended courses", comp_ec: "Activities (EC)", comp_essay: "Essay preparation",
   comp_strong: "Strong", comp_ok: "Solid", comp_weak: "Needs work", comp_unknown: "Not checked", comp_na: "N/A",
-  comp_gpa_range: "Your GPA {mine} · admitted range {range}", comp_gpa_no_range: "This school does not publish an admitted GPA range, so we do not show a position. Compared only with the minimum {min}.",
+  comp_gpa_range: "Your GPA {mine} · admitted middle 50% {range}", comp_gpa_no_range: "This school does not publish an admitted GPA range, so we do not show a position. Compared only with the minimum {min}.",
   comp_gpa_no_range_nomin: "This school does not publish an admitted GPA range, so we do not show a position.",
   comp_gpa_next: "Raising grades in your remaining terms is the most direct fix.",
   comp_upper_count: "{done}/{total} done or planned", comp_upper_missing: "Upper courses not yet taken: {list}",
@@ -442,7 +442,7 @@ en: {
   home_h1: "Don't lose your eligibility<br>over a <em>missing prerequisite</em>.",
   home_lead: "See how many required courses you still need for your target university and major.",
   home_cta: "Start the free check",
-  home_trust: "No sign-up needed · up to 3 target schools free<br>The <b>Verified</b> badge only appears on majors checked against official sources",
+  home_trust: "No sign-up needed · diagnosis and school matching are free for now<br>The <b>Verified</b> badge only appears on majors checked against official sources",
   home_explore_link: "Browse requirements by school", home_pricing_link: "See pricing", home_resume: "View my last result",
   home_explore_desc: "Look at required courses and verification status by school and major first",
   home_pricing_desc: "See what the free check covers and what the paid features includes",
@@ -737,7 +737,7 @@ zh: {
   home_h1: "不要因为漏修先修课<br>而错过<em>申请资格</em>。",
   home_lead: "目标大学·专业所需的课程中，你还缺几门？",
   home_cta: "开始免费诊断",
-  home_trust: "无需注册即可查看结果 · 最多免费诊断 3 所目标大学<br><b>已核实</b>标记只出现在与官方来源核对过的专业上",
+  home_trust: "无需注册即可查看结果 · 目前诊断和学校推荐免费<br><b>已核实</b>标记只出现在与官方来源核对过的专业上",
   home_explore_link: "先查看各学校要求", home_pricing_link: "查看价格", home_resume: "查看上次诊断结果",
   home_explore_desc: "诊断前先查看各学校·专业的必修课与核实状态",
   home_pricing_desc: "查看免费诊断范围与申请季方案内容",
@@ -1091,6 +1091,419 @@ Object.assign(I18N.zh, {
   m5_b: "如显示内容与官方来源不同，请通过下方邮箱告知。我们会重新核对、修正并保留修正记录。",
   error_report: "报告错误（邮件）",
   footer_method: "核实方法"
+});
+
+/* ---------- 2026-12-27 profile-first / portfolio ---------- */
+Object.assign(I18N.ko, {
+  home_h1: "학교를 정하지 않았어도,<br><em>맞는 학교</em>부터 찾아드려요.",
+  home_lead: "지금 상태만 알려주면 검증이 끝난 학교를 상향·적정·안정으로 나눠 근거와 함께 보여줘요.",
+  pf_home_cta: "내 프로필로 학교 추천받기",
+  pf_home_sub: "학교를 정하지 않았어도 돼요. 지금 상태만 알려주면 맞는 학교부터 보여드려요.",
+  pf_home_school_link: "목표 학교가 이미 있어요",
+  pf_home_school_desc: "학교와 전공을 골라 빠진 필수 과목부터 확인해요",
+  pf_title: "지금 상태를 알려주세요",
+  pf_sub: "현재 학교·희망 전공·GPA만 필수예요. 나머지는 선택이라 비워도 됩니다. 이 정보로 검증이 끝난 전공이 있는 학교를 비교해 추천해요.",
+  pf_from_q: "지금 어디서 공부하고 있나요?",
+  pf_major_q: "희망 전공 계열",
+  cat_cs: "컴퓨터과학", cat_data: "데이터·통계", cat_eng: "공학", cat_math: "수학·물리",
+  cat_biz: "경영·경제", cat_bio: "생물·화학", cat_psych: "심리", cat_hum: "인문·사회",
+  pf_region_q: "희망 지역 (선택)",
+  region_any: "상관없음", region_west: "서부", region_midwest: "중부", region_south: "남부", region_east: "동부",
+  pf_budget_q: "연간 예산 범위 (선택)",
+  budget_lt30: "3만 달러 이하", budget_30_50: "3만~5만 달러", budget_50plus: "5만 달러 이상", budget_unknown: "아직 모르겠음",
+  pf_visa_q: "비자 상황 (선택, 모르면 비워두세요)",
+  visa_f1: "F-1 학생비자", visa_other: "다른 비자·영주권 등", visa_none: "해당 없음",
+  pf_grad_q: "편입 후 졸업 목표 (선택)",
+  grad_2: "2년 안에", grad_3: "3년 정도", grad_flex: "유연하게",
+  pf_cta: "맞는 학교 추천받기",
+  pf_err_major: "희망 전공 계열을 골라주세요.",
+  pf_back_profile: "프로필 수정하기",
+  pf_title2: "내 프로필에 맞는 학교",
+  pf_sub2: "공식 출처와 대조가 끝난 전공이 있는 학교만 근거를 보여줘요. 그룹은 합격 가능성이 아니라 지금 준비 상태 기준이에요. 합격자 GPA 범위는 학교 전체 합격자의 중간 50% 구간이에요. 하한 아래에도 합격자가 있어요.",
+  pf_group_reach: "상향", pf_group_match: "적정", pf_group_stable: "안정", pf_group_unknown: "위치 확정 어려움",
+  pf_group_reach_desc: "지금 GPA가 공식 합격자 범위보다 낮아요. 성적과 과목을 끌어올리면 달라질 수 있어요.",
+  pf_group_match_desc: "지금 GPA가 공식 기준 근처 또는 그 위에 있어요. 필수 과목을 채우는 게 다음 단계예요.",
+  pf_group_stable_desc: "지금 GPA가 공식 합격자 범위 위쪽이에요. 그래도 필수 과목 확인이 먼저예요.",
+  pf_group_unknown_desc: "공식 범위가 없거나 GPA 구간이 경계에 걸쳐 있어 위치를 단정하지 않아요.",
+  pf_all_reach_warn: "지금은 판단 가능한 추천 학교가 전부 상향이에요. 안정적으로 지원할 학교를 더 찾으려면 검증 범위가 넓어져야 하고, 그전까지는 성적을 올리는 게 가장 현실적인 방법이에요.",
+  pf_no_stable: "안정 그룹에 들어간 학교가 아직 없어요. GPA를 올리면 그룹이 달라질 수 있어요.",
+  pf_count_advice: "지원 조합은 상향·적정·안정을 섞어 6~9곳 정도가 무난해요. 아래는 검증이 끝난 범위 안의 추천이라, 범위 밖 학교는 따로 확인이 필요해요.",
+  pf_budget_note: "예산 범위 안에 드는지는 학교 공식 비용 페이지에서 확인해야 해요. 검증되지 않은 학비 숫자는 보여주지 않아요.",
+  pf_region_note: "같은 그룹 안에서는 희망 지역 학교를 앞에 뒀어요. 지역 밖 학교도 숨기지 않았어요.",
+  pf_card_req: "필수 과목 {n}개",
+  pf_card_gpa_range: "내 GPA {mine} · 합격자 중간 50% {range}",
+  pf_card_gpa_min: "합격자 범위 미공개 · 최소 기준 {min}과 비교",
+  pf_card_gpa_none: "합격자 GPA 범위와 최소 기준이 모두 확인되지 않아 위치를 표시하지 않아요.",
+  pf_card_gpa_residency: "합격자 범위 미공개 · 최소 기준은 거주 여부에 따라 달라요. 프로필에서 거주 여부를 고르면 비교해요.",
+  pf_reason_in: "GPA가 합격자 범위 안에 있어요.",
+  pf_reason_above: "GPA가 합격자 범위보다 위에 있어요.",
+  pf_reason_below: "GPA가 합격자 범위보다 아래예요.",
+  pf_reason_min_ok: "GPA가 최소 기준을 넘어요.",
+  pf_reason_min_below: "GPA가 최소 기준에 못 미쳐요.",
+  pf_reason_unknown: "공식 범위가 없어 GPA 위치를 단정하지 않아요.",
+  pf_risk_courses: "필수 과목 이수 여부를 아직 확인하지 않았어요.",
+  pf_risk_missing: "미이수 필수 과목이 {n}개 있어요.",
+  pf_risk_essay: "에세이·활동을 보는 학교라 그 준비 상태도 확인이 필요해요.",
+  pf_risk_selective: "전공 선발이 따로 있는 학교라 과목 성적이 특히 중요해요.",
+  pf_grade_now: "지금 준비 등급 {grade}",
+  pf_grade_after: "과목까지 확인하면 등급을 확정해요.",
+  pf_check_courses: "과목 확인하고 등급 보기",
+  pf_verified_on: "검증일 {date}",
+  pf_unverified_schools_title: "아직 공식 확인이 필요한 학교",
+  pf_unverified_desc: "희망 전공과 이름이 맞는 전공이 있지만 공식 출처 대조가 끝나지 않아 등급을 내지 않아요.",
+  pf_unverified_none: "지금 희망 전공으로는 따로 보여줄 미검증 학교가 없어요.",
+  pf_whatif_title: "GPA가 오르면 어떻게 달라질까요?",
+  pf_whatif_now: "지금 GPA", pf_whatif_p1: "+0.1 가정", pf_whatif_p2: "+0.2 가정",
+  pf_whatif_note: "가정 계산이에요. 실제 등급은 과목 이수까지 확인해야 확정돼요.",
+  pf_next_title: "다음 순서",
+  pf_next_1: "관심 학교에서 과목을 확인해 등급을 확정하세요.",
+  pf_next_2: "결과 화면에서 활동·에세이 준비 상태를 사실만 입력해 반영하세요.",
+  pf_next_3: "지원 마감은 학교 공식 페이지에서 최종 확인하세요.",
+  pf_reason_span: "GPA 구간이 합격자 범위에 걸쳐 있어요. 정확한 숫자를 넣으면 그룹이 확정돼요.",
+  pf_card_gpa_range_span: "내 GPA 구간 {mine} · 합격자 범위 {range}",
+  pf_card_gpa_assumed: "가정 GPA {mine} · 합격자 범위 {range}",
+  pf_grade_partial: "과목 {answered}/{total} 확인됨 · 전부 확인하면 등급을 확정해요.",
+  pf_missing_title: "희망 전공 검증이 아직 없는 학교",
+  pf_missing_desc: "아래 학교는 희망 전공 계열의 검증이 끝나지 않아 추천 카드에 넣지 않았어요. 학교 자체가 나쁘다는 뜻이 아니에요.",
+  pf_unverified_some: "전체 {total}곳 중 {n}곳만 보여줘요. 순서는 추천 순위가 아니에요.",
+  pf_count_advice_few: "검증 범위 안에서는 {n}곳만 추천할 수 있어요. 지원 조합 6~9곳을 채우려면 검증 범위 밖 학교도 공식 확인이 필요해요.",
+  pf_residency_q: "캘리포니아 거주자인가요? (선택)",
+  pf_res_in: "예, 캘리포니아 거주", pf_res_out: "아니요, 타주 거주",
+  pf_term_q: "편입 희망 학기 (선택)",
+  pf_card_gpa_assumed_range: "가정 GPA 구간 {mine} +{delta} · 합격자 범위 {range}",
+  pf_grade_need_exact: "과목은 전부 확인했어요. 정확한 GPA를 넣으면 등급이 확정돼요.",
+  pf_grade_need_more: "과목은 전부 확인했어요. 거주 여부 등 남은 항목을 채우면 등급이 확정돼요.",
+  pf_reason_span_min: "GPA 구간이 최소 기준에 걸쳐 있어요. 정확한 숫자를 넣으면 확정돼요.",
+  pf_group_reach_desc_range: "GPA 구간의 아래쪽 기준으로 상향에 뒀어요. 정확한 숫자를 넣으면 그룹이 확정돼요.",
+  pf_group_match_desc_range: "GPA 구간 기준으로는 적정 근처예요. 정확한 숫자를 넣으면 그룹이 확정돼요.",
+  pf_group_stable_desc_range: "GPA 구간 전체가 합격자 범위 위에 있어요. 그래도 필수 과목 확인이 먼저예요.",
+  pf_grade_after_range: "과목과 정확한 GPA를 확인하면 등급을 확정해요.",
+  pf_grade_partial_range: "과목 {answered}/{total} 확인됨 · 전부 확인하고 정확한 GPA를 넣으면 등급을 확정해요.",
+  pf_next_1_range: "관심 학교에서 과목을 확인하고 정확한 GPA를 넣으면 등급이 확정돼요.",
+  pf_all_reach_warn_range: "GPA 구간 아래쪽 기준으로는 판단 가능한 학교가 전부 상향이에요. 정확한 GPA를 넣으면 그룹이 달라질 수 있어요.",
+  pf_whatif_note_range: "가정 계산이에요. 실제 등급은 과목 이수와 정확한 GPA까지 확인해야 확정돼요.",
+  pf_optional_more: "선택 항목 더 입력하기 (안 해도 추천받을 수 있어요)",
+  pf_scope_line: "지금은 검증이 끝난 8개교 140개 전공 기준이에요. 그 밖의 학교는 등급 없이 표시돼요.",
+  pf_summary: "적정 {match} · 상향 {reach} · 안정 {stable} · 최소 기준 통과 {minpass} · 위치 확정 어려움 {unknown}",
+  pf_no_stable_reason: "검증이 끝난 8개교는 모두 선발 경쟁이 있는 학교라 안정 그룹이 비기 쉬워요. 안정 후보는 검증 범위 밖에서 따로 찾아야 해요.",
+  pf_group_minpass: "최소 기준 통과",
+  pf_group_minpass_desc: "합격자 범위가 공개되지 않아 최소 기준만 확인했어요. 적정이라고 단정하지 않아요.",
+  pf_group_minpass_desc_range: "합격자 범위가 공개되지 않아 최소 기준만 확인했어요. 적정이라고 단정하지 않아요.",
+  pf_common_courses: "공통 과목 한 번에 확인하기",
+  pf_common_courses_desc: "한 학교에서 체크한 과목은 다른 학교 카드에도 반영돼요. 같은 과목을 학교마다 다시 체크하지 않아도 됩니다.",
+  pf_unverified_order: "이름순으로 보여줘요. 눌러서 학교 정보를 볼 수 있어요.",
+  pf_ccc_note: "캘리포니아 CC 출신은 UC 편입에서 우선 고려 대상이에요. 다만 전공 필수 과목 이수가 먼저예요.",
+  pf_kr_note: "한국 대학 학점 인정은 받는 학교가 과목별로 심사해요. 이 추천은 GPA 위치만 본 것이에요.",
+  pf_credits_note: "UC는 편입 시 60학점(junior) 기준이 있어요. 지금 입력은 {n}학점이에요.",
+  pf_copy_summary: "결과 요약 복사하기",
+  rm_reverse_title: "마감 역산 계획",
+  pf_grade_now_assumed: "가정 GPA 기준 등급 {grade} (지금 등급이 아니에요)",
+  rm_gpa_range_note: "GPA 구간 입력이라 필요 평균은 구간 위치에 따라 달라요. 정확한 GPA를 넣으면 확정돼요.",
+  rm_credits_assumed: "이수 학점을 입력하지 않아 60학점으로 가정했어요.",
+  rm_deadline_passed: "이 목표 학기의 지원 마감은 이미 지났을 수 있어요. 다음 지원 사이클을 확인하세요.",
+  pf_copy_fail: "복사에 실패했어요. 화면을 캡처해서 보내주세요.",
+  pf_assumed_suffix: " (가정 GPA 기준)",
+  rm_deadline: "지원 마감 (공식 통계 기준): {deadline} · 공식 페이지에서 최종 확인하세요.",
+  rm_deadline_unknown: "지원 마감은 학교 공식 페이지에서 확인하세요. 확인되지 않은 날짜는 보여주지 않아요.",
+  rm_terms_left: "목표 학기까지 남은 학기 약 {terms}개 · 과목 배치에 필요한 학기 {need}개",
+  rm_feasible_ok: "지금 순서대로 들으면 목표 학기 전에 필수 과목을 마칠 수 있어요.",
+  rm_feasible_tight: "일정이 빠듯해요. 선수 관계가 있는 과목부터 바로 시작해야 해요.",
+  rm_feasible_no: "지금 속도면 목표 학기 전에 필수 과목을 다 듣기 어려워요. 목표 학기를 늦추거나 여름 학기를 쓰는 방안을 검토하세요.",
+  rm_gpa_target: "GPA 목표: 합격자 범위 하한 {target} 기준, 앞으로 30학점에서 평균 {need} 이상이면 도달해요.",
+  rm_gpa_target_gate: "GPA 목표: 최소 기준 {target} 기준, 앞으로 30학점에서 평균 {need} 이상이면 도달해요.",
+  rm_gpa_impossible: "GPA 목표 {target}은 앞으로 30학점을 전부 A로 받아도 닿기 어려워요. 과목 완성도와 다른 학교 조합으로 보완하세요.",
+  rm_gpa_maintain: "GPA는 목표 기준 {target}을 이미 넘어요. 남은 학기 성적을 유지하는 게 과제예요.",
+  rm_essay_now: "에세이: 지금 주제를 정하고 초안을 시작할 때예요.",
+  rm_essay_soon: "에세이: 다음 학기까지 초안을 완성하는 일정으로 잡으세요.",
+  rm_essay_late: "에세이: 마감 직전 단계예요. 초안 완성과 다듬기에 집중하세요.",
+  rm_rec_ask: "추천서: 마감 한 학기 전에 부탁할 선생님을 정하고 미리 알려드리세요.",
+  rm_rec_none: "추천서: 이 학교는 추천서를 받지 않거나 비중이 낮아요. 공식 요건을 확인하세요.",
+  rm_term_label: "{n}학기째",
+  wi_gpa_title: "GPA가 오르면 등급이 어떻게 바뀔까요?",
+  wi_gpa_result: "GPA {delta} 가정 시 등급 {before} → {after} (가정 계산이에요)",
+  wi_realism: "지금 {credits}학점을 들은 상태에서는 앞으로 30학점을 전부 A로 받아도 GPA는 약 +{max}까지 오를 수 있어요.",
+  rd_title: "재진단 기록",
+  rd_change: "이전 등급 {prev} ({date}) → 지금 {now}",
+  rd_same: "이전 진단과 등급이 같아요 ({grade}, {date}). 성적을 업데이트하면 변화가 여기에 표시돼요.",
+  rd_first: "이번 등급이 기록됐어요. 다음 학기 성적 업데이트 후 다시 진단하면 등급 변화가 표시돼요.",
+  pf_copied: "요약을 복사했어요. 학부모님께 그대로 보내도 됩니다.",
+  how1_t: "내 프로필 입력", how1_d: "지금 학교, GPA, 희망 전공만 알려주세요. 학교를 정하지 않았어도 돼요.",
+  how2_t: "학교 추천과 비교", how2_d: "검증이 끝난 전공이 있는 학교를 상향·적정·안정으로 나눠 근거와 함께 보여줘요.",
+  how3_t: "과목 확인과 등급", how3_d: "관심 학교의 필수 과목을 확인하면 빠진 과목과 준비 등급이 확정돼요."
+});
+Object.assign(I18N.en, {
+  home_h1: "No target school yet?<br>Start with <em>schools that fit you</em>.",
+  home_lead: "Tell us where you are now and we'll group verified schools as reach, match, and safety — with the evidence shown.",
+  pf_home_cta: "Get schools matched to my profile",
+  pf_home_sub: "You don't need a target school yet. Tell us where you are now and we'll show schools that fit.",
+  pf_home_school_link: "I already have a target school",
+  pf_home_school_desc: "Pick a school and major to check missing required courses first",
+  pf_title: "Tell us where you are now",
+  pf_sub: "Only your current school, major area, and GPA are required. The rest is optional. We compare schools with verified majors against your profile.",
+  pf_from_q: "Where are you studying now?",
+  pf_major_q: "Intended major area",
+  cat_cs: "Computer Science", cat_data: "Data & Statistics", cat_eng: "Engineering", cat_math: "Math & Physics",
+  cat_biz: "Business & Economics", cat_bio: "Biology & Chemistry", cat_psych: "Psychology", cat_hum: "Humanities & Social Sciences",
+  pf_region_q: "Preferred region (optional)",
+  region_any: "No preference", region_west: "West", region_midwest: "Midwest", region_south: "South", region_east: "East",
+  pf_budget_q: "Yearly budget range (optional)",
+  budget_lt30: "Under $30k", budget_30_50: "$30k–$50k", budget_50plus: "Over $50k", budget_unknown: "Not sure yet",
+  pf_visa_q: "Visa situation (optional)",
+  visa_f1: "F-1 student visa", visa_other: "Other visa / permanent resident", visa_none: "Not applicable",
+  pf_grad_q: "Graduation goal after transfer (optional)",
+  grad_2: "Within 2 years", grad_3: "About 3 years", grad_flex: "Flexible",
+  pf_cta: "Show matching schools",
+  pf_err_major: "Please pick a major area.",
+  pf_back_profile: "Edit my profile",
+  pf_title2: "Schools that fit your profile",
+  pf_sub2: "Only schools with majors checked against official sources show evidence. Groups reflect your current readiness, not your chance of admission. Admitted GPA ranges are the middle 50% of admitted students school-wide; some admits fall below the floor.",
+  pf_group_reach: "Reach", pf_group_match: "Match", pf_group_stable: "Safety", pf_group_unknown: "Position unclear",
+  pf_group_reach_desc: "Your GPA is below the published admitted range. Raising grades and finishing courses can change this.",
+  pf_group_match_desc: "Your GPA is near or above the published benchmark. Finishing required courses is the next step.",
+  pf_group_stable_desc: "Your GPA is above the published admitted range. Required courses still come first.",
+  pf_group_unknown_desc: "No published range, or your GPA range straddles a boundary, so we don't place you.",
+  pf_all_reach_warn: "Every school we can judge is a reach right now. Finding safer options needs wider verified coverage; until then, raising your GPA is the realistic lever.",
+  pf_no_stable: "No school is in the safety group yet. A higher GPA can change the grouping.",
+  pf_count_advice: "A mix of reach, match, and safety schools — about 6–9 applications — is a sensible portfolio. These picks cover verified majors only; schools outside that scope need separate checking.",
+  pf_budget_note: "Whether a school fits your budget must be checked on its official cost page. We don't show unverified tuition figures.",
+  pf_region_note: "Within each group, schools in your preferred region come first. Others are not hidden.",
+  pf_card_req: "{n} required courses",
+  pf_card_gpa_range: "Your GPA {mine} · admitted middle 50% {range}",
+  pf_card_gpa_min: "Admitted range not published · compared with the {min} minimum",
+  pf_card_gpa_none: "No published admitted range or confirmed minimum, so we don't show a position.",
+  pf_card_gpa_residency: "Admitted range not published · the minimum depends on residency. Pick your residency in the profile to compare.",
+  pf_reason_in: "Your GPA is inside the admitted range.",
+  pf_reason_above: "Your GPA is above the admitted range.",
+  pf_reason_below: "Your GPA is below the admitted range.",
+  pf_reason_min_ok: "Your GPA clears the minimum.",
+  pf_reason_min_below: "Your GPA is below the minimum.",
+  pf_reason_unknown: "No official range, so we don't place your GPA.",
+  pf_risk_courses: "Required-course completion is not checked yet.",
+  pf_risk_missing: "{n} required courses are still missing.",
+  pf_risk_essay: "This school reads essays and activities, so that readiness matters too.",
+  pf_risk_selective: "The major selects separately, so course grades matter especially here.",
+  pf_grade_now: "Current readiness grade {grade}",
+  pf_grade_after: "Check your courses to confirm a grade.",
+  pf_check_courses: "Check courses and see my grade",
+  pf_verified_on: "Verified {date}",
+  pf_unverified_schools_title: "Schools still needing an official check",
+  pf_unverified_desc: "These have a major with a matching name, but it has not been checked against official sources, so no grade is given.",
+  pf_unverified_none: "No additional unverified schools to show for this major area.",
+  pf_whatif_title: "What if your GPA rises?",
+  pf_whatif_now: "Current GPA", pf_whatif_p1: "Assume +0.1", pf_whatif_p2: "Assume +0.2",
+  pf_whatif_note: "A hypothetical. Your actual grade needs course completion checked too.",
+  pf_next_title: "Next steps",
+  pf_next_1: "Check courses at a school you like to confirm your grade.",
+  pf_next_2: "On the result screen, enter activity and essay readiness as simple facts.",
+  pf_next_3: "Confirm application deadlines on each school's official page.",
+  pf_reason_span: "Your GPA range straddles the admitted range. An exact GPA would settle the group.",
+  pf_card_gpa_range_span: "Your GPA range {mine} · admitted range {range}",
+  pf_card_gpa_assumed: "Assumed GPA {mine} · admitted range {range}",
+  pf_grade_partial: "{answered}/{total} courses checked · check them all to confirm a grade.",
+  pf_missing_title: "Schools without a verified major in this area yet",
+  pf_missing_desc: "These schools have no verified major in your area yet, so they are not in the recommendation cards. That says nothing about the school itself.",
+  pf_unverified_some: "Showing {n} of {total} schools. The order is not a ranking.",
+  pf_count_advice_few: "Only {n} schools can be recommended within verified coverage. A 6–9 school portfolio needs official checks beyond that scope too.",
+  pf_residency_q: "Are you a California resident? (optional)",
+  pf_res_in: "Yes, California resident", pf_res_out: "No, another state",
+  pf_term_q: "Target transfer term (optional)",
+  pf_card_gpa_assumed_range: "Assumed GPA range {mine} +{delta} · admitted range {range}",
+  pf_grade_need_exact: "All courses checked. Enter an exact GPA to confirm your grade.",
+  pf_grade_need_more: "All courses checked. Fill in the remaining items, such as residency, to confirm your grade.",
+  pf_reason_span_min: "Your GPA range straddles the minimum. An exact GPA would settle it.",
+  pf_group_reach_desc_range: "Placed as a reach by the low end of your GPA range. An exact GPA would settle the group.",
+  pf_group_match_desc_range: "Near match by your GPA range. An exact GPA would settle the group.",
+  pf_group_stable_desc_range: "Your whole GPA range sits above the admitted range. Required courses still come first.",
+  pf_grade_after_range: "Check your courses and enter an exact GPA to confirm a grade.",
+  pf_grade_partial_range: "{answered}/{total} courses checked · check them all and enter an exact GPA to confirm a grade.",
+  pf_next_1_range: "Check courses at a school you like and enter an exact GPA to confirm your grade.",
+  pf_all_reach_warn_range: "By the low end of your GPA range, every school we can judge is a reach. An exact GPA could change the grouping.",
+  pf_whatif_note_range: "A hypothetical. Your actual grade needs course completion and an exact GPA checked too.",
+  pf_optional_more: "Add optional details (you can get matches without them)",
+  pf_scope_line: "Based on 140 verified majors at 8 schools for now. Other schools are shown without grades.",
+  pf_summary: "Match {match} · Reach {reach} · Safety {stable} · Minimum cleared {minpass} · Position unclear {unknown}",
+  pf_no_stable_reason: "All 8 verified schools are selective, so the safety group is often empty. Safer options sit outside verified coverage for now.",
+  pf_group_minpass: "Minimum cleared",
+  pf_group_minpass_desc: "No published admitted range, so only the minimum is confirmed. We don't call this a match.",
+  pf_group_minpass_desc_range: "No published admitted range, so only the minimum is confirmed. We don't call this a match.",
+  pf_common_courses: "Check shared courses once",
+  pf_common_courses_desc: "Courses you check at one school carry over to other cards. No need to re-check the same course per school.",
+  pf_unverified_order: "Shown in name order. Tap to view school details.",
+  pf_ccc_note: "California community college students get priority consideration for UC transfer. Major prerequisites still come first.",
+  pf_kr_note: "Credit from Korean universities is reviewed course by course by the receiving school. This match only looks at GPA position.",
+  pf_credits_note: "UC transfer expects 60 semester units (junior standing). You entered {n} credits.",
+  pf_copy_summary: "Copy result summary",
+  rm_reverse_title: "Plan backwards from the deadline",
+  pf_grade_now_assumed: "Grade at assumed GPA: {grade} (not your current grade)",
+  rm_gpa_range_note: "With a GPA range, the needed average depends on where in the range you are. An exact GPA settles it.",
+  rm_credits_assumed: "Credits not entered, so 60 credits are assumed.",
+  rm_deadline_passed: "The application deadline for this target term may already have passed. Check the next application cycle.",
+  pf_copy_fail: "Copy failed. Please send a screenshot instead.",
+  pf_assumed_suffix: " (at assumed GPA)",
+  rm_deadline: "Application deadline (official statistics): {deadline} · Confirm on the official page.",
+  rm_deadline_unknown: "Confirm the application deadline on the school's official page. We don't show unconfirmed dates.",
+  rm_terms_left: "About {terms} terms until your target term · course layout needs {need} terms",
+  rm_feasible_ok: "In this order, required courses can finish before your target term.",
+  rm_feasible_tight: "The schedule is tight. Start sequenced courses right away.",
+  rm_feasible_no: "At this pace, required courses likely won't finish before your target term. Consider a later term or a summer term.",
+  rm_gpa_target: "GPA target: to reach the admitted-range floor {target}, average {need} or higher over your next 30 credits.",
+  rm_gpa_target_gate: "GPA target: to reach the minimum {target}, average {need} or higher over your next 30 credits.",
+  rm_gpa_impossible: "A GPA of {target} is out of reach even with straight A's over the next 30 credits. Compensate with course completion and school mix.",
+  rm_gpa_maintain: "Your GPA already clears the {target} benchmark. Keeping it there is the job now.",
+  rm_essay_now: "Essay: pick a topic and start drafting now.",
+  rm_essay_soon: "Essay: plan to finish a draft by next term.",
+  rm_essay_late: "Essay: you are near the deadline stage. Focus on finishing and polishing.",
+  rm_rec_ask: "Recommendations: choose who to ask one term before the deadline and give them notice.",
+  rm_rec_none: "Recommendations: this school does not take them or weights them lightly. Check official requirements.",
+  rm_term_label: "Term {n}",
+  wi_gpa_title: "What if your GPA rises?",
+  wi_gpa_result: "Assuming GPA {delta}: grade {before} → {after} (hypothetical)",
+  wi_realism: "With {credits} credits done, even straight A's over the next 30 credits raise your GPA by about +{max} at most.",
+  rd_title: "Re-check history",
+  rd_change: "Previous grade {prev} ({date}) → now {now}",
+  rd_same: "Same grade as your previous check ({grade}, {date}). Update your grades and the change will show here.",
+  rd_first: "This grade is recorded. Re-check after next term's grades and the change will show here.",
+  pf_copied: "Summary copied. You can send it to your parents as is.",
+  how1_t: "Enter your profile", how1_d: "Your current school, GPA, and major area. No target school needed.",
+  how2_t: "Matched schools, compared", how2_d: "Verified schools grouped as reach, match, and safety, with the evidence shown.",
+  how3_t: "Courses and your grade", how3_d: "Check required courses at a school you like to confirm gaps and readiness."
+});
+Object.assign(I18N.zh, {
+  home_h1: "还没定目标学校？<br>先看<em>适合你的学校</em>。",
+  home_lead: "告诉我们你现在的情况，就能看到已核实学校按冲刺、适中、稳妥分组及依据。",
+  pf_home_cta: "按我的情况推荐学校",
+  pf_home_sub: "还没定目标学校也可以。告诉我们你现在的情况，就能看到适合的学校。",
+  pf_home_school_link: "我已经有目标学校了",
+  pf_home_school_desc: "选择学校和专业，先确认还缺哪些必修课",
+  pf_title: "告诉我们你现在的情况",
+  pf_sub: "只有现在的学校、希望专业和GPA是必填，其余可选。我们会用你的情况对比已核实专业的学校。",
+  pf_from_q: "你现在在哪里读书？",
+  pf_major_q: "希望的专业方向",
+  cat_cs: "计算机科学", cat_data: "数据·统计", cat_eng: "工科", cat_math: "数学·物理",
+  cat_biz: "商科·经济", cat_bio: "生物·化学", cat_psych: "心理学", cat_hum: "人文·社会",
+  pf_region_q: "希望地区（可选）",
+  region_any: "无所谓", region_west: "西部", region_midwest: "中部", region_south: "南部", region_east: "东部",
+  pf_budget_q: "每年预算范围（可选）",
+  budget_lt30: "3万美元以下", budget_30_50: "3万~5万美元", budget_50plus: "5万美元以上", budget_unknown: "还不确定",
+  pf_visa_q: "签证情况（可选）",
+  visa_f1: "F-1学生签证", visa_other: "其他签证·永久居民等", visa_none: "不适用",
+  pf_grad_q: "转学后毕业目标（可选）",
+  grad_2: "2年内", grad_3: "3年左右", grad_flex: "灵活",
+  pf_cta: "查看适合我的学校",
+  pf_err_major: "请选择专业方向。",
+  pf_back_profile: "修改我的信息",
+  pf_title2: "适合你情况的学校",
+  pf_sub2: "只有专业已与官方来源核对的学校才会显示依据。分组表示目前的准备状态，不是录取可能性。录取GPA范围是学校整体录取者的中间50%区间，下限以下也有录取者。",
+  pf_group_reach: "冲刺", pf_group_match: "适中", pf_group_stable: "稳妥", pf_group_unknown: "位置难以确定",
+  pf_group_reach_desc: "你现在的GPA低于官方公布的录取范围。提高成绩、补齐课程后可能改变。",
+  pf_group_match_desc: "你现在的GPA接近或高于官方基准。下一步是补齐必修课。",
+  pf_group_stable_desc: "你现在的GPA高于官方公布的录取范围。但仍要先确认必修课。",
+  pf_group_unknown_desc: "没有官方范围，或你的GPA区间跨在边界上，所以我们不断定位置。",
+  pf_all_reach_warn: "目前能判断的推荐学校全是冲刺档。想找到更稳妥的选择需要更广的核实范围；在此之前，提高GPA是最现实的方法。",
+  pf_no_stable: "还没有学校进入稳妥组。提高GPA后分组可能改变。",
+  pf_count_advice: "申请组合建议冲刺、适中、稳妥搭配，大约6~9所。以上只涵盖已核实专业，范围外的学校需要另行确认。",
+  pf_budget_note: "是否在预算内要到学校官方费用页面确认。我们不展示未核实的学费数字。",
+  pf_region_note: "同一组内希望地区的学校排在前面，其他地区的也没有隐藏。",
+  pf_card_req: "必修课{n}门",
+  pf_card_gpa_range: "你的GPA {mine} · 录取者中间50% {range}",
+  pf_card_gpa_min: "录取范围未公布 · 与最低标准{min}对比",
+  pf_card_gpa_none: "录取GPA范围和最低标准都未确认，所以不显示位置。",
+  pf_card_gpa_residency: "录取范围未公布 · 最低标准因居住身份而异。在上一页选择居住身份后可对比。",
+  pf_reason_in: "你的GPA在录取范围内。",
+  pf_reason_above: "你的GPA高于录取范围。",
+  pf_reason_below: "你的GPA低于录取范围。",
+  pf_reason_min_ok: "你的GPA超过最低标准。",
+  pf_reason_min_below: "你的GPA未达到最低标准。",
+  pf_reason_unknown: "没有官方范围，不断定你的GPA位置。",
+  pf_risk_courses: "必修课完成情况还没有确认。",
+  pf_risk_missing: "还有{n}门必修课未修。",
+  pf_risk_essay: "这所学校会看文书和活动，那方面的准备也要确认。",
+  pf_risk_selective: "这个专业单独选拔，课程成绩尤其重要。",
+  pf_grade_now: "目前准备等级 {grade}",
+  pf_grade_after: "确认课程后才能确定等级。",
+  pf_check_courses: "确认课程并查看等级",
+  pf_verified_on: "核实日期 {date}",
+  pf_unverified_schools_title: "仍需官方确认的学校",
+  pf_unverified_desc: "这些学校有名称相符的专业，但尚未与官方来源核对，所以不给等级。",
+  pf_unverified_none: "这个专业方向暂时没有其他未核实学校可显示。",
+  pf_whatif_title: "如果GPA提高会怎样？",
+  pf_whatif_now: "现在GPA", pf_whatif_p1: "假设+0.1", pf_whatif_p2: "假设+0.2",
+  pf_whatif_note: "这是假设计算。实际等级还要确认课程完成情况。",
+  pf_next_title: "下一步",
+  pf_next_1: "在感兴趣的学校确认课程，确定你的等级。",
+  pf_next_2: "在结果页面只填活动和文书准备的事实情况。",
+  pf_next_3: "申请截止日期请到学校官方页面最终确认。",
+  pf_reason_span: "你的GPA区间跨在录取范围边界上。填准确数字后分组才能确定。",
+  pf_card_gpa_range_span: "你的GPA区间 {mine} · 录取范围 {range}",
+  pf_card_gpa_assumed: "假设GPA {mine} · 录取范围 {range}",
+  pf_grade_partial: "已确认{answered}/{total}门课程 · 全部确认后才能确定等级。",
+  pf_missing_title: "该方向尚无已核实专业的学校",
+  pf_missing_desc: "以下学校在你希望的方向尚无已核实专业，所以没有放入推荐卡片。这不代表学校本身不好。",
+  pf_unverified_some: "共{total}所，只显示{n}所。顺序不是排名。",
+  pf_count_advice_few: "已核实范围内只能推荐{n}所。要凑齐6~9所申请组合，范围外的学校也需要官方确认。",
+  pf_residency_q: "你是加州居民吗？（可选）",
+  pf_res_in: "是，加州居民", pf_res_out: "不是，其他州",
+  pf_term_q: "希望转学学期（可选）",
+  pf_card_gpa_assumed_range: "假设GPA区间 {mine} +{delta} · 录取范围 {range}",
+  pf_grade_need_exact: "课程已全部确认。填准确GPA后才能确定等级。",
+  pf_grade_need_more: "课程已全部确认。补齐居住身份等剩余项后才能确定等级。",
+  pf_reason_span_min: "你的GPA区间跨在最低标准边界上。填准确数字后才能确定。",
+  pf_group_reach_desc_range: "按GPA区间下限放在冲刺组。填准确数字后分组才能确定。",
+  pf_group_match_desc_range: "按GPA区间接近适中。填准确数字后分组才能确定。",
+  pf_group_stable_desc_range: "你的整个GPA区间都在录取范围之上。但仍要先确认必修课。",
+  pf_grade_after_range: "确认课程并填准确GPA后才能确定等级。",
+  pf_grade_partial_range: "已确认{answered}/{total}门课程 · 全部确认并填准确GPA后才能确定等级。",
+  pf_next_1_range: "在感兴趣的学校确认课程并填准确GPA，就能确定等级。",
+  pf_all_reach_warn_range: "按GPA区间下限，能判断的学校全是冲刺档。填准确GPA后分组可能改变。",
+  pf_whatif_note_range: "这是假设计算。实际等级还要确认课程完成情况和准确GPA。",
+  pf_optional_more: "填写更多可选信息（不填也能获得推荐）",
+  pf_scope_line: "目前以8所学校140个已核实专业为准。其他学校不显示等级。",
+  pf_summary: "适中{match} · 冲刺{reach} · 稳妥{stable} · 达到最低标准{minpass} · 位置难以确定{unknown}",
+  pf_no_stable_reason: "已核实的8所学校都有选拔竞争，稳妥组常常是空的。更稳妥的选择目前在核实范围之外。",
+  pf_group_minpass: "达到最低标准",
+  pf_group_minpass_desc: "录取范围未公布，只确认了最低标准。我们不断定为适中。",
+  pf_group_minpass_desc_range: "录取范围未公布，只确认了最低标准。我们不断定为适中。",
+  pf_common_courses: "一次确认共同课程",
+  pf_common_courses_desc: "在一所学校勾选的课程会反映到其他卡片，不用每所学校重复勾选。",
+  pf_unverified_order: "按名称顺序显示。点击可查看学校信息。",
+  pf_ccc_note: "加州社区大学学生在UC转学中会被优先考虑。但专业必修课仍是前提。",
+  pf_kr_note: "韩国大学学分由接收学校逐门审核。这个推荐只看GPA位置。",
+  pf_credits_note: "UC转学要求60学分（junior）。你输入的是{n}学分。",
+  pf_copy_summary: "复制结果摘要",
+  rm_reverse_title: "从截止日期倒推计划",
+  pf_grade_now_assumed: "按假设GPA的等级 {grade}（不是现在的等级）",
+  rm_gpa_range_note: "GPA是区间输入，所需平均取决于区间内的位置。填准确GPA后才能确定。",
+  rm_credits_assumed: "未输入学分，按60学分假设。",
+  rm_deadline_passed: "这个目标学期的申请截止可能已经过了。请确认下一个申请周期。",
+  pf_copy_fail: "复制失败，请发送截图。",
+  pf_assumed_suffix: "（按假设GPA）",
+  rm_deadline: "申请截止（官方统计）：{deadline} · 请到官方页面最终确认。",
+  rm_deadline_unknown: "申请截止日期请到学校官方页面确认。我们不展示未确认的日期。",
+  rm_terms_left: "距目标学期约{terms}个学期 · 课程安排需要{need}个学期",
+  rm_feasible_ok: "按这个顺序修读，必修课可以在目标学期前完成。",
+  rm_feasible_tight: "时间比较紧。有先修关系的课程要马上开始。",
+  rm_feasible_no: "按现在的速度，必修课很难在目标学期前修完。考虑推迟目标学期或利用暑期学期。",
+  rm_gpa_target: "GPA目标：以录取范围下限{target}为准，接下来30学分平均达到{need}以上即可。",
+  rm_gpa_target_gate: "GPA目标：以最低标准{target}为准，接下来30学分平均达到{need}以上即可。",
+  rm_gpa_impossible: "GPA目标{target}即使接下来30学分全A也难以达到。用课程完成度和学校组合来弥补。",
+  rm_gpa_maintain: "你的GPA已超过目标基准{target}。接下来保持成绩即可。",
+  rm_essay_now: "文书：现在就定主题并开始写初稿。",
+  rm_essay_soon: "文书：计划在下学期前完成初稿。",
+  rm_essay_late: "文书：已接近截止阶段，专注完成和润色。",
+  rm_rec_ask: "推荐信：在截止前一个学期确定人选并提前告知。",
+  rm_rec_none: "推荐信：这所学校不收推荐信或权重很低。请确认官方要求。",
+  rm_term_label: "第{n}学期",
+  wi_gpa_title: "如果GPA提高，等级会怎样？",
+  wi_gpa_result: "假设GPA {delta}：等级 {before} → {after}（假设计算）",
+  wi_realism: "已修{credits}学分的情况下，接下来30学分全A，GPA最多约提高+{max}。",
+  rd_title: "复查记录",
+  rd_change: "之前等级 {prev}（{date}）→ 现在 {now}",
+  rd_same: "与上次诊断等级相同（{grade}，{date}）。更新成绩后变化会显示在这里。",
+  rd_first: "本次等级已记录。下学期成绩更新后再次诊断，等级变化会显示在这里。",
+  pf_copied: "摘要已复制，可以直接发给家长。",
+  how1_t: "填写你的情况", how1_d: "现在的学校、GPA、希望专业即可，不需要先定目标学校。",
+  how2_t: "推荐并对比学校", how2_d: "已核实学校按冲刺、适中、稳妥分组，并展示依据。",
+  how3_t: "确认课程与等级", how3_d: "确认感兴趣学校的必修课，就能确定缺课和准备等级。"
 });
 
 const UCLA_ENG_SOURCE = "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-engineering";
@@ -1591,6 +2004,7 @@ const state = {
   moduleFeedback: "", micro: { gpa: null, req: null, term: null }, shareOptIn: false,
   schoolId: null,
   majorId: null,
+  majorCat: null, region: null, budget: null, visa: null, gradGoal: null, gradeHistory: [],
   takenRaw: new Set(),   // raw course strings the user checked
   targets: [],           // [{schoolId, majorId, planned:[raw,...]}]
   currentTarget: -1,
@@ -1610,11 +2024,12 @@ function snapshotOfState() {
     labStatus: state.labStatus, customCourses: state.customCourses,
     cBelow: state.cBelow, comp: state.comp, testScore: state.testScore, satScore: state.satScore,
     schoolId: state.schoolId, majorId: state.majorId, modules: state.modules,
+    majorCat: state.majorCat, region: state.region, budget: state.budget, visa: state.visa, gradGoal: state.gradGoal, gradeHistory: state.gradeHistory,
     takenRaw: [...state.takenRaw], targets: state.targets, currentTarget: state.currentTarget
   };
 }
 function snapshotHasData(snap) {
-  return !!snap && !!(snap.from || snap.gpa || snap.schoolId || snap.majorId ||
+  return !!snap && !!(snap.from || snap.gpa || snap.schoolId || snap.majorId || snap.majorCat ||
     (Array.isArray(snap.takenRaw) && snap.takenRaw.length) ||
     (Array.isArray(snap.targets) && snap.targets.length));
 }
@@ -1626,6 +2041,10 @@ function saveState() {
   } catch (e) { /* storage unavailable */ }
 }
 function loadState() {
+  try {
+    const hist = localStorage.getItem("tc_grade_history");
+    if (hist) state.gradeHistory = JSON.parse(hist) || [];
+  } catch (e) { /* ignore */ }
   try {
     const raw = localStorage.getItem("tc_state_v2");
     if (!raw) return;
@@ -1644,6 +2063,8 @@ function resetDiagnosis() {
     essayDone: false, essayTopic: null, essayWhy: null, essayStatus: null, essayFeedback: null, recStatus: null };
   state.moduleFeedback = ""; state.micro = { gpa: null, req: null, term: null }; state.shareOptIn = false;
   state.schoolId = null; state.majorId = null;
+  state.majorCat = null; state.region = null; state.budget = null; state.visa = null; state.gradGoal = null; /* gradeHistory survives reset for re-check comparison */
+  pfWhatIf = 0;
   state.takenRaw = new Set();
   state.targets = []; state.currentTarget = -1;
   state.exploreSchoolId = null; state.exploreMajorId = null;
@@ -1668,6 +2089,14 @@ function resumeDiagnosis() {
   if (snap.modules) state.modules = Object.assign(state.modules, snap.modules);
   state.schoolId = snap.schoolId || null;
   state.majorId = snap.majorId || null;
+  state.majorCat = snap.majorCat || null; state.region = snap.region || null;
+  state.budget = snap.budget || null; state.visa = snap.visa || null; state.gradGoal = snap.gradGoal || null;
+  const byId = new Map();
+  for (const h of [...(state.gradeHistory || []), ...(Array.isArray(snap.gradeHistory) ? snap.gradeHistory : [])]) {
+    const k = h.id || [h.date, h.schoolId, h.majorId, h.grade, Math.random()].join("|");
+    if (!byId.has(k)) byId.set(k, h);
+  }
+  state.gradeHistory = [...byId.values()];
   state.takenRaw = new Set(Array.isArray(snap.takenRaw) ? snap.takenRaw : []);
   state.targets = Array.isArray(snap.targets) ? snap.targets : [];
   state.currentTarget = typeof snap.currentTarget === "number" ? snap.currentTarget : -1;
@@ -1677,7 +2106,8 @@ function resumeDiagnosis() {
     state.schoolId = target.schoolId; state.majorId = target.majorId;
     return "result";
   }
-  if (!state.schoolId) return "q1";
+  if (!state.schoolId && state.majorCat && state.from && (state.gpa || state.gpaExact)) return "portfolio";
+  if (!state.schoolId) return state.majorCat ? "profile" : "q1";
   if (!state.majorId) return "q2";
   if (!state.from) return "q3";
   if (!state.gpa && !state.gpaExact) return "q4";
@@ -1998,7 +2428,8 @@ function courseSortKey(raw) {
   return { cat: CATEGORY_ORDER[best.category] ?? 99, level: best.level, category: best.category };
 }
 const PREREQ_CHAINS = [
-  ["calc-1", "calc-2", "calc-3"],
+  ["calc-1", "calc-2", "calc-3", "diff-eq"],
+  ["calc-1", "calc-2", "linear-algebra"],
   ["physics-1", "physics-2", "physics-3"],
   ["chem-1", "chem-2", "organic-chem"],
   ["eng-comp-1", "eng-comp-2"],
@@ -2009,12 +2440,13 @@ const PREREQ_CHAINS = [
 ];
 function chainPosition(raw) {
   const ids = canonicalIds(raw);
+  const out = [];
   for (const chain of PREREQ_CHAINS) {
     for (let i = 0; i < chain.length; i++) {
-      if (ids.includes(chain[i])) return { chain, index: i };
+      if (ids.includes(chain[i])) out.push({ chain, index: i });
     }
   }
-  return null;
+  return out.length ? out : null;
 }
 function sequencePosition(raw) {
   const m = String(raw).match(/^(.*?)\b(I{1,3}|IV)\b(.*)$/);
@@ -2039,8 +2471,10 @@ function buildRoadmap(program, plannedRaw) {
   for (const it of items) {
     let minTerm = it.key.level >= 4 ? 1 : 0;
     for (const p of placed) {
-      if (it.chain && p.chain && p.chain.chain === it.chain.chain && p.chain.index < it.chain.index) {
-        minTerm = Math.max(minTerm, p.term + 1);
+      if (it.chain && p.chain) {
+        for (const pc of p.chain) for (const ic of it.chain) {
+          if (pc.chain === ic.chain && pc.index < ic.index) minTerm = Math.max(minTerm, p.term + 1);
+        }
       }
       if (it.seq && p.seq && p.seq.group === it.seq.group && p.seq.index < it.seq.index) {
         minTerm = Math.max(minTerm, p.term + 1);
@@ -2239,7 +2673,12 @@ function screenHome() {
           <small>${esc(t("dl_chip_note"))}</small></span>
           <button class="chip-clear" data-action="clear-deeplink">${esc(t("dl_chip_clear"))}</button>
         </div>` : ""}
-        <button class="btn-primary" data-action="start-diagnosis">${esc(t("home_cta"))}</button>
+        ${pendingTarget ? `<button class="btn-primary" data-action="start-diagnosis">${esc(t("home_cta"))}</button>`
+        : `<button class="btn-primary" data-action="start-profile">${esc(t("pf_home_cta"))}</button>
+        <p class="trust-line">${esc(t("pf_scope_line"))}</p>
+        <button class="action-card" data-action="start-diagnosis">
+          <span class="action-text"><b>${esc(t("pf_home_school_link"))}</b><small>${esc(t("pf_home_school_desc"))}</small></span>
+          <span class="action-arrow" aria-hidden="true">›</span></button>`}
         ${pendingTarget && pendingTarget.majorId ? `<button class="action-card" data-action="go" data-route="micro">
           <span class="action-text"><b>${esc(t("p2_micro_title"))}</b><small>${esc(t("p2_micro_sub"))}</small></span>
           <span class="action-arrow" aria-hidden="true">›</span></button>` : ""}
@@ -3202,6 +3641,16 @@ function screenResult() {
       <div class="checklist">${nextActions.slice(0, 3).map(([title, desc]) =>
         `<div class="check-item"><span class="box" aria-hidden="true"></span><div>${esc(title)}<small>${esc(desc)}</small></div></div>`).join("")}
       </div></div>
+    ${(() => {
+      const hist = (state.gradeHistory || []).filter((h) => h.schoolId === program.school.id && h.majorId === program.major.id);
+      if (!hist.length || !ev.grade) return "";
+      const nowLabel = ev.gradeRange ? ev.gradeRange[0] + "~" + ev.gradeRange[1] : ev.grade;
+      const prev = hist.length >= 2 ? hist[hist.length - 2] : null;
+      const body = prev
+        ? (prev.grade !== nowLabel ? t("rd_change", { prev: prev.grade, date: prev.date, now: nowLabel }) : t("rd_same", { grade: nowLabel, date: prev.date }))
+        : t("rd_first");
+      return `<div class="section"><h2>${esc(t("rd_title"))}</h2><p class="sec-sub">${esc(body)}</p></div>`;
+    })()}
     ${modulesSectionHtml(program, ev)}
     ${whatifHtml(program, ev)}
     ${shareCardHtml(program, ev)}
@@ -3516,8 +3965,13 @@ function modulesSectionHtml(program, ev) {
 }
 function whatifHtml(program, ev) {
   const missing = ev.missingRaws.slice(0, 6);
-  if (!missing.length || !ev.canGrade) return "";
-  return `<div class="section"><h2>${esc(t("p2_whatif_title"))}</h2>
+  if (!ev.canGrade) return "";
+  const gpaChips = `<h2>${esc(t("wi_gpa_title"))}</h2>
+    <div class="status-chips">${[0.1, 0.2].map((d) =>
+      `<button class="status-chip" data-action="whatif-gpa" data-value="${d}">+${d.toFixed(1)}</button>`).join("")}
+    </div><p class="sec-sub" id="whatifGpaResult" role="status"></p>`;
+  if (!missing.length) return `<div class="section">${gpaChips}</div>`;
+  return `<div class="section">${gpaChips}<h2>${esc(t("p2_whatif_title"))}</h2>
     <p class="sec-sub">${esc(t("p2_whatif_desc"))}</p>
     <div class="status-chips">${missing.map((raw) =>
       `<button class="status-chip" data-action="whatif" data-raw="${esc(encodeURIComponent(raw))}">${esc(raw)}</button>`).join("")}
@@ -3539,6 +3993,277 @@ function screenFreeLimit() {
 }
 
 /* ---------- explore ---------- */
+/* ---------- profile-first entry + portfolio (2026-12-27) ---------- */
+const MAJOR_CATS = ["cs", "data", "eng", "math", "biz", "bio", "psych", "hum"];
+const CAT_PATTERNS = {
+  cs: [/^computer science$/i, /computer science/i, /software engineering/i, /informatics/i, /information$/i],
+  data: [/^data science$/i, /^statistics$/i, /data science/i, /statistics/i],
+  eng: [/mechanical engineering/i, /electrical.*engineering/i, /computer engineering/i, /civil engineering/i, /chemical.*engineering/i, /aerospace/i, /bioengineering|biomedical/i, /industrial.*engineering/i, /materials science/i, /environmental engineering/i, /systems engineering/i, /engineering/i],
+  math: [/^mathematics$/i, /applied mathematics/i, /^physics$/i, /engineering math/i, /mathematics/i, /physics/i],
+  biz: [/business administration/i, /business economics/i, /^economics$/i, /business/i, /economics/i],
+  bio: [/^biology$/i, /^chemistry$/i, /biochemistry/i, /molecular/i, /integrative biology/i, /neuroscience/i, /biology/i, /chemistry/i],
+  psych: [/^psychology$/i, /psychology/i],
+  hum: [/political science/i, /sociology/i, /^history$/i, /^english$/i, /philosophy/i, /communication/i, /media studies/i]
+};
+const VERIFIED_SCHOOL_IDS = ["ucla", "uc-berkeley-362f972e", "uc-san-diego-bc540bcb", "uc-irvine-a176fec7",
+  "georgia-tech-776cb90e", "university-of-michigan-cc40378b", "university-of-washington-2fde0bf4",
+  "university-of-virginia-uva-d1b41986"];
+const SCHOOL_REGION = { "ucla": "west", "uc-berkeley-362f972e": "west", "uc-san-diego-bc540bcb": "west",
+  "uc-irvine-a176fec7": "west", "university-of-washington-2fde0bf4": "west",
+  "university-of-michigan-cc40378b": "midwest", "georgia-tech-776cb90e": "south",
+  "university-of-virginia-uva-d1b41986": "east" };
+let pfWhatIf = 0; /* hypothetical GPA offset, not saved */
+
+function majorForCategory(school, cat, verifiedOnly) {
+  const pats = CAT_PATTERNS[cat] || [];
+  const majors = visibleMajors(school).filter((m) => !verifiedOnly || isVerifiedMajor(m.id));
+  let best = null, bestScore = Infinity;
+  for (const m of majors) {
+    if ((cat === "math" || cat === "data") && /engineering/i.test(m.name)) continue;
+    const pi = pats.findIndex((pat) => pat.test(m.name));
+    if (pi < 0) continue;
+    const score = pi * 1000 + m.name.length;
+    if (score < bestScore) { bestScore = score; best = m; }
+  }
+  return best;
+}
+function pfGroupOf(ev, gpa) {
+  if (gpa === null) return "unknown";
+  if (ev.admit) {
+    if (gpa > ev.admit.hi) return "stable";
+    if (gpa >= ev.admit.lo) return "match";
+    return "reach";
+  }
+  if (ev.gateGpa !== null && ev.gateGpa !== undefined) {
+    return gpa >= ev.gateGpa ? "minpass" : "reach";
+  }
+  return "unknown";
+}
+function pfGpaInfo() {
+  if (state.gpaExact !== null && state.gpaExact !== undefined && state.gpaExact !== "") {
+    const v = parseFloat(state.gpaExact);
+    if (!isNaN(v)) return { lo: v, hi: v, exact: true, label: v.toFixed(2) };
+  }
+  const ranges = { "3.8+": [3.8, 4.0], "3.5-3.8": [3.5, 3.8], "3.2-3.5": [3.2, 3.5], "3.2-": [0, 3.2] };
+  const r = ranges[state.gpa];
+  if (!r) return null;
+  return { lo: r[0], hi: r[1], exact: false, label: gpaLabel(state.gpa) };
+}
+function pfReasonKey(ev, gpa) {
+  if (gpa === null) return "pf_reason_unknown";
+  if (ev.admit) return gpa > ev.admit.hi ? "pf_reason_above" : gpa >= ev.admit.lo ? "pf_reason_in" : "pf_reason_below";
+  if (ev.gateGpa !== null && ev.gateGpa !== undefined) return gpa >= ev.gateGpa ? "pf_reason_min_ok" : "pf_reason_min_below";
+  return "pf_reason_unknown";
+}
+function pfReasonKeyRange(ev, info) {
+  if (!info || info.exact) return pfReasonKey(ev, info ? Math.min(4, info.lo + pfWhatIf) : null);
+  const lo = info.lo + pfWhatIf, hi = Math.min(4, info.hi + pfWhatIf);
+  if (ev.admit) {
+    if (lo > ev.admit.hi) return "pf_reason_above";
+    if (hi < ev.admit.lo) return "pf_reason_below";
+    if (lo >= ev.admit.lo && hi <= ev.admit.hi) return "pf_reason_in";
+    return "pf_reason_span";
+  }
+  if (ev.gateGpa !== null && ev.gateGpa !== undefined) {
+    if (lo >= ev.gateGpa) return "pf_reason_min_ok";
+    if (hi < ev.gateGpa) return "pf_reason_min_below";
+    return "pf_reason_span_min";
+  }
+  return "pf_reason_unknown";
+}
+function pfRiskHtml(p, ev) {
+  const w = ev.weights;
+  let key, vars = {};
+  if (ev.counts.reqMissing > 0) { key = "pf_risk_missing"; vars = { n: ev.counts.reqMissing }; }
+  else if (ev.contract && ev.contract.priority_rules && ev.contract.priority_rules.selective_screening) key = "pf_risk_selective";
+  else if (w && (w.essay + w.ec) >= 20 && !state.modules.ecDone) key = "pf_risk_essay";
+  else key = "pf_risk_courses";
+  return esc(t(key, vars));
+}
+function screenProfile() {
+  const fromOpts = [["cc", "from_cc"], ["4yr", "from_4yr"], ["kr", "from_kr"], ["other", "from_other"]];
+  const terms = [["2027-fall", "term_2027_fall"], ["2028-spring", "term_2028_spring"], ["2028-fall", "term_2028_fall"], ["later", "term_later"]];
+  const resOpts = [["in", "pf_res_in"], ["out", "pf_res_out"], ["intl", "res_intl"], ["unknown", "res_unknown"]];
+  const group = (titleKey, action, opts, current) => `
+    <h2 class="sub-q">${esc(t(titleKey))}</h2>
+    <div class="options" role="radiogroup" aria-label="${esc(t(titleKey))}">
+      ${opts.map(([v, k]) => optBtn(action, v, t(k), current === v)).join("")}
+    </div>`;
+  return `<div class="wrap flow">
+    ${flowHead(1, 2, "chapter_situation", esc(t("pf_title")), esc(t("pf_sub")), "home")}
+    ${group("pf_from_q", "select-from", fromOpts, state.from)}
+    ${group("pf_major_q", "select-major-cat", MAJOR_CATS.map((c) => [c, "cat_" + c]), state.majorCat)}
+    <label class="form-label" for="gpaExact">${esc(t("p1_gpa_exact_q"))}</label>
+    <input id="gpaExact" type="number" inputmode="decimal" step="0.01" min="0" max="4" value="${esc(state.gpaExact || "")}" placeholder="${esc(t("p1_gpa_exact_ph"))}">
+    <h2 class="sub-q">${esc(t("p1_gpa_or_range"))}</h2>
+    <div class="options" role="radiogroup" aria-label="${esc(t("q4_title"))}">
+      ${GPA_OPTIONS.filter((v) => v !== "none").map((v) => optBtn("select-gpa", v, gpaLabel(v), state.gpa === v)).join("")}
+    </div>
+    <label class="form-label" for="credits">${esc(t("p1_credits_q"))}</label>
+    <input id="credits" type="number" inputmode="numeric" min="0" max="200" value="${esc(state.credits || "")}" placeholder="${esc(t("p1_credits_ph"))}">
+    <details class="why pf-optional"><summary>${esc(t("pf_optional_more"))}</summary>
+    ${group("pf_term_q", "select-term", terms, state.targetTerm)}
+    ${group("pf_region_q", "select-region", [["any", "region_any"], ["west", "region_west"], ["midwest", "region_midwest"], ["south", "region_south"], ["east", "region_east"]], state.region)}
+    ${group("pf_budget_q", "select-budget", [["lt30", "budget_lt30"], ["30-50", "budget_30_50"], ["50plus", "budget_50plus"], ["unknown", "budget_unknown"]], state.budget)}
+    ${group("pf_residency_q", "select-residency", resOpts, state.residency)}
+    ${state.from === "cc" || state.from === "4yr" ? `<label class="form-label" for="originStateSel">${esc(t("p1_origin_state"))}</label>
+    <select id="originStateSel" class="state-select" aria-label="${esc(t("p1_origin_state"))}">
+      <option value="" ${!state.originState ? "selected" : ""}>${esc(t("state_select_ph"))}</option>
+      ${US_STATES.map(([v, name]) => `<option value="${v}" ${state.originState === v ? "selected" : ""}>${esc(name)} (${v.toUpperCase()})</option>`).join("")}
+    </select>` : ""}
+    </details>
+    ${flowFoot("portfolio", t("pf_cta"))}
+  </div>`;
+}
+function pfCardHtml(row) {
+  const { p, ev, group } = row;
+  const gpa = row.gpa;
+  const info = row.gpaInfo;
+  const mineLabel = gpa === null ? "-" : gpa.toFixed(2);
+  const gpaLine = ev.admit
+    ? (pfWhatIf > 0
+      ? (info && !info.exact
+        ? t("pf_card_gpa_assumed_range", { mine: info.label, delta: pfWhatIf.toFixed(1), range: ev.admit.label })
+        : t("pf_card_gpa_assumed", { mine: mineLabel, range: ev.admit.label }))
+      : (info && !info.exact
+        ? t("pf_card_gpa_range_span", { mine: info.label, range: ev.admit.label })
+        : t("pf_card_gpa_range", { mine: mineLabel, range: ev.admit.label })))
+    : (ev.gateGpa !== null && ev.gateGpa !== undefined
+      ? t("pf_card_gpa_min", { min: ev.gateGpa })
+      : (ev.contract && ev.contract.residency_policy && ev.contract.residency_policy.gate_gpa_resident !== undefined
+        ? t("pf_card_gpa_residency")
+        : t("pf_card_gpa_none")));
+  const answered = ev.counts.reqDone + ev.counts.reqMissing + ev.counts.reqPlanned;
+  const allAnswered = answered >= ev.counts.reqTotal && ev.counts.reqTotal > 0;
+  const gradeLine = allAnswered && ev.grade && info && info.exact
+    ? t(pfWhatIf > 0 ? "pf_grade_now_assumed" : "pf_grade_now", { grade: ev.gradeRange ? ev.gradeRange[0] + "~" + ev.gradeRange[1] : ev.grade })
+    : allAnswered
+      ? t(info && !info.exact ? "pf_grade_need_exact" : "pf_grade_need_more")
+      : answered > 0
+        ? t(info && !info.exact ? "pf_grade_partial_range" : "pf_grade_partial", { answered, total: ev.counts.reqTotal })
+        : t(info && !info.exact ? "pf_grade_after_range" : "pf_grade_after");
+  return `<div class="course pf-card">
+    <div class="course-top"><span class="c-name">${esc(p.school.name)}</span>
+      <span class="badge ${group === "stable" || group === "match" || group === "minpass" ? "ok" : "warn"}">${esc(t("pf_group_" + group))}</span></div>
+    <p class="sec-sub"><b>${esc(p.major.name)}</b> ${badgeHtml(true)} · ${esc(t("pf_card_req", { n: ev.counts.reqTotal }))}</p>
+    <p class="sec-sub">${esc(gpaLine)}</p>
+    ${ev.admit && gpa !== null ? `<div class="pf-gpa-bar" aria-hidden="true"><i class="pf-gpa-range" style="left:${Math.round(ev.admit.lo / 4 * 100)}%;width:${Math.max(2, Math.round((ev.admit.hi - ev.admit.lo) / 4 * 100))}%"></i>${info && !info.exact
+      ? `<i class="pf-gpa-span" style="left:${Math.round(Math.min(4, info.lo + pfWhatIf) / 4 * 100)}%;width:${Math.max(2, Math.round((Math.min(4, info.hi + pfWhatIf) - Math.min(4, info.lo + pfWhatIf)) / 4 * 100))}%"></i>`
+      : `<i class="pf-gpa-dot" style="left:${Math.min(100, Math.round(gpa / 4 * 100))}%"></i>`}</div>` : ""}
+    ${state.from === "cc" && state.originState === "ca" && ev.contract && ev.contract.priority_rules && ev.contract.priority_rules.ccc_priority ? `<p class="sec-sub">${esc(t("pf_ccc_note"))}</p>` : ""}
+    ${state.from === "kr" ? `<p class="sec-sub">${esc(t("pf_kr_note"))}</p>` : ""}
+    ${ev.contract && ev.contract.weight_profile === "uc" && state.credits && parseFloat(state.credits) < 60 ? `<p class="sec-sub">${esc(t("pf_credits_note", { n: state.credits }))}</p>` : ""}
+    <p class="sec-sub">${esc(t(pfReasonKeyRange(ev, info)))}</p>
+    <p class="sec-sub">${pfRiskHtml(p, ev)}</p>
+    <p class="sec-sub"><b>${esc(gradeLine)}</b>${p.verifiedDate ? " · " + esc(t("pf_verified_on", { date: p.verifiedDate })) : ""}${p.source ? ` · <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(t("official_source"))}</a>` : ""}</p>
+    <button class="btn-ghost" data-action="pf-pick" data-school="${esc(p.school.id)}" data-major="${esc(p.major.id)}">${esc(t("pf_check_courses"))}</button>
+  </div>`;
+}
+function screenPortfolio() {
+  const cat = state.majorCat;
+  const gpaInfo = pfGpaInfo();
+  const baseGpa = gpaInfo ? gpaInfo.lo : null; /* range input groups by its low end: never overstate */
+  const gpa = baseGpa === null ? null : Math.min(4, baseGpa + pfWhatIf);
+  const rows = [];
+  for (const sid of VERIFIED_SCHOOL_IDS) {
+    const school = schoolById(sid);
+    if (!school) continue;
+    const major = majorForCategory(school, cat, true);
+    if (!major) continue;
+    const p = resolveProgram(sid, major.id);
+    if (!p || !p.verified || !p.hasData) continue;
+    const ev = evaluate(p, { gpa });
+    let group = pfGroupOf(ev, gpa);
+    if (gpaInfo && !gpaInfo.exact && gpaInfo.lo === 0) {
+      const hiShifted = gpaInfo.hi + pfWhatIf;
+      group = (ev.admit && hiShifted < ev.admit.lo) ||
+        (!ev.admit && ev.gateGpa !== null && ev.gateGpa !== undefined && hiShifted < ev.gateGpa)
+        ? "reach" : "unknown";
+    }
+    rows.push({ p, ev, gpa, gpaInfo, group, region: SCHOOL_REGION[sid] || null });
+  }
+  if (state.region && state.region !== "any") {
+    rows.sort((a, b) => (a.region === state.region ? 0 : 1) - (b.region === state.region ? 0 : 1));
+  }
+  const groups = ["stable", "match", "minpass", "reach", "unknown"];
+  const grouped = groups.map((g) => ({ g, rows: rows.filter((r) => r.group === g) })).filter((x) => x.rows.length);
+  const judged = rows.filter((r) => r.group !== "unknown");
+  const allReach = judged.length > 0 && judged.every((r) => r.group === "reach");
+  const noStable = rows.length > 0 && !rows.some((r) => r.group === "stable") && !allReach;
+  const missingVerified = VERIFIED_SCHOOL_IDS
+    .map((sid) => schoolById(sid))
+    .filter((school) => school && !rows.some((r) => r.p.school.id === school.id));
+  const unverifiedAll = [];
+  for (const school of schools()) {
+    if (VERIFIED_SCHOOL_IDS.includes(school.id)) continue;
+    const major = majorForCategory(school, cat, false);
+    if (major && !isVerifiedMajor(major.id)) unverifiedAll.push({ school, major });
+  }
+  unverifiedAll.sort((a, b) => a.school.name.localeCompare(b.school.name));
+  const unverified = unverifiedAll.slice(0, 6);
+  return `<div class="wrap">
+    <div class="flow-head"><h1 class="q-title">${esc(t("pf_title2"))}</h1>
+      <p class="q-sub">${esc(t("pf_sub2"))}</p></div>
+    <div class="section">
+      <p class="sec-sub"><b>${esc(t("pf_summary", {
+        match: rows.filter((r) => r.group === "match").length,
+        reach: rows.filter((r) => r.group === "reach").length,
+        stable: rows.filter((r) => r.group === "stable").length,
+        minpass: rows.filter((r) => r.group === "minpass").length,
+        unknown: rows.filter((r) => r.group === "unknown").length }) + (pfWhatIf > 0 ? t("pf_assumed_suffix") : ""))}</b></p>
+      ${!rows.some((r) => r.group === "stable") ? `<p class="sec-sub">${esc(t("pf_no_stable_reason"))}</p>` : ""}
+      ${rows.length ? `<button class="btn-primary" data-action="pf-pick" data-school="${esc(rows[0].p.school.id)}" data-major="${esc(rows[0].p.major.id)}">${esc(t("pf_common_courses"))}</button>
+      <p class="sec-sub">${esc(t("pf_common_courses_desc"))}</p>` : ""}
+    </div>
+    <div class="section">
+      <h2>${esc(t("pf_whatif_title"))}</h2>
+      <div class="options" role="radiogroup" aria-label="${esc(t("pf_whatif_title"))}">
+        ${[[0, "pf_whatif_now"], [0.1, "pf_whatif_p1"], [0.2, "pf_whatif_p2"]].map(([v, k]) =>
+          `<button class="opt ${pfWhatIf === v ? "selected" : ""}" role="radio" aria-checked="${pfWhatIf === v}" data-action="pf-whatif" data-value="${v}">${esc(t(k))}<span class="check" aria-hidden="true">✓</span></button>`).join("")}
+      </div>
+      <p class="sec-sub">${esc(t(gpaInfo && !gpaInfo.exact ? "pf_whatif_note_range" : "pf_whatif_note"))}</p>
+      ${state.credits && gpaInfo ? `<p class="sec-sub">${esc(t("wi_realism", { credits: state.credits, max: Math.max(0, (4 - (gpaInfo.exact ? gpaInfo.lo : gpaInfo.hi)) * 30 / ((parseFloat(state.credits) || 60) + 30)).toFixed(2) }))}</p>` : ""}
+    </div>
+    ${allReach ? `<div class="verify-card warn"><p>${esc(t(gpaInfo && !gpaInfo.exact ? "pf_all_reach_warn_range" : "pf_all_reach_warn"))}</p></div>` : ""}
+    ${grouped.map(({ g, rows: gr }) => `<div class="section">
+      <h2>${esc(t("pf_group_" + g))} (${gr.length})</h2>
+      <p class="sec-sub">${esc(t("pf_group_" + g + "_desc" + (gpaInfo && !gpaInfo.exact && g !== "unknown" ? "_range" : "")))}</p>
+      <div class="course-list">${gr.map(pfCardHtml).join("")}</div>
+    </div>`).join("")}
+    <div class="section">
+      <p class="sec-sub">${esc(rows.length >= 6 ? t("pf_count_advice") : t("pf_count_advice_few", { n: rows.length }))}</p>
+      ${state.region && state.region !== "any" ? `<p class="sec-sub">${esc(t("pf_region_note"))}</p>` : ""}
+      ${state.budget && state.budget !== "unknown" ? `<p class="sec-sub">${esc(t("pf_budget_note"))}</p>` : ""}
+    </div>
+    ${missingVerified.length ? `<div class="section">
+      <h2>${esc(t("pf_missing_title"))}</h2>
+      <p class="sec-sub">${esc(t("pf_missing_desc"))}</p>
+      <div class="course-list">${missingVerified.map((school) => `<div class="course">
+        <div class="course-top"><span class="c-name">${esc(school.name)}</span>${badgeHtml(false)}</div>
+      </div>`).join("")}</div>
+    </div>` : ""}
+    <div class="section">
+      <h2>${esc(t("pf_unverified_schools_title"))}</h2>
+      ${unverifiedAll.length > unverified.length ? `<p class="sec-sub">${esc(t("pf_unverified_some", { n: unverified.length, total: unverifiedAll.length }))}</p>` : ""}
+      <p class="sec-sub">${esc(t("pf_unverified_desc"))}</p>
+      <p class="sec-sub">${esc(t("pf_unverified_order"))}</p>
+      ${unverified.length ? `<div class="course-list">${unverified.map(({ school, major }) => `<button class="course pf-unverified-card" data-action="pf-unverified" data-school="${esc(school.id)}">
+        <span class="course-top"><span class="c-name">${esc(school.name)}</span>${badgeHtml(false)}</span>
+        <span class="sec-sub">${esc(major.name)}</span></button>`).join("")}</div>`
+      : `<p class="sec-sub">${esc(t("pf_unverified_none"))}</p>`}
+    </div>
+    <div class="section">
+      <h2>${esc(t("pf_next_title"))}</h2>
+      <p class="sec-sub">1. ${esc(t(gpaInfo && !gpaInfo.exact ? "pf_next_1_range" : "pf_next_1"))}<br>2. ${esc(t("pf_next_2"))}<br>3. ${esc(t("pf_next_3"))}</p>
+    </div>
+    <div class="flow-foot">
+      <button class="btn-ghost" data-action="pf-copy">${esc(t("pf_copy_summary"))}</button>
+      <span class="sec-sub" id="pfCopied" role="status"></span>
+      <button class="btn-ghost" data-action="go" data-route="profile">${esc(t("pf_back_profile"))}</button>
+    </div>
+  </div>`;
+}
+
 function screenExplore() {
   return `<div class="wrap wide">
     <div class="page-head">
@@ -3656,11 +4381,59 @@ function screenRoadmap() {
   const program = resolveProgram(schoolId, majorId);
   if (!program) return null;
   const terms = buildRoadmap(program, target ? target.planned : []);
+  const ev = evaluate(program);
+  const stats = statsFor(program.school.id);
+  let deadlineRaw = stats ? cleanStatValue(state.targetTerm === "2028-spring" ? stats.deadlineSpring : stats.deadlineFall) : null;
+  if (deadlineRaw && lang !== "en") {
+    const months = { January: [1, "1月"], February: [2, "2月"], March: [3, "3月"], April: [4, "4月"], May: [5, "5月"], June: [6, "6月"], July: [7, "7月"], August: [8, "8月"], September: [9, "9月"], October: [10, "10月"], November: [11, "11月"], December: [12, "12月"] };
+    deadlineRaw = deadlineRaw.replace(/(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})/g,
+      (m, mon, d) => lang === "ko" ? months[mon][0] + "월 " + d + "일" : months[mon][1] + d + "日");
+  }
+  const left = termsLeft();
+  const need = terms.reduce((mx, items, i) => items.some((it) => it.kind === "required") ? i + 1 : mx, 0);
+  const feasKey = left === null ? null : need <= left ? "rm_feasible_ok" : need === left + 1 ? "rm_feasible_tight" : "rm_feasible_no";
+  const gpaInfo = pfGpaInfo();
+  const targetGpa = ev.admit ? ev.admit.lo : (ev.gateGpa !== null && ev.gateGpa !== undefined ? ev.gateGpa : null);
+  let gpaLine = "";
+  if (targetGpa !== null && gpaInfo) {
+    const creditsAssumed = !state.credits;
+    const credits = parseFloat(state.credits) || 60;
+    if (!gpaInfo.exact) {
+      gpaLine = t("rm_gpa_range_note");
+    } else if (gpaInfo.lo >= targetGpa) {
+      gpaLine = t("rm_gpa_maintain", { target: targetGpa.toFixed(2) });
+    } else {
+      const needAvg = (targetGpa * (credits + 30) - gpaInfo.lo * credits) / 30;
+      gpaLine = needAvg > 4
+        ? t("rm_gpa_impossible", { target: targetGpa.toFixed(2) })
+        : t(ev.admit ? "rm_gpa_target" : "rm_gpa_target_gate", { target: targetGpa.toFixed(2), need: needAvg.toFixed(2) });
+    }
+    if (creditsAssumed && gpaInfo.exact) gpaLine += " " + t("rm_credits_assumed");
+  }
+  const essayKey = left === null ? "rm_essay_soon" : left >= 3 ? "rm_essay_soon" : left >= 1 ? "rm_essay_now" : "rm_essay_late";
+  const recKey = ev.weights && ev.weights.rec > 0 ? "rm_rec_ask" : "rm_rec_none";
+  const reverseHtml = `<div class="section"><h2>${esc(t("rm_reverse_title"))}</h2>
+    <p class="sec-sub">${esc(deadlineRaw ? t("rm_deadline", { deadline: deadlineRaw }) : t("rm_deadline_unknown"))}</p>
+    ${(() => {
+      if (state.targetTerm !== "2027-fall" || !stats) return "";
+      const rawD = String(stats.deadlineFall || "");
+      const mon = ["January","February","March","April","May","June","July","August","September","October","November","December"].findIndex((m) => rawD.includes(m));
+      if (mon < 0) return "";
+      const dl = new Date(mon >= 6 ? 2026 : 2027, mon, 28);
+      return new Date() > dl ? `<p class="sec-sub"><b>${esc(t("rm_deadline_passed"))}</b></p>` : "";
+    })()}
+    ${left !== null ? `<p class="sec-sub">${esc(t("rm_terms_left", { terms: left, need }))}</p>
+    <p class="sec-sub"><b>${esc(t(feasKey))}</b></p>` : ""}
+    ${gpaLine ? `<p class="sec-sub">${esc(gpaLine)}</p>` : ""}
+    <p class="sec-sub">${esc(t(essayKey))}</p>
+    <p class="sec-sub">${esc(t(recKey))}</p>
+  </div>`;
   return `<div class="wrap">
     <div class="page-head">
       <h1>${esc(t("roadmap_title"))}</h1>
       <p>${esc(t("roadmap_sub", { school: program.school.name, major: program.major.name }))}</p>
     </div>
+    ${reverseHtml}
     ${terms.length ? terms.map((items, i) => `<div class="semester">
         <h3>${esc(t("semester_n", { n: i + 1 }))}</h3>
         <ul>${items.map((it) => `<li>${esc(it.raw)}
@@ -3787,9 +4560,9 @@ function go(route) {
   if (location.hash === "#" + route) render();
   else location.hash = route;
 }
-const DATA_ROUTES = new Set(["q1", "q2", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "explore", "major"]);
+const DATA_ROUTES = new Set(["q1", "q2", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "explore", "major", "portfolio"]);
 function navKeyFor(routeName) {
-  if (["q1", "q2", "q3", "q4", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "freelimit"].includes(routeName)) return "diagnosis";
+  if (["profile", "portfolio", "q1", "q2", "q3", "q4", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "freelimit"].includes(routeName)) return "diagnosis";
   if (["explore", "major"].includes(routeName)) return "explore";
   if (routeName === "method") return "method";
   return routeName;
@@ -3817,6 +4590,7 @@ function render(preserveScroll) {
   /* Flow guards: a fresh visit starts with no inputs, so deep links into
      later steps (or a result) route back to the first missing answer
      instead of showing pre-filled choices or a result. */
+  if (name === "portfolio" && (!state.majorCat || !state.from || (!state.gpa && !state.gpaExact))) { go("profile"); return; }
   if (name === "q2" && !state.schoolId) { go("q1"); return; }
   if (name === "q3" && !state.majorId) { go(state.schoolId ? "q2" : "q1"); return; }
   if (name === "q4" && !state.from) { go(state.majorId ? "q3" : state.schoolId ? "q2" : "q1"); return; }
@@ -3826,6 +4600,8 @@ function render(preserveScroll) {
   let html = null;
   switch (name) {
     case "home": html = screenHome(); break;
+    case "profile": html = screenProfile(); break;
+    case "portfolio": html = screenPortfolio(); trackOnce("portfolio_view_" + state.majorCat, "portfolio_view", { major_cat: state.majorCat || "" }); trackOnce("profile_complete_" + state.majorCat, "profile_complete", { major_cat: state.majorCat || "", gpa_exact: state.gpaExact ? "yes" : "range" }); break;
     case "q1": html = screenQ1(); break;
     case "q2": html = screenQ2(); if (!html) { go("q1"); return; } break;
     case "q3": html = screenQ3(); break;
@@ -3903,6 +4679,18 @@ function captureInputs() {
 function validateNext(route) {
   const { name } = parseRoute();
   captureInputs();
+  if (name === "profile") {
+    if (!state.from) { showFlowError(t("err_pick_one")); return false; }
+    if (!state.majorCat) { showFlowError(t("pf_err_major")); return false; }
+    if (state.credits !== null && state.credits !== "") {
+      const cv = parseFloat(state.credits);
+      if (isNaN(cv) || cv < 0 || cv > 200) { showFlowError(t("err_credits")); return false; }
+    }
+    if (state.gpaExact !== null && state.gpaExact !== "") {
+      const v = parseFloat(state.gpaExact);
+      if (isNaN(v) || v < 0 || v > 4) { showFlowError(t("err_gpa_exact")); return false; }
+    } else if (!state.gpa || state.gpa === "none") { showFlowError(t("err_pick_one")); return false; }
+  }
   if (name === "q1" && !state.schoolId) { showFlowError(t("err_pick_school")); return false; }
   if (name === "q2" && !state.majorId) { showFlowError(t("err_pick_major")); return false; }
   if (name === "q3" && !state.from) { showFlowError(t("err_pick_one")); return false; }
@@ -3926,6 +4714,51 @@ document.addEventListener("click", (event) => {
   const route = el.getAttribute("data-route");
   switch (action) {
     case "go": go(route); break;
+    case "start-profile": {
+      resetDiagnosis();
+      track("profile_start", { entry: "home" });
+      go("profile");
+      break;
+    }
+    case "select-major-cat":
+      captureInputs(); state.majorCat = value; saveState(); render(true); break;
+    case "select-region":
+      captureInputs(); state.region = value; saveState(); render(true); break;
+    case "select-budget":
+      captureInputs(); state.budget = value; saveState(); render(true); break;
+    case "select-visa":
+      captureInputs(); state.visa = value; saveState(); render(true); break;
+    case "select-grad":
+      captureInputs(); state.gradGoal = value; saveState(); render(true); break;
+    case "pf-whatif":
+      pfWhatIf = parseFloat(value) || 0; track("whatif_click", { delta: String(pfWhatIf) }); render(true); break;
+    case "pf-unverified":
+      track("unverified_click", { school_id: el.getAttribute("data-school") || "" });
+      go("explore/" + el.getAttribute("data-school"));
+      break;
+    case "pf-copy": {
+      const lines = [t("pf_title2"), t("pf_sub2")];
+      if (pfWhatIf > 0) lines.push(t("pf_whatif_note"));
+      document.querySelectorAll(".pf-card").forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.querySelectorAll("button").forEach((b) => b.remove());
+        lines.push(clone.innerText.replace(/\n+/g, " · "));
+      });
+      const done = () => { const el2 = document.getElementById("pfCopied"); if (el2) el2.textContent = t("pf_copied"); };
+      const fail = () => { const el2 = document.getElementById("pfCopied"); if (el2) el2.textContent = t("pf_copy_fail"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lines.join("\n")).then(done).catch(fail);
+      else fail();
+      track("portfolio_copy_summary", {});
+      break;
+    }
+    case "pf-pick": {
+      state.schoolId = el.getAttribute("data-school");
+      state.majorId = el.getAttribute("data-major");
+      pendingAdd = null; saveState();
+      track("portfolio_pick", { school_id: state.schoolId || "", major_id: state.majorId || "" });
+      go("q5");
+      break;
+    }
     case "start-diagnosis": {
       const preset = pendingTarget;
       resetDiagnosis();
@@ -4004,7 +4837,7 @@ document.addEventListener("click", (event) => {
       break;
     case "retry-data": ensureData().then(render).catch(() => { app().innerHTML = dataErrorHtml(route); }); break;
     case "select-term":
-      state.targetTerm = value; saveState(); render(true); break;
+      captureInputs(); state.targetTerm = value; saveState(); render(true); break;
     case "select-origin-state":
       captureInputs(); state.originState = value; saveState(); render(true); break;
     case "select-residency":
@@ -4127,6 +4960,21 @@ document.addEventListener("click", (event) => {
     }
     case "finish-review": {
       const idx = upsertTarget(state.schoolId, state.majorId);
+      const prog0 = currentProgram();
+      if (prog0) {
+        const ev0 = evaluate(prog0);
+        if (ev0.grade) {
+          if (!Array.isArray(state.gradeHistory)) state.gradeHistory = [];
+          const label = ev0.gradeRange ? ev0.gradeRange[0] + "~" + ev0.gradeRange[1] : ev0.grade;
+          const last = state.gradeHistory[state.gradeHistory.length - 1];
+          if (true) {
+            state.gradeHistory.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 8), date: new Date().toISOString().slice(0, 10), schoolId: prog0.school.id, majorId: prog0.major.id, grade: label });
+            if (state.gradeHistory.length > 20) state.gradeHistory = state.gradeHistory.slice(-20);
+            try { localStorage.setItem("tc_grade_history", JSON.stringify(state.gradeHistory)); } catch (e) {}
+          }
+          saveState();
+        }
+      }
       const program = currentProgram();
       const d = program ? diagnose(program, []) : null;
       track("diagnosis_complete", {
@@ -4215,6 +5063,19 @@ document.addEventListener("click", (event) => {
         : t("p2_feedback_same");
       track("module_complete", { module: routeName, grade_before: before, grade_after: after });
       go("result"); break;
+    }
+    case "whatif-gpa": {
+      const program = moduleProgram();
+      if (!program) break;
+      const delta = parseFloat(value) || 0;
+      const info = pfGpaInfo();
+      const base = info ? info.lo : null;
+      const before = gradeLabelOf(base === null ? evaluate(program) : evaluate(program, { gpa: base }));
+      const ev2 = base === null ? evaluate(program) : evaluate(program, { gpa: Math.min(4, base + delta) });
+      const out = document.getElementById("whatifGpaResult");
+      if (out) out.textContent = t("wi_gpa_result", { delta: "+" + delta.toFixed(1), before, after: gradeLabelOf(ev2) });
+      track("whatif_gpa_preview", { school_id: program.school.id, delta: String(delta) });
+      break;
     }
     case "whatif": {
       const program = moduleProgram();

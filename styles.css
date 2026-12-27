@@ -420,3 +420,13 @@ textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--li
 .match-panel .btn-ghost{width:100%;margin-top:8px}
 .comp-row .sec-sub{margin:6px 0}
 .comp-row .btn-ghost{margin-top:4px}
+
+/* profile-first portfolio cards (2026-12-27) */
+.pf-card .btn-ghost { margin-top: 10px; min-height: 44px; }
+.pf-card .sec-sub { margin: 6px 0; }
+.pf-gpa-bar { position: relative; height: 8px; background: #e5e7eb; border-radius: 4px; margin: 8px 0; }
+.pf-gpa-range { position: absolute; top: 0; height: 8px; background: #93c5fd; border-radius: 4px; }
+.pf-gpa-dot { position: absolute; top: -3px; width: 14px; height: 14px; margin-left: -7px; background: #1d4ed8; border: 2px solid #fff; border-radius: 50%; }
+.pf-unverified-card { display: block; width: 100%; text-align: left; cursor: pointer; }
+.pf-optional { margin-top: 16px; }
+.pf-gpa-span { position: absolute; top: 1px; height: 6px; background: #1d4ed8; border-radius: 3px; opacity: .85; }
