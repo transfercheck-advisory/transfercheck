@@ -551,11 +551,12 @@ ${message}
 
   // SSR for /schools/:schoolId for SEO purposes.
   // P2 (2026-12-25): only the verified island (UCLA, UC Berkeley, UC San
-  // Diego, UC Irvine, Georgia Tech, Michigan, University of Washington)
+  // Diego, UC Irvine, Georgia Tech, Michigan, University of Washington,
+  // University of Virginia)
   // is indexable. Every other school page stays noindex and carries a
   // not-yet-verified notice instead of requirements. Verified majors
   // below mirror app.js VERIFIED_REQUIREMENT_OVERRIDES
-  // (verified !== false) and VERIFIED_DATES as of 2026-12-26; keep the
+  // (verified !== false) and VERIFIED_DATES as of 2026-12-27; keep the
   // two in sync when verification expands.
   // Rules: no statistic without a source, no residency-split admit rates,
   // no admission-probability or exaggerated claims, no freshman-only rules
@@ -698,6 +699,31 @@ ${message}
         ["Political Science", "https://admit.washington.edu/majors/political-science/"],
         ["Psychology", "https://admit.washington.edu/majors/psychology/"],
         ["Sociology", "https://admit.washington.edu/majors/sociology/"]
+      ] },
+      "university-of-virginia-uva-d1b41986": { date: "2026-12-27", majors: [
+        ["Aerospace Engineering (MAE)", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Biology", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Chemical Engineering", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Chemistry", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Civil Engineering", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Computer Engineering (ECE)", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Computer Science (B.A.)", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Computer Science (BSCS)", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Data Science", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Economics", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Electrical Engineering (ECE)", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["English", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["History", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Materials Science & Engineering", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Mathematics", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Mechanical Engineering (MAE)", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Nursing", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Philosophy", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Physics", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Psychology", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Sociology", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Statistics", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
+        ["Systems Engineering", "https://admission.virginia.edu/transfer/transfer-course-requirements"]
       ] }
     };
     const island = VERIFIED_ISLAND[schoolId] || null;
@@ -834,6 +860,17 @@ ${message}
              '容量受限的工程专业要求每门先修课 2.0 以上、先修课累计 GPA 2.5 以上，大学同时说明实际录取 GPA 高于这一底线。',
              '本页不展示按居住区分的录取率。Statistics 专业因官方页面之间的要求表述不一致，未标为已核实。']
       };
+      const UVA_POLICY = {
+        ko: ['UVA 편입은 전공이 아니라 단과대(school of enrollment) 단위로 선발합니다. 인문과학대학(CAS)과 공학·응용과학대학(SEAS)은 전공으로 직접 선발하지 않으며, 입학 후 전공을 선언합니다.',
+             'CAS는 영작문 전체 시퀀스, 외국어 중간 수준(202), QCD 2과목과 7개 영역 각 1과목 이수를 기대합니다(3학년 편입은 대부분 또는 전부, 2학년 편입은 최소 절반, 입학 학년에 따라 영역 추가 2-3과목). SEAS는 미적분 II·다변수 미적분, 미적분 기반 물리 2과목, 화학 1과목, 프로그래밍 입문, 영작문 전체 시퀀스가 기준입니다.',
+             '버지니아 커뮤니티 칼리지(VCCS) 졸업생은 Guaranteed Admission Agreement 요건을 채우면 입학이 보장되는 경로가 있습니다. 거주 구분 합격률은 공식 공개되지 않아 이 페이지에 표시하지 않습니다. Biomedical Engineering은 학과 별도 선수요건이 공식 편입 페이지에 공개되지 않아 검증 전공으로 표시하지 않습니다.'],
+        en: ['UVA admits transfer students to a school of enrollment, not to a major. The College of Arts and Sciences and the School of Engineering and Applied Science do not admit directly to a major; students declare a major after enrolling.',
+             'The College expects the full writing sequence, world language through the intermediate (202) level, two QCD courses, and one course in each of seven Disciplines (most or all for third-year entry, at least half for second-year entry, plus two or three additional Disciplines courses depending on entry year). Engineering expects Calculus II, multivariable calculus, two calculus-based physics courses, one chemistry course, introductory programming, and the full writing sequence.',
+             'Virginia Community College System graduates have a Guaranteed Admission Agreement pathway when its requirements are met. Residency-split admit rates are not officially published and are not shown here. Biomedical Engineering is not marked verified because its department-specific prerequisites are not published on the official transfer page.'],
+        zh: ['UVA 转学按学院（school of enrollment）录取，而不是按专业。文理学院（CAS）与工程与应用科学学院（SEAS）不直接按专业录取，入学后再申报专业。',
+             'CAS 期望完成完整的写作序列、外语中级（202）水平、两门 QCD 课程以及七个领域各一门（三年级入学需完成大部分或全部，二年级入学至少一半，并视入学年级另加两到三门领域课程）。SEAS 的标准为微积分 II、多变量微积分、两门微积分基础物理、一门化学、编程入门与完整的写作序列。',
+             '弗吉尼亚社区学院系统（VCCS）毕业生满足 Guaranteed Admission Agreement 要求时有保证录取路径。按居住区分的录取率官方未公布，本页不予展示。Biomedical Engineering 因学系单独先修要求未在官方转学页面公布，未标为已核实。']
+      };
       const ENGLISH_NOTE = {
         'ucla': { ko:'전공 준비 요건으로 인정 학점 English composition 2과목을 C 이상으로 이수해야 합니다. 시험 점수 기준은 공식 페이지에서 확인하세요.', en:'Major preparation requires two transferable English composition courses with a grade of C or better. Check the official page for test-score standards.', zh:'专业准备要求修完两门可转学分的 English composition 课程且成绩 C 以上。考试分数标准请查看官方页面。' },
         'uc-berkeley-362f972e': { ko:'7-course pattern을 이수하면 TOEFL/IELTS가 필요 없습니다. 이수하지 않은 경우 TOEFL iBT 90(신척도 4.5), IELTS 6.5, Duolingo English Test 115 기준이 적용됩니다.', en:'TOEFL/IELTS is not required if the 7-course pattern is completed. Otherwise TOEFL iBT 90 (4.5 on the new scale), IELTS 6.5, or Duolingo English Test 115 applies.', zh:'完成 7-course pattern 则无需 TOEFL/IELTS。未完成者适用 TOEFL iBT 90（新量表 4.5）、IELTS 6.5 或 Duolingo English Test 115。' },
@@ -841,9 +878,10 @@ ${message}
         'uc-irvine-a176fec7': { ko:'UC 인정 English composition 2과목을 C 이상으로 이수하거나, TOEFL iBT 4.5(2026년 1월 이전 80), IELTS 6.5, Duolingo English Test 115 중 하나로 충족합니다.', en:'Satisfied by two UC-transferable English composition courses with a C or better, or TOEFL iBT 4.5 (80 before January 2026), IELTS 6.5, or Duolingo English Test 115.', zh:'修完两门 UC 可转 English composition 且成绩 C 以上，或 TOEFL iBT 4.5（2026 年 1 月前为 80）、IELTS 6.5、Duolingo English Test 115 之一即可满足。' },
         'university-of-michigan-cc40378b': { ko:'공학대학은 English Composition 동등 과목, Ross와 School of Information은 First-Year Writing 이수를 요구합니다. 국제학생 영어 시험 기준은 공식 페이지에서 확인하세요.', en:'Engineering requires an English Composition equivalent; Ross and the School of Information require First-Year Writing. Check the official page for international English test standards.', zh:'工程学院要求英语写作等同课程，Ross 与信息学院要求 First-Year Writing。国际学生英语考试标准请查看官方页面。' },
         'georgia-tech-776cb90e': { ko:'모든 전공이 English Composition I·II 동등 과목(ENGL 1101/1102, 총 6 semester 학점)을 성적표로 확인합니다. TOEFL/IELTS 점수로는 이 요건을 대신할 수 없습니다.', en:'All majors require English Composition I and II equivalents (ENGL 1101/1102, 6 semester hours) on the transcript. TOEFL/IELTS scores do not satisfy this requirement.', zh:'所有专业都要求成绩单上有 English Composition I·II 等同课程（ENGL 1101/1102，共 6 学期学分）。TOEFL/IELTS 分数不能替代此要求。' },
+        'university-of-virginia-uva-d1b41986': { ko:'영어 시험은 필수가 아니지만 강력히 권장되며, 공식 최소 점수는 없습니다. CAS·SEAS 이수 요건에는 영작문 전체 시퀀스가 포함됩니다.', en:'An English test is not required but is strongly recommended, and there is no official minimum score. College of Arts and Sciences and Engineering transfer requirements include the full English writing sequence.', zh:'英语考试不是必需的，但强烈建议提交，且没有官方最低分数。文理学院与工程学院的转学要求包括完整的英语写作序列。' },
         'university-of-washington-2fde0bf4': { ko:'국제학생 영어 기준은 TOEFL iBT 76(2026년 1월 21일부터 신척도 4.0), IELTS 6.0, Duolingo English Test 110입니다. 면제는 지정된 영어권 국가에서 초·중등 교육을 모두 마친 경우에만 적용됩니다. 여러 전공이 별도로 English Composition 이수를 요구합니다.', en:'The international English standard is TOEFL iBT 76 (4.0 on the new scale from January 21, 2026), IELTS 6.0, or Duolingo English Test 110. Exemption applies only if all primary and secondary education was completed in a listed English-speaking country. Several majors separately require English Composition coursework.', zh:'国际学生英语标准为 TOEFL iBT 76（2026 年 1 月 21 日起新量表 4.0）、IELTS 6.0 或 Duolingo English Test 110。仅当小学与中学教育全部在指定英语国家完成时才可豁免。多个专业还另行要求修完 English Composition 课程。' }
       };
-      const policyBullets = island ? (isUC ? [...UC_POLICY[schoolLang], TAG_NOTE[schoolId][schoolLang]] : schoolId === 'university-of-michigan-cc40378b' ? MICH_POLICY[schoolLang] : isUW ? UW_POLICY[schoolLang] : GT_POLICY[schoolLang]) : [];
+      const policyBullets = island ? (isUC ? [...UC_POLICY[schoolLang], TAG_NOTE[schoolId][schoolLang]] : schoolId === 'university-of-michigan-cc40378b' ? MICH_POLICY[schoolLang] : isUW ? UW_POLICY[schoolLang] : schoolId === 'university-of-virginia-uva-d1b41986' ? UVA_POLICY[schoolLang] : GT_POLICY[schoolLang]) : [];
       const englishNote = island && ENGLISH_NOTE[schoolId] ? ENGLISH_NOTE[schoolId][schoolLang] : null;
       const deadlineBullets = [];
       if (deadlineFall) deadlineBullets.push(SL.fall + ': ' + deadlineFall);
@@ -867,13 +905,15 @@ ${message}
             ? { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 Michigan 공학대학·Ross·School of Information의 편입 요건 페이지이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standards are the Michigan College of Engineering, Ross, and School of Information transfer requirement pages, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 Michigan 工程学院、Ross 与信息学院的转学要求页面，最终认定由大学决定。' }[schoolLang]
             : isUW
             ? { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 UW 입학처 전공 페이지(admit.washington.edu)와 각 학과 페이지이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standards are the UW Admissions major pages (admit.washington.edu) and each department page, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 UW 招生办专业页面（admit.washington.edu）与各学系页面，最终认定由大学决定。' }[schoolLang]
+            : schoolId === 'university-of-virginia-uva-d1b41986'
+            ? { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 UVA 입학처의 Transfer Course Requirements 페이지이며, 선발은 전공이 아니라 단과대 단위입니다. 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standard is the UVA Admission Transfer Course Requirements page, and admission is by school, not by major. Final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 UVA 招生办的 Transfer Course Requirements 页面，录取按学院而非专业。最终认定由大学决定。' }[schoolLang]
             : { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 Georgia Tech의 전공별 Course Requirements 표이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standard is Georgia Tech\'s Course Requirements by Major table, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 Georgia Tech 各专业 Course Requirements 表，最终认定由大学决定。' }[schoolLang] },
         { q: { ko:'검증 완료 표시는 무슨 뜻인가요?', en:'What does the verified mark mean?', zh:'“已核实”标记是什么意思？' }[schoolLang],
           a: { ko:'공식 대학 페이지와 직접 대조한 전공 요건에만 표시하며, 출처 링크와 검증일(' + island.date + ')을 함께 보여드립니다. 합격 보장이 아니며, 요건은 바뀔 수 있어 지원 전 공식 확인이 필요합니다.', en:'It is shown only for major requirements checked directly against official university pages, with the source link and verification date (' + island.date + '). It is not an admission guarantee, and requirements can change, so confirm on the official page before applying.', zh:'仅标示已与大学官方页面直接核对的专业要求，并附来源链接与核实日期（' + island.date + '）。这不是录取保证，要求可能变化，申请前请在官方页面确认。' }[schoolLang] },
         ...(deadlineBullets.length ? [{ q: { ko:'지원 마감은 언제인가요?', en:'When are the application deadlines?', zh:'申请截止日期是什么时候？' }[schoolLang], a: deadlineBullets.join(' · ') + (schoolLang === 'zh' ? '。' : '. ') + SL.checkOfficial }] : [])
       ] : [];
 
-      const islandLinks = [['ucla','UCLA'],['uc-berkeley-362f972e','UC Berkeley'],['uc-san-diego-bc540bcb','UC San Diego'],['uc-irvine-a176fec7','UC Irvine'],['georgia-tech-776cb90e','Georgia Tech'],['university-of-michigan-cc40378b','University of Michigan'],['university-of-washington-2fde0bf4','University of Washington']]
+      const islandLinks = [['ucla','UCLA'],['uc-berkeley-362f972e','UC Berkeley'],['uc-san-diego-bc540bcb','UC San Diego'],['uc-irvine-a176fec7','UC Irvine'],['georgia-tech-776cb90e','Georgia Tech'],['university-of-michigan-cc40378b','University of Michigan'],['university-of-washington-2fde0bf4','University of Washington'],['university-of-virginia-uva-d1b41986','University of Virginia']]
         .filter(([id]) => id !== schoolId)
         .map(([id, name]) => `<a href="/schools/${id}${langSuffix}" style="color:#818cf8;">${name} ${SL.transferReq}</a>`).join(' · ');
 
@@ -914,7 +954,7 @@ ${message}
     <div class="content-text"><ul>
       ${hasSource ? `<li>${escHtml(schoolData.source)}</li>` : ''}
       ${uniqueSources.map(s => `<li><a href="${escHtml(s)}" rel="noopener" style="color:#818cf8;">${escHtml(s)}</a></li>`).join('')}
-      ${isUC ? `<li><a href="https://assist.org" rel="noopener" style="color:#818cf8;">ASSIST.org</a></li><li><a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/" rel="noopener" style="color:#818cf8;">UC Transfer Requirements</a></li>` : schoolId === 'university-of-michigan-cc40378b' ? `<li><a href="https://admissions.umich.edu/apply/transfer-applicants" rel="noopener" style="color:#818cf8;">Michigan Transfer Admission</a></li>` : isUW ? `<li><a href="https://admit.washington.edu/apply/transfer/" rel="noopener" style="color:#818cf8;">UW Transfer Admission</a></li>` : `<li><a href="https://admission.gatech.edu/transfer" rel="noopener" style="color:#818cf8;">Georgia Tech Transfer Admission</a></li>`}
+      ${isUC ? `<li><a href="https://assist.org" rel="noopener" style="color:#818cf8;">ASSIST.org</a></li><li><a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/" rel="noopener" style="color:#818cf8;">UC Transfer Requirements</a></li>` : schoolId === 'university-of-michigan-cc40378b' ? `<li><a href="https://admissions.umich.edu/apply/transfer-applicants" rel="noopener" style="color:#818cf8;">Michigan Transfer Admission</a></li>` : isUW ? `<li><a href="https://admit.washington.edu/apply/transfer/" rel="noopener" style="color:#818cf8;">UW Transfer Admission</a></li>` : schoolId === 'university-of-virginia-uva-d1b41986' ? `<li><a href="https://admission.virginia.edu/transfer" rel="noopener" style="color:#818cf8;">UVA Transfer Admission</a></li>` : `<li><a href="https://admission.gatech.edu/transfer" rel="noopener" style="color:#818cf8;">Georgia Tech Transfer Admission</a></li>`}
     </ul><p>${SL.checkOfficial}</p></div>` : '';
 
       const unverifiedSections = island ? '' : `
