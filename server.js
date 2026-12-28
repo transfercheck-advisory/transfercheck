@@ -724,6 +724,54 @@ ${message}
         ["Sociology", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
         ["Statistics", "https://admission.virginia.edu/transfer/transfer-course-requirements"],
         ["Systems Engineering", "https://admission.virginia.edu/transfer/transfer-course-requirements"]
+      ] },
+      "columbia-university-fafc3474": { date: "2026-12-28", majors: [
+        ["Applied Mathematics", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Applied Physics", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Biomedical Engineering", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Chemical Engineering", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Civil Engineering", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Computer Engineering", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Computer Science", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Earth and Environmental Engineering", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Economics", "https://undergrad.admissions.columbia.edu/faqview?page=2"],
+        ["Electrical Engineering", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["English", "https://undergrad.admissions.columbia.edu/faqview?page=2"],
+        ["Financial Economics", "https://undergrad.admissions.columbia.edu/faqview?page=2"],
+        ["History", "https://undergrad.admissions.columbia.edu/faqview?page=2"],
+        ["Industrial Engineering", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Materials Science and Engineering", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Mechanical Engineering", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Operations Research", "https://undergrad.admissions.columbia.edu/apply/transfer"],
+        ["Philosophy", "https://undergrad.admissions.columbia.edu/faqview?page=2"],
+        ["Political Science", "https://undergrad.admissions.columbia.edu/faqview?page=2"],
+        ["Psychology", "https://undergrad.admissions.columbia.edu/faqview?page=2"],
+        ["Sociology", "https://undergrad.admissions.columbia.edu/faqview?page=2"]
+      ] },
+      "uiuc-766d754c": { date: "2026-12-28", majors: [
+        ["Accounting", "https://transferhandbook.illinois.edu/bus/accountancy/"],
+        ["Aerospace Engineering", "https://transferhandbook.illinois.edu/eng/aerospace-engineering/"],
+        ["Biochemistry", "https://transferhandbook.illinois.edu/las/biochemistry/"],
+        ["Bioengineering", "https://transferhandbook.illinois.edu/eng/bioengineering/"],
+        ["Chemical Engineering", "https://transferhandbook.illinois.edu/las/chemical-engineering/"],
+        ["Chemistry", "https://transferhandbook.illinois.edu/las/chemistry/"],
+        ["Civil Engineering", "https://transferhandbook.illinois.edu/eng/civil-engineering/"],
+        ["Communications", "https://transferhandbook.illinois.edu/las/open-majors/"],
+        ["Computer Engineering", "https://transferhandbook.illinois.edu/eng/computer-engineering/"],
+        ["Computer Science", "https://transferhandbook.illinois.edu/eng/computer-science/"],
+        ["Economics", "https://transferhandbook.illinois.edu/las/economics/"],
+        ["Electrical Engineering", "https://transferhandbook.illinois.edu/eng/electrical-engineering/"],
+        ["Finance", "https://transferhandbook.illinois.edu/bus/finance/"],
+        ["Industrial Engineering", "https://transferhandbook.illinois.edu/eng/industrial-engineering/"],
+        ["Management", "https://transferhandbook.illinois.edu/bus/management/"],
+        ["Marketing", "https://transferhandbook.illinois.edu/bus/marketing/"],
+        ["Mathematics", "https://transferhandbook.illinois.edu/las/mathematics-actuarial-science/"],
+        ["Mechanical Engineering", "https://transferhandbook.illinois.edu/eng/mechanical-engineering/"],
+        ["Physics", "https://transferhandbook.illinois.edu/eng/physics/"],
+        ["Political Science", "https://transferhandbook.illinois.edu/las/open-majors/"],
+        ["Psychology", "https://transferhandbook.illinois.edu/las/psychology/"],
+        ["Public Health", "https://transferhandbook.illinois.edu/ahs/community-health/"],
+        ["Statistics", "https://transferhandbook.illinois.edu/las/statistics/"]
       ] }
     };
     const island = VERIFIED_ISLAND[schoolId] || null;
@@ -871,6 +919,23 @@ ${message}
              'CAS 期望完成完整的写作序列、外语中级（202）水平、两门 QCD 课程以及七个领域各一门（三年级入学需完成大部分或全部，二年级入学至少一半，并视入学年级另加两到三门领域课程）。SEAS 的标准为微积分 II、多变量微积分、两门微积分基础物理、一门化学、编程入门与完整的写作序列。',
              '弗吉尼亚社区学院系统（VCCS）毕业生满足 Guaranteed Admission Agreement 要求时有保证录取路径。按居住区分的录取率官方未公布，本页不予展示。Biomedical Engineering 因学系单独先修要求未在官方转学页面公布，未标为已核实。']
       };
+
+      const COLUMBIA_POLICY = {
+        ko: ['Columbia 편입은 전공이 아니라 단과대(Columbia College 또는 Columbia Engineering/SEAS) 단위로 선발하며, 가을 학기만 모집합니다. 대학은 필수 편입 과목이 없다고 공식 안내합니다.',
+             'Columbia Engineering 지원자는 미적분 2학기, 물리 2학기, 화학 1학기를 마친 것이 합격자 대부분이 거친 패턴으로 안내되며 이는 필수가 아닌 권장입니다. Columbia College는 자교 과목과 내용이 비슷한 과목 수강만 권장합니다. 교수 추천서 2부가 필요하고 최소 24학점이 필요합니다.'],
+        en: ['Columbia admits transfer students to a school (Columbia College or Columbia Engineering), not to a major, for fall entry only. Columbia states there are no courses strictly required for transfer admission.',
+             'For Columbia Engineering, two semesters of calculus, two semesters of physics, and one semester of chemistry are the pattern of most successful applicants, presented as a recommendation, not a requirement. Columbia College recommends only courses similar in content to its own. Two faculty recommendations and a minimum of 24 credits are required.'],
+        zh: ['Columbia 转学按学院（Columbia College 或 Columbia Engineering/SEAS）录取，而不是按专业，且仅秋季入学。大学官方说明没有严格必需的转学课程。',
+             'Columbia Engineering 申请者修完两学期微积分、两学期物理与一学期化学是多数录取者的模式，属于建议而非必需。Columbia College 仅建议修读与本校课程内容相近的课程。需两封教授推荐信，最少 24 学分。']
+      };
+      const UIUC_POLICY = {
+        ko: ['UIUC는 전공별 Transfer Handbook에 필수 과목과 권장 과목, 최소 GPA를 분리해 공개합니다. Grainger 공학대학과 Gies 경영대는 편입 시점에 해당 단과대로 직접 합격해야 하며, 다른 단과대로 입학한 뒤 이동할 수 없습니다.',
+             'Grainger 핸드북 최소 GPA는 3.0(필수·기술 과목 각 B 이상)이고 입학처 가이드라인은 3.5 이상을 권장합니다. Gies는 가을 입학만 가능하고 최소 GPA 3.5입니다. 학점이 50학점 이상이면 일부 전공은 필수 과목이 추가됩니다. 거주 구분 합격률은 이 페이지에 표시하지 않습니다.'],
+        en: ['UIUC publishes required courses, recommended courses, and minimum GPA by major in its Transfer Handbook. Grainger Engineering and Gies Business require direct admission to that college at transfer; students entering another UIUC college cannot later move into them.',
+             'The Grainger handbook minimum is a 3.0 GPA with B or better in each required/technical course, while Admissions guidelines recommend 3.5 or higher. Gies admits for fall only with a 3.5 minimum GPA. Some majors add required courses for applicants with 50 or more credit hours. Residency-split admit rates are not shown on this page.'],
+        zh: ['UIUC 在 Transfer Handbook 中按专业分别公布必修课、推荐课与最低 GPA。Grainger 工程学院与 Gies 商学院要求转学时直接被该学院录取，进入其他学院后不能再转入。',
+             'Grainger 手册最低 GPA 为 3.0（每门必修·技术课 B 以上），招生办指南建议 3.5 以上。Gies 仅秋季入学，最低 GPA 3.5。学分达到 50 以上时部分专业会增加必修课。本页不展示按居住区分的录取率。']
+      };
       const ENGLISH_NOTE = {
         'ucla': { ko:'전공 준비 요건으로 인정 학점 English composition 2과목을 C 이상으로 이수해야 합니다. 시험 점수 기준은 공식 페이지에서 확인하세요.', en:'Major preparation requires two transferable English composition courses with a grade of C or better. Check the official page for test-score standards.', zh:'专业准备要求修完两门可转学分的 English composition 课程且成绩 C 以上。考试分数标准请查看官方页面。' },
         'uc-berkeley-362f972e': { ko:'7-course pattern을 이수하면 TOEFL/IELTS가 필요 없습니다. 이수하지 않은 경우 TOEFL iBT 90(신척도 4.5), IELTS 6.5, Duolingo English Test 115 기준이 적용됩니다.', en:'TOEFL/IELTS is not required if the 7-course pattern is completed. Otherwise TOEFL iBT 90 (4.5 on the new scale), IELTS 6.5, or Duolingo English Test 115 applies.', zh:'完成 7-course pattern 则无需 TOEFL/IELTS。未完成者适用 TOEFL iBT 90（新量表 4.5）、IELTS 6.5 或 Duolingo English Test 115。' },
@@ -879,9 +944,11 @@ ${message}
         'university-of-michigan-cc40378b': { ko:'공학대학은 English Composition 동등 과목, Ross와 School of Information은 First-Year Writing 이수를 요구합니다. 국제학생 영어 시험 기준은 공식 페이지에서 확인하세요.', en:'Engineering requires an English Composition equivalent; Ross and the School of Information require First-Year Writing. Check the official page for international English test standards.', zh:'工程学院要求英语写作等同课程，Ross 与信息学院要求 First-Year Writing。国际学生英语考试标准请查看官方页面。' },
         'georgia-tech-776cb90e': { ko:'모든 전공이 English Composition I·II 동등 과목(ENGL 1101/1102, 총 6 semester 학점)을 성적표로 확인합니다. TOEFL/IELTS 점수로는 이 요건을 대신할 수 없습니다.', en:'All majors require English Composition I and II equivalents (ENGL 1101/1102, 6 semester hours) on the transcript. TOEFL/IELTS scores do not satisfy this requirement.', zh:'所有专业都要求成绩单上有 English Composition I·II 等同课程（ENGL 1101/1102，共 6 学期学分）。TOEFL/IELTS 分数不能替代此要求。' },
         'university-of-virginia-uva-d1b41986': { ko:'영어 시험은 필수가 아니지만 강력히 권장되며, 공식 최소 점수는 없습니다. CAS·SEAS 이수 요건에는 영작문 전체 시퀀스가 포함됩니다.', en:'An English test is not required but is strongly recommended, and there is no official minimum score. College of Arts and Sciences and Engineering transfer requirements include the full English writing sequence.', zh:'英语考试不是必需的，但强烈建议提交，且没有官方最低分数。文理学院与工程学院的转学要求包括完整的英语写作序列。' },
+        'columbia-university-fafc3474': { ko:'영어 기준은 TOEFL iBT 105(신척도 5.5), IELTS 7.5, Duolingo English Test 135입니다.', en:'The English standard is TOEFL iBT 105 (5.5 on the new scale), IELTS 7.5, or Duolingo English Test 135.', zh:'英语标准为 TOEFL iBT 105（新量表 5.5）、IELTS 7.5 或 Duolingo English Test 135。' },
+        'uiuc-766d754c': { ko:'국제학생 영어 기준은 TOEFL iBT 100(신척도 5.0), IELTS 7.5, Duolingo English Test 130입니다. 추천서는 받지 않습니다.', en:'The international English standard is TOEFL iBT 100 (5.0 on the new scale), IELTS 7.5, or Duolingo English Test 130. Recommendation letters are not accepted.', zh:'国际学生英语标准为 TOEFL iBT 100（新量表 5.0）、IELTS 7.5 或 Duolingo English Test 130。不接受推荐信。' },
         'university-of-washington-2fde0bf4': { ko:'국제학생 영어 기준은 TOEFL iBT 76(2026년 1월 21일부터 신척도 4.0), IELTS 6.0, Duolingo English Test 110입니다. 면제는 지정된 영어권 국가에서 초·중등 교육을 모두 마친 경우에만 적용됩니다. 여러 전공이 별도로 English Composition 이수를 요구합니다.', en:'The international English standard is TOEFL iBT 76 (4.0 on the new scale from January 21, 2026), IELTS 6.0, or Duolingo English Test 110. Exemption applies only if all primary and secondary education was completed in a listed English-speaking country. Several majors separately require English Composition coursework.', zh:'国际学生英语标准为 TOEFL iBT 76（2026 年 1 月 21 日起新量表 4.0）、IELTS 6.0 或 Duolingo English Test 110。仅当小学与中学教育全部在指定英语国家完成时才可豁免。多个专业还另行要求修完 English Composition 课程。' }
       };
-      const policyBullets = island ? (isUC ? [...UC_POLICY[schoolLang], TAG_NOTE[schoolId][schoolLang]] : schoolId === 'university-of-michigan-cc40378b' ? MICH_POLICY[schoolLang] : isUW ? UW_POLICY[schoolLang] : schoolId === 'university-of-virginia-uva-d1b41986' ? UVA_POLICY[schoolLang] : GT_POLICY[schoolLang]) : [];
+      const policyBullets = island ? (isUC ? [...UC_POLICY[schoolLang], TAG_NOTE[schoolId][schoolLang]] : schoolId === 'university-of-michigan-cc40378b' ? MICH_POLICY[schoolLang] : isUW ? UW_POLICY[schoolLang] : schoolId === 'university-of-virginia-uva-d1b41986' ? UVA_POLICY[schoolLang] : schoolId === 'columbia-university-fafc3474' ? COLUMBIA_POLICY[schoolLang] : schoolId === 'uiuc-766d754c' ? UIUC_POLICY[schoolLang] : GT_POLICY[schoolLang]) : [];
       const englishNote = island && ENGLISH_NOTE[schoolId] ? ENGLISH_NOTE[schoolId][schoolLang] : null;
       const deadlineBullets = [];
       if (deadlineFall) deadlineBullets.push(SL.fall + ': ' + deadlineFall);
@@ -907,13 +974,17 @@ ${message}
             ? { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 UW 입학처 전공 페이지(admit.washington.edu)와 각 학과 페이지이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standards are the UW Admissions major pages (admit.washington.edu) and each department page, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 UW 招生办专业页面（admit.washington.edu）与各学系页面，最终认定由大学决定。' }[schoolLang]
             : schoolId === 'university-of-virginia-uva-d1b41986'
             ? { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 UVA 입학처의 Transfer Course Requirements 페이지이며, 선발은 전공이 아니라 단과대 단위입니다. 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standard is the UVA Admission Transfer Course Requirements page, and admission is by school, not by major. Final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 UVA 招生办的 Transfer Course Requirements 页面，录取按学院而非专业。最终认定由大学决定。' }[schoolLang]
+            : schoolId === 'columbia-university-fafc3474'
+            ? { ko:'Columbia는 전공별 필수 과목이 없어 빠진 과목 목록 대신 단과대 단위 선발과 권장 과목을 확인합니다. 공식 기준은 Columbia 편입 안내 페이지이며, 최종 인정은 대학이 결정합니다.', en:'Columbia has no major-specific required courses, so instead of a missing-course list you check school-level admission and the recommended courses. The official standard is the Columbia transfer page, and final recognition is decided by the university.', zh:'Columbia 没有按专业的必修课，因此不是查看缺少课程清单，而是确认按学院录取与推荐课程。官方标准为 Columbia 转学页面，最终认定由大学决定。' }[schoolLang]
+            : schoolId === 'uiuc-766d754c'
+            ? { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 UIUC Transfer Handbook의 전공별 요건이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standard is the UIUC Transfer Handbook requirements by major, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 UIUC Transfer Handbook 各专业要求，最终认定由大学决定。' }[schoolLang]
             : { ko:'위 전공 표에서 전공별 진단으로 빠진 과목을 확인할 수 있습니다. 공식 기준은 Georgia Tech의 전공별 Course Requirements 표이며, 최종 인정은 대학이 결정합니다.', en:'Use the diagnosis link for each major in the table above to see missing courses. The official standard is Georgia Tech\'s Course Requirements by Major table, and final recognition is decided by the university.', zh:'可通过上方表格中各专业的诊断链接查看缺少的课程。官方标准为 Georgia Tech 各专业 Course Requirements 表，最终认定由大学决定。' }[schoolLang] },
         { q: { ko:'검증 완료 표시는 무슨 뜻인가요?', en:'What does the verified mark mean?', zh:'“已核实”标记是什么意思？' }[schoolLang],
           a: { ko:'공식 대학 페이지와 직접 대조한 전공 요건에만 표시하며, 출처 링크와 검증일(' + island.date + ')을 함께 보여드립니다. 합격 보장이 아니며, 요건은 바뀔 수 있어 지원 전 공식 확인이 필요합니다.', en:'It is shown only for major requirements checked directly against official university pages, with the source link and verification date (' + island.date + '). It is not an admission guarantee, and requirements can change, so confirm on the official page before applying.', zh:'仅标示已与大学官方页面直接核对的专业要求，并附来源链接与核实日期（' + island.date + '）。这不是录取保证，要求可能变化，申请前请在官方页面确认。' }[schoolLang] },
         ...(deadlineBullets.length ? [{ q: { ko:'지원 마감은 언제인가요?', en:'When are the application deadlines?', zh:'申请截止日期是什么时候？' }[schoolLang], a: deadlineBullets.join(' · ') + (schoolLang === 'zh' ? '。' : '. ') + SL.checkOfficial }] : [])
       ] : [];
 
-      const islandLinks = [['ucla','UCLA'],['uc-berkeley-362f972e','UC Berkeley'],['uc-san-diego-bc540bcb','UC San Diego'],['uc-irvine-a176fec7','UC Irvine'],['georgia-tech-776cb90e','Georgia Tech'],['university-of-michigan-cc40378b','University of Michigan'],['university-of-washington-2fde0bf4','University of Washington'],['university-of-virginia-uva-d1b41986','University of Virginia']]
+      const islandLinks = [['ucla','UCLA'],['uc-berkeley-362f972e','UC Berkeley'],['uc-san-diego-bc540bcb','UC San Diego'],['uc-irvine-a176fec7','UC Irvine'],['georgia-tech-776cb90e','Georgia Tech'],['university-of-michigan-cc40378b','University of Michigan'],['university-of-washington-2fde0bf4','University of Washington'],['university-of-virginia-uva-d1b41986','University of Virginia'],['columbia-university-fafc3474','Columbia University'],['uiuc-766d754c','UIUC (University of Illinois Urbana-Champaign)']]
         .filter(([id]) => id !== schoolId)
         .map(([id, name]) => `<a href="/schools/${id}${langSuffix}" style="color:#818cf8;">${name} ${SL.transferReq}</a>`).join(' · ');
 
@@ -954,7 +1025,7 @@ ${message}
     <div class="content-text"><ul>
       ${hasSource ? `<li>${escHtml(schoolData.source)}</li>` : ''}
       ${uniqueSources.map(s => `<li><a href="${escHtml(s)}" rel="noopener" style="color:#818cf8;">${escHtml(s)}</a></li>`).join('')}
-      ${isUC ? `<li><a href="https://assist.org" rel="noopener" style="color:#818cf8;">ASSIST.org</a></li><li><a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/" rel="noopener" style="color:#818cf8;">UC Transfer Requirements</a></li>` : schoolId === 'university-of-michigan-cc40378b' ? `<li><a href="https://admissions.umich.edu/apply/transfer-applicants" rel="noopener" style="color:#818cf8;">Michigan Transfer Admission</a></li>` : isUW ? `<li><a href="https://admit.washington.edu/apply/transfer/" rel="noopener" style="color:#818cf8;">UW Transfer Admission</a></li>` : schoolId === 'university-of-virginia-uva-d1b41986' ? `<li><a href="https://admission.virginia.edu/transfer" rel="noopener" style="color:#818cf8;">UVA Transfer Admission</a></li>` : `<li><a href="https://admission.gatech.edu/transfer" rel="noopener" style="color:#818cf8;">Georgia Tech Transfer Admission</a></li>`}
+      ${isUC ? `<li><a href="https://assist.org" rel="noopener" style="color:#818cf8;">ASSIST.org</a></li><li><a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/" rel="noopener" style="color:#818cf8;">UC Transfer Requirements</a></li>` : schoolId === 'university-of-michigan-cc40378b' ? `<li><a href="https://admissions.umich.edu/apply/transfer-applicants" rel="noopener" style="color:#818cf8;">Michigan Transfer Admission</a></li>` : isUW ? `<li><a href="https://admit.washington.edu/apply/transfer/" rel="noopener" style="color:#818cf8;">UW Transfer Admission</a></li>` : schoolId === 'university-of-virginia-uva-d1b41986' ? `<li><a href="https://admission.virginia.edu/transfer" rel="noopener" style="color:#818cf8;">UVA Transfer Admission</a></li>` : schoolId === 'columbia-university-fafc3474' ? `<li><a href="https://undergrad.admissions.columbia.edu/apply/transfer" rel="noopener" style="color:#818cf8;">Columbia Transfer Admission</a></li>` : schoolId === 'uiuc-766d754c' ? `<li><a href="https://transferhandbook.illinois.edu/" rel="noopener" style="color:#818cf8;">UIUC Transfer Handbook</a></li>` : `<li><a href="https://admission.gatech.edu/transfer" rel="noopener" style="color:#818cf8;">Georgia Tech Transfer Admission</a></li>`}
     </ul><p>${SL.checkOfficial}</p></div>` : '';
 
       const unverifiedSections = island ? '' : `
