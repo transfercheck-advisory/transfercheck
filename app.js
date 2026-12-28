@@ -1221,6 +1221,32 @@ Object.assign(I18N.ko, {
   rm_term_label: "{n}학기째",
   wi_gpa_title: "GPA가 오르면 등급이 어떻게 바뀔까요?",
   wi_gpa_result: "GPA {delta} 가정 시 등급 {before} → {after} (가정 계산이에요)",
+  wi_btn: "가상 시나리오 확인", wi_btn_sub: "GPA·과목·활동·에세이를 바꾸면 등급과 근거가 어떻게 달라지는지 미리 봐요. 실제 입력은 바뀌지 않아요.",
+  wi_title: "가상 시나리오", wi_sub: "바꾸고 싶은 항목을 눌러보세요. 등급과 요소별 판단이 바로 다시 계산돼요.",
+  wi_now: "지금", wi_after: "가정하면", wi_reset: "가정 초기화", wi_back: "결과로 돌아가기",
+  wi_gpa_q: "GPA가 오르면", wi_courses_q: "빠진 필수 과목을 들으면", wi_courses_sub: "지원 전까지 이수 완료를 가정해요.",
+  wi_upper_q: "상위 과목을 더 들으면", wi_upper_official_sub: "공식 권장·심화 과목이에요. 이수 완료를 가정해요.",
+  wi_upper_suggested_sub: "공식 권장 목록이 없어, 이 전공에서 일반적으로 유리한 과목으로 봐요. 공식 요건은 아니에요.",
+  wi_ec_q: "활동(EC)을 강화하면", wi_ec_assume: "장기 활동 + 리더·성과 + 전공 관련 가정",
+  wi_ec_assume_desc: "한 활동을 1년 이상 이어가고, 역할이나 성과가 있고, 전공과 연결된 상태를 가정해요.",
+  wi_essay_q: "에세이를 완성하면", wi_essay_assume: "주제 확정 + 초안 + 피드백 반영 가정",
+  wi_essay_assume_desc: "주제가 정해지고 초안을 써서 피드백까지 반영한 상태를 가정해요.",
+  wi_already_strong: "이미 강함이에요.",
+  wi_elements_title: "요소별 판단 변화", wi_disclaimer: "가정 계산이에요. 실제 등급은 실제 입력 기준으로만 확정돼요.",
+  wi_same_grade: "등급 문자는 같아도, 준비도 위치와 요소 판단이 달라졌어요.",
+  pos_top: "상단", pos_upper: "중상", pos_mid: "중간", pos_lower: "중하", pos_bottom: "하단",
+  grade_position: "요소별 준비도는 {pos}이에요. 등급은 요건 상한을 적용한 결과예요.",
+  comp_weight_high: "이 진단에서의 반영 비중 높음", comp_weight_mid: "이 진단에서의 반영 비중 보통", comp_weight_low: "이 진단에서의 반영 비중 낮음", comp_weight_none: "이 진단에서는 거의 반영하지 않아요",
+  comp_upper_suggested: "공식 권장 목록이 없어, 이 전공에서 일반적으로 유리한 상위 과목으로 판단해요. 공식 요건은 아니에요.",
+  comp_ec_strong_next: "활동 깊이가 강해요. 성과와 전공 연결을 에세이에서 구체적으로 보여주세요.",
+  comp_essay_strong_next: "에세이 준비가 강해요. 학교별 질문에 맞게 다듬는 단계예요.",
+  chip_suggested: "경쟁력 과목", m1_suggested_desc: "이 전공은 공식 권장 목록이 없어요. 아래는 일반적으로 유리한 상위 과목이에요. 공식 요건은 아니지만 경쟁력 판단에 반영돼요.",
+  p2_ec_outcome_q: "활동 성과나 결과물이 있나요?", ec_outcome_none: "아직 없음", ec_outcome_participated: "참여·완료", ec_outcome_award: "수상·선발·결과물 있음",
+  reason_ec_strong: "활동 기간과 역할이 강해요. 전공과의 연결이 분명하면 더 유리해요.",
+  reason_essay_strong: "에세이 주제와 초안 준비가 강해요.",
+  reason_upper_suggested_done: "공식 요건은 아니지만, 전공 상위 과목을 갖춰 경쟁력이 올라가요.",
+  reason_upper_suggested_gap: "공식 요건은 아니지만, 전공 상위 과목이 비어 있어 합격자 대비 약점이 될 수 있어요.",
+  reason_plus_offset: "활동·에세이 강점이 다른 약점을 일부 보완해요.",
   wi_realism: "지금 {credits}학점을 들은 상태에서는 앞으로 30학점을 전부 A로 받아도 GPA는 약 +{max}까지 오를 수 있어요.",
   rd_title: "재진단 기록",
   rd_change: "이전 등급 {prev} ({date}) → 지금 {now}",
@@ -1358,6 +1384,32 @@ Object.assign(I18N.en, {
   rm_term_label: "Term {n}",
   wi_gpa_title: "What if your GPA rises?",
   wi_gpa_result: "Assuming GPA {delta}: grade {before} → {after} (hypothetical)",
+  wi_btn: "Check a what-if scenario", wi_btn_sub: "See how the grade and its reasons change if your GPA, courses, activities, or essays change. Your actual answers do not change.",
+  wi_title: "What-if scenario", wi_sub: "Tap what you would change. The grade and each element are recalculated right away.",
+  wi_now: "Now", wi_after: "With changes", wi_reset: "Reset scenario", wi_back: "Back to result",
+  wi_gpa_q: "If your GPA rises", wi_courses_q: "If you take the missing required courses", wi_courses_sub: "Assumes completion before applying.",
+  wi_upper_q: "If you add upper courses", wi_upper_official_sub: "Officially recommended courses. Assumes completion.",
+  wi_upper_suggested_sub: "No official list, so these are courses that generally help in this major. Not an official requirement.",
+  wi_ec_q: "If you strengthen activities (EC)", wi_ec_assume: "Assume long-term activity + role/outcome + major relevance",
+  wi_ec_assume_desc: "Assumes one activity sustained over a year, with a role or outcome, connected to your major.",
+  wi_essay_q: "If you finish your essays", wi_essay_assume: "Assume topic set + draft + feedback applied",
+  wi_essay_assume_desc: "Assumes a settled topic, a written draft, and feedback applied.",
+  wi_already_strong: "Already judged strong.",
+  wi_elements_title: "How each element changes", wi_disclaimer: "A hypothetical. Your actual grade uses only your real answers.",
+  wi_same_grade: "The letter is the same, but readiness position and element judgments moved.",
+  pos_top: "upper part", pos_upper: "upper-middle", pos_mid: "middle", pos_lower: "lower-middle", pos_bottom: "lower part",
+  grade_position: "Element readiness: {pos}. The grade applies requirement caps first.",
+  comp_weight_high: "Weight in this check: high", comp_weight_mid: "Weight in this check: moderate", comp_weight_low: "Weight in this check: low", comp_weight_none: "Barely counted in this check",
+  comp_upper_suggested: "No official recommended list, so this is judged on upper courses that generally help in this major. Not an official requirement.",
+  comp_ec_strong_next: "Activity depth is strong. Show the outcome and major connection concretely in your essays.",
+  comp_essay_strong_next: "Essay preparation is strong. Now tailor it to each school's prompts.",
+  chip_suggested: "Competitiveness course", m1_suggested_desc: "This major has no official recommended list. These upper courses generally help. They are not official requirements, but they feed the competitiveness judgment.",
+  p2_ec_outcome_q: "Any outcome or result from your activities?", ec_outcome_none: "Not yet", ec_outcome_participated: "Participated / completed", ec_outcome_award: "Award, selection, or tangible result",
+  reason_ec_strong: "Activity duration and role are strong. A clear major connection helps further.",
+  reason_essay_strong: "Essay topic and draft preparation are strong.",
+  reason_upper_suggested_done: "Not an official requirement, but upper courses in the major lift competitiveness.",
+  reason_upper_suggested_gap: "Not an official requirement, but missing upper courses can be a weakness against admitted students.",
+  reason_plus_offset: "Strength in activities and essays partly offsets another weakness.",
   wi_realism: "With {credits} credits done, even straight A's over the next 30 credits raise your GPA by about +{max} at most.",
   rd_title: "Re-check history",
   rd_change: "Previous grade {prev} ({date}) → now {now}",
@@ -1495,6 +1547,32 @@ Object.assign(I18N.zh, {
   rm_term_label: "第{n}学期",
   wi_gpa_title: "如果GPA提高，等级会怎样？",
   wi_gpa_result: "假设GPA {delta}：等级 {before} → {after}（假设计算）",
+  wi_btn: "查看假设情景", wi_btn_sub: "看看 GPA、课程、活动或文书改变时，等级和依据如何变化。实际答案不会改变。",
+  wi_title: "假设情景", wi_sub: "点选想改变的项目，等级和各要素判定会立即重新计算。",
+  wi_now: "现在", wi_after: "假设后", wi_reset: "重置假设", wi_back: "返回结果",
+  wi_gpa_q: "如果 GPA 提高", wi_courses_q: "如果补上缺少的必修课", wi_courses_sub: "假设申请前修完。",
+  wi_upper_q: "如果多修进阶课程", wi_upper_official_sub: "官方推荐课程，假设修完。",
+  wi_upper_suggested_sub: "没有官方列表，以下是该专业通常有利的课程，不是官方要求。",
+  wi_ec_q: "如果加强活动（EC）", wi_ec_assume: "假设长期活动 + 角色/成果 + 专业相关",
+  wi_ec_assume_desc: "假设一项活动持续一年以上，有角色或成果，并与专业相关。",
+  wi_essay_q: "如果完成文书", wi_essay_assume: "假设主题确定 + 初稿 + 已吸收反馈",
+  wi_essay_assume_desc: "假设主题已定、初稿已写并吸收了反馈。",
+  wi_already_strong: "已判定为强。",
+  wi_elements_title: "各要素判定变化", wi_disclaimer: "这是假设计算。实际等级只按真实答案确定。",
+  wi_same_grade: "等级字母相同，但准备度位置和要素判定已变化。",
+  pos_top: "上段", pos_upper: "中上", pos_mid: "中段", pos_lower: "中下", pos_bottom: "下段",
+  grade_position: "各要素准备度：{pos}。等级先适用要求上限。",
+  comp_weight_high: "本诊断中的权重高", comp_weight_mid: "本诊断中的权重中等", comp_weight_low: "本诊断中的权重低", comp_weight_none: "本诊断中几乎不计",
+  comp_upper_suggested: "没有官方推荐列表，按该专业通常有利的进阶课程判定，不是官方要求。",
+  comp_ec_strong_next: "活动深度很强。在文书中具体展示成果与专业联系。",
+  comp_essay_strong_next: "文书准备很强。现在按各校题目打磨。",
+  chip_suggested: "竞争力课程", m1_suggested_desc: "该专业没有官方推荐列表。以下进阶课程通常有利，不是官方要求，但会影响竞争力判定。",
+  p2_ec_outcome_q: "活动有成果或结果吗？", ec_outcome_none: "暂无", ec_outcome_participated: "参与·完成", ec_outcome_award: "获奖·入选·有成果",
+  reason_ec_strong: "活动时长与角色都很强，与专业联系明确会更有利。",
+  reason_essay_strong: "文书主题与初稿准备很强。",
+  reason_upper_suggested_done: "虽非官方要求，但专业进阶课程齐备能提升竞争力。",
+  reason_upper_suggested_gap: "虽非官方要求，但缺少进阶课程可能成为相对录取者的弱点。",
+  reason_plus_offset: "活动与文书的强项部分弥补了其他弱点。",
   wi_realism: "已修{credits}学分的情况下，接下来30学分全A，GPA最多约提高+{max}。",
   rd_title: "复查记录",
   rd_change: "之前等级 {prev}（{date}）→ 现在 {now}",
@@ -2402,6 +2480,7 @@ function resetDiagnosis() {
   state.schoolId = null; state.majorId = null;
   state.majorCat = null; state.region = null; state.budget = null; state.applyCount = null; state.visa = null; state.gradGoal = null; state.recentGpa = null; state.apIb = null; pfStep = 1; /* gradeHistory survives reset for re-check comparison */
   pfWhatIf = 0;
+  wiState = null;
   state.takenRaw = new Set();
   state.targets = []; state.currentTarget = -1;
   state.exploreSchoolId = null; state.exploreMajorId = null;
@@ -3389,6 +3468,104 @@ const GRADE_ORDER = ["A", "B", "C", "D", "E"];
 function capGrade(grade, cap) {
   return GRADE_ORDER.indexOf(grade) < GRADE_ORDER.indexOf(cap) ? cap : grade;
 }
+
+/* Competitiveness upper courses by major field, used only when the school
+   publishes no official recommended list. These are general major-prep
+   depth signals (what admitted students typically bring), never official
+   requirements — always labeled as such wherever shown. */
+const SUGGESTED_UPPER = {
+  cs: ["Discrete Mathematics", "Data Structures", "Linear Algebra", "Probability and Statistics"],
+  data: ["Linear Algebra", "Probability", "Introduction to Statistics", "Data Structures"],
+  eng: ["Differential Equations", "Linear Algebra", "Statics", "Probability and Statistics"],
+  math: ["Linear Algebra", "Differential Equations", "Discrete Mathematics", "Introduction to Mathematical Proof"],
+  biz: ["Microeconomics", "Macroeconomics", "Financial Accounting", "Business Statistics"],
+  bio: ["Organic Chemistry", "Microbiology", "Genetics", "Statistics"],
+  psych: ["Research Methods in Psychology", "Statistics", "Developmental Psychology", "Abnormal Psychology"],
+  phys: ["Modern Physics", "Differential Equations", "Linear Algebra", "Probability and Statistics"],
+  chem: ["Organic Chemistry", "Quantitative Analysis", "Biochemistry", "Statistics"],
+  hum: ["Research Methods", "Statistics", "Academic Research Writing"]
+};
+const SUGGESTED_UPPER_BY_NAME = [
+  [/political science/i, ["Comparative Politics", "International Relations", "Political Theory", "Research Methods"]],
+  [/sociology/i, ["Social Theory", "Research Methods", "Statistics", "Social Inequality"]],
+  [/communication|media/i, ["Media Theory", "Research Methods", "Statistics", "Public Speaking"]],
+  [/history/i, ["Historiography", "Research Methods", "Academic Research Writing"]],
+  [/^english|literature/i, ["Literary Theory", "Academic Research Writing", "Shakespeare"]],
+  [/philosophy/i, ["Logic", "Ethics", "History of Philosophy", "Academic Research Writing"]],
+  [/climate|earth|environmental science|geology/i, ["Earth System Science", "Statistics", "Geographic Information Systems", "Research Methods"]],
+  [/aeronautics|astronautics|aerospace/i, ["Differential Equations", "Linear Algebra", "Statics", "Probability and Statistics"]]
+];
+/* Major-specific EC advantage: what counts as a strong, major-connected
+   activity differs by field (lab research for bio, projects/competitions
+   for CS, internships/cases for business...). Guidance only — general
+   advising knowledge, never a school requirement. Sourcing design:
+   hidden_files/ec-upper-data-sourcing-2026-12-27.md */
+const EC_PREFERRED_CATS = {
+  cs: ["research", "competition", "work"], data: ["research", "competition", "work"],
+  eng: ["research", "club", "work", "competition"], math: ["research", "tutor", "competition"],
+  biz: ["work", "competition", "club"], bio: ["research", "volunteer", "competition"],
+  psych: ["research", "volunteer", "tutor"], phys: ["research", "tutor", "competition"],
+  chem: ["research", "tutor", "competition"], hum: ["volunteer", "club", "tutor"]
+};
+const EC_GUIDE = {
+  ko: { cs: "이 전공에서는 개인 프로젝트, 해커톤·대회, 연구실, 개발 인턴처럼 결과물이 남는 활동이 강해요.",
+    data: "이 전공에서는 데이터 분석 프로젝트, 통계 연구, 분석 대회처럼 숫자로 보여줄 수 있는 활동이 강해요.",
+    eng: "이 전공에서는 설계 프로젝트, 연구실, 제작 동아리, 엔지니어링 인턴처럼 만들고 검증한 활동이 강해요.",
+    math: "이 전공에서는 수학 연구, 튜터링, 수학 대회, 증명·분석 프로젝트가 강해요.",
+    biz: "이 전공에서는 인턴, 창업·케이스 대회, 재무·마케팅 프로젝트처럼 현장 경험이 강해요.",
+    bio: "이 전공에서는 연구실 경험, 병원·봉사, 과학 대회처럼 실험과 현장 경험이 강해요.",
+    psych: "이 전공에서는 연구실 조교, 상담·봉사, 데이터 분석 경험이 강해요.",
+    phys: "이 전공에서는 연구실 경험, 물리 튜터링, 과학 대회가 강해요.",
+    chem: "이 전공에서는 연구실 경험, 화학 튜터링, 과학 대회가 강해요.",
+    hum: "이 전공에서는 글쓰기·연구, 봉사, 학생회처럼 주제와 연결된 활동이 강해요." },
+  en: { cs: "For this major, activities with a tangible result are strongest: personal projects, hackathons/competitions, research labs, dev internships.",
+    data: "For this major, activities you can show in numbers are strongest: data projects, statistics research, analytics competitions.",
+    eng: "For this major, building and testing things is strongest: design projects, research labs, maker clubs, engineering internships.",
+    math: "For this major, math research, tutoring, math competitions, and proof/analysis projects are strongest.",
+    biz: "For this major, field experience is strongest: internships, startup/case competitions, finance or marketing projects.",
+    bio: "For this major, lab and field experience is strongest: research labs, hospital volunteering, science competitions.",
+    psych: "For this major, research assistant work, counseling/volunteering, and data analysis experience are strongest.",
+    phys: "For this major, research labs, physics tutoring, and science competitions are strongest.",
+    chem: "For this major, research labs, chemistry tutoring, and science competitions are strongest.",
+    hum: "For this major, topic-connected activities are strongest: writing/research, volunteering, student government." },
+  zh: { cs: "该专业最有力的是有成果的活动：个人项目、黑客松/竞赛、研究室、开发实习。",
+    data: "该专业最有力的是能用数字展示的活动：数据分析项目、统计研究、分析竞赛。",
+    eng: "该专业最有力的是动手制作与验证：设计项目、研究室、制作社团、工程实习。",
+    math: "该专业最有力的是数学研究、辅导、数学竞赛、证明/分析项目。",
+    biz: "该专业最有力的是现场经验：实习、创业/案例竞赛、财务或营销项目。",
+    bio: "该专业最有力的是实验与现场经验：研究室、医院志愿服务、科学竞赛。",
+    psych: "该专业最有力的是研究助理、咨询/志愿服务、数据分析经验。",
+    phys: "该专业最有力的是研究室、物理辅导、科学竞赛。",
+    chem: "该专业最有力的是研究室、化学辅导、科学竞赛。",
+    hum: "该专业最有力的是与主题相关的活动：写作/研究、志愿服务、学生会。" }
+};
+function ecGuideFor(program) {
+  const cat = majorCategoryOf(program.major.name);
+  return cat && EC_GUIDE[lang] ? EC_GUIDE[lang][cat] || "" : "";
+}
+function majorCategoryOf(majorName) {
+  const name = majorName || "";
+  if (/aeronautics|astronautics|nuclear|earth systems/i.test(name)) return "eng";
+  if (/climate|meteorology/i.test(name)) return "hum";
+  if (/nursing/i.test(name)) return "bio";
+  if (/physics/i.test(name) && !/engineering/i.test(name)) return "phys";
+  if (/chemistry/i.test(name) && !/engineering|biochem/i.test(name)) return "chem";
+  for (const cat of Object.keys(SUGGESTED_UPPER)) {
+    if ((CAT_PATTERNS[cat] || []).some((re) => re.test(name))) return cat;
+  }
+  return null;
+}
+function suggestedUpperCourses(program) {
+  if (program.recommendedCourses.length) return [];
+  const byName = SUGGESTED_UPPER_BY_NAME.find(([re]) => re.test(program.major.name || ""));
+  const cat = majorCategoryOf(program.major.name);
+  const list = byName ? byName[1] : cat ? SUGGESTED_UPPER[cat] : [];
+  if (!list.length) return [];
+  const taken = new Set([...program.requiredCourses, ...program.recommendedCourses]
+    .flatMap((raw) => [normalizeText(raw), ...canonicalIds(raw)]));
+  return list.filter((name) =>
+    !taken.has(normalizeText(name)) && !canonicalIds(name).some((id) => taken.has(id)));
+}
 function evaluate(program, opts) {
   opts = opts || {};
   const contract = opts.contract !== undefined ? opts.contract : contractFor(program.school.id);
@@ -3396,8 +3573,13 @@ function evaluate(program, opts) {
   const w = contract ? weightsFor(contract) : null;
   const gpa = opts.gpa !== undefined ? opts.gpa : gpaNumeric();
   const statusOf = opts.statusOf || courseStatusOf;
-  const req = program.requiredCourses.map((raw) => ({ raw, status: labAdjustedStatus(raw, statusOf(raw)), lectureStatus: statusOf(raw) }));
-  const rec = program.recommendedCourses.map((raw) => ({ raw, status: labAdjustedStatus(raw, statusOf(raw)) }));
+  const doneRaws = opts.doneRaws || null; /* what-if: completion assumed, lab included */
+  const adj = (raw) => doneRaws && doneRaws.has(raw) ? "done" : labAdjustedStatus(raw, statusOf(raw));
+  const req = program.requiredCourses.map((raw) => ({ raw, status: adj(raw), lectureStatus: statusOf(raw) }));
+  const upperSuggested = suggestedUpperCourses(program);
+  const upperSource = program.recommendedCourses.length ? "official" : upperSuggested.length ? "suggested" : "none";
+  const rec = (program.recommendedCourses.length ? program.recommendedCourses : upperSuggested)
+    .map((raw) => ({ raw, status: adj(raw) }));
   const reqDone = req.filter((r) => r.status === "done");
   const reqPlanned = req.filter((r) => r.status === "planned");
   const reqMissing = req.filter((r) => r.status === "missing");
@@ -3510,7 +3692,7 @@ function evaluate(program, opts) {
   if (gpa !== null && admit) {
     /* Range input that straddles the admitted floor is not judged by its
        midpoint — position stays unconfirmed until an exact GPA is given. */
-    const rangeM = !state.gpaExact && state.gpa ? String(state.gpa).match(/^(\d\.\d)-(\d\.\d)$/) : null;
+    const rangeM = !opts.hypothetical && !state.gpaExact && state.gpa ? String(state.gpa).match(/^(\d\.\d)-(\d\.\d)$/) : null;
     if (rangeM && parseFloat(rangeM[1]) < admit.lo && parseFloat(rangeM[2]) >= admit.lo) {
       gpaStrength = "unknown";
       reasons.push({ key: "reason_gpa_range_straddle", vars: { range: admit.label } });
@@ -3524,7 +3706,7 @@ function evaluate(program, opts) {
   } else if (gpa !== null && gateGpa !== null) {
     gpaStrength = gpa >= gateGpa + 0.4 ? "ok" : gpa >= gateGpa ? "weak" : "critical";
   } else if (gpa === null) unknowns++;
-  if (!state.gpaExact && state.gpa && state.gpa !== "none") unknowns++; /* range input: grade is a range */
+  if (!opts.hypothetical && !state.gpaExact && state.gpa && state.gpa !== "none") unknowns++; /* range input: grade is a range */
   let reqStrength = "ok";
   if (expectation) {
     const answered = reqDone.length + reqPlanned.length + reqMissing.length;
@@ -3540,13 +3722,23 @@ function evaluate(program, opts) {
   else if (req.length && !reqUnknown.length) reasons.push({ key: "reason_required_done", vars: {} });
   let upperStrength = "unknown";
   const recAnswered = rec.filter((r) => r.status && r.status !== "unknown").length;
-  if (rec.length && recAnswered < rec.length) unknowns++;
+  if (upperSource === "official" && rec.length && recAnswered < rec.length) unknowns++;
   if (rec.length && recAnswered) {
-    /* Unknown answers neither punish nor erase confirmed gaps: strength is
-       judged on answered courses, unknowns only widen the grade range. */
-    const ratio = recDone.length / recAnswered;
-    upperStrength = ratio >= 0.8 ? "strong" : ratio >= 0.5 ? "ok" : "weak";
-    reasons.push({ key: upperStrength === "weak" ? "reason_rec_gap" : "reason_rec_done", vars: { done: recDone.length, total: rec.length } });
+    /* Official list: judged on answered courses, unknowns widen the range.
+       Suggested list: optional depth, so unanswered never widens the range
+       and weakness is only called once most of the list is answered. */
+    const ratio = upperSource === "suggested" ? recDone.length / rec.length : recDone.length / recAnswered;
+    if (upperSource === "suggested" && (rec.length < 3 || recAnswered < Math.ceil(rec.length / 2)) && recDone.length < 2) {
+      upperStrength = recDone.length ? "ok" : "unknown";
+    } else {
+      upperStrength = ratio >= 0.75 ? "strong" : ratio >= 0.5 ? "ok" : "weak";
+    }
+    if (upperStrength !== "unknown") {
+      reasons.push({ key: upperSource === "suggested"
+        ? (upperStrength === "weak" ? "reason_upper_suggested_gap" : "reason_upper_suggested_done")
+        : (upperStrength === "weak" ? "reason_rec_gap" : "reason_rec_done"),
+        vars: { done: recDone.length, total: rec.length } });
+    }
   }
   if (req.some((r) => r.lectureStatus === "done" && r.status !== "done")) reasons.push({ key: "reason_lab_missing", vars: {} });
   const ccc = state.from === "cc" && state.originState === "ca";
@@ -3568,16 +3760,25 @@ function evaluate(program, opts) {
     if (belowCount) reasons.push({ key: "reason_grades_below", vars: { n: belowCount } });
   }
   let ecStrength = "unknown", essayStrength = "unknown", recStrength = "unknown";
+  let ecPts = null, essayPts = null;
   if (mod.ecDone) {
+    /* Agency-style depth: kind, duration, role, major relevance, outcome.
+       Each signal counts; depth, not the number of activities. */
     const cats = (mod.ecCats || []).filter((c) => c !== "none");
     let pts = 0;
     if (cats.length) pts++;
     if (mod.ecDuration === "term" || mod.ecDuration === "long") pts++;
     if (mod.ecDuration === "long") pts++;
     if (mod.ecRole === "leader" || mod.ecRole === "founder") pts++;
-    if (mod.ecRelated === "yes") pts++;
-    ecStrength = pts >= 3 ? "ok" : "weak";
-    if (w && w.ec > 0) reasons.push({ key: ecStrength === "weak" ? "reason_ec_weak" : "reason_ec_ok", vars: {} });
+    const prefCats = EC_PREFERRED_CATS[majorCategoryOf(program.major.name)] || [];
+    if (mod.ecRelated === "yes" ||
+        (mod.ecRelated !== "no" && cats.some((c) => prefCats.includes(c)))) pts++;
+    if (mod.ecOutcome === "award") pts++;
+    else if (mod.ecOutcome === "participated" && mod.ecDuration === "long") pts++;
+    if (!cats.length) pts = 0; /* "nothing notable" cannot become strong via other chips */
+    ecPts = pts;
+    ecStrength = pts >= 5 ? "strong" : pts >= 3 ? "ok" : "weak";
+    if (w && w.ec > 0) reasons.push({ key: ecStrength === "weak" ? "reason_ec_weak" : ecStrength === "strong" ? "reason_ec_strong" : "reason_ec_ok", vars: {} });
   }
   if (mod.essayDone) {
     let pts = 0;
@@ -3585,8 +3786,10 @@ function evaluate(program, opts) {
     if (mod.essayWhy === "yes") pts++;
     if (mod.essayStatus === "draft" || mod.essayStatus === "revised") pts++;
     if (mod.essayFeedback === "yes") pts++;
-    essayStrength = pts >= 3 ? "ok" : "weak";
-    if (w && w.essay > 0) reasons.push({ key: essayStrength === "weak" ? "reason_essay_weak" : "reason_essay_ok", vars: {} });
+    const essayMax = w && w.structure === "holistic" ? 4 : 3; /* why-question only asked at holistic schools */
+    essayPts = pts;
+    essayStrength = pts >= essayMax ? "strong" : pts >= essayMax - 1 ? "ok" : "weak";
+    if (w && w.essay > 0) reasons.push({ key: essayStrength === "weak" ? "reason_essay_weak" : essayStrength === "strong" ? "reason_essay_strong" : "reason_essay_ok", vars: {} });
     if (w && w.rec > 0) {
       /* Unanswered is unknown, never punished as weak. */
       recStrength = mod.recStatus === "yes" ? "ok" : mod.recStatus ? "weak" : "unknown";
@@ -3614,21 +3817,24 @@ function evaluate(program, opts) {
     grade = "A";
     const weakCaps = [];
     const applyWeak = (strength, weight, isCore) => {
-      if (strength === "critical") weakCaps.push(weight >= 20 ? "D" : "C");
-      else if (strength === "weak") weakCaps.push(weight >= 20 ? "C" : "B");
+      if (strength === "critical") weakCaps.push({ cap: weight >= 20 ? "D" : "C", core: isCore });
+      else if (strength === "weak") weakCaps.push({ cap: weight >= 20 ? "C" : "B", core: isCore });
     };
     applyWeak(gpaStrength, w.gpa, true);
     applyWeak(reqStrength, w.required, true);
-    applyWeak(upperStrength, w.upper, false);
+    if (upperSource === "official") applyWeak(upperStrength, w.upper, false);
+    /* Suggested competitiveness courses inform position/reasons only —
+       an unverified general list must never cap the grade like an
+       official requirement. */
     /* Essay/EC: measured modules cap by weight; unmeasured holistic =>
        unknown range; comprehensive => A blocked only; screening => ignored. */
-    if (mod.gradesDone && belowCount >= 2 && reqDone.length && belowCount / reqDone.length >= 0.25) weakCaps.push("B");
+    if (mod.gradesDone && belowCount >= 2 && reqDone.length && belowCount / reqDone.length >= 0.25) weakCaps.push({ cap: "B", core: true });
     /* Screening-level weights (<=5) never cap the grade: those schools
        barely use essay/EC, so preparation there must not drag a strong
        academic profile down. */
     if (mod.ecDone && w.ec > 5) applyWeak(ecStrength, w.ec, false);
     if (mod.essayDone && w.essay > 5) {
-      if (w.essay >= 15 && mod.essayTopic !== "yes" && mod.essayStatus === "none") weakCaps.push("D"); /* unanswered topic does not dodge the cap */
+      if (w.essay >= 15 && mod.essayTopic !== "yes" && mod.essayStatus === "none") weakCaps.push({ cap: "D", core: false }); /* unanswered topic does not dodge the cap */
       else applyWeak(essayStrength, w.essay, false);
     }
     if (mod.essayDone && w.rec > 5 && recStrength !== "unknown") applyWeak(recStrength, w.rec, false);
@@ -3638,8 +3844,20 @@ function evaluate(program, opts) {
       if (w.structure === "holistic" && (w.essay + w.ec) >= 20) essayEcUnknown = true;
       else if (w.structure === "comprehensive" && (w.essay + w.ec) >= 15) essayEcUnknown = true;
     }
-    for (const cap of weakCaps) grade = capGrade(grade, cap);
-    if (weakCaps.filter((c) => c === "B").length >= 2) grade = capGrade(grade, "C");
+    /* Plus factors: two or more strong non-core elements (upper courses,
+       EC depth, essay) partly offset one non-core weakness, the way a
+       holistic reader weighs a profile. Core GPA/required caps never move. */
+    const strongPlus = [ecStrength, essayStrength].filter((x) => x === "strong").length; /* suggested/official upper never lifts grade */
+    let capsToApply = weakCaps;
+    if (strongPlus >= 2) {
+      const idx = weakCaps.findIndex((c) => !c.core && c.cap === "B");
+      if (idx >= 0) {
+        capsToApply = weakCaps.filter((_, i) => i !== idx);
+        reasons.unshift({ key: "reason_plus_offset", vars: {} });
+      }
+    }
+    for (const c of capsToApply) grade = capGrade(grade, c.cap);
+    if (capsToApply.filter((c) => c.cap === "B").length >= 2) grade = capGrade(grade, "C");
     if (contract.competitive_gpa_eng && (program.conditions || []).some((c) => /Competitive applicants have GPA/i.test(c)) && gpa !== null && gpa < contract.competitive_gpa_eng) {
       grade = capGrade(grade, "C"); /* official competitive guideline, not a hard gate */
       reasons.unshift({ key: "reason_gpa_competitive", vars: { min: contract.competitive_gpa_eng } });
@@ -3661,8 +3879,25 @@ function evaluate(program, opts) {
     else if (reqMissing.length && schedule === "tight") grade = capGrade(grade, "C");
     /* CCC priority is shown as a reason only. It never overrides a cap:
        the grade doc's worked example keeps UCLA at C despite CCC priority. */
+    /* Range GPA: the band must cover the whole input range. If the low
+       end would cap two or more letters below the midpoint grade, the
+       grade is held until an exact GPA is given. */
+    if (!opts.hypothetical && admit && !state.gpaExact && state.gpa) {
+      const rm = String(state.gpa).match(/^(\d\.\d)-(\d\.\d)$/);
+      if (rm) {
+        const lo = parseFloat(rm[1]);
+        const loStrength = lo < admit.lo - 0.15 ? "critical" : lo < admit.lo ? "weak" : lo <= admit.hi ? "ok" : "strong";
+        const worstCap = loStrength === "critical" ? (w.gpa >= 20 ? "D" : "C")
+          : loStrength === "weak" ? (w.gpa >= 20 ? "C" : "B") : null;
+        if (worstCap && GRADE_ORDER.indexOf(worstCap) > GRADE_ORDER.indexOf(grade)) {
+          const diff = GRADE_ORDER.indexOf(worstCap) - GRADE_ORDER.indexOf(grade);
+          if (diff >= 2) { gradeRange = [grade, worstCap]; grade = null; }
+          else gradeRange = [grade, worstCap];
+        }
+      }
+    }
     /* range for user-unknowns */
-    if (grade !== "E" && (unknowns > 0 || essayEcUnknown)) {
+    if (grade && grade !== "E" && (unknowns > 0 || essayEcUnknown)) {
       const down = GRADE_ORDER[Math.min(3, GRADE_ORDER.indexOf(grade) + (essayEcUnknown && w.structure === "holistic" ? 2 : unknowns >= 3 ? 2 : 1))];
       if (down !== grade) gradeRange = [grade, down];
       if (gradeRange && GRADE_ORDER.indexOf(down) - GRADE_ORDER.indexOf(grade) >= 2 && unknowns >= 3) grade = null; /* too wide: hold */
@@ -3674,7 +3909,40 @@ function evaluate(program, opts) {
     else if (essayStrength === "weak" || ecStrength === "weak") upKey = "up_unknown";
     else if (unknowns > 0) upKey = "up_unknown";
   }
-  return { grade, gradeRange, canGrade, gates, reasons: reasons.slice(0, 4), upKey,
+  /* Position within the letter: weighted element points, known elements
+     only. This is what moves when EC/upper/GPA improve inside one letter;
+     it is a readiness position, never a probability or a total score. */
+  const strengthPts = { critical: 0.05, weak: 0.3, ok: 0.65, strong: 0.95 };
+  let gpaPts = null;
+  if (gpa !== null && admit) {
+    const lo = admit.lo - 0.3, hi = admit.hi + 0.1;
+    gpaPts = Math.max(0, Math.min(1, (gpa - lo) / (hi - lo)));
+  } else if (gpaStrength !== "unknown") gpaPts = strengthPts[gpaStrength];
+  else if (gpa !== null) gpaPts = Math.max(0, Math.min(1, (gpa - 2.5) / 1.5)); /* position only; no admitted-range claim */
+  const elementPoints = {
+    gpa: gpaPts,
+    required: req.length && (reqDone.length + reqPlanned.length + reqMissing.length) >= Math.ceil(req.length / 2)
+      ? Math.max(0, Math.min(1, (reqDone.length + reqPlanned.length * 0.6) / req.length)) : null,
+    upper: rec.length && recAnswered >= Math.ceil(rec.length / 2) ? recDone.length / rec.length : null,
+    ec: ecPts !== null ? ecPts / 6 : null,
+    essay: essayPts !== null ? Math.min(1, essayPts / (w && w.structure === "holistic" ? 4 : 3)) : null
+  };
+  let position = null, positionScore = null;
+  if (w) {
+    let sum = 0, wsum = 0;
+    for (const k of ["gpa", "required", "upper", "ec", "essay"]) {
+      if (elementPoints[k] === null || !w[k]) continue;
+      sum += elementPoints[k] * w[k]; wsum += w[k];
+    }
+    const totalW = ["gpa", "required", "upper", "ec", "essay"].reduce((a, k) => a + (w[k] || 0), 0);
+    if (wsum && wsum >= totalW * 0.5 && unknowns < 3) {
+      const score = sum / wsum;
+      positionScore = score;
+      position = score >= 0.75 ? "top" : score >= 0.58 ? "upper" : score >= 0.42 ? "mid" : score >= 0.25 ? "lower" : "bottom";
+    }
+  }
+  return { grade, gradeRange, canGrade, gates, reasons: reasons.slice(0, 5), upKey, position, positionScore, elementPoints,
+    upperSource, upperSuggested, ecPts, essayPts,
     schedule, unknowns, admit, weights: w, contract,
     counts: { reqTotal: req.length, reqDone: reqDone.length, reqPlanned: reqPlanned.length,
       reqMissing: reqMissing.length, reqUnknown: reqUnknown.length,
@@ -3682,7 +3950,7 @@ function evaluate(program, opts) {
     missingRaws: reqMissing.map((r) => r.raw), unknownRaws: reqUnknown.map((r) => r.raw),
     recMissingRaws: rec.filter((r) => r.status === "missing").map((r) => r.raw),
     recUnknownCount: rec.filter((r) => !r.status || r.status === "unknown").length,
-    strengths: { gpa: gpaStrength, upper: upperStrength, ec: ecStrength, essay: essayStrength },
+    strengths: { gpa: gpaStrength, required: reqStrength, upper: upperStrength, ec: ecStrength, essay: essayStrength },
     gpaValue: gpa, gateGpa,
     prereqGpa, belowCount, ecStrength, essayStrength, recStrength };
 }
@@ -3812,14 +4080,14 @@ function courseRowP1(raw, kind) {
   const subs = expandRangeRaw(raw);
   if (subs) {
     return `<div class="course p1-course range-course">
-      <div class="course-top"><span class="c-name">${esc(raw)}</span><span class="chip-kind">${esc(t(kind === "required" ? "chip_required" : "chip_recommended"))}</span></div>
+      <div class="course-top"><span class="c-name">${esc(raw)}</span><span class="chip-kind">${esc(t(kind === "required" ? "chip_required" : kind === "suggested" ? "chip_suggested" : "chip_recommended"))}</span></div>
       <div class="ladder-q">${esc(t("p1_ladder_each"))}</div>
       ${subs.map((sub) => `<div class="sub-course"><div class="course-top"><span class="c-name">${esc(sub)}</span></div>
         ${statusChipsHtml(sub)}${labChipsHtml(sub)}</div>`).join("")}
     </div>`;
   }
   return `<div class="course p1-course">
-    <div class="course-top"><span class="c-name">${esc(raw)}</span><span class="chip-kind">${esc(t(kind === "required" ? "chip_required" : "chip_recommended"))}</span></div>
+    <div class="course-top"><span class="c-name">${esc(raw)}</span><span class="chip-kind">${esc(t(kind === "required" ? "chip_required" : kind === "suggested" ? "chip_suggested" : "chip_recommended"))}</span></div>
     ${statusChipsHtml(raw)}${labChipsHtml(raw)}
   </div>`;
 }
@@ -3979,6 +4247,7 @@ function gradeCardHtml(program, ev) {
     <div class="grade-top"><span class="grade-badge">${esc(ev.gradeRange ? ev.gradeRange[0] + "~" + ev.gradeRange[1] : ev.grade)}</span>
     <span class="sched-label">${esc(t(schedKey))}</span></div>
     <div class="grade-title">${esc(title)}</div>
+    ${ev.position ? `<p class="grade-position">${esc(t("grade_position", { grade: ev.grade, pos: t("pos_" + ev.position) }))}</p>` : ""}
     <ul class="grade-reasons">${ev.reasons.map((r) => `<li>${esc(t(r.key, r.vars))}</li>`).join("")}</ul>
     <p class="grade-up">↑ ${esc(t(ev.upKey))}</p>
     <p class="grade-not-prob">${esc(t("grade_not_prob"))}</p>
@@ -3992,8 +4261,10 @@ function competitivenessHtml(program, ev) {
     const cls = strength === "strong" || strength === "ok" ? "ok" : strength === "unknown" || strength === "na" ? "rec" : "miss";
     return `<span class="c-state ${cls}">${esc(t(key))}</span>`;
   };
-  const row = (titleKey, strength, body, route) => `<div class="course comp-row">
+  const weightLabel = (weight) => weight >= 15 ? "comp_weight_high" : weight >= 8 ? "comp_weight_mid" : weight > 0 ? "comp_weight_low" : "comp_weight_none";
+  const row = (titleKey, strength, body, route, weight) => `<div class="course comp-row">
     <div class="course-top"><span class="c-name">${esc(t(titleKey))}</span>${chip(strength)}</div>
+    ${weight !== undefined && w ? `<p class="comp-weight">${esc(t(weightLabel(weight)))}</p>` : ""}
     <p class="sec-sub">${body}</p>
     ${route ? `<button class="btn-ghost" data-action="go" data-route="${route}">${esc(t("comp_check_btn"))}</button>` : ""}
   </div>`;
@@ -4004,19 +4275,20 @@ function competitivenessHtml(program, ev) {
   const gpaNext = ev.strengths.gpa === "weak" || ev.strengths.gpa === "critical" ? " " + esc(t("comp_gpa_next")) : "";
   const upperBody = ev.counts.recTotal
     ? esc(t("comp_upper_count", { done: ev.counts.recDone, total: ev.counts.recTotal })) +
+      (ev.upperSource === "suggested" ? "<br>" + esc(t("comp_upper_suggested")) : "") +
       (ev.recMissingRaws.length ? "<br>" + esc(t("comp_upper_missing", { list: ev.recMissingRaws.slice(0, 4).join(", ") })) : "") +
-      (ev.recUnknownCount ? "<br>" + esc(t("comp_upper_unknown", { n: ev.recUnknownCount })) : "") +
+      (ev.recUnknownCount && ev.upperSource === "official" ? "<br>" + esc(t("comp_upper_unknown", { n: ev.recUnknownCount })) : "") +
       " " + esc(t("comp_upper_next"))
     : esc(t("comp_upper_none"));
-  const ecBody = esc(t(!state.modules.ecDone ? "comp_ec_notyet" : ev.strengths.ec === "weak" ? "comp_ec_weak_next" : "comp_ec_ok_next"));
-  const essayBody = esc(t(!state.modules.essayDone ? "comp_essay_notyet" : ev.strengths.essay === "weak" ? "comp_essay_weak_next" : "comp_essay_ok_next"));
+  const ecBody = esc(t(!state.modules.ecDone ? "comp_ec_notyet" : ev.strengths.ec === "weak" ? "comp_ec_weak_next" : ev.strengths.ec === "strong" ? "comp_ec_strong_next" : "comp_ec_ok_next"));
+  const essayBody = esc(t(!state.modules.essayDone ? "comp_essay_notyet" : ev.strengths.essay === "weak" ? "comp_essay_weak_next" : ev.strengths.essay === "strong" ? "comp_essay_strong_next" : "comp_essay_ok_next"));
   return `<div class="section"><h2>${esc(t("comp_title"))}</h2>
     <p class="sec-sub">${esc(t("comp_sub"))}</p>
     <div class="course-list">
-      ${row("comp_gpa", ev.strengths.gpa, gpaBody + gpaNext + (state.apIb === "some" ? "<br>" + esc(t("pf_apib_note")) : ""), null)}
-      ${row("comp_upper", ev.counts.recTotal ? ev.strengths.upper : "na", upperBody, ev.counts.recTotal ? "m1" : null)}
-      ${row("comp_ec", ev.strengths.ec, ecBody, "m3")}
-      ${row("comp_essay", ev.strengths.essay, essayBody, "m4")}
+      ${row("comp_gpa", ev.strengths.gpa, gpaBody + gpaNext + (state.apIb === "some" ? "<br>" + esc(t("pf_apib_note")) : ""), null, w ? w.gpa : undefined)}
+      ${row("comp_upper", ev.counts.recTotal ? ev.strengths.upper : "na", upperBody, ev.counts.recTotal ? "m1" : null, w ? w.upper : undefined)}
+      ${row("comp_ec", w && w.ec === 0 ? "na" : ev.strengths.ec, ecBody, w && w.ec > 0 ? "m3" : null, w ? w.ec : undefined)}
+      ${row("comp_essay", w && w.essay === 0 ? "na" : ev.strengths.essay, essayBody, w && w.essay > 0 ? "m4" : null, w ? w.essay : undefined)}
     </div></div>`;
 }
 function gateChecklistHtml(ev) {
@@ -4032,11 +4304,14 @@ function screenM1() {
   if (!target) return null;
   const program = resolveProgram(target.schoolId, target.majorId);
   if (!program) return null;
+  const suggested = suggestedUpperCourses(program);
   return `<div class="wrap flow">
-    <div class="flow-head"><h1 class="q-title">${esc(t("m1_title"))}</h1><p class="q-sub">${esc(t("m1_desc"))}</p></div>
+    <div class="flow-head"><h1 class="q-title">${esc(t("m1_title"))}</h1><p class="q-sub">${esc(t(suggested.length ? "m1_suggested_desc" : "m1_desc"))}</p></div>
     <div class="course-list">${program.recommendedCourses.length
       ? program.recommendedCourses.map((raw) => courseRowP1(raw, "recommended")).join("")
-      : `<div class="empty-state">${esc(t("roadmap_empty"))}</div>`}</div>
+      : suggested.length
+        ? suggested.map((raw) => courseRowP1(raw, "suggested")).join("")
+        : `<div class="empty-state">${esc(t("roadmap_empty"))}</div>`}</div>
     <div class="flow-foot"><button class="btn-primary" data-action="go" data-route="result">${esc(t("m1_back"))}</button></div>
   </div>`;
 }
@@ -4115,7 +4390,6 @@ function screenResult() {
       return `<div class="section"><h2>${esc(t("rd_title"))}</h2><p class="sec-sub">${esc(body)}</p></div>`;
     })()}
     ${modulesSectionHtml(program, ev)}
-    ${whatifHtml(program, ev)}
     ${shareCardHtml(program, ev)}
     <div class="section"><h2>${esc(t("p2_ics_title"))}</h2>
       <p class="sec-sub">${esc(t("p2_ics_desc"))}</p>
@@ -4145,6 +4419,10 @@ function screenResult() {
       <button class="btn-ghost" data-action="rediagnose" data-value="result">${esc(t("pf_rediagnose"))}</button>
       ${state.majorCat ? `<button class="btn-ghost" data-action="go" data-route="portfolio">${esc(t("pf_back_portfolio"))}</button>` : ""}
     </div>
+    ${ev.canGrade ? `<div class="section wi-entry">
+      <button class="btn-primary wi-btn" data-action="go" data-route="whatif">${esc(t("wi_btn"))}</button>
+      <p class="sec-sub">${esc(t("wi_btn_sub"))}</p>
+    </div>` : ""}
     <div class="result-foot">${esc(t("result_saved_note"))}<br>
       <button data-action="go" data-route="q5">${esc(t("act_redo_courses"))}</button>
     </div>
@@ -4195,7 +4473,9 @@ function screenM3() {
   const cats = [["research", "ec_research"], ["tutor", "ec_tutor"], ["club", "ec_club"], ["work", "ec_work"], ["volunteer", "ec_volunteer"], ["competition", "ec_competition"], ["none", "ec_none"]];
   const chipRow = (action, options, current) => `<div class="status-chips" role="radiogroup">${options.map(([v, k]) =>
     `<button class="status-chip ${current === v ? "selected" : ""}" data-action="${action}" data-value="${v}">${esc(t(k))}</button>`).join("")}</div>`;
+  const ecGuide = ecGuideFor(program);
   return `<div class="wrap flow">${moduleHead("p2_m3_title", "p2_m3_desc")}
+    ${ecGuide ? `<p class="sec-sub ec-guide">${esc(ecGuide)}</p>` : ""}
     <h2 class="sub-q">${esc(t("p2_ec_q"))}</h2>
     <div class="options">${cats.map(([v, k]) => `
       <button class="opt ${(state.modules.ecCats || []).includes(v) ? "selected" : ""}" aria-pressed="${(state.modules.ecCats || []).includes(v)}"
@@ -4207,6 +4487,8 @@ function screenM3() {
     ${chipRow("ec-role", [["member", "ec_role_member"], ["leader", "ec_role_leader"], ["founder", "ec_role_founder"]], state.modules.ecRole)}
     <h2 class="sub-q">${esc(t("p2_ec_related_q"))}</h2>
     ${chipRow("ec-related", [["yes", "ans_yes"], ["no", "ans_no"], ["unknown", "ans_unknown"]], state.modules.ecRelated)}
+    <h2 class="sub-q">${esc(t("p2_ec_outcome_q"))}</h2>
+    ${chipRow("ec-outcome", [["none", "ec_outcome_none"], ["participated", "ec_outcome_participated"], ["award", "ec_outcome_award"]], state.modules.ecOutcome)}
     ${moduleFoot()}</div>`;
 }
 function screenM4() {
@@ -4422,27 +4704,140 @@ function modulesSectionHtml(program, ev) {
     <p class="sec-sub">${esc(t("p2_modules_sub"))}</p>
     ${state.moduleFeedback ? `<p class="module-feedback" role="status">${esc(state.moduleFeedback)}</p>` : ""}
     <div class="action-stack">
-      ${card("m1", "m1_title", "m1_desc", ev.counts.recTotal > 0 && ev.counts.recDone > 0)}
+      ${card("m1", "m1_title", ev.upperSource === "suggested" ? "m1_suggested_desc" : "m1_desc", ev.counts.recTotal > 0 && ev.counts.recDone > 0)}
       ${card("m2", "p2_m2_title", "p2_m2_desc", state.modules.gradesDone)}
-      ${w && w.ec > 5 ? card("m3", "p2_m3_title", "p2_m3_desc", state.modules.ecDone) : ""}
-      ${w && w.essay > 5 ? card("m4", w.rec > 0 ? "p2_m4_title" : "p2_m4_title_essay", "p2_m4_desc", state.modules.essayDone) : ""}
+      ${w && w.ec > 0 ? card("m3", "p2_m3_title", "p2_m3_desc", state.modules.ecDone) : ""}
+      ${w && w.essay > 0 ? card("m4", w.rec > 0 ? "p2_m4_title" : "p2_m4_title_essay", "p2_m4_desc", state.modules.essayDone) : ""}
       ${card("compare", "p2_compare_title", "p2_compare_desc", false)}
       ${card("transcript", "p2_transcript_title", "p2_transcript_desc", false)}
     </div></div>`;
 }
-function whatifHtml(program, ev) {
-  const missing = ev.missingRaws.slice(0, 6);
-  if (!ev.canGrade) return "";
-  const gpaChips = `<h2>${esc(t("wi_gpa_title"))}</h2>
-    <div class="status-chips">${[0.1, 0.2].map((d) =>
-      `<button class="status-chip" data-action="whatif-gpa" data-value="${d}">+${d.toFixed(1)}</button>`).join("")}
-    </div><p class="sec-sub" id="whatifGpaResult" role="status"></p>`;
-  if (!missing.length) return `<div class="section">${gpaChips}</div>`;
-  return `<div class="section">${gpaChips}<h2>${esc(t("p2_whatif_title"))}</h2>
-    <p class="sec-sub">${esc(t("p2_whatif_desc"))}</p>
-    <div class="status-chips">${missing.map((raw) =>
-      `<button class="status-chip" data-action="whatif" data-raw="${esc(encodeURIComponent(raw))}">${esc(raw)}</button>`).join("")}
-    </div><p class="sec-sub" id="whatifResult" role="status"></p></div>`;
+/* ---------- what-if scenario screen ----------
+   One clean entry button at the end of the result; inside, every toggle
+   recalculates grade, position within the letter, and element judgments
+   from the same evaluate() engine. Nothing here is saved. */
+let wiState = null;
+function wiReset(program) {
+  wiState = { key: program.school.id + "|" + program.major.id,
+    gpaDelta: 0, courses: new Set(), upper: new Set(), ec: false, essay: false };
+  return wiState;
+}
+function wiEvaluate(program) {
+  const wi = wiState && wiState.key === program.school.id + "|" + program.major.id ? wiState : wiReset(program);
+  const base = gpaNumeric();
+  const doneRaws = new Set([...wi.courses, ...wi.upper]);
+  const modules = { ...state.modules };
+  if (wi.ec) Object.assign(modules, { ecDone: true,
+    ecCats: (modules.ecCats || []).filter((c) => c !== "none").length ? modules.ecCats : ["research"],
+    ecDuration: "long", ecRole: modules.ecRole === "founder" ? "founder" : "leader",
+    ecRelated: "yes", ecOutcome: "award" });
+  if (wi.essay) Object.assign(modules, { essayDone: true, essayTopic: "yes",
+    essayWhy: "yes", essayStatus: "revised", essayFeedback: "yes" });
+  const evAfter = evaluate(program, {
+    hypothetical: wi.gpaDelta > 0 && !!(pfGpaInfo() && pfGpaInfo().exact), doneRaws, modules,
+    gpa: base === null ? null : Math.min(4, base + wi.gpaDelta),
+    statusOf: (raw) => doneRaws.has(raw) ? "done" : courseStatusOf(raw)
+  });
+  /* What-if toggles are improvements only, so the readiness position must
+     never move backwards when a previously unanswered element enters the
+     calculation. Floor it at the current position. */
+  const evNow = evaluate(program);
+  if (evAfter.positionScore !== null && evNow.positionScore !== null &&
+      evAfter.positionScore < evNow.positionScore) {
+    evAfter.positionScore = evNow.positionScore;
+    evAfter.position = evNow.position;
+  }
+  return evAfter;
+}
+function wiGradeLabel(ev) {
+  if (!ev || !ev.grade) return "—";
+  const letter = ev.gradeRange ? ev.gradeRange[0] + "~" + ev.gradeRange[1] : ev.grade;
+  return ev.position ? letter + " · " + t("pos_" + ev.position) : letter;
+}
+function screenWhatif() {
+  const program = moduleProgram();
+  if (!program) return null;
+  const evNow = evaluate(program);
+  if (!evNow.canGrade) return null;
+  const wi = wiState && wiState.key === program.school.id + "|" + program.major.id ? wiState : wiReset(program);
+  const evAfter = wiEvaluate(program);
+  const changed = wi.gpaDelta > 0 || wi.courses.size || wi.upper.size || wi.ec || wi.essay;
+  const base = gpaNumeric();
+  const chip = (action, value, label, selected, raw) =>
+    `<button class="status-chip ${selected ? "selected" : ""}" aria-pressed="${!!selected}" data-action="${action}" data-value="${esc(value)}"${raw ? ` data-raw="${esc(encodeURIComponent(raw))}"` : ""}>${esc(label)}</button>`;
+  const strengthChip = (strength) => {
+    const key = { strong: "comp_strong", ok: "comp_ok", weak: "comp_weak", critical: "comp_weak", unknown: "comp_unknown" }[strength] || "comp_unknown";
+    const cls = strength === "strong" || strength === "ok" ? "ok" : strength === "unknown" ? "rec" : "miss";
+    return `<span class="c-state ${cls}">${esc(t(key))}</span>`;
+  };
+  const elements = [["comp_gpa", "gpa"], ["sec_required", "required"], ["comp_upper", "upper"],
+    ["comp_ec", "ec"], ["comp_essay", "essay"]].map(([labelKey, k]) => ({
+      labelKey, before: evNow.strengths[k], after: evAfter.strengths[k],
+      ptsBefore: evNow.elementPoints[k], ptsAfter: evAfter.elementPoints[k] }));
+  const upperList = program.recommendedCourses.length ? program.recommendedCourses : (evNow.upperSuggested || []);
+  const upperMissing = upperList.filter((raw) => {
+    const st = labAdjustedStatus(raw, courseStatusOf(raw));
+    return st !== "done" && st !== "planned";
+  });
+  const w = evNow.weights;
+  return `<div class="wrap flow">
+    <div class="flow-head"><h1 class="q-title">${esc(t("wi_title"))}</h1>
+      <p class="q-sub">${esc(program.school.name)} · ${esc(program.major.name)} — ${esc(t("wi_sub"))}</p></div>
+    <div class="wi-result" role="status">
+      <div class="wi-grade-row">
+        <div class="wi-grade"><span>${esc(t("wi_now"))}</span><b>${esc(wiGradeLabel(evNow))}</b></div>
+        <div class="wi-arrow" aria-hidden="true">→</div>
+        <div class="wi-grade after"><span>${esc(t("wi_after"))}</span><b>${esc(wiGradeLabel(evAfter))}</b></div>
+      </div>
+      ${changed && evNow.grade === evAfter.grade && wiGradeLabel(evNow) !== wiGradeLabel(evAfter)
+        ? `<p class="sec-sub">${esc(t("wi_same_grade"))}</p>` : ""}
+      <h2 class="sub-q">${esc(t("wi_elements_title"))}</h2>
+      <div class="course-list">${elements.map((el) => `
+        <div class="course comp-row"><div class="course-top"><span class="c-name">${esc(t(el.labelKey))}</span>
+        <span class="wi-el">${strengthChip(el.before)}<span aria-hidden="true">→</span>${strengthChip(el.after)}</span></div>
+        ${el.ptsBefore !== null || el.ptsAfter !== null ? `<div class="wi-bar" aria-hidden="true">
+          <i class="wi-bar-before" style="width:${Math.round((el.ptsBefore || 0) * 100)}%"></i>
+          <i class="wi-bar-after" style="width:${Math.round((el.ptsAfter || 0) * 100)}%"></i></div>` : ""}
+        </div>`).join("")}
+      </div>
+      ${changed ? `<ul class="grade-reasons">${evAfter.reasons.map((r) => `<li>${esc(t(r.key, r.vars))}</li>`).join("")}</ul>` : ""}
+      <p class="grade-not-prob">${esc(t("wi_disclaimer"))} ${esc(t("grade_not_prob"))}</p>
+    </div>
+    ${base !== null ? `<div class="section"><h2>${esc(t("wi_gpa_q"))}</h2>
+      <div class="status-chips">${[0, 0.05, 0.1, 0.2].map((d) => {
+        const info = pfGpaInfo();
+        const label = d === 0 ? (info ? info.label : base.toFixed(2))
+          : info && info.exact ? "+" + d.toFixed(2) + " → " + Math.min(4, base + d).toFixed(2)
+          : info ? "+" + d.toFixed(2) + " → " + Math.min(4, info.lo + d).toFixed(2) + "–" + Math.min(4, info.hi + d).toFixed(2)
+          : "+" + d.toFixed(2);
+        return chip("wi-gpa", String(d), label, wi.gpaDelta === d);
+      }).join("")}
+      </div></div>` : ""}
+    ${evNow.missingRaws.length ? `<div class="section"><h2>${esc(t("wi_courses_q"))}</h2>
+      <p class="sec-sub">${esc(t("wi_courses_sub"))}</p>
+      <div class="status-chips">${evNow.missingRaws.map((raw) =>
+        chip("wi-course", "", raw, wi.courses.has(raw), raw)).join("")}
+      </div></div>` : ""}
+    ${upperMissing.length ? `<div class="section"><h2>${esc(t("wi_upper_q"))}</h2>
+      <p class="sec-sub">${esc(t(evNow.upperSource === "suggested" ? "wi_upper_suggested_sub" : "wi_upper_official_sub"))}</p>
+      <div class="status-chips">${upperMissing.map((raw) =>
+        chip("wi-upper", "", raw, wi.upper.has(raw), raw)).join("")}
+      </div></div>` : ""}
+    ${w && w.ec > 0 ? `<div class="section"><h2>${esc(t("wi_ec_q"))}</h2>
+      ${evNow.strengths.ec === "strong" ? `<p class="sec-sub">${esc(t("wi_already_strong"))}</p>`
+        : `<div class="status-chips">${chip("wi-ec", "", t("wi_ec_assume"), wi.ec)}</div>
+           <p class="sec-sub">${esc(t("wi_ec_assume_desc"))}${ecGuideFor(program) ? " " + esc(ecGuideFor(program)) : ""}</p>`}
+    </div>` : ""}
+    ${w && w.essay > 0 ? `<div class="section"><h2>${esc(t("wi_essay_q"))}</h2>
+      ${evNow.strengths.essay === "strong" ? `<p class="sec-sub">${esc(t("wi_already_strong"))}</p>`
+        : `<div class="status-chips">${chip("wi-essay", "", t("wi_essay_assume"), wi.essay)}</div>
+           <p class="sec-sub">${esc(t("wi_essay_assume_desc"))}</p>`}
+    </div>` : ""}
+    <div class="flow-foot wi-foot">
+      <button class="btn-ghost" data-action="wi-reset">${esc(t("wi_reset"))}</button>
+      <button class="btn-primary" data-action="go" data-route="result">${esc(t("wi_back"))}</button>
+    </div>
+  </div>`;
 }
 
 function screenFreeLimit() {
@@ -5267,9 +5662,9 @@ function go(route) {
   if (location.hash === "#" + route) render();
   else location.hash = route;
 }
-const DATA_ROUTES = new Set(["q1", "q2", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "explore", "major", "portfolio"]);
+const DATA_ROUTES = new Set(["q1", "q2", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "explore", "major", "portfolio", "whatif"]);
 function navKeyFor(routeName) {
-  if (["profile", "portfolio", "q1", "q2", "q3", "q4", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "freelimit"].includes(routeName)) return "diagnosis";
+  if (["profile", "portfolio", "q1", "q2", "q3", "q4", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "freelimit", "whatif"].includes(routeName)) return "diagnosis";
   if (["explore", "major"].includes(routeName)) return "explore";
   if (routeName === "method") return "method";
   return routeName;
@@ -5285,7 +5680,7 @@ function render(preserveScroll) {
     });
     document.querySelectorAll("details").forEach((d, i) => { if (d.open) prevOpenDetails.push(i); });
   }
-  document.body.classList.toggle("route-home", name === "home" || !["profile","portfolio","q1","q2","q3","q4","q5","q6","m1","m2","m3","m4","compare","transcript","micro","review","result","roadmap","explore","major","pricing","essay","method","freelimit"].includes(name));
+  document.body.classList.toggle("route-home", name === "home" || !["profile","portfolio","q1","q2","q3","q4","q5","q6","m1","m2","m3","m4","compare","transcript","micro","review","result","roadmap","explore","major","pricing","essay","method","freelimit","whatif"].includes(name));
   document.querySelectorAll("[data-nav]").forEach((a) => {
     if (a.getAttribute("data-nav") === navKeyFor(name)) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -5326,6 +5721,13 @@ function render(preserveScroll) {
       break;
     }
     case "micro": html = screenMicro(); trackOnce("micro_view", "micro_start", {}); break;
+    case "whatif": {
+      if (state.currentTarget < 0 || !state.targets[state.currentTarget]) { go("q1"); return; }
+      html = screenWhatif();
+      if (!html) { go("result"); return; }
+      trackOnce("whatif_view_" + state.targets[state.currentTarget].majorId, "whatif_view", { school_id: state.targets[state.currentTarget].schoolId, major_id: state.targets[state.currentTarget].majorId });
+      break;
+    }
     case "review": html = screenReview(); if (!html) { go("q2"); return; } break;
     case "result": {
       /* Result exists only after the review step creates a target
@@ -5841,6 +6243,7 @@ document.addEventListener("click", (event) => {
     case "ec-duration": state.modules.ecDuration = value; saveState(); render(true); break;
     case "ec-role": state.modules.ecRole = value; saveState(); render(true); break;
     case "ec-related": state.modules.ecRelated = value; saveState(); render(true); break;
+    case "ec-outcome": state.modules.ecOutcome = value; saveState(); render(true); break;
     case "essay-topic": state.modules.essayTopic = value; saveState(); render(true); break;
     case "essay-why": state.modules.essayWhy = value; saveState(); render(true); break;
     case "essay-status": state.modules.essayStatus = value; saveState(); render(true); break;
@@ -5864,29 +6267,21 @@ document.addEventListener("click", (event) => {
       track("module_complete", { module: routeName, grade_before: before, grade_after: after });
       go("result"); break;
     }
-    case "whatif-gpa": {
+    case "wi-gpa": case "wi-course": case "wi-upper": case "wi-ec": case "wi-essay": case "wi-reset": {
       const program = moduleProgram();
       if (!program) break;
-      const delta = parseFloat(value) || 0;
-      const info = pfGpaInfo();
-      const base = info ? info.lo : null;
-      const before = gradeLabelOf(base === null ? evaluate(program) : evaluate(program, { gpa: base }));
-      const ev2 = base === null ? evaluate(program) : evaluate(program, { gpa: Math.min(4, base + delta) });
-      const out = document.getElementById("whatifGpaResult");
-      if (out) out.textContent = t("wi_gpa_result", { delta: "+" + delta.toFixed(1), before, after: gradeLabelOf(ev2) });
-      track("whatif_gpa_preview", { school_id: program.school.id, delta: String(delta) });
-      break;
-    }
-    case "whatif": {
-      const program = moduleProgram();
-      if (!program) break;
-      const raw = decodeURIComponent(el.getAttribute("data-raw") || "");
-      const before = gradeLabelOf(evaluate(program));
-      const ev2 = evaluate(program, { statusOf: (r) => r === raw ? "planned" : courseStatusOf(r) });
-      const out = document.getElementById("whatifResult");
-      if (out) out.textContent = t("p2_whatif_result", { course: raw, before, after: gradeLabelOf(ev2) });
-      track("whatif_preview", { school_id: program.school.id, major_id: program.major.id });
-      break;
+      const wi = wiState && wiState.key === program.school.id + "|" + program.major.id ? wiState : wiReset(program);
+      if (action === "wi-gpa") wi.gpaDelta = parseFloat(value) || 0;
+      else if (action === "wi-course" || action === "wi-upper") {
+        const raw = decodeURIComponent(el.getAttribute("data-raw") || "");
+        const set = action === "wi-course" ? wi.courses : wi.upper;
+        if (set.has(raw)) set.delete(raw); else set.add(raw);
+      }
+      else if (action === "wi-ec") wi.ec = !wi.ec;
+      else if (action === "wi-essay") wi.essay = !wi.essay;
+      else wiReset(program);
+      track("whatif_preview", { school_id: program.school.id, major_id: program.major.id, control: action });
+      render(true); break;
     }
     case "transcript-parse": {
       const ta = document.getElementById("transcriptText");

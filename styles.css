@@ -513,3 +513,23 @@ body.route-home .site-nav{display:none}
   .hero h1{font-size:48px}
   .home-grid>div:first-child{min-height:calc(100svh - 80px)}
 }
+
+/* what-if scenario + grade position (2026-12-27) */
+.grade-position{margin-top:6px;font-weight:800;color:var(--brand-dark);font-size:15px}
+.comp-weight{margin-top:2px;font-size:12.5px;font-weight:700;color:var(--sub)}
+.wi-entry .wi-btn{width:100%}
+.wi-entry .sec-sub{text-align:center}
+.wi-result{margin-top:8px;border:1.5px solid #c9d8f6;background:var(--brand-soft);border-radius:16px;padding:16px}
+.wi-grade-row{display:flex;align-items:center;gap:12px}
+.wi-grade{flex:1;min-width:0;text-align:center;background:#fff;border-radius:12px;padding:12px 6px}
+.wi-grade span{display:block;font-size:12.5px;font-weight:700;color:var(--sub)}
+.wi-grade b{display:block;margin-top:2px;font-size:20px;font-weight:800;color:var(--brand-dark);letter-spacing:-.01em;overflow-wrap:anywhere}
+.wi-grade.after{border:1.5px solid var(--brand)}
+.wi-arrow{font-size:20px;font-weight:800;color:var(--brand-dark)}
+.wi-el{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.wi-foot{display:flex;gap:10px}
+.wi-foot .btn-primary{flex:1}
+.wi-bar{position:relative;height:8px;margin-top:8px;background:#dbe6fb;border-radius:99px;overflow:hidden}
+.wi-bar i{position:absolute;left:0;top:0;height:100%;border-radius:99px}
+.wi-bar-before{background:#9db8ec}
+.wi-bar-after{background:var(--brand);opacity:.55}
