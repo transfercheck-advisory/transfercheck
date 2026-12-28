@@ -1748,6 +1748,55 @@ Object.assign(I18N.zh, {
   pf_plan_pick_reason: "推荐理由",
   pf_item_apply_count: "申请学校数量"
 });
+/* 2026-12-27 home simplification: short lead, one trust line, evidence preview */
+Object.assign(I18N.ko, {
+  home_lead: "지금 학교·GPA·희망 전공만 알려주면, 맞는 학교를 상향·적정·안정으로 나눠 근거와 함께 보여줘요.",
+  home_trust_short: "가입 없이 무료 · 검증 완료 {schools}개교 {majors}개 전공 기준",
+  home_preview_title: "결과 미리보기",
+  home_preview_note: "구조 예시예요. 실제 학교나 학생 사례가 아니에요.",
+  home_preview_major: "컴퓨터공학 (예시)",
+  home_preview_gpa_mine: "내 GPA 3.72",
+  home_preview_gpa_range: "합격자 중간 50% 3.60–3.90",
+  home_preview_why: "왜 적정인가요?",
+  home_preview_ev1: "GPA가 합격자 범위 안에 있어요",
+  home_preview_ev2: "필수 과목 12개 중 9개 충족 (예시)",
+  home_preview_ev3: "권장 과목 2개가 남았어요. 채우면 등급이 오를 수 있어요",
+  home_preview_risk: "아직 확인 안 한 과목이 있어 등급은 확정 전이에요",
+  home_preview_next: "다음 행동: 빠진 과목 확인하기"
+});
+Object.assign(I18N.en, {
+  home_lead: "Tell us your current school, GPA, and major area — we group schools that fit you into reach, match, and safety, with the evidence shown.",
+  home_trust_short: "Free, no sign-up · {majors} verified majors, {schools} schools",
+  home_preview_title: "Result preview",
+  home_preview_note: "A structure example — not a real school or student case.",
+  home_preview_major: "Computer Science (example)",
+  home_preview_gpa_mine: "Your GPA 3.72",
+  home_preview_gpa_range: "Admitted middle 50%: 3.60–3.90",
+  home_preview_why: "Why match?",
+  home_preview_ev1: "Your GPA is inside the admitted range",
+  home_preview_ev2: "9 of 12 required courses done (example)",
+  home_preview_ev3: "2 recommended courses left — finishing them can raise your grade",
+  home_preview_risk: "Some courses are unchecked, so the grade is not final yet",
+  home_preview_next: "Next action: check the missing courses"
+});
+Object.assign(I18N.zh, {
+  home_lead: "告诉我们你现在的学校、GPA和希望专业，就能看到适合你的学校按冲刺·适中·稳妥分组，并附依据。",
+  home_trust_short: "免费、无需注册 · 以{schools}所学校{majors}个已核实专业为准",
+  home_preview_title: "结果预览",
+  home_preview_note: "结构示例，不是真实学校或学生案例。",
+  home_preview_major: "计算机科学（示例）",
+  home_preview_gpa_mine: "你的GPA 3.72",
+  home_preview_gpa_range: "录取者中间50%：3.60–3.90",
+  home_preview_why: "为什么是适中？",
+  home_preview_ev1: "你的GPA在录取范围内",
+  home_preview_ev2: "必修课12门已完成9门（示例）",
+  home_preview_ev3: "还剩2门推荐课，修完后等级可能上升",
+  home_preview_risk: "还有课程未确认，等级尚未确定",
+  home_preview_next: "下一步：确认缺少的课程"
+});
+Object.assign(I18N.ko, { home_h1: "나한테 맞는<br><em>편입 학교</em>를 찾아드려요." });
+Object.assign(I18N.en, { home_h1: "Find transfer schools<br>that <em>fit you</em>." });
+Object.assign(I18N.zh, { home_h1: "找到适合你的<br><em>转学学校</em>。" });
 
 const UCLA_ENG_SOURCE = "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-engineering";
 const UCLA_ENG_COMMON = [
@@ -3005,9 +3054,7 @@ function screenHome() {
   <div class="home-grid">
     <div>
       <div class="hero">
-        <p class="eyebrow">${esc(t("home_eyebrow"))}</p>
         <h1>${t("home_h1")}</h1>
-        <p class="lead">${esc(t("home_lead"))}</p>
       </div>
       <div class="cta-zone">
         ${pendingTarget ? `<div class="deeplink-chip" role="status">
@@ -3017,32 +3064,48 @@ function screenHome() {
         </div>` : ""}
         ${pendingTarget ? `<button class="btn-primary home-start-btn" data-action="start-diagnosis">${esc(t("home_start_simple"))}</button>`
         : `<button class="btn-primary home-start-btn" data-action="start-profile">${esc(t("home_start_simple"))}</button>
-        <p class="trust-line">${esc(t("pf_scope_line", verifiedCounts()))}</p>
-        <p class="home-secondary"><button class="home-text-link" data-action="start-diagnosis">${esc(t("pf_home_school_link"))} ›</button></p>`}
+`}
         ${pendingTarget && pendingTarget.majorId ? `<button class="action-card" data-action="go" data-route="micro">
           <span class="action-text"><b>${esc(t("p2_micro_title"))}</b><small>${esc(t("p2_micro_sub"))}</small></span>
           <span class="action-arrow" aria-hidden="true">›</span></button>` : ""}
-        <p class="trust-line">${t("home_trust")}</p>
-        <details class="trust-block home-trust-fold">
-          <summary>${esc(t("home_trust2_title"))}</summary>
-          <ul>
-            <li>${esc(t("home_trust_scope", verifiedCounts()))}</li>
-            <li>${esc(t("home_trust_evidence"))}</li>
-            <li>${esc(t("home_trust_limits"))}</li>
-          </ul>
-        </details>
-        ${canResume ? `<button class="action-card resume-card" data-action="resume-diagnosis">
-          <span class="action-text"><b>${esc(t("home_resume"))}</b><small>${esc(t("home_resume_desc"))}</small></span>
-          <span class="action-arrow" aria-hidden="true">›</span>
-        </button>` : ""}
+        <p class="trust-line">${esc(t("home_trust_short", verifiedCounts()))}</p>
       </div>
     </div>
-    <nav class="home-more" aria-label="${esc(t("home_more_links"))}">
-      <button class="home-text-link" data-action="go" data-route="explore">${esc(t("home_explore_link"))}</button>
-      <button class="home-text-link" data-action="go" data-route="pricing">${esc(t("home_pricing_link"))}</button>
-      <button class="home-text-link" data-action="go" data-route="essay">${esc(t("nav_essay"))}</button>
-      <button class="home-text-link" data-action="go" data-route="method">${esc(t("home_method_link"))}</button>
-    </nav>
+    <div class="preview-block">
+      <h2>${esc(t("home_preview_title"))}</h2>
+      <p class="sec-sub">${esc(t("home_preview_note"))}</p>
+      <div class="course pf-card preview-card" aria-hidden="true">
+        <div class="course-top"><span class="c-name">${esc(t("home_preview_school"))}</span>
+          <span class="badge ok">${esc(t("pf_group_match"))}</span></div>
+        <p class="preview-major">${esc(t("home_preview_major"))}</p>
+        <div class="preview-gpa"><span><b>${esc(t("home_preview_gpa_mine"))}</b></span><span>${esc(t("home_preview_gpa_range"))}</span></div>
+        <div class="pf-gpa-bar preview-bar"><i class="pf-gpa-range" style="left:60%;width:30%"></i><i class="pf-gpa-dot" style="left:72%"></i></div>
+        <div class="preview-axis"><span>3.0</span><span>4.0</span></div>
+        <p class="preview-why">${esc(t("home_preview_why"))}</p>
+        <ul class="preview-ev">
+          <li><span class="ev-mark ok">✓</span>${esc(t("home_preview_ev1"))}</li>
+          <li><span class="ev-mark ok">✓</span>${esc(t("home_preview_ev2"))}</li>
+          <li><span class="ev-mark warn">!</span>${esc(t("home_preview_ev3"))}</li>
+        </ul>
+        <p class="preview-risk">${esc(t("home_preview_risk"))}</p>
+        <p class="preview-next">${esc(t("home_preview_next"))}</p>
+      </div>
+    </div>
+  </div>
+  <div class="home-below">
+    ${pendingTarget ? "" : `<p class="home-secondary"><button class="home-text-link" data-action="start-diagnosis">${esc(t("pf_home_school_link"))} ›</button></p>`}
+    ${canResume ? `<button class="action-card resume-card" data-action="resume-diagnosis">
+      <span class="action-text"><b>${esc(t("home_resume"))}</b><small>${esc(t("home_resume_desc"))}</small></span>
+      <span class="action-arrow" aria-hidden="true">›</span>
+    </button>` : ""}
+    <details class="trust-block home-trust-fold">
+      <summary>${esc(t("home_trust2_title"))}</summary>
+      <ul>
+        <li>${esc(t("home_trust_scope", verifiedCounts()))}</li>
+        <li>${esc(t("home_trust_evidence"))}</li>
+        <li>${esc(t("home_trust_limits"))}</li>
+      </ul>
+    </details>
   </div>
   <section class="how">
     <h2>${esc(t("how_title"))}</h2>
@@ -3051,21 +3114,13 @@ function screenHome() {
       <div class="how-step"><span class="n">2</span><div><b>${esc(t("how2_t"))}</b><p>${esc(t("how2_d"))}</p></div></div>
       <div class="how-step"><span class="n">3</span><div><b>${esc(t("how3_t"))}</b><p>${esc(t("how3_d"))}</p></div></div>
     </div>
-    <div class="verify-explain">${t("verify_explain")}</div>
-    <div class="preview-block">
-      <h2>${esc(t("home_preview_title"))}</h2>
-      <p class="sec-sub">${esc(t("home_preview_note"))}</p>
-      <div class="course pf-card preview-card" aria-hidden="true">
-        <div class="course-top"><span class="c-name">${esc(t("home_preview_school"))}</span>
-          <span class="badge ok">${esc(t("pf_group_match"))}</span></div>
-        <p class="sec-sub"><b>${esc(t("home_preview_major"))}</b></p>
-        <p class="sec-sub">${esc(t("home_preview_gpa"))}</p>
-        <p class="sec-sub">${esc(t("home_preview_reason"))}</p>
-        <p class="sec-sub">${esc(t("home_preview_risk"))}</p>
-        <p class="sec-sub"><b>${esc(t("home_preview_next"))}</b></p>
-      </div>
-    </div>
-  </section>`;
+  </section>
+  <nav class="home-more" aria-label="${esc(t("home_more_links"))}">
+    <button class="home-text-link" data-action="go" data-route="explore">${esc(t("home_explore_link"))}</button>
+    <button class="home-text-link" data-action="go" data-route="pricing">${esc(t("home_pricing_link"))}</button>
+    <button class="home-text-link" data-action="go" data-route="essay">${esc(t("nav_essay"))}</button>
+    <button class="home-text-link" data-action="go" data-route="method">${esc(t("home_method_link"))}</button>
+  </nav>`;
 }
 
 /* ---------- question flow ---------- */
