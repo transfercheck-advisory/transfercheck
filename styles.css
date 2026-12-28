@@ -453,3 +453,17 @@ textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--li
 .pf-card .pf-card-cta{min-height:40px;padding:8px 14px;font-size:14px}
 .how-step>div{min-width:0}
 .how-step p{overflow-wrap:break-word}
+
+/* 2026-12-27: one-button home, ranking order, application-count plan */
+body.route-home .site-nav{display:none}
+.home-start-btn{font-size:19px;padding:20px;min-height:64px}
+.home-secondary{text-align:center;margin-top:10px}
+.home-text-link{background:none;border:none;color:var(--brand-dark);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;padding:10px 8px;min-height:44px}
+.home-text-link:hover{text-decoration:underline}
+.home-more{order:3;display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.home-trust-fold summary{cursor:pointer;font-weight:800;padding:4px 0}
+.rank-note{margin-top:12px;line-height:1.6}
+.pf-count-options{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+.pf-count-options .opt{flex:1 1 0;min-width:0;width:auto;text-align:center;padding-left:8px;padding-right:8px}
+.pf-plan-pick .pf-card-cta{margin-top:10px;min-height:40px;padding:8px 14px;font-size:14px}
+@media (min-width:1024px){.home-more{margin-top:0}}

@@ -1697,6 +1697,58 @@ Object.assign(I18N.zh, {
   pf_budget_check_3: "完成这些确认后才能判断是否在预算内。我们不展示未核实的费用数字。"
 });
 
+Object.assign(I18N.ko, {
+  rank_national: "U.S. News 2027 전국 {rank}위",
+  rank_regional_west: "U.S. News 2027 서부 지역대학 {rank}위",
+  rank_source_note: "학교 순서는 U.S. News Best Colleges 2027 National Universities 순위예요. Cal Poly SLO는 전국대학이 아닌 서부 지역대학 부문이라 맨 뒤에 따로 표시해요. 순위는 편입 난이도나 합격 가능성을 뜻하지 않아요.",
+  explore_sort_ranking: "U.S. News 2027 순위순",
+  home_start_simple: "진단 시작하기",
+  home_more_links: "다른 메뉴",
+  pf_apply_count_q: "몇 개 학교에 지원할 계획인가요? (선택)",
+  pf_apply_count_unit: "{n}곳",
+  pf_plan_title: "{n}곳 지원 조합 추천",
+  pf_plan_ask: "지원할 학교 수를 고르면 상향·적정·안정 조합을 개수에 맞춰 추천해요.",
+  pf_plan_mix: "추천 구성: 상향 {reach} · 적정·최소 기준 통과 {match} · 안정 {stable}", pf_plan_actual: "검증 범위 안에서 고른 학교 {picked}/{n}곳",
+  pf_plan_reason: "상향만 몰리면 한 곳도 붙지 못할 위험이 크고, 안정만 고르면 기회를 놓쳐요. 상향·적정·안정을 나눠 담는 구성이에요. 그룹은 합격 확률이 아니라 지금 준비 상태예요.",
+  pf_plan_shortage: "검증 범위 안에서는 이 구성을 다 채우지 못해요. 부족한 그룹은 검증 범위 밖 학교를 공식 확인해서 채워야 해요.",
+  pf_plan_pick_reason: "추천 이유",
+  pf_item_apply_count: "지원 학교 수"
+});
+Object.assign(I18N.en, {
+  rank_national: "U.S. News 2027 National #{rank}",
+  rank_regional_west: "U.S. News 2027 Regional West #{rank}",
+  rank_source_note: "Schools are ordered by the U.S. News Best Colleges 2027 National Universities ranking. Cal Poly SLO is in the Regional Universities West category, not National Universities, so it is shown separately at the end. Rank is not transfer difficulty or admission chance.",
+  explore_sort_ranking: "U.S. News 2027 rank",
+  home_start_simple: "Start the check",
+  home_more_links: "More",
+  pf_apply_count_q: "How many schools do you plan to apply to? (optional)",
+  pf_apply_count_unit: "{n} schools",
+  pf_plan_title: "Recommended mix for {n} applications",
+  pf_plan_ask: "Pick how many schools you will apply to and we will recommend a reach / match / safety mix for that count.",
+  pf_plan_mix: "Recommended mix: reach {reach} · match / minimum met {match} · safety {stable}", pf_plan_actual: "Picked {picked} of {n} within verified coverage",
+  pf_plan_reason: "All reach risks ending with no offer; all safety wastes opportunity. This mix spreads applications across reach, match, and safety. Groups show current readiness, not admission probability.",
+  pf_plan_shortage: "The schools we have verified so far cannot fill this whole mix. Fill the missing group with schools outside that scope after checking official requirements.",
+  pf_plan_pick_reason: "Why this pick",
+  pf_item_apply_count: "number of applications"
+});
+Object.assign(I18N.zh, {
+  rank_national: "U.S. News 2027 全国第{rank}名",
+  rank_regional_west: "U.S. News 2027 西部地区大学第{rank}名",
+  rank_source_note: "学校按 U.S. News Best Colleges 2027 全国大学排名排序。Cal Poly SLO 属于西部地区大学类别，不在全国大学榜单中，因此单独放在最后。排名不代表转学难度或录取可能性。",
+  explore_sort_ranking: "按 U.S. News 2027 排名",
+  home_start_simple: "开始诊断",
+  home_more_links: "其他菜单",
+  pf_apply_count_q: "计划申请几所学校？（可选）",
+  pf_apply_count_unit: "{n}所",
+  pf_plan_title: "{n}所学校的申请组合推荐",
+  pf_plan_ask: "选择申请学校数量后，我们会按数量推荐冲刺·适中·稳妥组合。",
+  pf_plan_mix: "推荐构成：冲刺 {reach} · 适中·达到最低标准 {match} · 稳妥 {stable}", pf_plan_actual: "在核实范围内已选 {picked}/{n} 所",
+  pf_plan_reason: "全部冲刺可能一所都不录取，全部稳妥又会错失机会。这个组合把申请分散到冲刺、适中和稳妥。分组表示目前准备状态，不是录取概率。",
+  pf_plan_shortage: "目前核实范围内无法凑满这个组合。缺少的分组需要在核实范围外查官方要求后补上。",
+  pf_plan_pick_reason: "推荐理由",
+  pf_item_apply_count: "申请学校数量"
+});
+
 const UCLA_ENG_SOURCE = "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-engineering";
 const UCLA_ENG_COMMON = [
   "English Composition 1", "English Composition 2",
@@ -2220,7 +2272,7 @@ const state = {
   moduleFeedback: "", micro: { gpa: null, req: null, term: null }, shareOptIn: false,
   schoolId: null,
   majorId: null,
-  majorCat: null, region: null, budget: null, visa: null, gradGoal: null, gradeHistory: [], recentGpa: null, apIb: null,
+  majorCat: null, region: null, budget: null, applyCount: null, visa: null, gradGoal: null, gradeHistory: [], recentGpa: null, apIb: null,
   takenRaw: new Set(),   // raw course strings the user checked
   targets: [],           // [{schoolId, majorId, planned:[raw,...]}]
   currentTarget: -1,
@@ -2240,7 +2292,7 @@ function snapshotOfState() {
     labStatus: state.labStatus, customCourses: state.customCourses,
     cBelow: state.cBelow, comp: state.comp, testScore: state.testScore, satScore: state.satScore,
     schoolId: state.schoolId, majorId: state.majorId, modules: state.modules,
-    majorCat: state.majorCat, region: state.region, budget: state.budget, visa: state.visa, gradGoal: state.gradGoal, gradeHistory: state.gradeHistory, recentGpa: state.recentGpa, apIb: state.apIb,
+    majorCat: state.majorCat, region: state.region, budget: state.budget, applyCount: state.applyCount, visa: state.visa, gradGoal: state.gradGoal, gradeHistory: state.gradeHistory, recentGpa: state.recentGpa, apIb: state.apIb,
     takenRaw: [...state.takenRaw], targets: state.targets, currentTarget: state.currentTarget
   };
 }
@@ -2279,7 +2331,7 @@ function resetDiagnosis() {
     essayDone: false, essayTopic: null, essayWhy: null, essayStatus: null, essayFeedback: null, recStatus: null };
   state.moduleFeedback = ""; state.micro = { gpa: null, req: null, term: null }; state.shareOptIn = false;
   state.schoolId = null; state.majorId = null;
-  state.majorCat = null; state.region = null; state.budget = null; state.visa = null; state.gradGoal = null; state.recentGpa = null; state.apIb = null; pfStep = 1; /* gradeHistory survives reset for re-check comparison */
+  state.majorCat = null; state.region = null; state.budget = null; state.applyCount = null; state.visa = null; state.gradGoal = null; state.recentGpa = null; state.apIb = null; pfStep = 1; /* gradeHistory survives reset for re-check comparison */
   pfWhatIf = 0;
   state.takenRaw = new Set();
   state.targets = []; state.currentTarget = -1;
@@ -2306,7 +2358,7 @@ function resumeDiagnosis() {
   state.schoolId = snap.schoolId || null;
   state.majorId = snap.majorId || null;
   state.majorCat = snap.majorCat || null; state.region = snap.region || null;
-  state.budget = snap.budget || null; state.visa = snap.visa || null; state.gradGoal = snap.gradGoal || null;
+  state.budget = snap.budget || null; state.applyCount = snap.applyCount || null; state.visa = snap.visa || null; state.gradGoal = snap.gradGoal || null;
   state.recentGpa = snap.recentGpa || null; state.apIb = snap.apIb || null;
   const byId = new Map();
   for (const h of [...(state.gradeHistory || []), ...(Array.isArray(snap.gradeHistory) ? snap.gradeHistory : [])]) {
@@ -2381,11 +2433,56 @@ function visibleMajors(school) {
 function verifiedMajorCount(school) {
   return visibleMajors(school).filter((m) => isVerifiedMajor(m.id)).length;
 }
+/* U.S. News Best Colleges 2027 (released Sep 2026), National Universities.
+   Cal Poly SLO is Regional Universities West #1, a separate category, so it
+   sorts after the national list and is labeled as regional. Ties keep
+   alphabetical order. Rank is display order only: it never changes a
+   grade, a group, or verification status. */
+const US_NEWS_2027_RANK = {
+  "mit-7abc1a23": 1, "harvard-university-cdd16461": 3, "yale-university-af30ac76": 4,
+  "california-institute-of-technology-80ddec2a": 5, "stanford-university-269fc60a": 5,
+  "duke-university-296f426b": 8, "johns-hopkins-university-6f689cc1": 9,
+  "northwestern-university-4a946cb3": 9, "university-of-chicago-f7a9cb32": 9,
+  "columbia-university-fafc3474": 12, "carnegie-mellon-university-3ce86f57": 14,
+  "cornell-university-30aa90f4": 14, "rice-university-b1fd17d1": 16,
+  "vanderbilt-university-b8a7c293": 16, "washington-university-in-st-louis-washu-e309faa1": 16,
+  "uc-berkeley-362f972e": 20, "ucla": 20, "university-of-notre-dame-e9fb210a": 20,
+  "university-of-michigan-cc40378b": 25, "university-of-virginia-uva-d1b41986": 26,
+  "unc-chapel-hill-d480815f": 27, "usc-university-of-southern-california-608be272": 27,
+  "georgia-tech-776cb90e": 29, "uc-san-diego-bc540bcb": 29,
+  "boston-college-76a3e937": 31, "new-york-university-4665a194": 31,
+  "boston-university-d78d362e": 34, "uc-davis": 34, "uc-irvine-a176fec7": 34,
+  "university-of-florida-9e7ab214": 34, "uiuc-766d754c": 34,
+  "university-of-texas-at-austin-ed8d09cf": 34, "uw-madison-951baa16": 34,
+  "northeastern-university-56c02dd8": 42, "ohio-state-university-58aaadd5": 44,
+  "rutgers-university-fb5dfe1c": 44, "uc-santa-barbara": 44,
+  "university-of-maryland-college-park-umd-6f986a9a": 49,
+  "university-of-rochester-87b71d5f": 49, "university-of-washington-2fde0bf4": 49,
+  "university-of-georgia-9fd24e81": 52, "virginia-tech-d6de387d": 52,
+  "penn-state-f1c5c43f": 55, "purdue-39671bc6": 55,
+  "stevens-institute-of-technology-81d6689e": 59, "stony-brook-university-6ae372f8": 59,
+  "texas-a-m-6e734225": 59, "university-of-minnesota-twin-cities-0222c69b": 59,
+  "university-of-pittsburgh-4e7a892b": 59, "michigan-state-university-f9a5c361": 69,
+  "rensselaer-polytechnic-institute-837c9cb0": 69, "uc-merced": 69,
+  "north-carolina-state-university-1b2c3d4e": 73,
+  "worcester-polytechnic-institute-169dc5bf": 73, "drexel-university-5a6b7c8d": 80,
+  "uc-riverside": 80, "university-at-buffalo-3cd4e2a8": 85,
+  "university-of-colorado-boulder-c326b5a0": 109, "uc-santa-cruz": 109,
+  "iowa-state-university-7a8b9c0d": 116, "arizona-state-university-4e79aa20": 121,
+  "university-of-utah-1b3c5d7e": 179
+};
+const US_NEWS_2027_REGIONAL_WEST = { "cal-poly-san-luis-obispo-060450c5": 1 };
+function schoolRank(school) { return US_NEWS_2027_RANK[school.id] || null; }
+function schoolRankLabel(school) {
+  const r = schoolRank(school);
+  if (r) return t("rank_national", { rank: r });
+  const reg = US_NEWS_2027_REGIONAL_WEST[school.id];
+  return reg ? t("rank_regional_west", { rank: reg }) : "";
+}
 function sortedSchools() {
   return [...schools()].sort((a, b) => {
-    const va = verifiedMajorCount(a) > 0 ? 0 : 1;
-    const vb = verifiedMajorCount(b) > 0 ? 0 : 1;
-    if (va !== vb) return va - vb;
+    const ra = schoolRank(a) || 10000, rb = schoolRank(b) || 10000;
+    if (ra !== rb) return ra - rb;
     return a.name.localeCompare(b.name);
   });
 }
@@ -2918,35 +3015,33 @@ function screenHome() {
           <small>${esc(t("dl_chip_note"))}</small></span>
           <button class="chip-clear" data-action="clear-deeplink">${esc(t("dl_chip_clear"))}</button>
         </div>` : ""}
-        ${pendingTarget ? `<button class="btn-primary" data-action="start-diagnosis">${esc(t("home_cta"))}</button>`
-        : `<button class="btn-primary" data-action="start-profile">${esc(t("pf_home_cta"))}</button>
+        ${pendingTarget ? `<button class="btn-primary home-start-btn" data-action="start-diagnosis">${esc(t("home_start_simple"))}</button>`
+        : `<button class="btn-primary home-start-btn" data-action="start-profile">${esc(t("home_start_simple"))}</button>
         <p class="trust-line">${esc(t("pf_scope_line", verifiedCounts()))}</p>
-        <button class="action-card" data-action="start-diagnosis">
-          <span class="action-text"><b>${esc(t("pf_home_school_link"))}</b><small>${esc(t("pf_home_school_desc"))}</small></span>
-          <span class="action-arrow" aria-hidden="true">›</span></button>`}
+        <p class="home-secondary"><button class="home-text-link" data-action="start-diagnosis">${esc(t("pf_home_school_link"))} ›</button></p>`}
         ${pendingTarget && pendingTarget.majorId ? `<button class="action-card" data-action="go" data-route="micro">
           <span class="action-text"><b>${esc(t("p2_micro_title"))}</b><small>${esc(t("p2_micro_sub"))}</small></span>
           <span class="action-arrow" aria-hidden="true">›</span></button>` : ""}
         <p class="trust-line">${t("home_trust")}</p>
-        <div class="trust-block">
-          <b>${esc(t("home_trust2_title"))}</b>
+        <details class="trust-block home-trust-fold">
+          <summary>${esc(t("home_trust2_title"))}</summary>
           <ul>
             <li>${esc(t("home_trust_scope", verifiedCounts()))}</li>
             <li>${esc(t("home_trust_evidence"))}</li>
             <li>${esc(t("home_trust_limits"))}</li>
           </ul>
-        </div>
+        </details>
         ${canResume ? `<button class="action-card resume-card" data-action="resume-diagnosis">
           <span class="action-text"><b>${esc(t("home_resume"))}</b><small>${esc(t("home_resume_desc"))}</small></span>
           <span class="action-arrow" aria-hidden="true">›</span>
         </button>` : ""}
       </div>
     </div>
-    <nav class="action-stack" aria-label="${esc(t("home_eyebrow"))}">
-      ${actionCard("explore", "home_explore_link", "home_explore_desc")}
-      ${actionCard("pricing", "home_pricing_link", "home_pricing_desc")}
-      ${actionCard("essay", "nav_essay", "home_essay_desc")}
-      ${actionCard("method", "home_method_link", "home_method_desc")}
+    <nav class="home-more" aria-label="${esc(t("home_more_links"))}">
+      <button class="home-text-link" data-action="go" data-route="explore">${esc(t("home_explore_link"))}</button>
+      <button class="home-text-link" data-action="go" data-route="pricing">${esc(t("home_pricing_link"))}</button>
+      <button class="home-text-link" data-action="go" data-route="essay">${esc(t("nav_essay"))}</button>
+      <button class="home-text-link" data-action="go" data-route="method">${esc(t("home_method_link"))}</button>
     </nav>
   </div>
   <section class="how">
@@ -2979,7 +3074,7 @@ function schoolOptionHtml(school) {
   const selected = state.schoolId === school.id;
   return `<button class="opt ${selected ? "selected" : ""}" role="radio" aria-checked="${selected}"
     data-action="select-school" data-value="${esc(school.id)}" data-search="${esc(school.name.toLowerCase())}">
-    <span>${esc(school.name)}${vc > 0 ? `<span class="opt-sub">${esc(t("explore_verified_sub", { n: vc }))}</span>` : ""}</span>
+    <span>${esc(school.name)}<span class="opt-sub">${esc(schoolRankLabel(school))}${vc > 0 ? " · " + esc(t("explore_verified_sub", { n: vc })) : ""}</span></span>
     ${vc > 0 ? `<span class="badge ok">${esc(t("verified_majors_exist"))}</span>` : ""}<span class="check" aria-hidden="true">✓</span>
   </button>`;
 }
@@ -3534,6 +3629,7 @@ function screenQ1() {
       ${sortedSchools().map(schoolOptionHtml).join("")}
     </div>
     <div class="empty-state" id="schoolEmpty" hidden>${esc(t("school_no_result"))}</div>
+    <p class="sec-sub rank-note">${esc(t("rank_source_note"))}</p>
     ${flowFoot("q2", t("next"))}
   </div>`;
 }
@@ -4342,7 +4438,7 @@ const SCHOOL_REGION = { "ucla": "west", "uc-berkeley-362f972e": "west", "uc-san-
   "uc-riverside": "west", "uc-merced": "west" };
 let pfWhatIf = 0; /* hypothetical GPA offset, not saved */
 let pfStep = 1; /* profile step 1..3, not saved */
-let exploreFilter = { verified: "all", cat: "all", sort: "verified" };
+let exploreFilter = { verified: "all", cat: "all", sort: "ranking" };
 let exploreMajorFilter = "all";
 
 function majorForCategory(school, cat, verifiedOnly) {
@@ -4422,8 +4518,8 @@ function screenProfile() {
   const resOpts = [["in", "pf_res_in"], ["out", "pf_res_out"], ["intl", "res_intl"], ["unknown", "res_unknown"]];
   const group = (titleKey, action, opts, current) => `
     <h2 class="sub-q">${esc(t(titleKey))}</h2>
-    <div class="options" role="radiogroup" aria-label="${esc(t(titleKey))}">
-      ${opts.map(([v, k]) => optBtn(action, v, t(k), current === v)).join("")}
+    <div class="options${action === "select-apply-count" ? " pf-count-options" : ""}" role="radiogroup" aria-label="${esc(t(titleKey))}">
+      ${opts.map(([v, k]) => optBtn(action, v, k === "pf_apply_count_unit" ? t(k, { n: v }) : t(k), current === v)).join("")}
     </div>`;
   const step = Math.min(3, Math.max(1, pfStep || 1));
   const titles = { 1: ["pf_step1_title", "pf_step1_sub"], 2: ["pf_step2_title", "pf_step2_sub"], 3: ["pf_step3_title", "pf_step3_sub"] };
@@ -4447,6 +4543,7 @@ function screenProfile() {
     ${group("pf_term_q", "select-term", terms, state.targetTerm)}
     ${group("pf_region_q", "select-region", [["any", "region_any"], ["west", "region_west"], ["midwest", "region_midwest"], ["south", "region_south"], ["east", "region_east"]], state.region)}
     ${group("pf_budget_q", "select-budget", [["lt30", "budget_lt30"], ["30-50", "budget_30_50"], ["50plus", "budget_50plus"], ["unknown", "budget_unknown"]], state.budget)}
+    ${group("pf_apply_count_q", "select-apply-count", [3, 5, 7, 9, 12].map((n) => [String(n), "pf_apply_count_unit"]), state.applyCount ? String(state.applyCount) : null)}
     ${group("pf_residency_q", "select-residency", resOpts, state.residency)}
     ${state.from === "cc" || state.from === "4yr" ? `<label class="form-label" for="originStateSel">${esc(t("p1_origin_state"))}</label>
     <select id="originStateSel" class="state-select" aria-label="${esc(t("p1_origin_state"))}">
@@ -4528,6 +4625,68 @@ function pfShareText() {
   lines.push("https://transfercheck.vercel.app/");
   return lines.join("\n");
 }
+const PF_APPLY_COUNTS = [3, 5, 7, 9, 12];
+function pfPlanMix(n) {
+  const mixes = { 3: [1, 1, 1], 5: [2, 2, 1], 7: [2, 3, 2], 9: [3, 3, 3], 12: [4, 4, 4] };
+  const m = mixes[n] || [Math.round(n * 0.3), Math.ceil(n * 0.4), 0];
+  if (!mixes[n]) m[2] = Math.max(0, n - m[0] - m[1]);
+  return { reach: m[0], match: m[1], stable: m[2] };
+}
+function pfPlanHtml(rows) {
+  const selector = `<div class="options pf-count-options" role="radiogroup" aria-label="${esc(t("pf_apply_count_q"))}">
+    ${PF_APPLY_COUNTS.map((n) => `<button class="opt ${state.applyCount === n ? "selected" : ""}" role="radio" aria-checked="${state.applyCount === n}" data-action="select-apply-count" data-value="${n}">${esc(t("pf_apply_count_unit", { n }))}<span class="check" aria-hidden="true">✓</span></button>`).join("")}
+  </div>`;
+  if (!state.applyCount) {
+    return `<div class="section pf-plan"><h2>${esc(t("pf_apply_count_q"))}</h2>
+      <p class="sec-sub">${esc(t("pf_plan_ask"))}</p>${selector}</div>`;
+  }
+  const n = state.applyCount, mix = pfPlanMix(n);
+  const byRank = (a, b) => (schoolRank(a.p.school) || 10000) - (schoolRank(b.p.school) || 10000) || a.p.school.name.localeCompare(b.p.school.name);
+  const regionFirst = (cmp) => (a, b) => {
+    const ra = state.region && state.region !== "any" && SCHOOL_REGION[a.p.school.id] === state.region ? 0 : 1;
+    const rb = state.region && state.region !== "any" && SCHOOL_REGION[b.p.school.id] === state.region ? 0 : 1;
+    return (ra - rb) || cmp(a, b);
+  };
+  const pools = {
+    /* Safety picks start from the less selective end of the stable group. */
+    stable: rows.filter((r) => r.group === "stable").sort(regionFirst((a, b) => byRank(b, a))),
+    match: rows.filter((r) => r.group === "match" || r.group === "minpass").sort(regionFirst(byRank)),
+    reach: rows.filter((r) => r.group === "reach").sort(regionFirst(byRank))
+  };
+  const picks = [], used = new Set();
+  const take = (group, quota) => {
+    for (const row of pools[group]) {
+      if (picks.filter((x) => x.planGroup === group).length >= quota) break;
+      if (used.has(row.p.school.id)) continue;
+      used.add(row.p.school.id); picks.push({ ...row, planGroup: group });
+    }
+  };
+  take("match", mix.match); take("stable", mix.stable); take("reach", mix.reach);
+  /* Fill any shortfall from remaining judged rows, match first. */
+  for (const group of ["match", "stable", "reach"]) {
+    for (const row of pools[group]) {
+      if (picks.length >= n) break;
+      if (used.has(row.p.school.id)) continue;
+      used.add(row.p.school.id); picks.push({ ...row, planGroup: group });
+    }
+  }
+  const order = { reach: 0, match: 1, stable: 2 };
+  picks.sort((a, b) => order[a.planGroup] - order[b.planGroup] || byRank(a, b));
+  return `<div class="section pf-plan">
+    <h2>${esc(t("pf_plan_title", { n }))}</h2>
+    ${selector}
+    <p class="sec-sub"><b>${esc(t("pf_plan_mix", mix))}</b> · ${esc(t("pf_plan_actual", { picked: picks.length, n }))}${pfWhatIf > 0 ? esc(t("pf_assumed_suffix")) : ""}</p>
+    <p class="sec-sub">${esc(t("pf_plan_reason"))}</p>
+    ${picks.length < n || ["reach", "match", "stable"].some((g) => picks.filter((x) => x.planGroup === g).length < mix[g]) ? `<p class="sec-sub">${esc(t("pf_plan_shortage"))}</p>` : ""}
+    <div class="course-list">${picks.map((row) => `<div class="course pf-plan-pick">
+      <div class="course-top"><span class="c-name">${esc(row.p.school.name)}</span>
+        <span class="badge ${row.group === "reach" ? "warn" : "ok"}">${esc(t("pf_group_" + row.group))}</span></div>
+      <p class="sec-sub">${esc(schoolRankLabel(row.p.school))} · ${esc(row.p.major.name)}</p>
+      <p class="sec-sub"><b>${esc(t("pf_plan_pick_reason"))}:</b> ${esc(t(pfReasonKeyRange(row.ev, row.gpaInfo)))} ${pfRiskHtml(row.p, row.ev)}</p>
+      <button class="btn-ghost pf-card-cta" data-action="pf-pick" data-source="plan" data-school="${esc(row.p.school.id)}" data-major="${esc(row.p.major.id)}">${esc(t("pf_check_courses"))}</button>
+    </div>`).join("")}</div>
+  </div>`;
+}
 function screenPortfolio() {
   const cat = state.majorCat;
   const gpaInfo = pfGpaInfo();
@@ -4605,6 +4764,7 @@ function screenPortfolio() {
         </div>`;
       })() : ""}
     </div>
+    ${pfPlanHtml(rows)}
     ${fold(t("pf_whatif_title"), `
       <div class="options" role="radiogroup" aria-label="${esc(t("pf_whatif_title"))}">
         ${[[0, "pf_whatif_now"], [0.1, "pf_whatif_p1"], [0.2, "pf_whatif_p2"]].map(([v, k]) =>
@@ -4705,7 +4865,9 @@ function screenExplore() {
   if (f.cat !== "all") list = list.filter((x) => x.cats.includes(f.cat));
   list.sort((a, b) => f.sort === "name"
     ? a.school.name.localeCompare(b.school.name)
-    : (b.vc - a.vc) || a.school.name.localeCompare(b.school.name));
+    : f.sort === "verified"
+      ? (b.vc - a.vc) || a.school.name.localeCompare(b.school.name)
+      : ((schoolRank(a.school) || 10000) - (schoolRank(b.school) || 10000)) || a.school.name.localeCompare(b.school.name));
   const chip = (type, value, label, current) =>
     `<button class="status-chip ${current === value ? "selected" : ""}" aria-pressed="${current === value}"
       data-action="explore-filter" data-type="${type}" data-value="${value}">${esc(label)}</button>`;
@@ -4729,16 +4891,18 @@ function screenExplore() {
         ${MAJOR_CATS.map((c) => chip("cat", c, t("cat_" + c), f.cat)).join("")}
       </div>
       <div class="status-chips" role="group" aria-label="${esc(t("explore_sort_label"))}">
+        ${chip("sort", "ranking", t("explore_sort_ranking"), f.sort)}
         ${chip("sort", "verified", t("explore_sort_verified"), f.sort)}
         ${chip("sort", "name", t("explore_sort_name"), f.sort)}
       </div>
       <p class="sec-sub" id="exploreCount">${esc(t("explore_count", { n: list.length }))}</p>
+      <p class="sec-sub rank-note">${esc(t("rank_source_note"))}</p>
     </div>
     <div class="school-grid" id="exploreGrid">
       ${list.map(({ school: sc, vc }) => {
         return `<button class="school-card" data-action="explore-school" data-value="${esc(sc.id)}" data-search="${esc(sc.name.toLowerCase())}">
           <span><span class="s-name">${esc(sc.name)}</span>
-          <span class="s-sub">${esc(vc > 0 ? t("explore_verified_sub", { n: vc }) : t("explore_no_verified_sub"))}</span></span>
+          <span class="s-sub">${esc(schoolRankLabel(sc))} · ${esc(vc > 0 ? t("explore_verified_sub", { n: vc }) : t("explore_no_verified_sub"))}</span></span>
           ${vc > 0 ? badgeHtml(true) : ""}
         </button>`;
       }).join("")}
@@ -5048,6 +5212,7 @@ function render(preserveScroll) {
     });
     document.querySelectorAll("details").forEach((d, i) => { if (d.open) prevOpenDetails.push(i); });
   }
+  document.body.classList.toggle("route-home", name === "home" || !["profile","portfolio","q1","q2","q3","q4","q5","q6","m1","m2","m3","m4","compare","transcript","micro","review","result","roadmap","explore","major","pricing","essay","method","freelimit"].includes(name));
   document.querySelectorAll("[data-nav]").forEach((a) => {
     if (a.getAttribute("data-nav") === navKeyFor(name)) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -5245,11 +5410,11 @@ document.addEventListener("click", (event) => {
       track("rediagnose_click", { source: value || "" });
       pfStep = 1; go("profile"); break;
     case "explore-verified-cat":
-      exploreFilter = { verified: "verified", cat: state.majorCat || "all", sort: "verified" };
+      exploreFilter = { verified: "verified", cat: state.majorCat || "all", sort: "ranking" };
       track("explore_filter_click", { filter_type: "preset", filter_value: "verified-cat" });
       go("explore"); break;
     case "explore-unverified-cat":
-      exploreFilter = { verified: "unverified", cat: state.majorCat || "all", sort: "name" };
+      exploreFilter = { verified: "unverified", cat: state.majorCat || "all", sort: "ranking" };
       track("explore_filter_click", { filter_type: "preset", filter_value: "unverified-cat" });
       go("explore"); break;
     case "pf-unverified-alert":
@@ -5259,6 +5424,10 @@ document.addEventListener("click", (event) => {
       captureInputs(); state.majorCat = value; saveState(); render(true); break;
     case "select-region":
       captureInputs(); state.region = value; saveState(); render(true); break;
+    case "select-apply-count":
+      captureInputs(); state.applyCount = parseInt(value, 10) || null;
+      track("apply_count_select", { count: String(state.applyCount || "") });
+      saveState(); render(true); break;
     case "select-budget":
       captureInputs(); state.budget = value; saveState(); render(true); break;
     case "select-visa":
