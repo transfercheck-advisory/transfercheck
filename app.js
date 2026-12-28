@@ -1797,6 +1797,26 @@ Object.assign(I18N.zh, {
 Object.assign(I18N.ko, { home_h1: "나한테 맞는<br><em>편입 학교</em>를 찾아드려요." });
 Object.assign(I18N.en, { home_h1: "Find transfer schools<br>that <em>fit you</em>." });
 Object.assign(I18N.zh, { home_h1: "找到适合你的<br><em>转学学校</em>。" });
+/* 2026-12-27 school-first home: main flow is the target-school diagnosis;
+   profile/portfolio recommendation stays as the secondary entry. */
+Object.assign(I18N.ko, {
+  home_undecided_link: "학교를 아직 못 정했어요",
+  how1_t: "목표 대학·전공 선택", how1_d: "학교를 고르면 그 학교 전공만 나와요. 검증 상태도 함께 표시돼요.",
+  how2_t: "스펙·들은 과목 입력", how2_d: "GPA와 들은 과목을 입력하면 목표 전공 요건과 대조해요. 들은 과목은 관련된 것만 추려서 보여드려요.",
+  how3_t: "등급·근거·빠진 과목 확인", how3_d: "준비 등급과 그 근거, 빠진 필수·권장 과목을 나눠 보여주고, 공식 출처 링크와 검증 날짜를 함께 제공해요."
+});
+Object.assign(I18N.en, {
+  home_undecided_link: "I haven't picked a school yet",
+  how1_t: "Pick a target school and major", how1_d: "Choosing a school shows only that school's majors, with each major's verification status.",
+  how2_t: "Enter your profile and courses", how2_d: "Add your GPA and the courses you've taken, and we check them against your target major's requirements.",
+  how3_t: "See your grade, evidence, and gaps", how3_d: "Your readiness grade with the evidence behind it, plus missing required and recommended courses, with official source links and verification dates."
+});
+Object.assign(I18N.zh, {
+  home_undecided_link: "还没决定目标学校",
+  how1_t: "选择目标大学·专业", how1_d: "选择学校后只显示该校的专业，并同时显示核实状态。",
+  how2_t: "输入成绩与已修课程", how2_d: "填写GPA和已修课程，与目标专业要求逐项核对。",
+  how3_t: "查看等级、依据与缺少的课程", how3_d: "准备等级及其依据、缺少的必修与推荐课程分开显示，并附官方来源链接与核实日期。"
+});
 
 const UCLA_ENG_SOURCE = "https://admission.ucla.edu/apply/transfer/deciding-on-major/major-preparation-engineering";
 const UCLA_ENG_COMMON = [
@@ -3062,9 +3082,7 @@ function screenHome() {
           <small>${esc(t("dl_chip_note"))}</small></span>
           <button class="chip-clear" data-action="clear-deeplink">${esc(t("dl_chip_clear"))}</button>
         </div>` : ""}
-        ${pendingTarget ? `<button class="btn-primary home-start-btn" data-action="start-diagnosis">${esc(t("home_start_simple"))}</button>`
-        : `<button class="btn-primary home-start-btn" data-action="start-profile">${esc(t("home_start_simple"))}</button>
-`}
+        <button class="btn-primary home-start-btn" data-action="start-diagnosis">${esc(t("home_start_simple"))}</button>
         ${pendingTarget && pendingTarget.majorId ? `<button class="action-card" data-action="go" data-route="micro">
           <span class="action-text"><b>${esc(t("p2_micro_title"))}</b><small>${esc(t("p2_micro_sub"))}</small></span>
           <span class="action-arrow" aria-hidden="true">›</span></button>` : ""}
@@ -3093,7 +3111,7 @@ function screenHome() {
     </div>
   </div>
   <div class="home-below">
-    ${pendingTarget ? "" : `<p class="home-secondary"><button class="home-text-link" data-action="start-diagnosis">${esc(t("pf_home_school_link"))} ›</button></p>`}
+    ${pendingTarget ? "" : `<p class="home-secondary"><button class="home-text-link" data-action="start-profile">${esc(t("home_undecided_link"))} ›</button></p>`}
     ${canResume ? `<button class="action-card resume-card" data-action="resume-diagnosis">
       <span class="action-text"><b>${esc(t("home_resume"))}</b><small>${esc(t("home_resume_desc"))}</small></span>
       <span class="action-arrow" aria-hidden="true">›</span>
