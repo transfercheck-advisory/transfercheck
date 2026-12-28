@@ -55,7 +55,7 @@ ko: {
   p1_trap_title: "과목 종류를 한 번만 확인할게요", trap_physics: "물리 과목이 미적분 기반(calculus-based)이었나요?", trap_chem: "화학 과목에 실험(lab)이 포함됐나요?", trap_cs: "프로그래밍 과목 언어가 C++ 또는 Java였나요?", trap_stats: "통계 과목이 미적분 기반이었나요?",
   ans_yes: "예", ans_no: "아니요", ans_unknown: "모르겠음",
   p1_cbelow_q: "필수 과목 중 C 이하 성적이 있나요?",
-  p1_english_title: "영어·시험 조건을 확인할게요", p1_english_sub: "국제학생은 작문 과목 이수로 영어 시험이 대체될 수 있어, 그 여부부터 묻습니다.",
+  p1_english_title: "영어·시험 조건을 확인할게요", p1_english_sub: "학교마다 영어 조건이 달라요. 점수가 필요 없는 학교도 있고, 최소 점수가 있거나 작문 이수로 대체되는 학교도 있어요.",
   p1_comp_q: "영어 작문 과목(English Composition)을 기준 성적 이상으로 이수했나요?", comp_two: "2과목 이수", comp_one: "1과목 이수", comp_none: "이수 안 함",
   p1_test_q: "영어 시험 점수 (있으면)", test_none: "없음 / 아직 안 봄",
   p1_sat_q: "SAT 점수 (이 학교는 편입에도 요구할 수 있어요)", sat_none: "없음",
@@ -350,7 +350,7 @@ en: {
   p1_trap_title: "One quick check on course types", trap_physics: "Was your physics calculus-based?", trap_chem: "Did your chemistry include a lab?", trap_cs: "Was your programming course in C++ or Java?", trap_stats: "Was your statistics calculus-based?",
   ans_yes: "Yes", ans_no: "No", ans_unknown: "Not sure",
   p1_cbelow_q: "Any grade of C or below in a required course?",
-  p1_english_title: "English and test requirements", p1_english_sub: "For international students, composition courses can replace an English test, so we ask that first.",
+  p1_english_title: "English and test requirements", p1_english_sub: "English rules differ by school. Some schools need no score, some set a minimum, and some accept composition coursework instead.",
   p1_comp_q: "Have you completed English Composition with the required grade?", comp_two: "Two courses done", comp_one: "One course done", comp_none: "Not completed",
   p1_test_q: "English test score (if any)", test_none: "None / not taken yet",
   p1_sat_q: "SAT score (this school may require it for transfers)", sat_none: "None",
@@ -645,7 +645,7 @@ zh: {
   p1_trap_title: "确认一下课程类型", trap_physics: "你的物理是微积分基础（calculus-based）吗？", trap_chem: "你的化学包含实验（lab）吗？", trap_cs: "你的编程课语言是 C++ 或 Java 吗？", trap_stats: "你的统计是微积分基础吗？",
   ans_yes: "是", ans_no: "否", ans_unknown: "不确定",
   p1_cbelow_q: "必修课中有 C 或以下成绩吗？",
-  p1_english_title: "英语与考试条件确认", p1_english_sub: "国际学生可用写作课替代英语考试，所以先问这一项。",
+  p1_english_title: "英语与考试条件确认", p1_english_sub: "每所学校的英语要求都不同：有的不需要成绩，有的设有最低分数，有的可以用写作课替代。",
   p1_comp_q: "你是否以达标成绩修完英语写作（English Composition）？", comp_two: "已修 2 门", comp_one: "已修 1 门", comp_none: "未修",
   p1_test_q: "英语考试分数（如有）", test_none: "无 / 还没考",
   p1_sat_q: "SAT 分数（该校转学也可能要求）", sat_none: "无",
@@ -1872,6 +1872,693 @@ Object.assign(I18N.zh, {
   home_preview_risk: "还有课程未确认，等级尚未确定",
   home_preview_next: "下一步：确认缺少的课程"
 });
+
+/* 2026-12-28: English gate + integrated action plan on the result screen */
+Object.assign(I18N.ko, {
+  eng_banner_fail_t: "영어 조건이 아직 충족되지 않았어요",
+  eng_banner_incomplete_t: "영어 조건 확인 전에는 판정이 미완성이에요",
+  eng_banner_unknown_res_t: "국제학생 여부와 영어 조건 확인이 필요해요",
+  grade_incomplete_note: "미확인 조건이 남아 있어 이 등급은 확정값이 아니에요. 아래 확인 항목을 채우면 범위가 좁혀져요.",
+  reason_eng_below_min: "입력한 영어 점수({score})가 이 학교 최소 기준({min})보다 낮아요. 자격 리스크가 커요.",
+  reason_eng_meets: "입력한 영어 점수({score})가 이 학교 기준({min})을 충족해요.",
+  reason_eng_no_score: "영어 점수가 없어 영어 조건을 확정할 수 없어요. 점수를 입력하면 등급 범위가 좁혀져요.",
+  reason_eng_unverified: "이 학교 영어 요건은 아직 공식 자료로 확인하지 못해 최소 점수를 안내하지 않아요.",
+  reason_eng_comp_waiver_ok: "작문 과목 이수로 영어 시험을 대체할 수 있는 학교예요. 이수 과목이 학교 기준을 충족하는지 최종 확인하세요.",
+  reason_eng_comp_waiver_unknown: "작문 이수로 영어 시험을 대체할 수 있는지는 이 학교 공식 기준 확인이 필요해요. 자동으로 면제로 보지 않았어요.",
+  reason_eng_unparsed: "입력한 영어 점수를 시험 종류와 숫자로 읽지 못했어요. 예: TOEFL 95처럼 적어주세요.",
+  reason_eng_test_not_accepted: "입력한 시험({test})은 이 학교에서 인정되지 않거나 인정 여부가 확인되지 않았어요.",
+  reason_eng_recommended_below: "입력한 점수({score})가 이 학교 권장 수준({min})보다 낮아요. 최소 기준은 아니지만 보완이 필요해요.",
+  reason_eng_recommended_meets: "입력한 점수({score})가 이 학교 권장 수준({min})에 닿아요.",
+  reason_eng_not_required: "이 학교는 영어 시험이 필수가 아니에요.",
+  reason_eng_comp_only: "이 학교는 영어 작문 2과목 이수로만 영어 조건을 채워요. 시험 점수로는 대신할 수 없어요.",
+  reason_eng_residency_unknown: "거주 여부를 모르겠다고 해서 영어 조건이 적용되는지 확정하지 않았어요. 국제학생이면 영어 점수가 필요할 수 있어요.",
+  reason_eng_no_min_submitted: "이 학교는 공식 최소 점수가 없어, 점수 제출 자체로 조건을 확인했어요.",
+  reason_eng_score_unknown_min: "이 학교의 해당 시험 최소 점수가 확인되지 않아 입력 점수를 확정 판정에 쓰지 않았어요.",
+  eng_req_min: "이 학교 최소 기준: {scores} (공식 출처 대조 {date})",
+  eng_req_rec: "공식 최소 점수는 없고, 권장·전형 수준은 {scores}예요 (공식 출처 대조 {date}).",
+  eng_req_none: "영어 시험이 필수가 아니에요 (공식 출처 대조 {date}).",
+  eng_req_unverified: "이 학교 영어 요건은 아직 공식 자료로 확인하지 못했어요. 최소 점수는 학교 공식 페이지에서 확인하세요.",
+  eng_req_comp_only: "영어 작문 I·II 동등 과목 이수가 필요하고, 시험 점수로는 대신할 수 없어요 (공식 출처 대조 {date}).",
+  eng_req_no_min: "점수 제출은 필요하지만 공식 최소 점수는 없어요 (공식 출처 대조 {date}).",
+  eng_waiver_two: "학교 기준 성적 이상으로 영어 작문 과목을 이수하면 시험을 대체할 수 있어요.",
+  eng_waiver_check: "작문 이수로 대체 가능한지는 이 학교 공식 기준에서 확인해야 해요.",
+  eng_my_score: "입력한 점수: {score}",
+  eng_no_score_input: "입력한 영어 점수가 없어요.",
+  eng_comp_input: "작문 이수 입력: {comp}",
+  eng_next_take: "다음 행동: 필요한 시험을 보고 점수를 입력하거나, 대체 조건을 공식 페이지에서 확인하세요.",
+  eng_next_retake: "다음 행동: 최소 기준 이상으로 다시 응시하거나, 대체 조건이 있는지 공식 페이지에서 확인하세요.",
+  eng_next_check_official: "다음 행동: 학교 공식 영어 요건 페이지에서 최소 점수와 대체 조건을 확인하세요.",
+  eng_next_enter: "다음 행동: 시험 이름과 점수를 함께 입력하세요. 예: TOEFL 95, IELTS 6.5, Duolingo 120.",
+  eng_next_residency: "다음 행동: 거주 여부(국제학생인지)를 먼저 확정하세요. 그에 따라 영어 조건 적용 여부가 갈려요.",
+  eng_subscore_note: "영역별 최소 점수가 있는 학교예요. 총점과 함께 영역 점수도 공식 기준과 대조하세요.",
+  eng_domestic_na: "국내 학생으로 입력해서 영어 시험 조건은 적용하지 않았어요.",
+  q6_unknown_hint: "거주 여부를 아직 확정하지 않아서 영어 조건도 함께 물어요. 국제학생이 아니면 비워둬도 돼요.",
+  q6_score_hint: "시험 이름과 점수를 함께 적어주세요. 예: TOEFL 95, IELTS 6.5, Duolingo 120. 아직 안 봤으면 비워두세요.",
+  r_english: "영어 조건", eng_score_none: "점수 없음",
+  up_english: "영어 조건을 먼저 확정하면 등급이 또렷해져요.",
+  aha_eng_fail: "영어 점수가 이 학교 최소 기준보다 낮아요. 이 조건부터 해결해야 해요.",
+  plan_title: "지금부터 할 일 정리",
+  plan_sub: "지금 입력한 내용을 기준으로, 먼저 할 일부터 정리했어요.",
+  plan_verdict_t: "한줄 판정",
+  plan_verdict_no_grade: "아직 등급을 내리지 않아요. 아래 확인 항목부터 채워주세요.",
+  plan_courses_t: "부족한 과목과 학기 배치",
+  plan_no_missing: "빠진 필수 과목은 없어요.",
+  plan_missing_list: "미이수 필수: {list}",
+  plan_unknown_courses: "미확인 필수 {n}개: {list}. 이수 여부를 확인하면 판정이 확정돼요.",
+  plan_rec_missing: "아직 안 들은 권장·상위 과목: {list}",
+  plan_rec_unconfirmed: "이수 여부를 확인하면 경쟁력 판단이 또렷해지는 권장·상위 과목: {list}",
+  plan_rec_suggested_note: "위 권장 목록은 학교 공식 목록이 아니라 전공 준비를 돕는 일반 제안이에요. 필수 요건은 아니에요.",
+  plan_term_this: "이번 학기 제안",
+  plan_term_next: "다음 학기 제안",
+  plan_term_later: "그다음 학기 제안",
+  plan_roadmap_note: "선수과목 순서와 학기당 4과목 기준으로 나눈 제안이에요. 실제 개설 여부와 학점 인정은 현재 학교와 목표 학교에서 확인하세요.",
+  plan_gpa_t: "GPA 위치와 목표",
+  plan_gpa_no_input: "GPA를 입력하지 않아 위치를 판단할 수 없어요. 정확한 GPA를 넣으면 합격자 범위·최소 기준과 대조해요.",
+  plan_gpa_target_range: "목표 구간: 공개된 합격자 중간 범위 {range} 안에 드는 것이에요.",
+  plan_gpa_target_min: "최소 기준 {min}을 넘기는 것이 먼저예요. 합격자 범위는 공식 공개되지 않았어요.",
+  plan_gpa_no_target: "이 학교는 합격자 GPA 범위와 최소 기준을 공식 공개하지 않아 목표 숫자를 만들지 않아요.",
+  plan_english_t: "영어·시험 상태",
+  plan_ec_essay_t: "활동·에세이 준비",
+  plan_ec_essay_na: "이 학교는 활동·에세이를 심사 요소로 크게 쓰지 않아요. 과목과 GPA가 먼저예요.",
+  plan_risks_t: "가장 큰 리스크",
+  risk_eng_fail: "영어 점수가 최소 기준보다 낮아 자격 리스크가 커요.",
+  risk_eng_incomplete: "영어 조건이 미확인이라 판정이 미완성이에요.",
+  risk_gpa_below: "GPA가 합격자 범위나 최소 기준보다 낮아요.",
+  risk_missing_req: "필수 과목 {n}개가 아직 미이수예요.",
+  risk_schedule: "남은 학기에 비해 빠진 과목 일정이 빡빡하거나 불가능해요.",
+  risk_unknown_courses: "미확인 과목 {n}개가 등급을 바꿀 수 있어요.",
+  risk_credits: "이수 학점이 최소 기준에 못 미쳐요.",
+  risk_cbelow: "필수 과목 중 C 이하 성적이 있어 재수강 검토가 필요해요.",
+  risk_unverified: "이 전공 요건은 아직 공식 출처 대조 전이라 등급을 내지 않아요.",
+  risk_ec_essay: "활동·에세이 준비가 얇거나 아직 입력되지 않았어요.",
+  risk_trap: "과목 종류(미적분 기반·실험 포함 등) 확인이 안 된 항목이 있어요.",
+  risk_none: "지금 입력 기준으로 큰 리스크는 보이지 않아요. 예정 과목을 실제로 이수하는 것이 중요해요.",
+  plan_checklist_t: "학기별 체크리스트",
+  check_this_t: "이번 학기",
+  check_next_t: "다음 학기",
+  check_courses: "수강·확정할 과목: {list}",
+  check_eng: "영어 시험 일정 잡고 점수 입력하기",
+  check_eng_official: "학교 공식 페이지에서 영어 최소 점수·대체 조건 확인하기",
+  check_residency: "국제학생 여부 확정하기",
+  check_gpa: "남은 과목 성적으로 GPA 끌어올리기",
+  check_ec: "활동 기간·역할·전공 관련성 입력하고 깊이 키우기",
+  check_essay: "에세이 소재 정하고 초안 쓰기",
+  check_confirm_unknown: "미확인 과목 이수 여부 확인하기",
+  check_none: "새로 할 일은 없어요. 예정 과목을 이수하고 성적을 지키세요.",
+  check_next_none: "다음 학기 과목은 이번 학기 이수 결과에 따라 다시 배치하세요."
+});
+Object.assign(I18N.en, {
+  eng_banner_fail_t: "The English requirement is not met yet",
+  eng_banner_incomplete_t: "This result is incomplete until the English requirement is checked",
+  eng_banner_unknown_res_t: "We need to confirm whether you are an international student and whether English testing applies",
+  grade_incomplete_note: "Some items are still unconfirmed, so treat this grade as provisional. The checks below will narrow it down.",
+  reason_eng_below_min: "Your English score ({score}) is below this school's minimum ({min}). This is a major eligibility risk.",
+  reason_eng_meets: "Your English score ({score}) meets this school's standard ({min}).",
+  reason_eng_no_score: "Without an English score we cannot confirm the English requirement. Enter a score to narrow the grade range.",
+  reason_eng_unverified: "We have not verified this school's English requirement yet, so we do not list a minimum score.",
+  reason_eng_comp_waiver_ok: "At this school, composition coursework can replace the English test. Confirm your courses meet the school's grade standard.",
+  reason_eng_comp_waiver_unknown: "We have not confirmed that composition coursework waives the test at this school, so we did not count it as a waiver.",
+  reason_eng_unparsed: "We could not read your English score as a test name plus number. Write it like TOEFL 95.",
+  reason_eng_test_not_accepted: "The test you entered ({test}) is not accepted here, or its acceptance is not confirmed.",
+  reason_eng_recommended_below: "Your score ({score}) is below this school's recommended level ({min}). It is not a hard minimum, but it needs work.",
+  reason_eng_recommended_meets: "Your score ({score}) reaches this school's recommended level ({min}).",
+  reason_eng_not_required: "This school does not require an English test.",
+  reason_eng_comp_only: "This school meets the English requirement only through two composition courses. A test score cannot replace them.",
+  reason_eng_residency_unknown: "Since residency is unconfirmed, we cannot tell yet whether English testing applies to you. International students usually need a score.",
+  reason_eng_no_min_submitted: "This school has no official minimum, so submitting a score confirms this requirement.",
+  reason_eng_score_unknown_min: "The minimum for this test here is not confirmed, so we did not use your score for a firm judgment.",
+  eng_req_min: "This school's minimum: {scores} (checked against official sources {date})",
+  eng_req_rec: "There is no official minimum; the recommended / typical level is {scores} (checked {date}).",
+  eng_req_none: "An English test is not required (checked {date}).",
+  eng_req_unverified: "This school's English requirement has not been checked against official sources yet, so we do not show a minimum. Check the school's official page.",
+  eng_req_comp_only: "English Composition I and II equivalents are required; a test score cannot replace them (checked {date}).",
+  eng_req_no_min: "A score must be submitted, but there is no official minimum (checked {date}).",
+  eng_waiver_two: "Composition courses completed at or above the school's grade standard can replace the test.",
+  eng_waiver_check: "Check this school's official rules to see whether composition coursework can replace the test.",
+  eng_my_score: "Score you entered: {score}",
+  eng_no_score_input: "No English score entered.",
+  eng_comp_input: "Composition input: {comp}",
+  eng_next_take: "Next step: take the required test and enter your score, or check the official page for an alternative.",
+  eng_next_retake: "Next step: retake the test to reach the minimum, or check the official page for an alternative.",
+  eng_next_check_official: "Next step: check the minimum score and alternatives on the school's official English-requirement page.",
+  eng_next_enter: "Next step: enter the test name and score together, e.g. TOEFL 95, IELTS 6.5, Duolingo 120.",
+  eng_next_residency: "Next step: confirm whether you are an international student first. That decides whether English testing applies.",
+  eng_subscore_note: "This school also has per-section minimums. Compare your section scores with the official standard, not just the total.",
+  eng_domestic_na: "You entered as a domestic student, so the English test requirement was not applied.",
+  q6_unknown_hint: "Residency is not confirmed yet, so we ask about English too. Leave it blank if you are not an international student.",
+  q6_score_hint: "Write the test name and score together, e.g. TOEFL 95, IELTS 6.5, Duolingo 120. Leave blank if you have not taken one.",
+  r_english: "English requirement", eng_score_none: "No score",
+  up_english: "Confirm the English requirement first to firm up the grade.",
+  aha_eng_fail: "Your English score is below this school's minimum. Fix this requirement first.",
+  plan_title: "Your action plan from here",
+  plan_sub: "Based on what you entered, here is what to do first.",
+  plan_verdict_t: "One-line verdict",
+  plan_verdict_no_grade: "No grade yet. Fill in the checks below first.",
+  plan_courses_t: "Missing courses and term placement",
+  plan_no_missing: "No required courses are missing.",
+  plan_missing_list: "Required, not taken: {list}",
+  plan_unknown_courses: "{n} required courses are unconfirmed: {list}. Confirm them to firm up the judgment.",
+  plan_rec_missing: "Recommended / upper courses not yet taken: {list}",
+  plan_rec_unconfirmed: "Recommended / upper courses to confirm so competitiveness can be judged: {list}",
+  plan_rec_suggested_note: "The list above is a general major-prep suggestion, not this school's official list. These are not requirements.",
+  plan_term_this: "This term (suggested)",
+  plan_term_next: "Next term (suggested)",
+  plan_term_later: "Later term (suggested)",
+  plan_roadmap_note: "Suggested placement by prerequisite order, up to 4 courses per term. Confirm course availability and credit acceptance with your current school and the target school.",
+  plan_gpa_t: "GPA position and target",
+  plan_gpa_no_input: "No GPA entered, so we cannot judge your position. Enter an exact GPA to compare it with the admitted range and minimum.",
+  plan_gpa_target_range: "Aim for the published admitted middle range: {range}.",
+  plan_gpa_target_min: "First clear the minimum, {min}. The admitted range is not officially published.",
+  plan_gpa_no_target: "This school does not officially publish an admitted GPA range or minimum, so we do not invent a target number.",
+  plan_english_t: "English / test status",
+  plan_ec_essay_t: "Activities and essay readiness",
+  plan_ec_essay_na: "This school does not weigh activities and essays heavily. Courses and GPA come first.",
+  plan_risks_t: "Biggest risks",
+  risk_eng_fail: "Your English score is below the minimum — a major eligibility risk.",
+  risk_eng_incomplete: "The English requirement is unconfirmed, so this judgment is incomplete.",
+  risk_gpa_below: "Your GPA is below the admitted range or the minimum.",
+  risk_missing_req: "{n} required courses are not taken yet.",
+  risk_schedule: "The missing-course schedule is tight or impossible for the terms left.",
+  risk_unknown_courses: "{n} unconfirmed courses could change the grade.",
+  risk_credits: "Completed credits fall short of the minimum.",
+  risk_cbelow: "A required course has a C or below; consider retaking it.",
+  risk_unverified: "This major's requirements are not yet checked against official sources, so no grade is given.",
+  risk_ec_essay: "Activity / essay preparation is thin or not entered yet.",
+  risk_trap: "Some course types (calculus-based, lab included, etc.) are unconfirmed.",
+  risk_none: "No major risk shows in what you entered. Completing planned courses is what matters now.",
+  plan_checklist_t: "Term-by-term checklist",
+  check_this_t: "This term",
+  check_next_t: "Next term",
+  check_courses: "Take / confirm these courses: {list}",
+  check_eng: "Schedule the English test and enter your score",
+  check_eng_official: "Check the English minimum and alternatives on the school's official page",
+  check_residency: "Confirm whether you are an international student",
+  check_gpa: "Lift your GPA with the grades left this term",
+  check_ec: "Enter activity duration / role / major relevance and deepen one activity",
+  check_essay: "Pick an essay topic and write a draft",
+  check_confirm_unknown: "Confirm whether the unconfirmed courses are done",
+  check_none: "Nothing new to add. Complete planned courses and protect your grades.",
+  check_next_none: "Place next term's courses again once this term's results are in."
+});
+Object.assign(I18N.zh, {
+  eng_banner_fail_t: "英语条件尚未满足",
+  eng_banner_incomplete_t: "英语条件确认前，这个判断尚未完成",
+  eng_banner_unknown_res_t: "需要确认是否为国际学生以及是否适用英语条件",
+  grade_incomplete_note: "仍有未确认的条件，因此该等级不是最终结论。补齐下面的确认项后范围会缩小。",
+  reason_eng_below_min: "你输入的英语成绩（{score}）低于该校最低标准（{min}），资格风险较大。",
+  reason_eng_meets: "你输入的英语成绩（{score}）达到了该校标准（{min}）。",
+  reason_eng_no_score: "没有英语成绩，无法确认英语条件。输入成绩后等级范围会缩小。",
+  reason_eng_unverified: "该校英语要求尚未核实，因此暂不列出最低分数。",
+  reason_eng_comp_waiver_ok: "该校可用写作课替代英语考试。请确认你的课程达到学校成绩标准。",
+  reason_eng_comp_waiver_unknown: "写作课能否替代考试需要查该校官方标准，我们没有自动视为豁免。",
+  reason_eng_unparsed: "无法把输入读成考试名称加分数。请写成 TOEFL 95 这样的格式。",
+  reason_eng_test_not_accepted: "你输入的考试（{test}）在该校不被接受，或接受与否尚未确认。",
+  reason_eng_recommended_below: "你的成绩（{score}）低于该校建议水平（{min}）。这不是硬性最低，但需要补强。",
+  reason_eng_recommended_meets: "你的成绩（{score}）达到了该校建议水平（{min}）。",
+  reason_eng_not_required: "该校不要求英语考试。",
+  reason_eng_comp_only: "该校只能用两门英语写作课满足英语条件，考试分数不能替代。",
+  reason_eng_residency_unknown: "你对居住身份不确定，因此我们没有断定是否适用英语条件。国际学生可能需要成绩。",
+  reason_eng_no_min_submitted: "该校没有官方最低分数，提交成绩即可确认此项。",
+  reason_eng_score_unknown_min: "该校此考试的最低分数尚未确认，因此没有用你的成绩下确定结论。",
+  eng_req_min: "该校最低标准：{scores}（与官方来源核对 {date}）",
+  eng_req_rec: "没有官方最低分数，建议/典型水平为 {scores}（核对 {date}）。",
+  eng_req_none: "不要求英语考试（核对 {date}）。",
+  eng_req_unverified: "该校英语要求尚未与官方来源核对，因此不展示最低分数。请查看学校官方页面。",
+  eng_req_comp_only: "需要修完 English Composition I·II 等同课程，考试分数不能替代（核对 {date}）。",
+  eng_req_no_min: "需要提交成绩，但没有官方最低分数（核对 {date}）。",
+  eng_waiver_two: "以达到学校成绩标准的成绩修完英语写作课，可以替代考试。",
+  eng_waiver_check: "写作课能否替代考试，需要查该校官方标准。",
+  eng_my_score: "你输入的成绩：{score}",
+  eng_no_score_input: "尚未输入英语成绩。",
+  eng_comp_input: "写作课输入：{comp}",
+  eng_next_take: "下一步：参加所需考试并输入成绩，或在官方页面确认替代条件。",
+  eng_next_retake: "下一步：重考达到最低标准，或在官方页面确认是否有替代条件。",
+  eng_next_check_official: "下一步：在学校官方英语要求页面确认最低分数和替代条件。",
+  eng_next_enter: "下一步：把考试名称和分数一起输入，例如 TOEFL 95、IELTS 6.5、Duolingo 120。",
+  eng_next_residency: "下一步：先确认是否为国际学生，这决定是否适用英语条件。",
+  eng_subscore_note: "该校还有各单项最低分数。请把单项分数也与官方标准对照，不只看总分。",
+  eng_domestic_na: "你以国内学生身份输入，因此没有适用英语考试条件。",
+  q6_unknown_hint: "居住身份尚未确认，所以一并询问英语条件。如果不是国际学生，可以留空。",
+  q6_score_hint: "请把考试名称和分数一起写，例如 TOEFL 95、IELTS 6.5、Duolingo 120。还没考就留空。",
+  r_english: "英语条件", eng_score_none: "无成绩",
+  up_english: "先确认英语条件，等级才会明确。",
+  aha_eng_fail: "你的英语成绩低于该校最低标准，先解决这一项。",
+  plan_title: "从现在开始的行动整理",
+  plan_sub: "根据你输入的内容，先整理最该先做的事。",
+  plan_verdict_t: "一句话结论",
+  plan_verdict_no_grade: "暂不给出等级，先补齐下面的确认项。",
+  plan_courses_t: "缺少的课程与学期安排",
+  plan_no_missing: "没有缺少的必修课。",
+  plan_missing_list: "未修必修：{list}",
+  plan_unknown_courses: "{n} 门必修课未确认：{list}。确认后结论才能确定。",
+  plan_rec_missing: "尚未修的建议/高阶课程：{list}",
+  plan_rec_unconfirmed: "确认是否已修后能更清楚判断竞争力的建议/高阶课程：{list}",
+  plan_rec_suggested_note: "上面的建议清单不是学校官方清单，而是专业准备的一般建议，不是必修要求。",
+  plan_term_this: "本学期建议",
+  plan_term_next: "下学期建议",
+  plan_term_later: "之后学期建议",
+  plan_roadmap_note: "按先修顺序、每学期最多 4 门课给出的建议安排。实际开课与学分认定请向现在学校和目标学校确认。",
+  plan_gpa_t: "GPA 位置与目标",
+  plan_gpa_no_input: "未输入 GPA，无法判断位置。输入确切 GPA 后可与录取范围和最低标准对照。",
+  plan_gpa_target_range: "目标：进入已公布的录取中间范围 {range}。",
+  plan_gpa_target_min: "先超过最低标准 {min}。录取范围未官方公布。",
+  plan_gpa_no_target: "该校未官方公布录取 GPA 范围和最低标准，因此我们不编造目标数字。",
+  plan_english_t: "英语/考试状态",
+  plan_ec_essay_t: "活动与文书准备",
+  plan_ec_essay_na: "该校不太看重活动与文书，课程和 GPA 优先。",
+  plan_risks_t: "最大风险",
+  risk_eng_fail: "英语成绩低于最低标准，资格风险较大。",
+  risk_eng_incomplete: "英语条件未确认，这个判断尚未完成。",
+  risk_gpa_below: "GPA 低于录取范围或最低标准。",
+  risk_missing_req: "{n} 门必修课尚未修。",
+  risk_schedule: "相对于剩余学期，缺课安排很紧或无法完成。",
+  risk_unknown_courses: "{n} 门未确认课程可能改变等级。",
+  risk_credits: "已修学分未达到最低标准。",
+  risk_cbelow: "有必修课成绩在 C 或以下，建议考虑重修。",
+  risk_unverified: "该专业要求尚未与官方来源核对，因此不给出等级。",
+  risk_ec_essay: "活动/文书准备较薄弱或尚未输入。",
+  risk_trap: "有些课程类型（微积分基础、含实验等）尚未确认。",
+  risk_none: "按目前输入看不到大风险，现在重要的是完成计划中的课程。",
+  plan_checklist_t: "分学期清单",
+  check_this_t: "本学期",
+  check_next_t: "下学期",
+  check_courses: "修读/确认这些课程：{list}",
+  check_eng: "安排英语考试并输入成绩",
+  check_eng_official: "在学校官方页面确认英语最低分数与替代条件",
+  check_residency: "确认是否为国际学生",
+  check_gpa: "用本学期剩余成绩提升 GPA",
+  check_ec: "输入活动时长/角色/专业相关性，并深化一项活动",
+  check_essay: "定文书主题并写初稿",
+  check_confirm_unknown: "确认未确认课程是否已修",
+  check_none: "没有新增事项。完成计划课程并保持成绩。",
+  check_next_none: "本学期结果出来后再重新安排下学期课程。"
+});
+
+
+/* 2026-12-28 review fixes + at-a-glance summary + school recommendations */
+Object.assign(I18N.ko, {
+  eng_kind_min: "이 학교는 영어 최소 기준이 있어요: {scores} (학교 공식 자료 대조 {date})",
+  eng_kind_rec_req: "이 학교는 영어 점수 제출은 필요하지만 공식 최소 점수는 없어요. 권장 수준은 {scores}예요 (학교 공식 자료 대조 {date}).",
+  eng_kind_rec_req_nomin: "이 학교는 영어 점수 제출은 필요하지만 공식 최소 점수는 없어요 (학교 공식 자료 대조 {date}).",
+  eng_kind_rec_opt: "이 학교는 영어 점수 제출이 필수가 아니에요. 내면 권장 수준은 {scores}예요 (학교 공식 자료 대조 {date}).",
+  eng_kind_not_req: "이 학교는 영어 점수 제출이 필수가 아니에요 (학교 공식 자료 대조 {date}).",
+  eng_kind_not_req_strong: "이 학교는 영어 점수 제출이 필수가 아니지만 강력히 권장해요. 공식 최소 점수는 없어요 (학교 공식 자료 대조 {date}).",
+  eng_kind_not_req_typical: "이 학교는 영어 점수 제출이 필수가 아니에요. 합격자들이 보통 낸 수준은 {scores}예요 (학교 공식 자료 대조 {date}).",
+  eng_kind_rec_opt_middle: "이 학교는 영어 점수 제출이 필수가 아니에요. 합격자 중간 50% 범위는 {scores}예요 (학교 공식 자료 대조 {date}).",
+  eng_kind_comp_only: "이 학교는 영어 작문 I·II 동등 과목 이수로만 영어 조건을 채워요. 시험 점수로는 대신할 수 없어요 (학교 공식 자료 대조 {date}).",
+  eng_kind_req_unverified: "이 학교는 영어 점수 제출이 필요하지만, 최소 점수는 공식 확인이 필요해요 (학교 공식 자료 대조 {date}).",
+  eng_kind_unverified: "이 학교 영어 요건은 공식 확인이 필요해요. 최소 점수를 안내하지 않아요.",
+  reason_eng_rec_below_info: "입력한 점수({score})는 권장 수준({min})보다 낮지만, 이 학교는 점수 제출이 필수가 아니에요. 참고로만 보세요.",
+  eng_next_rec_req: "다음 행동: 공식 최소는 없어요. 권장 수준에 가까울수록 유리하니, 여유가 되면 점수를 올려보세요.",
+  eng_next_rec_opt: "다음 행동: 필수는 아니에요. 여유가 있을 때 점수를 올리면 참고 자료로 더 좋아져요.",
+  wi_eng_title: "영어 조건이 등급을 막고 있어요",
+  wi_eng_body: "아래 토글을 바꿔도 영어 조건이 확정되기 전에는 등급이 이 이상 오르지 않아요.",
+  sum_title: "한눈에 보기",
+  sum_grade: "준비 등급",
+  sum_courses: "추가하면 좋은 과목",
+  sum_courses_none: "지금은 더 들을 권장·상위 과목이 보이지 않아요.",
+  sum_courses_official: "학교 공식 권장 목록이에요.",
+  sum_courses_suggested: "학교 공식 목록이 아니라 전공 준비를 돕는 일반 제안이에요.",
+  sum_ec: "하면 좋은 활동",
+  sum_ec_none: "이 학교는 활동을 크게 보지 않아요. 과목과 GPA가 먼저예요.",
+  sum_essay: "에세이 중요성",
+  sum_essay_high: "이 학교는 에세이를 중요하게 봐요. 소재와 초안을 일찍 준비하세요.",
+  sum_essay_mid: "이 학교는 에세이를 어느 정도 봐요. 과목·GPA와 함께 준비하세요.",
+  sum_essay_low: "이 학교는 에세이 비중이 낮아요. 과목과 GPA가 먼저예요.",
+  sum_essay_none: "이 학교는 에세이를 거의 보지 않아요.",
+  sum_boost: "경쟁력을 올리는 순서",
+  boost_upper: "권장·상위 과목 채우기",
+  boost_none: "지금은 예정 과목을 이수하고 성적을 지키는 것이 가장 중요해요.",
+  comp_ec_entered: "활동 정보를 입력했어요. 깊이는 위 한눈 요약과 등급 이유에 반영돼요.",
+  comp_essay_entered: "에세이 준비 상태를 입력했어요. 반영 비중은 위 한눈 요약에서 확인하세요.",
+  comp_not_entered: "아직 입력하지 않았어요. 입력하면 등급 근거가 또렷해져요.",
+  rec_title: "함께 지원해볼 학교",
+  rec_sub: "희망 학교 진단이 중심이고, 아래는 같은 전공 계열에서 검증된 전공이 있는 학교만 골랐어요. 등급은 지금 입력한 스펙 기준 준비 상태예요.",
+  rec_tier_stable: "안정", rec_tier_match: "적정", rec_tier_reach: "소신",
+  rec_grade: "준비 등급 {grade}",
+  rec_gpa_range: "내 GPA {mine} · 합격자 중간 범위 {range}",
+  rec_gpa_min: "최소 GPA 기준 {min} (합격자 범위 미공개)",
+  rec_gpa_none: "합격자 GPA 범위·최소 기준 미공개",
+  rec_req_done: "필수 과목 {done}/{total} 충족 · 미이수 {missing}개",
+  rec_unknowns: "미확인 항목 {n}개",
+  rec_english_ok: "영어 조건 확인됨",
+  rec_english_unknown: "영어 조건 미확인",
+  rec_english_fail: "영어 점수가 이 학교 최소 기준보다 낮음",
+  rec_english_na: "영어 점수 제출이 필수가 아님",
+  rec_few: "검증된 전공이 있는 비교 가능 학교가 {n}곳뿐이라 가능한 만큼만 보여드려요. 미검증 학교는 등급을 확정하지 않아 넣지 않았어요.",
+  rec_none: "같은 전공 계열에서 검증된 전공이 있는 비교 학교를 찾지 못했어요. 미검증 학교는 등급을 확정하지 않아 추천에 넣지 않아요."
+});
+Object.assign(I18N.en, {
+  eng_kind_min: "This school has an English minimum: {scores} (checked against official school sources {date})",
+  eng_kind_rec_req: "This school requires an English score, but there is no official minimum. The recommended level is {scores} (checked {date}).",
+  eng_kind_rec_req_nomin: "This school requires an English score, but there is no official minimum (checked {date}).",
+  eng_kind_rec_opt: "An English score is not required here. If you submit one, the recommended level is {scores} (checked {date}).",
+  eng_kind_not_req: "An English score is not required here (checked {date}).",
+  eng_kind_not_req_strong: "An English score is not required here, but it is strongly recommended. There is no official minimum (checked {date}).",
+  eng_kind_not_req_typical: "An English score is not required here. Successful applicants have typically shown {scores} (checked {date}).",
+  eng_kind_rec_opt_middle: "An English score is not required here. The admitted middle 50% range is {scores} (checked {date}).",
+  eng_kind_comp_only: "This school meets the English requirement only through English Composition I and II equivalents. A test score cannot replace them (checked {date}).",
+  eng_kind_req_unverified: "This school requires an English score, but the minimum needs an official check (checked {date}).",
+  eng_kind_unverified: "This school's English requirement needs an official check. We do not list a minimum score.",
+  reason_eng_rec_below_info: "Your score ({score}) is below the recommended level ({min}), but a score is not required here. Treat this as reference only.",
+  eng_next_rec_req: "Next step: there is no official minimum. Getting closer to the recommended level helps, so raise your score if you have time.",
+  eng_next_rec_opt: "Next step: this is optional. A higher score only helps as supporting material if you have time.",
+  wi_eng_title: "The English requirement is holding the grade down",
+  wi_eng_body: "Even with the toggles below, the grade cannot rise further until the English requirement is settled.",
+  sum_title: "At a glance",
+  sum_grade: "Readiness grade",
+  sum_courses: "Courses worth adding",
+  sum_courses_none: "No further recommended / upper courses stand out right now.",
+  sum_courses_official: "From this school's official recommended list.",
+  sum_courses_suggested: "A general major-prep suggestion, not this school's official list.",
+  sum_ec: "Activities worth doing",
+  sum_ec_none: "This school does not weigh activities heavily. Courses and GPA come first.",
+  sum_essay: "How much the essay matters",
+  sum_essay_high: "This school weighs essays heavily. Start your topic and draft early.",
+  sum_essay_mid: "Essays count for a fair amount here. Prepare them alongside courses and GPA.",
+  sum_essay_low: "Essays carry little weight here. Courses and GPA come first.",
+  sum_essay_none: "This school barely looks at essays.",
+  sum_boost: "What lifts competitiveness, in order",
+  boost_upper: "Fill in recommended / upper courses",
+  boost_none: "Completing planned courses and protecting your grades matters most now.",
+  comp_ec_entered: "Activity details entered. Depth is reflected in the summary above and the grade reasons.",
+  comp_essay_entered: "Essay readiness entered. See the summary above for how much it counts here.",
+  comp_not_entered: "Not entered yet. Adding it makes the grade basis clearer.",
+  rec_title: "Schools to apply to alongside",
+  rec_sub: "Your target-school check stays the main result. Below are only schools with a verified major in the same field, graded on the profile you entered.",
+  rec_tier_stable: "Safety", rec_tier_match: "Match", rec_tier_reach: "Reach",
+  rec_grade: "Readiness grade {grade}",
+  rec_gpa_range: "Your GPA {mine} · admitted middle range {range}",
+  rec_gpa_min: "Minimum GPA {min} (admitted range not published)",
+  rec_gpa_none: "Admitted GPA range / minimum not published",
+  rec_req_done: "Required courses {done}/{total} met · {missing} not taken",
+  rec_unknowns: "{n} unconfirmed items",
+  rec_english_ok: "English requirement confirmed",
+  rec_english_unknown: "English requirement unconfirmed",
+  rec_english_fail: "English score below this school's minimum",
+  rec_english_na: "English score not required",
+  rec_few: "Only {n} comparable schools have a verified major, so this is all we can show. Unverified schools are left out rather than graded.",
+  rec_none: "No comparable school with a verified major in this field was found. Unverified schools are not recommended with a made-up grade."
+});
+Object.assign(I18N.zh, {
+  eng_kind_min: "该校有英语最低标准：{scores}（与学校官方资料核对 {date}）",
+  eng_kind_rec_req: "该校需要提交英语成绩，但没有官方最低分数。建议水平为 {scores}（核对 {date}）。",
+  eng_kind_rec_req_nomin: "该校需要提交英语成绩，但没有官方最低分数（核对 {date}）。",
+  eng_kind_rec_opt: "该校不要求提交英语成绩。如提交，建议水平为 {scores}（核对 {date}）。",
+  eng_kind_not_req: "该校不要求提交英语成绩（核对 {date}）。",
+  eng_kind_not_req_strong: "该校不要求提交英语成绩，但强烈建议提交。没有官方最低分数（核对 {date}）。",
+  eng_kind_not_req_typical: "该校不要求提交英语成绩。成功申请者通常达到 {scores}（核对 {date}）。",
+  eng_kind_rec_opt_middle: "该校不要求提交英语成绩。录取者中间 50% 范围为 {scores}（核对 {date}）。",
+  eng_kind_comp_only: "该校只能用 English Composition I·II 等同课程满足英语条件，考试分数不能替代（核对 {date}）。",
+  eng_kind_req_unverified: "该校需要提交英语成绩，但最低分数需要官方确认（核对 {date}）。",
+  eng_kind_unverified: "该校英语要求需要官方确认，因此不列出最低分数。",
+  reason_eng_rec_below_info: "你的成绩（{score}）低于建议水平（{min}），但该校不要求提交成绩，仅供参考。",
+  eng_next_rec_req: "下一步：没有官方最低分数。越接近建议水平越有利，有余力时可以提高成绩。",
+  eng_next_rec_opt: "下一步：这不是必需项。有余力时提高成绩只会让参考材料更好。",
+  wi_eng_title: "英语条件正在限制等级",
+  wi_eng_body: "即使调整下面的选项，在英语条件确定之前，等级也无法再提高。",
+  sum_title: "一眼看清",
+  sum_grade: "准备等级",
+  sum_courses: "值得补充的课程",
+  sum_courses_none: "目前没有特别需要补充的建议/高阶课程。",
+  sum_courses_official: "来自该校官方建议清单。",
+  sum_courses_suggested: "这是专业准备的一般建议，不是该校官方清单。",
+  sum_ec: "值得做的活动",
+  sum_ec_none: "该校不太看重活动，课程和 GPA 优先。",
+  sum_essay: "文书重要程度",
+  sum_essay_high: "该校很看重文书，请尽早准备主题和初稿。",
+  sum_essay_mid: "该校对文书有一定权重，请与课程、GPA 一起准备。",
+  sum_essay_low: "该校文书权重较低，课程和 GPA 优先。",
+  sum_essay_none: "该校几乎不看文书。",
+  sum_boost: "提升竞争力的顺序",
+  boost_upper: "补齐建议/高阶课程",
+  boost_none: "现在最重要的是完成计划课程并保持成绩。",
+  comp_ec_entered: "已输入活动信息，深度会反映在上方摘要和等级理由中。",
+  comp_essay_entered: "已输入文书准备状态，权重见上方摘要。",
+  comp_not_entered: "尚未输入。输入后等级依据会更清楚。",
+  rec_title: "可一起申请的学校",
+  rec_sub: "目标学校诊断是主要结果。下面只选同一专业方向中已有核实专业的学校，等级按你输入的情况计算。",
+  rec_tier_stable: "稳妥", rec_tier_match: "适中", rec_tier_reach: "冲刺",
+  rec_grade: "准备等级 {grade}",
+  rec_gpa_range: "你的 GPA {mine} · 录取中间范围 {range}",
+  rec_gpa_min: "最低 GPA 标准 {min}（录取范围未公布）",
+  rec_gpa_none: "录取 GPA 范围/最低标准未公布",
+  rec_req_done: "必修课 {done}/{total} 已满足 · {missing} 门未修",
+  rec_unknowns: "{n} 项未确认",
+  rec_english_ok: "英语条件已确认",
+  rec_english_unknown: "英语条件未确认",
+  rec_english_fail: "英语成绩低于该校最低标准",
+  rec_english_na: "不要求提交英语成绩",
+  rec_few: "有核实专业的可比学校只有 {n} 所，因此只展示这些。未核实学校不纳入，也不编造等级。",
+  rec_none: "未找到同一专业方向中有核实专业的可比学校。未核实学校不会被推荐并编造等级。"
+});
+
+
+/* 2026-12-28: home features + admission-term (spring) warnings */
+Object.assign(I18N.ko, {
+  home_feat_title: "진단하면 이런 걸 볼 수 있어요",
+  home_feat_diag_t: "희망 학교 진단", home_feat_diag_d: "목표 학교·전공 기준으로 빠진 필수 과목과 준비 등급을 확인해요.",
+  home_feat_plan_t: "결과 행동 계획", home_feat_plan_d: "한눈 요약, 가장 큰 리스크, 이번·다음 학기 체크리스트를 정리해요.",
+  home_feat_roadmap_t: "학기 로드맵", home_feat_roadmap_d: "들은 과목을 빼고 빠진 필수·권장 과목을 학기별로 나눠요.",
+  home_feat_whatif_t: "가상 시나리오", home_feat_whatif_d: "GPA·과목·활동·에세이를 바꾸면 등급이 어떻게 달라지는지 미리 봐요.",
+  home_feat_rec_t: "함께 지원해볼 학교", home_feat_rec_d: "같은 전공 계열에서 검증된 전공이 있는 학교를 안정·적정·소신으로 나눠요.",
+  home_feat_explore_t: "학교·전공 탐색", home_feat_explore_d: "진단 전에 학교별 전공과 검증 상태를 살펴봐요.",
+  term_spring_closed_t: "이 학교는 봄학기 편입을 받지 않아요",
+  term_spring_closed_b: "희망 학기를 2028 봄으로 골랐지만, 이 학교는 가을 학기만 모집해요. {fall} 지원을 기준으로 계획을 다시 잡으세요.{deadline}",
+  term_spring_limited_t: "이 학교 봄학기 모집은 일부 학과·전공만 열려요",
+  term_spring_limited_b: "봄학기 지원 가능 여부는 전공마다 달라요. 학교 공식 페이지에서 목표 전공이 봄 모집 대상인지 확인하세요.",
+  term_spring_unverified_t: "이 학교 봄학기 모집 여부는 공식 확인이 필요해요",
+  term_spring_unverified_b: "입학 학기와 마감 정보가 아직 공식 자료로 확인되지 않아 단정하지 않아요. 학교 공식 페이지에서 확인하세요.",
+  term_fall_deadline: " 가을 마감: {deadline}.",
+  term_alt_fall: "2028 가을",
+  roadmap_full_btn: "학기 로드맵 전체 보기"
+});
+Object.assign(I18N.en, {
+  home_feat_title: "What you get from the check",
+  home_feat_diag_t: "Target-school check", home_feat_diag_d: "Missing required courses and a readiness grade for your target school and major.",
+  home_feat_plan_t: "Action plan", home_feat_plan_d: "An at-a-glance summary, your biggest risks, and a this-term / next-term checklist.",
+  home_feat_roadmap_t: "Term roadmap", home_feat_roadmap_d: "Missing required and recommended courses placed term by term, excluding courses you have done.",
+  home_feat_whatif_t: "What-if scenario", home_feat_whatif_d: "Preview how the grade changes if GPA, courses, activities, or essays change.",
+  home_feat_rec_t: "Schools to apply to alongside", home_feat_rec_d: "Verified majors in the same field, grouped as safety / match / reach.",
+  home_feat_explore_t: "Explore schools and majors", home_feat_explore_d: "Browse majors and verification status by school before you start.",
+  term_spring_closed_t: "This school does not admit spring transfers",
+  term_spring_closed_b: "You picked spring 2028, but this school admits for fall only. Plan around applying for {fall} instead.{deadline}",
+  term_spring_limited_t: "Spring admission here is limited to some colleges or majors",
+  term_spring_limited_b: "Whether spring entry is open depends on the major. Check the school's official page for your target major.",
+  term_spring_unverified_t: "Spring admission here needs an official check",
+  term_spring_unverified_b: "Entry terms and deadlines are not verified yet, so we do not state them. Check the school's official page.",
+  term_fall_deadline: " Fall deadline: {deadline}.",
+  term_alt_fall: "fall 2028",
+  roadmap_full_btn: "See the full term roadmap"
+});
+Object.assign(I18N.zh, {
+  home_feat_title: "诊断后可以看到这些",
+  home_feat_diag_t: "目标学校诊断", home_feat_diag_d: "按目标学校·专业确认缺少的必修课和准备等级。",
+  home_feat_plan_t: "行动计划", home_feat_plan_d: "一眼摘要、最大风险、本学期/下学期清单。",
+  home_feat_roadmap_t: "学期路线图", home_feat_roadmap_d: "排除已修课程，把缺少的必修·建议课程按学期安排。",
+  home_feat_whatif_t: "假设情景", home_feat_whatif_d: "预览 GPA·课程·活动·文书改变时等级如何变化。",
+  home_feat_rec_t: "可一起申请的学校", home_feat_rec_d: "同一专业方向中已有核实专业的学校，按稳妥/适中/冲刺分组。",
+  home_feat_explore_t: "学校·专业探索", home_feat_explore_d: "诊断前先查看各学校专业与核实状态。",
+  term_spring_closed_t: "该校不招春季转学生",
+  term_spring_closed_b: "你选了 2028 春季，但该校只招秋季。请改按 {fall} 申请重新规划。{deadline}",
+  term_spring_limited_t: "该校春季招生只开放部分学院或专业",
+  term_spring_limited_b: "能否春季入学因专业而异，请在学校官方页面确认目标专业是否开放春季招生。",
+  term_spring_unverified_t: "该校春季招生情况需要官方确认",
+  term_spring_unverified_b: "入学学期与截止信息尚未核实，因此不作断言。请查看学校官方页面。",
+  term_fall_deadline: " 秋季截止：{deadline}。",
+  term_alt_fall: "2028 秋季",
+  roadmap_full_btn: "查看完整学期路线图"
+});
+
+
+/* 2026-12-28 free/paid boundary design (no payment activation).
+   Free = trust-building judgment, complete on its own. Paid (in
+   preparation) = execution organization convenience, never hiding
+   the basic judgment behind a lock. Waitlist only until legal
+   confirmation; no price is presented as final. */
+Object.assign(I18N.ko, {
+  boundary_free_t: "지금 무료로 볼 수 있어요",
+  boundary_paid_t: "준비 중인 유료 기능",
+  boundary_paid_d: "실행을 대신 정리해주는 편의 기능이에요. 기본 판정을 잠가서 숨기는 방식이 아니에요. 지금은 결제 없이 출시 알림만 신청할 수 있어요.",
+  free_b1: "준비 등급과 이유", free_b2: "영어 조건 확인 (학교별 최소·권장·비필수 구분)",
+  free_b3: "빠진 필수 과목", free_b4: "함께 지원해볼 학교 3곳 요약",
+  free_b5: "한눈 행동 계획 요약 (리스크·체크리스트)",
+  paid_b1: "전체 학기 로드맵 상세 정리", paid_b2: "여러 학교 나란히 비교",
+  paid_b3: "활동·에세이 실행 계획 상세", paid_b4: "가상 시나리오 전체 비교",
+  paid_b5: "체크리스트·학부모 리포트", paid_b6: "마감·요건 변경 알림",
+  paid_prep_badge: "준비 중 · 지금은 결제 없음",
+  pass_title: "무료 결과는 그대로, 실행 정리는 준비 중이에요.",
+  pass_body: "등급·영어 조건·빠진 과목·추천 학교·행동 계획 요약은 무료로 완결돼요. 전체 로드맵 상세, 여러 학교 비교, 활동·에세이 실행 계획, 마감·변경 알림은 준비 중인 유료 기능으로 설계하고 있어요.",
+  pass_cta: "출시 알림 신청하기"
+});
+Object.assign(I18N.en, {
+  boundary_free_t: "Free now",
+  boundary_paid_t: "Paid features in preparation",
+  boundary_paid_d: "Convenience that organizes execution for you — not a lock hiding the basic judgment. For now you can only join the launch list; no payment is taken.",
+  free_b1: "Readiness grade and reasons", free_b2: "English requirement check (minimum / recommended / not required, by school)",
+  free_b3: "Missing required courses", free_b4: "Three schools to apply to alongside, summarized",
+  free_b5: "At-a-glance action plan (risks and checklist)",
+  paid_b1: "Full term-by-term roadmap, organized in detail", paid_b2: "Side-by-side comparison of several schools",
+  paid_b3: "Detailed activity and essay execution plan", paid_b4: "Full what-if scenario comparison",
+  paid_b5: "Checklist and parent report", paid_b6: "Deadline and requirement-change alerts",
+  paid_prep_badge: "In preparation · no payment now",
+  pass_title: "The free result stands on its own. Execution help is in preparation.",
+  pass_body: "Grade, English requirement, missing courses, school recommendations and the action-plan summary are complete for free. Detailed roadmaps, multi-school comparison, activity/essay execution plans and change alerts are being designed as paid features.",
+  pass_cta: "Join the launch list"
+});
+Object.assign(I18N.zh, {
+  boundary_free_t: "现在可免费查看",
+  boundary_paid_t: "准备中的付费功能",
+  boundary_paid_d: "这是帮你整理执行步骤的便利功能，不会把基本判断锁起来。现在只能申请上线通知，不收取任何付款。",
+  free_b1: "准备等级与理由", free_b2: "英语条件确认（按学校区分最低/建议/不要求）",
+  free_b3: "缺少的必修课", free_b4: "可一起申请的 3 所学校摘要",
+  free_b5: "一眼行动计划摘要（风险·清单）",
+  paid_b1: "完整学期路线图详细整理", paid_b2: "多所学校并排对比",
+  paid_b3: "活动·文书执行计划详情", paid_b4: "假设情景完整对比",
+  paid_b5: "清单·家长报告", paid_b6: "截止·要求变更提醒",
+  paid_prep_badge: "准备中 · 现在不付款",
+  pass_title: "免费结果本身完整，执行整理功能准备中。",
+  pass_body: "等级、英语条件、缺少课程、推荐学校和行动计划摘要都可免费完整查看。详细路线图、多校对比、活动/文书执行计划和变更提醒正在设计为付费功能。",
+  pass_cta: "申请上线通知"
+});
+
+
+/* 2026-12-28 confirmed boundary: verdict free; paid = weakness
+   feedback + consulting-style execution plan (preview only). */
+Object.assign(I18N.ko, {
+  boundary_paid_d: "부족한 점을 짚고 해야 할 일을 정리해주는 실행 계획이에요. 기본 판정을 잠가서 숨기는 방식이 아니에요. 지금은 결제 없이 출시 알림만 신청할 수 있어요.",
+  paid_b1: "부족한 점 피드백 (무엇이 등급을 막는지)",
+  paid_b2: "남은 학기 어떤 과목을 들을지 학기별 계획",
+  paid_b3: "최종 GPA를 몇까지 올려야 하는지 계산",
+  paid_b4: "전공별 어떤 활동을 할지 실행 계획",
+  paid_b5: "영어 점수 준비 목표 (학교별 요건·면제 구분)",
+  paid_b6: "하면 등급·경쟁력이 어디까지 오르는지 가상 시나리오 연결",
+  exec_title: "실행 계획 미리보기 (준비 중)",
+  exec_sub: "유료로 준비 중인 컨설팅형 실행 계획에 들어갈 내용이에요. 아래는 지금 입력 기준 샘플이고, 전체 계획은 출시 알림으로 안내해요.",
+  exec_courses: "학기별 과목",
+  exec_courses_sample: "첫 학기 제안: {list}. 남은 학기 전체 배치는 실행 계획에서 정리해요.",
+  exec_courses_none: "빠진 필수 과목은 없어요. 권장·상위 과목 배치는 실행 계획에서 정리해요.",
+  exec_gpa: "최종 GPA 목표",
+  exec_gpa_calc: "지금 GPA {mine}, 이수 {done}학점 + 남은 {remain}학점 가정으로 계산했어요. 최종 GPA {target}까지 올리려면 남은 학기 평균 {need}가 필요해요.",
+  exec_gpa_maintain: "지금 GPA {mine}로 목표 구간({target} 이상)에 이미 닿아 있어요. 남은 학기 성적을 지키는 것이 목표예요. (이수 {done}학점 + 남은 {remain}학점 가정)",
+  exec_gpa_max: "지금 GPA {mine}, 이수 {done}학점 + 남은 {remain}학점 가정에서는 남은 학기를 모두 4.0으로 받아도 최종 GPA는 {max}까지예요. 목표 구간({target})에는 닿기 어려워 과목·활동 보완이 함께 필요해요.",
+  exec_gpa_no_target: "이 학교는 합격자 GPA 범위와 최소 기준을 공식 공개하지 않아 숫자 목표를 만들지 않아요. 실행 계획에서는 과목·활동 보완 중심으로 정리해요.",
+  exec_gpa_no_input: "GPA를 입력하면 최종 GPA 목표를 계산해 보여드려요. 정확한 GPA와 이수 학점이 있으면 계산이 또렷해져요.",
+  exec_ec: "활동 실행",
+  exec_english: "영어 준비",
+  exec_sat: "SAT/ACT 준비",
+  exec_sat_required: "이 학교는 편입에도 SAT/ACT 제출이 필요해요 (학교 공식 자료 대조 {date}). 공식 최소 점수는 확인되지 않아 목표 점수는 만들지 않아요. 학교 공식 페이지에서 확인하세요.",
+  exec_whatif: "하면 어디까지 오를까요",
+  exec_whatif_body: "위 계획을 실행하면 등급과 경쟁력이 어떻게 달라지는지 가상 시나리오로 미리 볼 수 있어요. 합격 보장이나 확률은 아니에요.",
+  exec_cta: "실행 계획 출시 알림 신청하기",
+  pass_title: "판정은 무료로 완결, 실행 계획은 준비 중이에요.",
+  pass_body: "등급·영어 조건·빠진 과목·추천 학교·한눈 요약은 무료로 볼 수 있어요. 부족한 점 피드백과 학기별 과목·GPA 목표·활동·영어 준비를 정리한 실행 계획은 유료로 준비 중이에요."
+});
+Object.assign(I18N.en, {
+  boundary_paid_d: "An execution plan that names your weak points and what to do about them — not a lock hiding the basic judgment. For now you can only join the launch list; no payment is taken.",
+  paid_b1: "Weak-point feedback (what is holding the grade down)",
+  paid_b2: "Term-by-term plan for courses to add",
+  paid_b3: "Final GPA target calculation",
+  paid_b4: "Major-specific activity execution plan",
+  paid_b5: "English score preparation target (by school requirement and waiver)",
+  paid_b6: "What-if link showing how far grade and competitiveness could rise",
+  exec_title: "Execution plan preview (in preparation)",
+  exec_sub: "This is what the paid consulting-style execution plan will contain. Below is a sample from your current inputs; the full plan will be announced through the launch list.",
+  exec_courses: "Courses by term",
+  exec_courses_sample: "First-term suggestion: {list}. The full remaining-term placement is organized in the execution plan.",
+  exec_courses_none: "No required courses are missing. Recommended / upper course placement is organized in the execution plan.",
+  exec_gpa: "Final GPA target",
+  exec_gpa_calc: "Calculated from your GPA {mine}, {done} credits done plus {remain} credits remaining. To finish at {target}, you need a {need} average over the remaining terms.",
+  exec_gpa_maintain: "Your GPA {mine} already reaches the target zone ({target} or above). Protecting your grades is the goal. (Assumes {done} credits done plus {remain} remaining.)",
+  exec_gpa_max: "With GPA {mine}, {done} credits done plus {remain} remaining, even straight 4.0 terms finish at {max}. The target zone ({target}) is out of reach on GPA alone, so course and activity work matters too.",
+  exec_gpa_no_target: "This school does not officially publish an admitted GPA range or minimum, so we do not invent a numeric target. The plan focuses on course and activity gaps instead.",
+  exec_gpa_no_input: "Enter your GPA to see a final-GPA target calculation. An exact GPA and completed credits make it precise.",
+  exec_ec: "Activity execution",
+  exec_english: "English preparation",
+  exec_sat: "SAT/ACT preparation",
+  exec_sat_required: "This school requires SAT/ACT scores for transfer applicants too (checked against official school sources {date}). No official minimum is confirmed, so we do not set a target score. Check the school's official page.",
+  exec_whatif: "How far could this lift you?",
+  exec_whatif_body: "Preview how the grade and competitiveness change if you follow the plan, in the what-if scenario. It is not an admission guarantee or probability.",
+  exec_cta: "Join the execution-plan launch list",
+  pass_title: "The verdict is complete for free. The execution plan is in preparation.",
+  pass_body: "Grade, English requirement, missing courses, school recommendations and the at-a-glance summary are free. Weak-point feedback plus term courses, GPA target, activities and English preparation are being prepared as a paid execution plan."
+});
+Object.assign(I18N.zh, {
+  boundary_paid_d: "这是指出不足并整理该做什么的执行计划，不会把基本判断锁起来。现在只能申请上线通知，不收取任何付款。",
+  paid_b1: "不足反馈（什么在限制等级）",
+  paid_b2: "剩余学期修哪些课程的分学期计划",
+  paid_b3: "最终 GPA 需要提升到多少的计算",
+  paid_b4: "按专业规划活动执行",
+  paid_b5: "英语成绩准备目标（按学校要求·豁免区分）",
+  paid_b6: "假设情景连接：做了能把等级·竞争力提升到哪里",
+  exec_title: "执行计划预览（准备中）",
+  exec_sub: "这是准备中的付费咨询型执行计划内容。下面是按你当前输入的样本，完整计划会通过上线通知告知。",
+  exec_courses: "分学期课程",
+  exec_courses_sample: "第一学期建议：{list}。剩余学期完整安排会在执行计划中整理。",
+  exec_courses_none: "没有缺少的必修课。建议/高阶课程安排会在执行计划中整理。",
+  exec_gpa: "最终 GPA 目标",
+  exec_gpa_calc: "按你的 GPA {mine}、已修 {done} 学分加剩余 {remain} 学分计算。要最终达到 {target}，剩余学期平均需要 {need}。",
+  exec_gpa_maintain: "你的 GPA {mine} 已达到目标区间（{target} 以上），目标是保持剩余学期成绩。（假设已修 {done} 学分加剩余 {remain} 学分）",
+  exec_gpa_max: "按 GPA {mine}、已修 {done} 学分加剩余 {remain} 学分，即使剩余学期全是 4.0，最终 GPA 也只能到 {max}。仅靠 GPA 难以达到目标区间（{target}），需要同时补强课程与活动。",
+  exec_gpa_no_target: "该校未官方公布录取 GPA 范围和最低标准，因此不编造数字目标。执行计划会以课程·活动补强为主。",
+  exec_gpa_no_input: "输入 GPA 后会计算最终 GPA 目标。确切 GPA 和已修学分会让计算更清楚。",
+  exec_ec: "活动执行",
+  exec_english: "英语准备",
+  exec_sat: "SAT/ACT 准备",
+  exec_sat_required: "该校转学也需要提交 SAT/ACT（与学校官方资料核对 {date}）。官方最低分数尚未确认，因此不设定目标分数。请查看学校官方页面。",
+  exec_whatif: "做了能提升到哪里",
+  exec_whatif_body: "可以在假设情景中预览执行计划后等级和竞争力如何变化。这不是录取保证或概率。",
+  exec_cta: "申请执行计划上线通知",
+  pass_title: "判断免费完整，执行计划准备中。",
+  pass_body: "等级、英语条件、缺少课程、推荐学校和一眼摘要都可免费查看。不足反馈以及分学期课程·GPA 目标·活动·英语准备的执行计划正在准备为付费功能。"
+});
+
+
+Object.assign(I18N.ko, {
+  exec_locked_title: "유료 컨설팅 영역이에요",
+  exec_locked_body: "지금은 피드백을 받는 기간이라 무료로 열어볼 수 있어요. 학기별 과목, GPA 목표, 활동 실행, 영어·SAT/ACT 준비, 등급 상승 시나리오가 들어 있어요.",
+  exec_unlock_btn: "무료로 열어보기",
+  exec_unlocked_note: "피드백 기간이라 무료로 열려 있어요. 새로고침하면 다시 잠겨요."
+});
+Object.assign(I18N.en, {
+  exec_locked_title: "This is the paid consulting area",
+  exec_locked_body: "While we collect feedback, you can open it for free. It covers term-by-term courses, GPA target, activity execution, English and SAT/ACT preparation, and grade-lift scenarios.",
+  exec_unlock_btn: "Open for free",
+  exec_unlocked_note: "Open for free during the feedback period. It locks again on refresh."
+});
+Object.assign(I18N.zh, {
+  exec_locked_title: "这是付费咨询区域",
+  exec_locked_body: "现在是收集反馈的期间，可以免费打开。里面有分学期课程、GPA 目标、活动执行、英语·SAT/ACT 准备和等级提升情景。",
+  exec_unlock_btn: "免费打开查看",
+  exec_unlocked_note: "反馈期间免费打开。刷新后会重新锁定。"
+});
+
+
+Object.assign(I18N.ko, {
+  major_count_line: "이 학교 전공 {total}개 중 {verified}개 검증 완료 ({pct}%)",
+  major_sec_verified: "검증된 전공",
+  major_sec_unverified: "공식 확인이 필요한 전공",
+  major_unverified_guide: "아래 전공은 아직 공식 자료와 대조하지 않았어요. 검증은 수요가 높은 전공부터 차례로 진행하고 있어요. 비슷한 검증 전공은 위에서 볼 수 있고, 학교 공식 페이지에서 직접 확인할 수도 있어요.",
+  major_request_verify: "이 학교 전공 검증 요청하기",
+  major_none_verified: "이 학교는 아직 검증된 전공이 없어요. 아래 전공은 공식 확인이 필요해요."
+});
+Object.assign(I18N.en, {
+  major_count_line: "{verified} of {total} majors at this school verified ({pct}%)",
+  major_sec_verified: "Verified majors",
+  major_sec_unverified: "Majors needing official check",
+  major_unverified_guide: "The majors below have not been checked against official sources yet. Verification proceeds in demand order. Similar verified majors are above, and you can also check the school's official page directly.",
+  major_request_verify: "Request verification for this school's majors",
+  major_none_verified: "No verified majors at this school yet. The majors below need an official check."
+});
+Object.assign(I18N.zh, {
+  major_count_line: "该校 {total} 个专业中已核实 {verified} 个（{pct}%）",
+  major_sec_verified: "已核实专业",
+  major_sec_unverified: "需要官方确认的专业",
+  major_unverified_guide: "以下专业尚未与官方资料核对。核实按需求高的专业顺序推进。相似的已核实专业在上方，也可以直接查看学校官方页面。",
+  major_request_verify: "请求核实该校专业",
+  major_none_verified: "该校尚无已核实专业。以下专业需要官方确认。"
+});
+
 Object.assign(I18N.ko, { home_h1: "나한테 맞는<br><em>편입 학교</em>를 찾아드려요." });
 Object.assign(I18N.en, { home_h1: "Find transfer schools<br>that <em>fit you</em>." });
 Object.assign(I18N.zh, { home_h1: "找到适合你的<br><em>转学学校</em>。" });
@@ -2878,15 +3565,23 @@ let pendingAdd = null; /* {input, labOnly, candidates:[{raw,score}]} awaiting us
 function diagnose(program, plannedRaw) {
   const takenIds = takenCatalogIds();
   const planned = new Set(plannedRaw || []);
+  /* A course the user marked done (direct check, transcript, custom
+     match) must never reappear in the roadmap. courseStatus is the
+     primary record; takenRaw/canonical matching covers courses done
+     under another target's naming. Lab-missing stays unmet. */
+  const metOf = (raw) => labAdjustedStatus(raw, courseStatusOf(raw)) === "done" ||
+    requirementMet(raw, takenIds);
   const req = program.requiredCourses.map((raw) => ({
     raw,
-    met: requirementMet(raw, takenIds),
+    met: metOf(raw),
+    status: labAdjustedStatus(raw, courseStatusOf(raw)),
     planned: planned.has(raw) || (state.courseStatus && state.courseStatus[raw] === "planned")
   }));
   const rec = program.recommendedCourses.map((raw) => ({
     raw,
-    met: requirementMet(raw, takenIds),
-    planned: planned.has(raw)
+    met: metOf(raw),
+    status: labAdjustedStatus(raw, courseStatusOf(raw)),
+    planned: planned.has(raw) || (state.courseStatus && state.courseStatus[raw] === "planned")
   }));
   const missing = req.filter((r) => !r.met);
   const missingAfterPlan = missing.filter((r) => !r.planned);
@@ -2947,8 +3642,8 @@ function sequencePosition(raw) {
 function buildRoadmap(program, plannedRaw) {
   const d = diagnose(program, plannedRaw);
   const items = [
-    ...d.missing.map((r) => ({ raw: r.raw, kind: "required", planned: r.planned })),
-    ...d.recommended.filter((r) => !r.met).map((r) => ({ raw: r.raw, kind: "recommended", planned: false }))
+    ...d.missing.map((r) => ({ raw: r.raw, kind: "required", planned: r.planned, status: r.status })),
+    ...d.recommended.filter((r) => !r.met).map((r) => ({ raw: r.raw, kind: "recommended", planned: r.planned, status: r.status }))
   ].map((it) => ({ ...it, key: courseSortKey(it.raw), chain: chainPosition(it.raw), seq: sequencePosition(it.raw) }));
   items.sort((a, b) =>
     (a.kind === b.kind ? 0 : a.kind === "required" ? -1 : 1) ||
@@ -3167,6 +3862,15 @@ function screenHome() {
           <span class="action-arrow" aria-hidden="true">›</span></button>` : ""}
         <p class="trust-line">${esc(t("home_trust_short", verifiedCounts()))}</p>
       </div>
+      <section class="home-features" aria-label="${esc(t("home_feat_title"))}">
+        <h2>${esc(t("home_feat_title"))}</h2>
+        <div class="home-feat-grid">
+          ${[["home_feat_diag_t", "home_feat_diag_d"], ["home_feat_plan_t", "home_feat_plan_d"],
+             ["home_feat_roadmap_t", "home_feat_roadmap_d"], ["home_feat_whatif_t", "home_feat_whatif_d"],
+             ["home_feat_rec_t", "home_feat_rec_d"], ["home_feat_explore_t", "home_feat_explore_d"]]
+            .map(([tk, dk]) => `<div class="home-feat"><b>${esc(t(tk))}</b><span>${esc(t(dk))}</span></div>`).join("")}
+        </div>
+      </section>
     </div>
     <div class="preview-block">
       <h2>${esc(t("home_preview_title"))}</h2>
@@ -3566,6 +4270,245 @@ function suggestedUpperCourses(program) {
   return list.filter((name) =>
     !taken.has(normalizeText(name)) && !canonicalIds(name).some((id) => taken.has(id)));
 }
+
+/* ---------- English requirement gate (2026-12-28) ----------
+   Structured only from English lines already verified in
+   transfer-stats.js advisingNote (official-source checks, Dec 2026).
+   Schools absent here have no verified English line in our data:
+   their minimum is never invented — the gate stays "official check
+   needed". kind: min = stated minimum, rec_req = score must be
+   submitted but the level is recommended/typical, rec_opt = test
+   recommended but not required, not_req = test not required,
+   comp_only = composition courses only, req_unverified = test
+   required but the score standard is not in our verified data.
+   compWaiver "two" only where the verified line explicitly lets
+   composition coursework replace the test; "possible" where a
+   composition route is mentioned with extra conditions we cannot
+   confirm from the inputs. Anything else: composition completion
+   alone never clears the gate. */
+const ENGLISH_REQUIREMENTS = {
+  "university-of-washington-2fde0bf4": { kind: "min", toeflOld: 76, toeflNew: 4.0, ielts: 6.0, det: 110, verified: "2026-12-18" },
+  "university-of-michigan-cc40378b": { kind: "rec_req", toeflOld: 100, toeflNew: 5, ielts: 7.0, notAccepted: ["det"], subscores: true, verified: "2026-12-17" },
+  "columbia-university-fafc3474": { kind: "min", toeflOld: 105, toeflNew: 5.5, ielts: 7.5, det: 135, verified: "2026-12-18" },
+  "ohio-state-university-58aaadd5": { kind: "min", toeflOld: 79, toeflNew: 4.0, ielts: 6.5, det: 120, verified: "2026-12-20" },
+  "uiuc-766d754c": { kind: "min", toeflOld: 100, toeflNew: 5.0, ielts: 7.5, det: 130, verified: "2026-12-18" },
+  "new-york-university-4665a194": { kind: "rec_req", toeflOld: 100, toeflNew: 5.0, ielts: 7.5, det: 135, verified: "2026-12-19" },
+  "texas-a-m-6e734225": { kind: "min", toeflOld: 80, toeflNew: 4.5, ielts: 6.0, unknownTests: ["det"], subscores: true, verified: "2026-12-20" },
+  "uc-san-diego-bc540bcb": { kind: "min", toeflOld: 83, toeflNew: 4.5, ielts: 7.0, det: 115, compWaiver: "two", verified: "2026-12-17" },
+  "uc-irvine-a176fec7": { kind: "min", toeflOld: 80, toeflNew: 4.5, ielts: 6.5, det: 115, compWaiver: "two", verified: "2026-12-17" },
+  "cornell-university-30aa90f4": { kind: "min", toeflOld: 100, toeflNew: 5.0, ielts: 7.5, det: 130, verified: "2026-12-19" },
+  "uw-madison-951baa16": { kind: "min", toeflOld: 80, toeflNew: 4.5, ielts: 6.5, det: 115, compWaiver: "possible", verified: "2026-12-19" },
+  "university-of-texas-at-austin-ed8d09cf": { kind: "min", toeflOld: 79, ielts: 6.5, det: 115, verified: "2026-12-18" },
+  "purdue-39671bc6": { kind: "min", toeflOld: 88, toeflNew: 4.5, ielts: 6.5, det: 115, subscores: true, verified: "2026-12-19" },
+  "georgia-tech-776cb90e": { kind: "comp_only", compWaiver: "two", verified: "2026-12-17" },
+  "uc-berkeley-362f972e": { kind: "min", toeflOld: 90, toeflNew: 4.5, ielts: 6.5, det: 115, compWaiver: "possible", verified: "2026-12-17" },
+  "penn-state-f1c5c43f": { kind: "min", toeflOld: 80, toeflNew: 4.5, ielts: 6.5, det: 120, compWaiver: "possible", verified: "2026-12-20" },
+  "virginia-tech-d6de387d": { kind: "min", toeflOld: 80, toeflNew: 4.5, ielts: 6.5, det: 115, compWaiver: "possible", subscores: true, verified: "2026-12-20" },
+  "university-of-virginia-uva-d1b41986": { kind: "not_req", note: "strong", verified: "2026-12-18" },
+  "washington-university-in-st-louis-washu-e309faa1": { kind: "rec_req", toeflOld: 100, toeflNew: 5.0, ielts: 7.0, det: 130, verified: "2026-12-23" },
+  "unc-chapel-hill-d480815f": { kind: "rec_req", toeflOld: 100, toeflNew: 5, ielts: 7.5, det: 130, verified: "2026-12-19" },
+  "mit-7abc1a23": { kind: "rec_opt", toeflOld: 90, toeflNew: 5, ielts: 7.0, det: 120, verified: "2026-12-23" },
+  "stanford-university-269fc60a": { kind: "not_req", verified: "2026-12-23" },
+  "yale-university-af30ac76": { kind: "rec_req", toeflOld: 100, toeflNew: 5, ielts: 7.0, det: 120, verified: "2026-12-23" },
+  "harvard-university-cdd16461": { kind: "not_req", verified: "2026-12-23" },
+  "northwestern-university-4a946cb3": { kind: "rec_req", noMinTests: ["toefl", "ielts", "det"], verified: "2026-12-24" },
+  "university-of-chicago-f7a9cb32": { kind: "not_req", note: "typical", toeflOld: 100, toeflNew: 5.0, ielts: 7.0, det: 135, scoresLabel: "TOEFL 100+ (5.0+) · IELTS 7.0+ · Duolingo 135+", verified: "2026-12-24" },
+  "university-of-notre-dame-e9fb210a": { kind: "rec_req", toeflOld: 100, ielts: 7.5, det: 125, unknownTests: ["pte"], verified: "2026-12-24" },
+  "duke-university-296f426b": { kind: "rec_opt", toeflOld: 100, toeflNew: 5.0, ielts: 7.0, det: 130, verified: "2026-12-24" },
+  "rice-university-b1fd17d1": { kind: "min", toeflOld: 100, toeflNew: 5.0, ielts: 7.0, det: 130, verified: "2026-12-24" },
+  "stevens-institute-of-technology-81d6689e": { kind: "min", toeflOld: 80, toeflNew: 4, ielts: 6.0, det: 105, pte: 53, verified: "2026-12-25" },
+  "worcester-polytechnic-institute-169dc5bf": { kind: "rec_req", toeflOld: 90, ielts: 7.0, det: 125, subscores: true, verified: "2026-12-25" },
+  "rensselaer-polytechnic-institute-837c9cb0": { kind: "min", toeflOld: 88, toeflNew: 4.5, ielts: 6.5, det: 115, pte: 59, verified: "2026-12-25" },
+  "michigan-state-university-f9a5c361": { kind: "min", toeflOld: 79, toeflNew: 4.0, ielts: 6.5, unknownTests: ["det"], subscores: true, verified: "2026-12-25" },
+  "boston-college-76a3e937": { kind: "rec_req", toeflOld: 100, toeflNew: 5.0, ielts: 7.5, det: 130, verified: "2026-12-25" },
+  "university-of-rochester-87b71d5f": { kind: "rec_opt", toeflOld: 100, toeflNew: 5, ielts: 7.5, det: 130, verified: "2026-12-26" },
+  "university-of-maryland-college-park-umd-6f986a9a": { kind: "min", toeflOld: 95, toeflNew: 5, ielts: 7.0, det: 120, verified: "2026-12-21" },
+  "university-of-minnesota-twin-cities-0222c69b": { kind: "min", toeflOld: 79, ielts: 6.5, det: 110, pte: 59, verified: "2026-12-26" },
+  "rutgers-university-fb5dfe1c": { kind: "min", toeflOld: 79, toeflNew: 4.5, ielts: 6.5, det: 115, pte: 53, verified: "2026-12-26" },
+  "university-of-colorado-boulder-c326b5a0": { kind: "min", toeflOld: 80, toeflNew: 4.0, ielts: 6.5, det: 115, verified: "2026-12-26" },
+  "usc-university-of-southern-california-608be272": { kind: "rec_req", toeflOld: 100, toeflNew: 5, ielts: 7.0, unknownTests: ["det"], subscores: true, verified: "2026-12-21" },
+  "northeastern-university-56c02dd8": { kind: "rec_opt", note: "middle", toeflOld: 102, toeflNew: 5.0, ielts: 7.5, det: 130, scoresLabel: "TOEFL 102–110 · IELTS 7.5–8.0 · Duolingo 130–140", verified: "2026-12-21" },
+  "boston-university-d78d362e": { kind: "min", ielts: 7.0, unknownTests: ["toefl", "det"], verified: "2026-12-26" },
+  "cal-poly-san-luis-obispo-060450c5": { kind: "min", toeflOld: 80, toeflNew: 4.5, ielts: 6.5, det: 115, verified: "2026-12-27" },
+  "university-of-pittsburgh-4e7a892b": { kind: "req_unverified", unknownTests: ["toefl", "ielts", "det"], verified: "2026-12-27" },
+  "university-of-utah-1b3c5d7e": { kind: "min", toeflOld: 80, toeflNew: 4.5, ielts: 6.5, det: 110, verified: "2026-12-22" },
+  "drexel-university-5a6b7c8d": { kind: "min", toeflOld: 79, ielts: 6.5, compWaiver: "possible", verified: "2026-12-27" },
+  "iowa-state-university-7a8b9c0d": { kind: "min", toeflOld: 71, toeflNew: 4.0, ielts: 6.0, det: 105, subscores: true, verified: "2026-12-22" },
+  "uc-davis": { kind: "min", toeflOld: 80, toeflNew: 4.5, ielts: 6.5, det: 115, compWaiver: "two", verified: "2026-12-20" },
+  "uc-santa-barbara": { kind: "min", toeflOld: 80, toeflNew: 4.5, ielts: 6.5, det: 115, compWaiver: "two", verified: "2026-12-21" },
+  "uc-santa-cruz": { kind: "min", toeflNew: 4.5, ielts: 6.5, det: 115, compWaiver: "two", verified: "2026-12-21" },
+  "uc-riverside": { kind: "min", toeflNew: 4.5, ielts: 6.5, det: 115, compWaiver: "two", verified: "2026-12-22" },
+  "uc-merced": { kind: "min", toeflNew: 4.5, ielts: 6.5, det: 115, compWaiver: "two", verified: "2026-12-22" },
+  "vanderbilt-university-b8a7c293": { kind: "rec_req", toeflNew: 5, ielts: 7.0, det: 130, verified: "2026-12-27" },
+  "university-of-florida-9e7ab214": { kind: "min", toeflOld: 80, ielts: 6.0, verified: "2026-12-22" },
+  "carnegie-mellon-university-3ce86f57": { kind: "min", toeflOld: 102, toeflNew: 5, ielts: 7.5, det: 135, verified: "2026-12-27" }
+};
+const ENG_TEST_LABEL = { toefl: "TOEFL", ielts: "IELTS", det: "Duolingo", pte: "PTE" };
+function englishApplicability() {
+  if (state.residency === "intl" || state.from === "kr" || state.visa === "f1") return "intl";
+  if (state.residency === "in" || state.residency === "out" || state.visa === "none") return "domestic";
+  return "unknown"; /* residency unknown/unanswered: never assume domestic */
+}
+/* Parse "TOEFL 95", "IELTS 6.5", "Duolingo 120", "DET 115", "PTE 59",
+   including several scores in one field. A bare number or free text
+   without a test name is unparseable on purpose: the test kind is
+   unclear, so the gate must stay unknown. TOEFL scores of 6 or below
+   are read on the new 1-6 scale, above 6 on the old 0-120 scale. */
+function parseEnglishScores(text) {
+  const raw = String(text || "").trim();
+  if (!raw) return { entered: false, scores: [], unparsed: false };
+  const nameOf = (n) => ({ "토플": "toefl", "아이엘츠": "ielts", "듀오링고": "det",
+    duolingo: "det" }[n.toLowerCase()] || n.toLowerCase());
+  const validScore = (test, value) => {
+    if (test === "toefl") {
+      /* New scale 1-6 in half steps, old scale integers from 10.
+         Values in between (e.g. TOEFL 7) match neither scale. */
+      return (value >= 1 && value <= 6 && Number.isInteger(value * 2)) ||
+             (value >= 10 && value <= 120 && Number.isInteger(value));
+    }
+    if (test === "ielts") return value >= 0 && value <= 9 && Number.isInteger(value * 2);
+    if (test === "det") return value >= 10 && value <= 160;
+    return value >= 10 && value <= 90; /* pte */
+  };
+  const scores = [], seen = new Set();
+  const add = (name, numText) => {
+    const test = nameOf(name), value = parseFloat(numText);
+    const key = test + ":" + value;
+    if (!validScore(test, value) || seen.has(key)) return;
+    seen.add(key);
+    scores.push({ test, value, label: ENG_TEST_LABEL[test] + " " + numText });
+  };
+  let m;
+  const fwd = /(toefl|ielts|duolingo|det|pte|토플|아이엘츠|듀오링고)\D{0,12}?(\d+(?:\.\d+)?)/gi;
+  while ((m = fwd.exec(raw)) !== null) add(m[1], m[2]);
+  const rev = /(\d+(?:\.\d+)?)\s*(toefl|ielts|duolingo|det|pte|토플|아이엘츠|듀오링고)/gi;
+  while ((m = rev.exec(raw)) !== null) add(m[2], m[1]);
+  return { entered: true, scores, unparsed: scores.length === 0 };
+}
+function engScoreFmt(test, v) {
+  return test === "ielts" || (test === "toefl" && v <= 6) ? Number(v).toFixed(1) : String(v);
+}
+function englishMinFor(req, score) {
+  if (!req) return null;
+  if (score.test === "toefl") {
+    if (score.value <= 6) return req.toeflNew !== undefined ? { min: req.toeflNew, label: "TOEFL " + engScoreFmt("toefl", req.toeflNew) } : null;
+    return req.toeflOld !== undefined ? { min: req.toeflOld, label: "TOEFL " + req.toeflOld } : null;
+  }
+  const v = req[score.test];
+  return v !== undefined ? { min: v, label: ENG_TEST_LABEL[score.test] + " " + engScoreFmt(score.test, v) } : null;
+}
+function englishScoresLabel(req) {
+  if (!req) return "";
+  if (req.scoresLabel) return req.scoresLabel;
+  const parts = [];
+  if (req.toeflOld !== undefined) parts.push("TOEFL " + req.toeflOld + (req.toeflNew !== undefined ? " (" + engScoreFmt("toefl", req.toeflNew) + ")" : ""));
+  else if (req.toeflNew !== undefined) parts.push("TOEFL " + engScoreFmt("toefl", req.toeflNew));
+  if (req.ielts !== undefined) parts.push("IELTS " + engScoreFmt("ielts", req.ielts));
+  if (req.det !== undefined) parts.push("Duolingo " + req.det);
+  if (req.pte !== undefined) parts.push("PTE " + req.pte);
+  return parts.join(" · ");
+}
+/* Returns the English gate verdict. status: ok | fail | unknown | na.
+   incomplete = the judgment must be presented as unfinished
+   (missing/unparsed score, unverified requirement, unknown
+   residency, or a composition waiver that needs an official check). */
+function englishGateFor(schoolId) {
+  const applicability = englishApplicability();
+  const req = ENGLISH_REQUIREMENTS[schoolId] || null;
+  const parsed = parseEnglishScores(state.testScore);
+  const base = { applicability, req, parsed, comp: state.comp || null, schoolId,
+    status: "unknown", incomplete: true, reasonKey: null, vars: {}, nextKey: null };
+  if (applicability === "domestic") {
+    return { ...base, status: "na", incomplete: false, reasonKey: "eng_domestic_na" };
+  }
+  const compTwo = state.comp === "two";
+  /* Judge the entered scores against the verified standard first;
+     residency-unknown then overlays its own incompleteness. */
+  let judged = null;
+  if (!req) {
+    judged = { status: "unknown", reasonKey: "reason_eng_unverified", nextKey: "eng_next_check_official" };
+  } else if (req.kind === "not_req") {
+    const belowTypical = parsed.scores.map((sc) => ({ sc, mm: englishMinFor(req, sc) }))
+      .find((x) => x.mm && x.sc.value < x.mm.min);
+    judged = belowTypical
+      ? { status: "ok", incomplete: false, reasonKey: "reason_eng_rec_below_info",
+          vars: { score: belowTypical.sc.label, min: belowTypical.mm.label } }
+      : { status: "ok", incomplete: false, reasonKey: "reason_eng_not_required" };
+  } else if (req.kind === "comp_only") {
+    if (compTwo) judged = { status: "ok", incomplete: false, reasonKey: "reason_eng_comp_waiver_ok" };
+    else if (state.comp === "one" || state.comp === "none")
+      judged = { status: "fail", incomplete: false, reasonKey: "reason_eng_comp_only", nextKey: "eng_next_take" };
+    else judged = { status: "unknown", reasonKey: "reason_eng_comp_only", nextKey: "eng_next_enter" };
+  } else if (compTwo && req.compWaiver === "two") {
+    judged = { status: "ok", incomplete: false, reasonKey: "reason_eng_comp_waiver_ok" };
+  } else if (parsed.scores.length) {
+    let pass = null, below = null, unknownTest = null, noMinPass = null;
+    for (const sc of parsed.scores) {
+      if ((req.notAccepted || []).includes(sc.test)) { unknownTest = sc; continue; }
+      if ((req.noMinTests || []).includes(sc.test)) { noMinPass = sc; continue; }
+      const mm = englishMinFor(req, sc);
+      if (!mm) { unknownTest = sc; continue; }
+      if (sc.value >= mm.min) pass = { sc, mm };
+      else below = { sc, mm };
+    }
+    if (pass) {
+      judged = req.kind === "min"
+        ? { status: "ok", incomplete: false, reasonKey: "reason_eng_meets", vars: { score: pass.sc.label, min: pass.mm.label } }
+        : { status: "ok", incomplete: false, reasonKey: "reason_eng_recommended_meets", vars: { score: pass.sc.label, min: pass.mm.label } };
+    } else if (noMinPass) {
+      judged = { status: "ok", incomplete: false, reasonKey: "reason_eng_no_min_submitted", vars: { score: noMinPass.label } };
+    } else if (below) {
+      if (req.kind === "min" && compTwo) {
+        /* A composition waiver might still save this — unverified here,
+           so unknown, never a confirmed pass or a hard fail. */
+        judged = { status: "unknown", reasonKey: "reason_eng_comp_waiver_unknown", nextKey: "eng_next_check_official",
+          vars: { score: below.sc.label, min: below.mm.label } };
+      } else if (req.kind === "min") {
+        judged = { status: "fail", incomplete: false, reasonKey: "reason_eng_below_min", nextKey: "eng_next_retake",
+          vars: { score: below.sc.label, min: below.mm.label } };
+      } else if (req.kind === "rec_opt") {
+        /* Test is optional: a below-recommended score is information
+           only — never an incomplete judgment or a grade cap. */
+        judged = { status: "ok", incomplete: false, reasonKey: "reason_eng_rec_below_info",
+          nextKey: "eng_next_rec_opt", vars: { score: below.sc.label, min: below.mm.label } };
+      } else {
+        judged = { status: "unknown", reasonKey: "reason_eng_recommended_below", nextKey: "eng_next_rec_req",
+          vars: { score: below.sc.label, min: below.mm.label } };
+      }
+    } else if (unknownTest && req.kind === "rec_opt") {
+      judged = { status: "ok", incomplete: false, reasonKey: "reason_eng_not_required" };
+    } else if (unknownTest) {
+      const notAcc = (req.notAccepted || []).includes(unknownTest.test);
+      judged = { status: "unknown", nextKey: "eng_next_check_official",
+        reasonKey: notAcc ? "reason_eng_test_not_accepted" : "reason_eng_score_unknown_min",
+        vars: { test: ENG_TEST_LABEL[unknownTest.test], score: unknownTest.label } };
+    }
+  } else if (parsed.entered && parsed.unparsed && req.kind === "rec_opt") {
+    judged = { status: "ok", incomplete: false, reasonKey: "reason_eng_not_required" };
+  } else if (parsed.entered && parsed.unparsed) {
+    judged = { status: "unknown", reasonKey: "reason_eng_unparsed", nextKey: "eng_next_enter" };
+  } else if (req.kind === "rec_opt") {
+    judged = { status: "ok", incomplete: false, reasonKey: "reason_eng_not_required" };
+  } else if (compTwo) {
+    /* Composition done, no score: only a verified waiver clears this.
+       Everywhere else it is an official-check unknown, not a pass. */
+    judged = { status: "unknown", reasonKey: "reason_eng_comp_waiver_unknown", nextKey: "eng_next_check_official" };
+  } else {
+    judged = { status: "unknown", reasonKey: "reason_eng_no_score", nextKey: "eng_next_take" };
+  }
+  const out = { ...base, ...judged, incomplete: judged.incomplete !== undefined ? judged.incomplete : judged.status === "unknown" };
+  if (applicability === "unknown" && !(req && (req.kind === "not_req" || req.kind === "rec_opt"))) {
+    /* Applicability itself is undecided: even a passing score cannot
+       make the English part final, and a failing one is not yet a
+       confirmed fail. Keep the score judgment visible as detail. */
+    out.detailReasonKey = out.reasonKey; out.detailVars = out.vars;
+    out.status = "unknown"; out.incomplete = true;
+    out.reasonKey = "reason_eng_residency_unknown"; out.vars = {};
+    out.nextKey = "eng_next_residency";
+  }
+  return out;
+}
+
 function evaluate(program, opts) {
   opts = opts || {};
   const contract = opts.contract !== undefined ? opts.contract : contractFor(program.school.id);
@@ -3648,21 +4591,12 @@ function evaluate(program, opts) {
     if (state.satScore) reasons.push({ key: "reason_sat_score_entered", vars: {} });
   }
   /* --- english gate --- */
-  const intl = state.residency === "intl" || state.from === "kr";
-  let engGate = "ok";
-  if (intl) {
-    if (state.comp === "two") engGate = "ok";
-    else if (state.testScore) {
-      /* A score might satisfy the requirement instead of composition,
-         but until it is checked against the school minimum the gate
-         stays unconfirmed — typing anything must not lift the fail cap
-         into a confirmed-pass grade. */
-      engGate = "unknown"; unknowns++; unconfirmedGate = true;
-      reasons.push({ key: "reason_test_score_entered", vars: {} });
-    }
-    else if (state.comp === "one" || state.comp === "none") engGate = "fail";
-    else { engGate = "unknown"; unknowns++; unconfirmedGate = true; }
-    gates.push({ key: "gate_english", status: engGate, detail: "" });
+  const english = englishGateFor(program.school.id);
+  let engGate = english.status;
+  if (english.applicability !== "domestic") {
+    gates.push({ key: "gate_english", status: engGate === "na" ? "ok" : engGate, detail: "" });
+    if (engGate === "unknown") { unknowns++; unconfirmedGate = true; }
+    if (english.reasonKey) reasons.unshift({ key: english.reasonKey, vars: english.vars || {} });
   }
   /* --- schedule --- */
   const left = termsLeft();
@@ -3874,9 +4808,11 @@ function evaluate(program, opts) {
     /* E only when the gate cannot be met this cycle. A currently-unmet
        gate that can still be fixed caps the grade instead. */
     if (schedule === "impossible" && (reqMissing.length || gateStatus === "fail" || engGate === "fail")) grade = "E";
-    else if (gateStatus === "fail") grade = capGrade(grade, "D");
-    else if (engGate === "fail") grade = capGrade(grade, "C");
-    else if (reqMissing.length && schedule === "tight") grade = capGrade(grade, "C");
+    else {
+      if (gateStatus === "fail") grade = capGrade(grade, "D");
+      if (engGate === "fail") grade = capGrade(grade, "C"); /* below the verified English minimum */
+      if (reqMissing.length && schedule === "tight") grade = capGrade(grade, "C");
+    }
     /* CCC priority is shown as a reason only. It never overrides a cap:
        the grade doc's worked example keeps UCLA at C despite CCC priority. */
     /* Range GPA: the band must cover the whole input range. If the low
@@ -3902,7 +4838,8 @@ function evaluate(program, opts) {
       if (down !== grade) gradeRange = [grade, down];
       if (gradeRange && GRADE_ORDER.indexOf(down) - GRADE_ORDER.indexOf(grade) >= 2 && unknowns >= 3) grade = null; /* too wide: hold */
     }
-    if (gpaStrength === "weak" || gpaStrength === "critical") upKey = "up_gpa";
+    if (engGate === "fail" || english.incomplete) upKey = "up_english";
+    else if (gpaStrength === "weak" || gpaStrength === "critical") upKey = "up_gpa";
     else if (reqMissing.length) upKey = "up_required";
     else if (labUnknownCount > 0) upKey = "up_lab";
     else if (upperStrength === "weak") upKey = "up_rec";
@@ -3950,9 +4887,10 @@ function evaluate(program, opts) {
     missingRaws: reqMissing.map((r) => r.raw), unknownRaws: reqUnknown.map((r) => r.raw),
     recMissingRaws: rec.filter((r) => r.status === "missing").map((r) => r.raw),
     recUnknownCount: rec.filter((r) => !r.status || r.status === "unknown").length,
+    recUnknownRaws: rec.filter((r) => !r.status || r.status === "unknown").map((r) => r.raw),
     strengths: { gpa: gpaStrength, required: reqStrength, upper: upperStrength, ec: ecStrength, essay: essayStrength },
     gpaValue: gpa, gateGpa,
-    prereqGpa, belowCount, ecStrength, essayStrength, recStrength };
+    prereqGpa, belowCount, ecStrength, essayStrength, recStrength, english };
 }
 
 /* ---------- P1 screens ---------- */
@@ -3974,6 +4912,35 @@ function screenQ1() {
     ${flowFoot("q2", t("next"))}
   </div>`;
 }
+
+/* Major list with verified-first sections and honest counts.
+   Only this school's majors are ever shown. */
+function majorSectionsHtml(school, renderItem, verifiedOnly) {
+  const all = sortedMajors(school);
+  const verified = all.filter((m) => isVerifiedMajor(m.id));
+  const unverified = all.filter((m) => !isVerifiedMajor(m.id));
+  const pct = all.length ? Math.round((verified.length / all.length) * 100) : 0;
+  const mailto = "mailto:kimhamin060307@gmail.com?subject=" +
+    encodeURIComponent("[TransferCheck] Verification request: " + school.name) +
+    "&body=" + encodeURIComponent("School: " + school.name);
+  return `<p class="sec-sub major-count">${esc(t("major_count_line",
+      { total: all.length, verified: verified.length, pct }))}</p>
+    <div class="major-section">
+      <h3 class="major-sec-title">${esc(t("major_sec_verified"))} (${verified.length})</h3>
+      ${verified.length ? verified.map(renderItem).join("")
+        : `<p class="sec-sub">${esc(t("major_none_verified"))}</p>`}
+    </div>
+    ${verifiedOnly || !unverified.length ? "" : `<div class="major-section">
+      <h3 class="major-sec-title">${esc(t("major_sec_unverified"))} (${unverified.length})</h3>
+      <p class="sec-sub">${esc(t("major_unverified_guide"))}</p>
+      <div class="plan-btns">
+        <a class="btn-ghost" href="/schools/${esc(school.id)}">${esc(t("detail_official_page"))}</a>
+        <a class="btn-ghost" href="${mailto}">${esc(t("major_request_verify"))}</a>
+      </div>
+      ${unverified.map(renderItem).join("")}
+    </div>`}`;
+}
+
 function screenQ2() {
   const school = schoolById(state.schoolId);
   if (!school) return null;
@@ -3985,7 +4952,7 @@ function screenQ2() {
       <input id="majorSearch" type="search" placeholder="${esc(t("major_search_ph"))}" autocomplete="off">
     </div>
     <div class="list-scroll" id="majorList" role="radiogroup" aria-label="${esc(t("q3_title"))}">
-      ${sortedMajors(school).map((m) => majorOptionHtml(school, m)).join("")}
+      ${majorSectionsHtml(school, (m) => majorOptionHtml(school, m), false)}
     </div>
     <div class="empty-state" id="majorEmpty" hidden>${esc(t("major_no_result"))}</div>
     ${preflightHtml(school)}
@@ -4121,7 +5088,7 @@ function screenQ5() {
       <div class="empty-state"><p><b>${esc(t("q5_no_data_title"))}</b></p>
       <p style="margin-top:8px">${esc(t("q5_no_data_body"))}</p>
       <p style="margin-top:12px">${badgeHtml(program.verified)}</p></div>
-      ${flowFoot("review", t("to_review"))}</div>`;
+      ${flowFoot(needsQ6(program) ? "q6" : "review", needsQ6(program) ? t("next") : t("to_review"))}</div>`;
   }
   const seg = state.courseSeg || "direct";
   const segHtml = `<div class="segment-tabs" role="tablist">
@@ -4176,21 +5143,26 @@ function screenQ5() {
 }
 function needsQ6(program) {
   const contract = contractFor(program.school.id);
-  return state.residency === "intl" || state.from === "kr" || !!(contract && contract.sat_required);
+  /* Unknown residency is not domestic: English applicability is
+     undecided, so the English questions are asked instead of skipped. */
+  return englishApplicability() !== "domestic" || !!(contract && contract.sat_required);
 }
 function screenQ6() {
   const program = currentProgram();
   if (!program) return null;
   const contract = contractFor(program.school.id);
-  const intl = state.residency === "intl" || state.from === "kr";
+  const applicability = englishApplicability();
+  const intl = applicability !== "domestic";
   return `<div class="wrap flow">
     ${flowHead(6, 6, "chapter_situation", esc(t("p1_english_title")), esc(t("p1_english_sub")), "q5")}
+    ${applicability === "unknown" ? `<p class="q-sub">${esc(t("q6_unknown_hint"))}</p>` : ""}
     ${intl ? `<h2 class="sub-q">${esc(t("p1_comp_q"))}</h2>
     <div class="options" role="radiogroup" aria-label="${esc(t("p1_comp_q"))}">
       ${[["two", "comp_two"], ["one", "comp_one"], ["none", "comp_none"], ["unknown", "ans_unknown"]].map(([v, k]) => optBtn("select-comp", v, t(k), state.comp === v)).join("")}
     </div>
     <label class="form-label" for="testScore">${esc(t("p1_test_q"))}</label>
-    <input id="testScore" type="text" value="${esc(state.testScore || "")}" placeholder="TOEFL 100 / IELTS 7.0 / Duolingo 120" autocomplete="off">` : ""}
+    <input id="testScore" type="text" value="${esc(state.testScore || "")}" placeholder="TOEFL 100 / IELTS 7.0 / Duolingo 120" autocomplete="off">
+    <p class="q-sub">${esc(t("q6_score_hint"))}</p>` : ""}
     ${contract && contract.sat_required ? `<label class="form-label" for="satScore">${esc(t("p1_sat_q"))}</label>
     <input id="satScore" type="text" value="${esc(state.satScore || "")}" placeholder="SAT 1500" autocomplete="off">` : ""}
     ${flowFoot("review", t("to_review"))}
@@ -4216,6 +5188,10 @@ function screenReview() {
     [t("r_credits"), state.credits ? String(state.credits) : t("r_none"), "q4"],
     [t("r_taken"), program.hasCourseData ? (ev.counts.reqDone + "/" + ev.counts.reqTotal) : t("q5_no_data_title"), "q5"]
   ];
+  if (ev.english && ev.english.applicability !== "domestic") {
+    const compLabel = { two: t("comp_two"), one: t("comp_one"), none: t("comp_none"), unknown: t("ans_unknown") }[state.comp] || t("r_none");
+    rows.push([t("r_english"), compLabel + " · " + (state.testScore ? state.testScore : t("eng_score_none")), "q6"]);
+  }
   return `<div class="wrap flow">
     ${flowHead(6, 6, "chapter_review", esc(t("review_title")), esc(t("review_sub")), needsQ6(program) ? "q6" : "q5")}
     <div class="review-list">
@@ -4248,7 +5224,10 @@ function gradeCardHtml(program, ev) {
     <span class="sched-label">${esc(t(schedKey))}</span></div>
     <div class="grade-title">${esc(title)}</div>
     ${ev.position ? `<p class="grade-position">${esc(t("grade_position", { grade: ev.grade, pos: t("pos_" + ev.position) }))}</p>` : ""}
-    <ul class="grade-reasons">${ev.reasons.map((r) => `<li>${esc(t(r.key, r.vars))}</li>`).join("")}</ul>
+    <ul class="grade-reasons">${ev.reasons
+      .filter((r) => !(ev.english && (ev.english.incomplete || ev.english.status === "fail") && /^reason_eng_|^eng_domestic/.test(r.key)))
+      .map((r) => `<li>${esc(t(r.key, r.vars))}</li>`).join("")}</ul>
+    ${ev.english && ev.english.incomplete ? `<p class="grade-incomplete">${esc(t("grade_incomplete_note"))}</p>` : ""}
     <p class="grade-up">↑ ${esc(t(ev.upKey))}</p>
     <p class="grade-not-prob">${esc(t("grade_not_prob"))}</p>
   </div>`;
@@ -4272,16 +5251,15 @@ function competitivenessHtml(program, ev) {
   const gpaBody = ev.admit
     ? esc(t("comp_gpa_range", { mine: mineLabel, range: ev.admit.label }))
     : esc(ev.gateGpa !== null ? t("comp_gpa_no_range", { min: ev.gateGpa }) : t("comp_gpa_no_range_nomin"));
-  const gpaNext = ev.strengths.gpa === "weak" || ev.strengths.gpa === "critical" ? " " + esc(t("comp_gpa_next")) : "";
+  const gpaNext = ""; /* next actions live in the action plan above */
   const upperBody = ev.counts.recTotal
     ? esc(t("comp_upper_count", { done: ev.counts.recDone, total: ev.counts.recTotal })) +
       (ev.upperSource === "suggested" ? "<br>" + esc(t("comp_upper_suggested")) : "") +
       (ev.recMissingRaws.length ? "<br>" + esc(t("comp_upper_missing", { list: ev.recMissingRaws.slice(0, 4).join(", ") })) : "") +
-      (ev.recUnknownCount && ev.upperSource === "official" ? "<br>" + esc(t("comp_upper_unknown", { n: ev.recUnknownCount })) : "") +
-      " " + esc(t("comp_upper_next"))
+      (ev.recUnknownCount && ev.upperSource === "official" ? "<br>" + esc(t("comp_upper_unknown", { n: ev.recUnknownCount })) : "")
     : esc(t("comp_upper_none"));
-  const ecBody = esc(t(!state.modules.ecDone ? "comp_ec_notyet" : ev.strengths.ec === "weak" ? "comp_ec_weak_next" : ev.strengths.ec === "strong" ? "comp_ec_strong_next" : "comp_ec_ok_next"));
-  const essayBody = esc(t(!state.modules.essayDone ? "comp_essay_notyet" : ev.strengths.essay === "weak" ? "comp_essay_weak_next" : ev.strengths.essay === "strong" ? "comp_essay_strong_next" : "comp_essay_ok_next"));
+  const ecBody = esc(t(state.modules.ecDone ? "comp_ec_entered" : "comp_not_entered"));
+  const essayBody = esc(t(state.modules.essayDone ? "comp_essay_entered" : "comp_not_entered"));
   return `<div class="section"><h2>${esc(t("comp_title"))}</h2>
     <p class="sec-sub">${esc(t("comp_sub"))}</p>
     <div class="course-list">
@@ -4315,6 +5293,421 @@ function screenM1() {
     <div class="flow-foot"><button class="btn-primary" data-action="go" data-route="result">${esc(t("m1_back"))}</button></div>
   </div>`;
 }
+
+/* ---------- result action plan (2026-12-28) ---------- */
+function englishReqLine(eng) {
+  if (!eng || eng.applicability === "domestic") return t("eng_domestic_na");
+  const req = eng.req;
+  if (!req) return t("eng_kind_unverified");
+  const scores = englishScoresLabel(req), date = req.verified;
+  if (req.kind === "min") return t("eng_kind_min", { scores, date });
+  if (req.kind === "comp_only") return t("eng_kind_comp_only", { date });
+  if (req.kind === "req_unverified") return t("eng_kind_req_unverified", { date });
+  if (req.kind === "not_req") {
+    if (req.note === "strong") return t("eng_kind_not_req_strong", { date });
+    if (req.note === "typical") return t("eng_kind_not_req_typical", { scores, date });
+    return t("eng_kind_not_req", { date });
+  }
+  if (req.kind === "rec_opt") {
+    if (req.note === "middle") return t("eng_kind_rec_opt_middle", { scores, date });
+    return t("eng_kind_rec_opt", { scores, date });
+  }
+  return scores ? t("eng_kind_rec_req", { scores, date }) : t("eng_kind_rec_req_nomin", { date });
+}
+function englishDetailLines(ev, compact) {
+  const eng = ev.english;
+  if (!eng) return [];
+  const lines = [englishReqLine(eng)];
+  if (eng.applicability === "domestic") return lines;
+  const optional = eng.req && (eng.req.kind === "not_req" || eng.req.kind === "rec_opt");
+  if (eng.req && eng.req.compWaiver === "two" && eng.req.kind !== "comp_only") lines.push(t("eng_waiver_two"));
+  else if (eng.req && (eng.req.compWaiver === "possible" || state.comp === "two") && !optional)
+    lines.push(t("eng_waiver_check"));
+  if (state.comp && !optional) {
+    const compLabel = { two: t("comp_two"), one: t("comp_one"), none: t("comp_none"), unknown: t("ans_unknown") }[state.comp];
+    if (compLabel) lines.push(t("eng_comp_input", { comp: compLabel }));
+  }
+  /* Score line only where a score matters; the reason line below
+     already carries the entered score when one was judged. */
+  if (state.testScore && !eng.vars?.score) lines.push(t("eng_my_score", { score: state.testScore }));
+  else if (!state.testScore && !optional) lines.push(t("eng_no_score_input"));
+  if (!compact) {
+    if (eng.reasonKey && eng.reasonKey !== "reason_eng_not_required") lines.push(t(eng.reasonKey, eng.vars || {}));
+    if (eng.detailReasonKey && eng.detailReasonKey !== "reason_eng_not_required")
+      lines.push(t(eng.detailReasonKey, eng.detailVars || {}));
+    if (eng.nextKey) lines.push(t(eng.nextKey));
+  }
+  if (eng.req && eng.req.subscores && eng.status === "ok") lines.push(t("eng_subscore_note"));
+  return lines;
+}
+function englishBannerHtml(ev) {
+  const eng = ev.english;
+  if (!eng || eng.applicability === "domestic" || (!eng.incomplete && eng.status !== "fail")) return "";
+  const titleKey = eng.applicability === "unknown" ? "eng_banner_unknown_res_t"
+    : eng.status === "fail" ? "eng_banner_fail_t" : "eng_banner_incomplete_t";
+  const route = eng.applicability === "unknown" ? "q3" : "q6";
+  return `<div class="eng-banner ${eng.status === "fail" ? "fail" : "warn"}" role="alert">
+    <div class="eng-banner-title">${esc(t(titleKey))}</div>
+    <p>${esc(t(eng.reasonKey, eng.vars || {}))}</p>
+    <p>${esc(englishReqLine(eng))}</p>
+    ${eng.nextKey ? `<p>${esc(t(eng.nextKey))}</p>` : ""}
+    <button class="btn-ghost" data-action="go" data-route="${route}">${esc(t("comp_check_btn"))}</button>
+  </div>`;
+}
+function planRisks(program, ev) {
+  const risks = [];
+  const eng = ev.english;
+  if (eng && eng.status === "fail") risks.push(t("risk_eng_fail"));
+  else if (eng && eng.incomplete) risks.push(t("risk_eng_incomplete"));
+  if (!ev.canGrade) risks.push(t("risk_unverified"));
+  if (ev.strengths.gpa === "weak" || ev.strengths.gpa === "critical") risks.push(t("risk_gpa_below"));
+  const creditGate = ev.gates.find((g) => g.key === "gate_credits");
+  if (creditGate && creditGate.status === "fail") risks.push(t("risk_credits"));
+  if (ev.schedule === "tight" || ev.schedule === "impossible") risks.push(t("risk_schedule"));
+  if (ev.counts.reqMissing) risks.push(t("risk_missing_req", { n: ev.counts.reqMissing }));
+  if (ev.counts.reqUnknown) risks.push(t("risk_unknown_courses", { n: ev.counts.reqUnknown }));
+  if (state.cBelow === "yes") risks.push(t("risk_cbelow"));
+  if (Object.values(state.traps || {}).some((v) => v === "no" || v === "unknown")) risks.push(t("risk_trap"));
+  const w = ev.weights;
+  if (w && ((w.ec > 0 && (!state.modules.ecDone || ev.strengths.ec === "weak")) ||
+            (w.essay > 0 && (!state.modules.essayDone || ev.strengths.essay === "weak")))) risks.push(t("risk_ec_essay"));
+  return risks.slice(0, 3);
+}
+function actionPlanHtml(program, ev, target) {
+  const w = ev.weights;
+  const roadmap = buildRoadmap(program, target.planned)
+    .map((term) => term.filter((it) =>
+      (it.kind === "required" && ev.missingRaws.includes(it.raw)) ||
+      (it.kind === "recommended" && ev.recMissingRaws.includes(it.raw))))
+    .filter((term) => term.length);
+  /* Suggested upper courses are not in the official roadmap; append
+     them after required placement so the term suggestion still works. */
+  const placedRec = new Set(roadmap.flat().map((it) => it.raw));
+  for (const raw of ev.recMissingRaws.filter((r) => !placedRec.has(r))) {
+    let term = roadmap.find((tm) => tm.length < 4); /* 4 courses per term cap */
+    if (!term) { term = []; roadmap.push(term); }
+    term.push({ raw, kind: "recommended" });
+  }
+  const termLabel = (i) => i === 0 ? t("plan_term_this") : i === 1 ? t("plan_term_next") : t("plan_term_later");
+  const bannerShown = ev.english && (ev.english.incomplete || ev.english.status === "fail");
+  const verdictReason = ev.reasons.find((r) => !(bannerShown && /^reason_eng_/.test(r.key))) || ev.reasons[0];
+  const verdict = ev.grade
+    ? (ev.gradeRange ? ev.gradeRange[0] + "~" + ev.gradeRange[1] : ev.grade) + " · " + t("grade_" + ev.grade) +
+      (verdictReason ? " — " + t(verdictReason.key, verdictReason.vars) : "")
+    : t("plan_verdict_no_grade");
+  const courseLines = [];
+  courseLines.push(ev.missingRaws.length ? t("plan_missing_list", { list: ev.missingRaws.join(", ") }) : t("plan_no_missing"));
+  if (ev.unknownRaws.length) courseLines.push(t("plan_unknown_courses", { n: ev.unknownRaws.length, list: ev.unknownRaws.join(", ") }));
+  if (ev.recMissingRaws.length) courseLines.push(t("plan_rec_missing", { list: ev.recMissingRaws.slice(0, 6).join(", ") }));
+  if (ev.recUnknownRaws && ev.recUnknownRaws.length) courseLines.push(t("plan_rec_unconfirmed", { list: ev.recUnknownRaws.slice(0, 6).join(", ") }));
+  if ((ev.recMissingRaws.length || (ev.recUnknownRaws || []).length) && ev.upperSource === "suggested") courseLines.push(t("plan_rec_suggested_note"));
+  const mineLabel = state.gpaExact ? Number(state.gpaExact).toFixed(2) : (state.gpa && state.gpa !== "none" ? gpaLabel(state.gpa) : null);
+  const gpaLines = [];
+  if (!mineLabel) gpaLines.push(t("plan_gpa_no_input"));
+  else if (ev.admit) {
+    gpaLines.push(t("comp_gpa_range", { mine: mineLabel, range: ev.admit.label }));
+    gpaLines.push(t("plan_gpa_target_range", { range: ev.admit.label }));
+  } else if (ev.gateGpa !== null) {
+    gpaLines.push(t("comp_gpa_no_range", { min: ev.gateGpa }));
+    gpaLines.push(t("plan_gpa_target_min", { min: ev.gateGpa }));
+  } else gpaLines.push(t("plan_gpa_no_target"));
+  if (ev.strengths.gpa === "weak" || ev.strengths.gpa === "critical") gpaLines.push(t("comp_gpa_next"));
+  const ecEssayLines = [];
+  if (!w || (w.ec === 0 && w.essay === 0)) ecEssayLines.push(t("plan_ec_essay_na"));
+  else {
+    if (w.ec > 0) ecEssayLines.push(t(!state.modules.ecDone ? "comp_ec_notyet" : ev.strengths.ec === "weak" ? "comp_ec_weak_next" : ev.strengths.ec === "strong" ? "comp_ec_strong_next" : "comp_ec_ok_next"));
+    if (w.essay > 0) ecEssayLines.push(t(!state.modules.essayDone ? "comp_essay_notyet" : ev.strengths.essay === "weak" ? "comp_essay_weak_next" : ev.strengths.essay === "strong" ? "comp_essay_strong_next" : "comp_essay_ok_next"));
+
+  }
+  const risks = planRisks(program, ev);
+  const eng = ev.english;
+  const thisChecks = [], nextChecks = [];
+  if (roadmap[0] && roadmap[0].length) thisChecks.push(t("check_courses", { list: roadmap[0].map((it) => it.raw).join(", ") }));
+  if (eng && eng.applicability === "unknown") thisChecks.push(t("check_residency"));
+  else if (eng && (eng.status === "fail" || eng.incomplete)) {
+    thisChecks.push(t(!eng.req || eng.reasonKey === "reason_eng_comp_waiver_unknown" || eng.reasonKey === "reason_eng_unverified"
+      ? "check_eng_official" : "check_eng"));
+  }
+  if (ev.unknownRaws.length || ev.recUnknownCount) thisChecks.push(t("check_confirm_unknown"));
+  if (ev.strengths.gpa === "weak" || ev.strengths.gpa === "critical") thisChecks.push(t("check_gpa"));
+  if (w && w.ec > 0 && (!state.modules.ecDone || ev.strengths.ec === "weak")) thisChecks.push(t("check_ec"));
+  if (w && w.essay > 0 && (!state.modules.essayDone || ev.strengths.essay === "weak")) thisChecks.push(t("check_essay"));
+  if (roadmap[1] && roadmap[1].length) nextChecks.push(t("check_courses", { list: roadmap[1].map((it) => it.raw).join(", ") }));
+  if (roadmap[2] && roadmap[2].length) nextChecks.push(termLabel(2) + ": " + roadmap[2].map((it) => it.raw).join(", "));
+  const card = (titleKey, lines, extra) => `<div class="plan-card">
+    <h3>${esc(t(titleKey))}</h3>
+    <ul class="plan-lines">${lines.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>
+    ${extra || ""}</div>`;
+  const termHtml = roadmap.length ? `<div class="plan-terms">${roadmap.slice(0, 4).map((term, i) =>
+    `<div class="plan-term"><b>${esc(termLabel(i))}</b><span>${esc(term.map((it) => it.raw).join(", "))}</span></div>`).join("")}
+    <p class="sec-sub">${esc(t("plan_roadmap_note"))}</p>
+    <button class="btn-ghost plan-roadmap-btn" data-action="go" data-route="roadmap">${esc(t("roadmap_full_btn"))}</button></div>` : "";
+  const ecEssayBtns = w && (w.ec > 0 || w.essay > 0) ? `<div class="plan-btns">
+    ${w.ec > 0 ? `<button class="btn-ghost" data-action="go" data-route="m3">${esc(t("p2_m3_title"))}</button>` : ""}
+    ${w.essay > 0 ? `<button class="btn-ghost" data-action="go" data-route="m4">${esc(t("p2_m4_title_essay"))}</button>` : ""}
+  </div>` : "";
+  const checkCol = (titleKey, items, emptyKey) => `<div class="plan-check-col">
+    <h3>${esc(t(titleKey))}</h3>
+    <div class="checklist">${(items.length ? items.slice(0, 5) : [t(emptyKey)]).map((item) =>
+      `<div class="check-item"><span class="box" aria-hidden="true"></span><div>${esc(item)}</div></div>`).join("")}
+    </div></div>`;
+  const addCourses = [...ev.recMissingRaws, ...(ev.recUnknownRaws || [])].slice(0, 6);
+  const essayKey = !w || w.essay === 0 ? "sum_essay_none" : w.essay >= 15 ? "sum_essay_high" : w.essay >= 8 ? "sum_essay_mid" : "sum_essay_low";
+  const boost = [];
+  if (eng && (eng.status === "fail" || eng.incomplete)) boost.push(t("check_eng"));
+  if (ev.missingRaws.length) boost.push(t("check_courses", { list: ev.missingRaws.slice(0, 3).join(", ") }));
+  if (ev.strengths.gpa === "weak" || ev.strengths.gpa === "critical") boost.push(t("check_gpa"));
+  if (addCourses.length) boost.push(t("boost_upper"));
+  if (w && w.ec > 0 && (!state.modules.ecDone || ev.strengths.ec === "weak")) boost.push(t("check_ec"));
+  if (w && w.essay > 0 && (!state.modules.essayDone || ev.strengths.essay === "weak")) boost.push(t("check_essay"));
+  const sumRow = (titleKey, body) => `<div class="sum-row"><b>${esc(t(titleKey))}</b><span>${esc(body)}</span></div>`;
+  const summaryHtml = `<div class="plan-card sum-card"><h3>${esc(t("sum_title"))}</h3>
+    ${sumRow("sum_grade", verdict)}
+    ${sumRow("sum_courses", addCourses.length
+      ? addCourses.join(", ") + " — " + t(ev.upperSource === "suggested" ? "sum_courses_suggested" : "sum_courses_official")
+      : t("sum_courses_none"))}
+    ${sumRow("sum_ec", w && w.ec > 0 && ecGuideFor(program) ? ecGuideFor(program) : t("sum_ec_none"))}
+    ${sumRow("sum_essay", t(essayKey))}
+    ${sumRow("sum_boost", boost.length ? boost.slice(0, 4).map((b, i) => (i + 1) + ". " + b).join("  ") : t("boost_none"))}
+  </div>`;
+  return `<div class="section plan-section"><h2>${esc(t("plan_title"))}</h2>
+    <p class="sec-sub">${esc(t("plan_sub"))}</p>
+    ${summaryHtml}
+    <div class="plan-grid">
+      ${card("plan_courses_t", courseLines, termHtml)}
+      ${card("plan_gpa_t", gpaLines)}
+      ${card("plan_english_t", englishDetailLines(ev, bannerShown))}
+      ${card("plan_ec_essay_t", ecEssayLines, ecEssayBtns)}
+      ${card("plan_risks_t", risks.length ? risks : [t("risk_none")])}
+    </div>
+    <h2 class="plan-check-title">${esc(t("plan_checklist_t"))}</h2>
+    <div class="plan-check-grid">
+      ${checkCol("check_this_t", thisChecks, "check_none")}
+      ${checkCol("check_next_t", nextChecks, "check_next_none")}
+    </div>
+  </div>`;
+}
+
+
+/* ---------- alongside-school recommendations (2026-12-28) ----------
+   Auxiliary to the target-school diagnosis. Only schools with a
+   verified major in the same field are graded; unverified schools
+   are never given a tier. Reuses the portfolio category matching
+   and the same evaluate() engine on the entered profile. */
+function recTierOf(ev, gpa) {
+  const letter = ev && (ev.grade || (ev.gradeRange && ev.gradeRange[0]));
+  if (!letter) return "unknown";
+  if (ev.english && ev.english.status === "fail") return "reach";
+  const gradePts = ({ A: 4, B: 3, C: 2, D: 1, E: 0 }[letter] || 0) - (ev.grade ? 0 : 1); /* held grade: range only */
+  const group = pfGroupOf(ev, gpa);
+  const groupPts = { stable: 2, match: 1, minpass: 1, unknown: 0, reach: -1 }[group] || 0;
+  const total = gradePts + groupPts;
+  return total >= 5 ? "stable" : total >= 3 ? "match" : "reach";
+}
+function recommendSchools(program) {
+  const cat = majorCategoryOf(program.major.name) || state.majorCat;
+  if (!cat) return { rows: [], cat: null };
+  const gpa = gpaNumeric();
+  const rows = [];
+  for (const sid of VERIFIED_SCHOOL_IDS) {
+    if (sid === program.school.id) continue;
+    const school = schoolById(sid);
+    if (!school) continue;
+    const major = majorForCategory(school, cat, true);
+    if (!major || !isVerifiedMajor(major.id)) continue;
+    const p = resolveProgram(sid, major.id);
+    if (!p || !p.verified || !p.hasData) continue;
+    const ev = evaluate(p);
+    if (!ev.canGrade || (!ev.grade && !ev.gradeRange)) continue;
+    rows.push({ p, ev, tier: recTierOf(ev, gpa) });
+  }
+  const gradeRank = (r) => "ABCDE".indexOf(r.ev.grade || r.ev.gradeRange[0]);
+  const byFit = (a, b) => gradeRank(a) - gradeRank(b) ||
+    a.ev.counts.reqMissing - b.ev.counts.reqMissing ||
+    a.ev.unknowns - b.ev.unknowns;
+  const picks = [], used = new Set();
+  for (const tier of ["stable", "match", "reach"]) {
+    const best = rows.filter((r) => r.tier === tier && !used.has(r.p.school.id)).sort(byFit)[0];
+    if (best) { picks.push(best); used.add(best.p.school.id); }
+  }
+  for (const r of [...rows].sort(byFit)) {
+    if (picks.length >= 3) break;
+    if (!used.has(r.p.school.id)) { picks.push(r); used.add(r.p.school.id); }
+  }
+  const tierOrder = { stable: 0, match: 1, reach: 2 };
+  picks.sort((a, b) => tierOrder[a.tier] - tierOrder[b.tier] || byFit(a, b));
+  return { rows: picks.slice(0, 3), cat, candidates: rows.length };
+}
+function recommendationsHtml(program, ev) {
+  const { rows } = recommendSchools(program);
+  const mineLabel = state.gpaExact ? Number(state.gpaExact).toFixed(2)
+    : (state.gpa && state.gpa !== "none" ? gpaLabel(state.gpa) : "-");
+  const card = (r) => {
+    const e = r.ev, eng = e.english;
+    const gpaLine = e.admit ? t("rec_gpa_range", { mine: mineLabel, range: e.admit.label })
+      : e.gateGpa !== null ? t("rec_gpa_min", { min: e.gateGpa }) : t("rec_gpa_none");
+    const engLine = !eng || eng.applicability === "domestic" || eng.status === "na" ? null
+      : eng.status === "fail" ? t(eng.reasonKey, eng.vars || {})
+      : eng.incomplete ? t("rec_english_unknown")
+      : eng.req && (eng.req.kind === "not_req" || eng.req.kind === "rec_opt") ? t("rec_english_na")
+      : t("rec_english_ok");
+    return `<div class="course rec-card">
+      <div class="course-top"><span class="c-name">${esc(r.p.school.name)}</span>
+        <span class="c-state ${r.tier === "stable" ? "ok" : r.tier === "match" ? "rec" : "miss"}">${esc(t("rec_tier_" + r.tier))}</span></div>
+      <p class="sec-sub">${esc(r.p.major.name)} · ${esc(t("rec_grade", { grade: e.gradeRange ? e.gradeRange[0] + "~" + e.gradeRange[1] : e.grade }))}</p>
+      <ul class="plan-lines">
+        <li>${esc(gpaLine)}</li>
+        <li>${esc(t("rec_req_done", { done: e.counts.reqDone + e.counts.reqPlanned, total: e.counts.reqTotal, missing: e.counts.reqMissing }))}</li>
+        ${engLine ? `<li>${esc(engLine)}</li>` : ""}
+        ${e.unknowns ? `<li>${esc(t("rec_unknowns", { n: e.unknowns }))}</li>` : ""}
+      </ul>
+      <button class="btn-ghost pf-card-cta" data-action="pf-pick" data-source="result-rec" data-school="${esc(r.p.school.id)}" data-major="${esc(r.p.major.id)}">${esc(t("pf_check_courses"))}</button>
+    </div>`;
+  };
+  return `<div class="section"><h2>${esc(t("rec_title"))}</h2>
+    <p class="sec-sub">${esc(t("rec_sub"))}</p>
+    ${rows.length ? `<div class="course-list">${rows.map(card).join("")}</div>` : ""}
+    ${rows.length < 3 ? `<p class="sec-sub" style="margin-top:10px">${esc(rows.length ? t("rec_few", { n: rows.length }) : t("rec_none"))}</p>` : ""}
+  </div>`;
+}
+
+
+/* ---------- admission terms (spring entry) ----------
+   Structured from deadlineFall/deadlineSpring lines already verified
+   in transfer-stats.js. FALL_ONLY ids are exactly the verified
+   schools whose spring line says N/A / fall only. Schools whose
+   school-level data is not verified yet, plus ambiguous spring
+   lines, stay "unverified" — never invented. */
+const FALL_ONLY_SCHOOL_IDS = new Set([
+  "columbia-university-fafc3474", "uc-san-diego-bc540bcb", "uc-irvine-a176fec7",
+  "cornell-university-30aa90f4", "uc-berkeley-362f972e", "unc-chapel-hill-d480815f",
+  "stanford-university-269fc60a", "yale-university-af30ac76", "harvard-university-cdd16461",
+  "northwestern-university-4a946cb3", "university-of-chicago-f7a9cb32", "duke-university-296f426b",
+  "cal-poly-san-luis-obispo-060450c5", "ucla", "uc-davis", "uc-santa-barbara",
+  "uc-santa-cruz", "vanderbilt-university-b8a7c293"
+]);
+const TERM_UNVERIFIED_SCHOOL_IDS = new Set([
+  "johns-hopkins-university-6f689cc1", "california-institute-of-technology-80ddec2a",
+  "arizona-state-university-4e79aa20", "stony-brook-university-6ae372f8",
+  "university-of-georgia-9fd24e81", "university-at-buffalo-3cd4e2a8",
+  "north-carolina-state-university-1b2c3d4e", "uc-riverside",
+  "usc-university-of-southern-california-608be272" /* spring line ambiguous */
+]);
+function admissionTermInfo(schoolId) {
+  const stats = statsFor(schoolId);
+  if (!stats || TERM_UNVERIFIED_SCHOOL_IDS.has(schoolId)) {
+    return { status: "unverified", deadlineFall: null, deadlineSpring: null };
+  }
+  const deadlineFall = cleanStatValue(stats.deadlineFall);
+  const deadlineSpring = cleanStatValue(stats.deadlineSpring);
+  if (FALL_ONLY_SCHOOL_IDS.has(schoolId)) return { status: "fall_only", deadlineFall, deadlineSpring: null };
+  if (!deadlineSpring || /공식 확인 필요/.test(deadlineSpring)) {
+    return { status: "unverified", deadlineFall, deadlineSpring: null };
+  }
+  const limited = /only|limited|not all|closed|varies|dependent|특정|제한/i.test(deadlineSpring) ||
+    (schoolId === "mit-7abc1a23" && englishApplicability() === "intl");
+  return { status: limited ? "spring_limited" : "spring_open", deadlineFall, deadlineSpring };
+}
+function termWarningHtml(program) {
+  if (state.targetTerm !== "2028-spring") return "";
+  const info = admissionTermInfo(program.school.id);
+  if (info.status === "spring_open") return "";
+  const titleKey = info.status === "fall_only" ? "term_spring_closed_t"
+    : info.status === "spring_limited" ? "term_spring_limited_t" : "term_spring_unverified_t";
+  const body = info.status === "fall_only"
+    ? t("term_spring_closed_b", { fall: t("term_alt_fall"),
+        deadline: info.deadlineFall ? t("term_fall_deadline", { deadline: info.deadlineFall }) : "" })
+    : t(info.status === "spring_limited" ? "term_spring_limited_b" : "term_spring_unverified_b");
+  return `<div class="eng-banner term-banner ${info.status === "fall_only" ? "fail" : "warn"}" role="alert">
+    <div class="eng-banner-title">${esc(t(titleKey))}</div><p>${esc(body)}</p></div>`;
+}
+
+
+/* ---------- execution-plan preview (paid design, 2026-12-28) ----------
+   SAT/ACT rows appear only where the verified advising note says
+   scores are required for transfer applicants. No official minimum
+   is confirmed for these schools in our data, so no target score
+   is invented. Test-optional / unverified schools get no SAT row. */
+const SAT_REQUIRED_SCHOOLS = {
+  "mit-7abc1a23": { verified: "2026-12-23" },
+  "stanford-university-269fc60a": { verified: "2026-12-23" },
+  "yale-university-af30ac76": { verified: "2026-12-23" },
+  "harvard-university-cdd16461": { verified: "2026-12-23" },
+  "university-of-notre-dame-e9fb210a": { verified: "2026-12-24", fromTerm: "2028-fall" }
+};
+function satRequirementFor(schoolId) {
+  const r = SAT_REQUIRED_SCHOOLS[schoolId];
+  if (!r) return null;
+  if (r.fromTerm && state.targetTerm !== r.fromTerm && state.targetTerm !== "later") return null;
+  return r;
+}
+/* Final-GPA target with explicit credit assumptions. Target is the
+   published admitted-range low end, or the official minimum when no
+   range is published; no target is invented without either. */
+function gpaTargetPlan(ev) {
+  const target = ev.admit ? ev.admit.lo
+    : (ev.gateGpa !== null && ev.gateGpa !== undefined ? ev.gateGpa : null);
+  const info = pfGpaInfo();
+  if (target === null) return { kind: "no_target" };
+  if (!info) return { kind: "no_input", target };
+  const done = parseFloat(state.credits) > 0 ? parseFloat(state.credits) : 60;
+  const left = termsLeft();
+  const remain = left !== null && left > 0 ? Math.min(60, Math.max(15, left * 15)) : 30;
+  const mine = info.lo; /* range input: conservative low end */
+  const need = (target * (done + remain) - mine * done) / remain;
+  const maxFinal = (mine * done + 4.0 * remain) / (done + remain);
+  const fmt = (v) => v.toFixed(2);
+  if (mine >= target) return { kind: "maintain", mine: fmt(mine), target: fmt(target), done, remain };
+  if (need <= 4.0) return { kind: "calc", mine: fmt(mine), target: fmt(target), done, remain, need: fmt(need) };
+  return { kind: "max", mine: fmt(mine), target: fmt(target), done, remain, max: fmt(maxFinal) };
+}
+let execUnlocked = false; /* session only; refresh relocks */
+function setExecUnlocked(v) { execUnlocked = !!v; }
+function executionPreviewHtml(program, ev, target) {
+  if (!execUnlocked) {
+    /* Locked: real plan content is not rendered at all, so it cannot
+       leak via screen reader, copy, or view-source of the DOM. */
+    const ph = ["exec_courses", "exec_gpa", "exec_ec", "exec_english", "exec_whatif"]
+      .map((k) => `<div class="sum-row"><b>${esc(t(k))}</b><span class="exec-ph" aria-hidden="true"></span></div>`).join("");
+    return `<div class="section"><div class="plan-card sum-card exec-locked">
+      <h3>${esc(t("exec_title"))}</h3>
+      <div class="exec-blur" aria-hidden="true" inert>${ph}</div>
+      <div class="exec-overlay">
+        <b>${esc(t("exec_locked_title"))}</b>
+        <p>${esc(t("exec_locked_body"))}</p>
+        <button class="btn-primary" data-action="exec-unlock">${esc(t("exec_unlock_btn"))}</button>
+      </div>
+    </div></div>`;
+  }
+  const roadmap = buildRoadmap(program, target.planned)
+    .map((term) => term.filter((it) =>
+      (it.kind === "required" && ev.missingRaws.includes(it.raw)) ||
+      (it.kind === "recommended" && ev.recMissingRaws.includes(it.raw))))
+    .filter((term) => term.length);
+  const firstTerm = roadmap[0] ? roadmap[0].map((it) => it.raw) : [];
+  const gp = gpaTargetPlan(ev);
+  const gpaLine = gp.kind === "calc" ? t("exec_gpa_calc", gp)
+    : gp.kind === "maintain" ? t("exec_gpa_maintain", gp)
+    : gp.kind === "max" ? t("exec_gpa_max", gp)
+    : gp.kind === "no_input" ? t("exec_gpa_no_input") : t("exec_gpa_no_target");
+  const sat = satRequirementFor(program.school.id);
+  const row = (titleKey, body) => `<div class="sum-row"><b>${esc(t(titleKey))}</b><span>${esc(body)}</span></div>`;
+  return `<div class="section"><div class="plan-card sum-card">
+    <h3>${esc(t("exec_title"))}</h3>
+    <p class="sec-sub">${esc(t("exec_sub"))} ${esc(t("exec_unlocked_note"))}</p>
+    ${row("exec_courses", firstTerm.length ? t("exec_courses_sample", { list: firstTerm.join(", ") }) : t("exec_courses_none"))}
+    ${row("exec_gpa", gpaLine)}
+    ${row("exec_ec", ev.weights && ev.weights.ec > 0 && ecGuideFor(program) ? ecGuideFor(program) : t("sum_ec_none"))}
+    ${row("exec_english", englishReqLine(ev.english))}
+    ${sat ? row("exec_sat", t("exec_sat_required", { date: sat.verified })) : ""}
+    ${row("exec_whatif", t("exec_whatif_body"))}
+    <div class="plan-btns">
+      ${ev.canGrade ? `<button class="btn-ghost" data-action="go" data-route="whatif">${esc(t("wi_btn"))}</button>` : ""}
+      <button class="btn-ghost" data-action="go" data-route="pricing">${esc(t("exec_cta"))}</button>
+    </div>
+  </div></div>`;
+}
+
 function screenResult() {
   const target = state.targets[state.currentTarget];
   if (!target) return null;
@@ -4325,7 +5718,8 @@ function screenResult() {
   const miss = ev.counts.reqMissing + ev.counts.reqUnknown;
   const noData = !program.hasData;
   let aha;
-  if (noData) aha = esc(t("result_no_data_big"));
+  if (ev.english && ev.english.status === "fail") aha = esc(t("aha_eng_fail"));
+  else if (noData) aha = esc(t("result_no_data_big"));
   else if (ev.grade === "E") aha = esc(t("aha_gate", { reason: t("sched_impossible") }));
   else if (miss === 0) aha = esc(t("aha_all_met"));
   else if (!ev.missingRaws.length) aha = esc(t("aha_unknown_only", { n: ev.unknownRaws.length }));
@@ -4345,14 +5739,6 @@ function screenResult() {
   const reqItems = program.requiredCourses.map((raw) => ({ raw, status: labAdjustedStatus(raw, courseStatusOf(raw)) }));
   const reqSorted = [...reqItems].sort((a, b) => (a.status === "done" ? 1 : 0) - (b.status === "done" ? 1 : 0));
   const statusState = { done: ["state_met", "ok"], planned: ["state_planned", "rec"], missing: ["state_missing", "miss"], unknown: ["st_unknown", "rec"] };
-  const nextActions = [];
-  if (ev.missingRaws.length) {
-    const orderedMissing = buildRoadmap(program, target.planned).flat()
-      .filter((it) => it.kind === "required" && ev.missingRaws.includes(it.raw)).map((it) => it.raw);
-    nextActions.push([t("next1_t"), (orderedMissing.length ? orderedMissing : ev.missingRaws).slice(0, 3).join(", ")]);
-  }
-  nextActions.push([t("next2_t"), t("next2_d")]);
-  nextActions.push([t("next3_t"), t("next3_d")]);
   return `<div class="wrap">
     ${tabs}
     <div class="result-head">
@@ -4360,7 +5746,16 @@ function screenResult() {
       <h1 class="result-big aha">${aha}</h1>
       <p class="result-limit">${esc(t(noData ? "result_limit_nodata" : "result_limit"))}</p>
     </div>
+    ${termWarningHtml(program)}
+    ${englishBannerHtml(ev)}
     ${gradeCardHtml(program, ev)}
+    ${ev.canGrade ? `<div class="wi-entry-top">
+      <button class="btn-primary wi-btn" data-action="go" data-route="whatif">${esc(t("wi_btn"))}</button>
+      <p class="sec-sub">${esc(t("wi_btn_sub"))}</p>
+    </div>` : ""}
+    ${actionPlanHtml(program, ev, target)}
+    ${recommendationsHtml(program, ev)}
+    ${executionPreviewHtml(program, ev, target)}
     ${competitivenessHtml(program, ev)}
     ${verifyCardHtml(program)}
     ${gateChecklistHtml(ev)}
@@ -4375,10 +5770,6 @@ function screenResult() {
       }).join("")}</div>
     </div>` : ""}
     ${gpaCompareHtml(program)}
-    <div class="section"><h2>${esc(t("next_title"))}</h2>
-      <div class="checklist">${nextActions.slice(0, 3).map(([title, desc]) =>
-        `<div class="check-item"><span class="box" aria-hidden="true"></span><div>${esc(title)}<small>${esc(desc)}</small></div></div>`).join("")}
-      </div></div>
     ${(() => {
       const hist = (state.gradeHistory || []).filter((h) => h.schoolId === program.school.id && h.majorId === program.major.id);
       if (!hist.length || !ev.grade) return "";
@@ -4412,17 +5803,12 @@ function screenResult() {
     <div class="pass-card">
       <div class="p-kicker">${esc(t("pass_kicker"))}</div>
       <h3>${esc(t("pass_title"))}</h3><p>${esc(t("pass_body"))}</p>
-      <div class="p-price">${t("pass_price")}</div>
       <button class="btn-primary" data-action="go" data-route="pricing">${esc(t("pass_cta"))}</button>
     </div>
     <div class="result-actions">
       <button class="btn-ghost" data-action="rediagnose" data-value="result">${esc(t("pf_rediagnose"))}</button>
       ${state.majorCat ? `<button class="btn-ghost" data-action="go" data-route="portfolio">${esc(t("pf_back_portfolio"))}</button>` : ""}
     </div>
-    ${ev.canGrade ? `<div class="section wi-entry">
-      <button class="btn-primary wi-btn" data-action="go" data-route="whatif">${esc(t("wi_btn"))}</button>
-      <p class="sec-sub">${esc(t("wi_btn_sub"))}</p>
-    </div>` : ""}
     <div class="result-foot">${esc(t("result_saved_note"))}<br>
       <button data-action="go" data-route="q5">${esc(t("act_redo_courses"))}</button>
     </div>
@@ -4783,6 +6169,12 @@ function screenWhatif() {
   return `<div class="wrap flow">
     <div class="flow-head"><h1 class="q-title">${esc(t("wi_title"))}</h1>
       <p class="q-sub">${esc(program.school.name)} · ${esc(program.major.name)} — ${esc(t("wi_sub"))}</p></div>
+    ${evNow.english && (evNow.english.incomplete || evNow.english.status === "fail") ? `<div class="eng-banner ${evNow.english.status === "fail" ? "fail" : "warn"}" role="alert">
+      <div class="eng-banner-title">${esc(t("wi_eng_title"))}</div>
+      <p>${esc(t(evNow.english.reasonKey, evNow.english.vars || {}))}</p>
+      <p>${esc(t("wi_eng_body"))}</p>
+      ${evNow.english.nextKey ? `<p>${esc(t(evNow.english.nextKey))}</p>` : ""}
+    </div>` : ""}
     <div class="wi-result" role="status">
       <div class="wi-grade-row">
         <div class="wi-grade"><span>${esc(t("wi_now"))}</span><b>${esc(wiGradeLabel(evNow))}</b></div>
@@ -4974,7 +6366,9 @@ function pfReasonKeyRange(ev, info) {
 function pfRiskHtml(p, ev) {
   const w = ev.weights;
   let key, vars = {};
-  if (ev.counts.reqMissing > 0) { key = "pf_risk_missing"; vars = { n: ev.counts.reqMissing }; }
+  if (ev.english && ev.english.status === "fail") key = "risk_eng_fail";
+  else if (ev.english && ev.english.incomplete) key = "risk_eng_incomplete";
+  else if (ev.counts.reqMissing > 0) { key = "pf_risk_missing"; vars = { n: ev.counts.reqMissing }; }
   else if (ev.contract && ev.contract.priority_rules && ev.contract.priority_rules.selective_screening) key = "pf_risk_selective";
   else if (w && (w.essay + w.ec) >= 20 && !state.modules.ecDone) key = "pf_risk_essay";
   else key = "pf_risk_courses";
@@ -5412,13 +6806,13 @@ function screenExploreSchool(schoolId) {
       <button class="status-chip ${exploreMajorFilter === "verified" ? "selected" : ""}" data-action="explore-major-filter" data-value="verified">${esc(t("explore_major_filter_verified"))}</button>
     </div>
     <div class="major-list" id="majorList">
-      ${sortedMajors(school).filter((m) => exploreMajorFilter !== "verified" || isVerifiedMajor(m.id)).map((m) => {
+      ${majorSectionsHtml(school, (m) => {
         const verified = isVerifiedMajor(m.id);
         const sub = verified ? t("major_verified_on", { date: verifiedDateFor(m.id) || "" }) : t("major_needs");
         return `<button class="opt" data-action="explore-major" data-value="${esc(school.id)}|${esc(m.id)}" data-search="${esc(m.name.toLowerCase())}">
           <span>${esc(m.name)}<span class="opt-sub">${esc(sub)}</span></span>${badgeHtml(verified)}
         </button>`;
-      }).join("")}
+      }, exploreMajorFilter === "verified")}
     </div>
     <div class="empty-state" id="majorEmpty" hidden>${esc(t("major_no_result"))}</div>
     <div class="detail-actions">
@@ -5478,7 +6872,10 @@ function screenRoadmap() {
   const terms = buildRoadmap(program, target ? target.planned : []);
   const ev = evaluate(program);
   const stats = statsFor(program.school.id);
-  let deadlineRaw = stats ? cleanStatValue(state.targetTerm === "2028-spring" ? stats.deadlineSpring : stats.deadlineFall) : null;
+  const termInfo = admissionTermInfo(program.school.id);
+  let deadlineRaw = state.targetTerm === "2028-spring"
+    ? (termInfo.status === "fall_only" ? termInfo.deadlineFall : termInfo.deadlineSpring)
+    : termInfo.deadlineFall;
   if (deadlineRaw && lang !== "en") {
     const months = { January: [1, "1月"], February: [2, "2月"], March: [3, "3月"], April: [4, "4月"], May: [5, "5月"], June: [6, "6月"], July: [7, "7月"], August: [8, "8月"], September: [9, "9月"], October: [10, "10月"], November: [11, "11月"], December: [12, "12月"] };
     deadlineRaw = deadlineRaw.replace(/(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})/g,
@@ -5528,11 +6925,12 @@ function screenRoadmap() {
       <h1>${esc(t("roadmap_title"))}</h1>
       <p>${esc(t("roadmap_sub", { school: program.school.name, major: program.major.name }))}</p>
     </div>
+    ${termWarningHtml(program)}
     ${reverseHtml}
     ${terms.length ? terms.map((items, i) => `<div class="semester">
         <h3>${esc(t("semester_n", { n: i + 1 }))}</h3>
         <ul>${items.map((it) => `<li>${esc(it.raw)}
-          <span class="badge ${it.kind === "required" ? "warn" : ""}" ${it.kind === "recommended" ? 'style="background:var(--soft);color:var(--sub)"' : ""}>${esc(t(it.kind === "required" ? "chip_required" : "chip_recommended"))}${it.planned ? " · " + esc(t("state_planned")) : ""}</span>
+          <span class="badge ${it.kind === "required" ? "warn" : ""}" ${it.kind === "recommended" ? 'style="background:var(--soft);color:var(--sub)"' : ""}>${esc(t(it.kind === "required" ? "chip_required" : "chip_recommended"))}${it.planned ? " · " + esc(t("state_planned")) : !it.status || it.status === "unknown" ? " · " + esc(t("st_unknown")) : ""}</span>
         </li>`).join("")}</ul>
       </div>`).join("")
       : `<div class="empty-state">${esc(t("roadmap_empty"))}</div>`}
@@ -5555,22 +6953,23 @@ function screenPricing() {
     </div>
     <div class="plans">
       <div class="plan">
-        <h3>${esc(t("plan_free"))}</h3>
+        <h3>${esc(t("boundary_free_t"))}</h3>
         <div class="amount">${t("plan_free_amount")}</div>
-        <ul><li>${esc(t("free_f1"))}</li><li>${esc(t("free_f2"))}</li><li>${esc(t("free_f3"))}</li><li>${esc(t("free_f4"))}</li></ul>
+        <ul><li>${esc(t("free_b1"))}</li><li>${esc(t("free_b2"))}</li><li>${esc(t("free_b3"))}</li><li>${esc(t("free_b4"))}</li><li>${esc(t("free_b5"))}</li></ul>
         <button class="btn-ghost" data-action="start-diagnosis">${esc(t("home_cta"))}</button>
       </div>
       <div class="plan featured">
         <span class="plan-badge">${esc(t("season_badge"))}</span>
-        <h3>${esc(t("plan_season"))}</h3>
-        <div class="amount">${t("season_amount")}</div>
-        <ul><li>${esc(t("season_f1"))}</li><li>${esc(t("season_f2"))}</li><li>${esc(t("season_f3"))}</li><li>${esc(t("season_f4"))}</li><li>${esc(t("season_f5"))}</li></ul>
+        <h3>${esc(t("boundary_paid_t"))}</h3>
+        <div class="amount">${esc(t("paid_prep_badge"))}</div>
+        <p class="sec-sub">${esc(t("boundary_paid_d"))}</p>
+        <ul><li>${esc(t("paid_b1"))}</li><li>${esc(t("paid_b2"))}</li><li>${esc(t("paid_b3"))}</li><li>${esc(t("paid_b4"))}</li><li>${esc(t("paid_b5"))}</li><li>${esc(t("paid_b6"))}</li></ul>
         <button class="btn-primary" data-action="go" data-route="pricing">${esc(t("waitlist_cta"))}</button>
       </div>
       <div class="plan">
         <h3>${esc(t("plan_monthly"))}</h3>
-        <div class="amount">${t("monthly_amount")}</div>
-        <ul><li>${esc(t("monthly_f1"))}</li><li>${esc(t("monthly_f2"))}</li></ul>
+        <div class="amount">${esc(t("paid_prep_badge"))}</div>
+        <ul><li>${esc(t("monthly_f1"))}</li><li>${esc(t("monthly_f2"))}</li><li>${esc(t("paid_b5"))}</li></ul>
         <button class="btn-ghost" data-action="go" data-route="pricing">${esc(t("waitlist_cta"))}</button>
       </div>
     </div>
@@ -5653,6 +7052,20 @@ function applyStaticI18n() {
   const sel = document.getElementById("langSelect");
   if (sel) sel.value = lang;
 }
+
+/* First screen is always the diagnosis start. On refresh/revisit a
+   leftover flow hash must not skip it: flow routes redirect home and
+   saved progress is offered only as the home "resume" choice.
+   Intentional deep links (explore/major/pricing/essay/method and
+   school/major share params) are preserved. */
+const FLOW_ROUTES = new Set(["profile", "portfolio", "q1", "q2", "q3", "q4", "q5", "q6",
+  "review", "result", "roadmap", "whatif", "micro", "compare", "transcript",
+  "m1", "m2", "m3", "m4", "freelimit"]);
+function initialEntryRoute(name, hasDeepLink) {
+  if (hasDeepLink) return name;
+  return FLOW_ROUTES.has(name) ? "home" : name;
+}
+
 function parseRoute() {
   const raw = (location.hash || "#home").slice(1);
   const parts = raw.split("/").map((p) => decodeURIComponent(p));
@@ -5663,12 +7076,6 @@ function go(route) {
   else location.hash = route;
 }
 const DATA_ROUTES = new Set(["q1", "q2", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "explore", "major", "portfolio", "whatif"]);
-function navKeyFor(routeName) {
-  if (["profile", "portfolio", "q1", "q2", "q3", "q4", "q5", "q6", "review", "result", "m1", "m2", "m3", "m4", "compare", "transcript", "micro", "roadmap", "freelimit", "whatif"].includes(routeName)) return "diagnosis";
-  if (["explore", "major"].includes(routeName)) return "explore";
-  if (routeName === "method") return "method";
-  return routeName;
-}
 function render(preserveScroll) {
   const { name, args } = parseRoute();
   const prevScrollY = preserveScroll ? window.scrollY : 0;
@@ -5681,10 +7088,6 @@ function render(preserveScroll) {
     document.querySelectorAll("details").forEach((d, i) => { if (d.open) prevOpenDetails.push(i); });
   }
   document.body.classList.toggle("route-home", name === "home" || !["profile","portfolio","q1","q2","q3","q4","q5","q6","m1","m2","m3","m4","compare","transcript","micro","review","result","roadmap","explore","major","pricing","essay","method","freelimit","whatif"].includes(name));
-  document.querySelectorAll("[data-nav]").forEach((a) => {
-    if (a.getAttribute("data-nav") === navKeyFor(name)) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
-  });
   if (DATA_ROUTES.has(name) && !window.transferDatabase) {
     app().innerHTML = loadingHtml();
     ensureData()
@@ -5776,7 +7179,12 @@ function bindSearchFilters() {
       list.querySelectorAll("[data-search]").forEach((el) => {
         const show = !q || el.getAttribute("data-search").includes(q);
         el.style.display = show ? "" : "none";
+        el.dataset.match = show ? "1" : "";
         if (show) visible++;
+      });
+      list.querySelectorAll(".major-section").forEach((sec) => {
+        const any = [...sec.querySelectorAll("[data-search]")].some((el) => el.dataset.match);
+        sec.style.display = any || !q ? "" : "none";
       });
       const empty = document.getElementById(emptyId);
       if (empty) empty.hidden = visible > 0;
@@ -5839,6 +7247,7 @@ document.addEventListener("click", (event) => {
   const route = el.getAttribute("data-route");
   switch (action) {
     case "go": go(route); break;
+    case "exec-unlock": setExecUnlocked(true); track("exec_preview_unlock", {}); render(); break;
     case "start-profile": {
       resetDiagnosis();
       pfStep = 1;
@@ -5939,6 +7348,11 @@ document.addEventListener("click", (event) => {
       break;
     }
     case "pf-pick": {
+      if (el.getAttribute("data-source") === "result-rec" &&
+          state.targets.length >= FREE_TARGET_LIMIT &&
+          !state.targets.some((tg) => tg.schoolId === el.getAttribute("data-school") && tg.majorId === el.getAttribute("data-major"))) {
+        go("freelimit"); break;
+      }
       state.schoolId = el.getAttribute("data-school");
       state.majorId = el.getAttribute("data-major");
       pendingAdd = null; saveState();
@@ -6407,6 +7821,17 @@ window.addEventListener("hashchange", render);
 try { localStorage.setItem("tc_lang", lang); } catch (e) { /* storage unavailable */ }
 loadState();
 applyStaticI18n();
+{
+  const entry = parseRoute();
+  const fixed = initialEntryRoute(entry.name, !!DEEP_LINK_PARAMS.school);
+  if (fixed !== entry.name) {
+    try {
+      const url = new URL(location.href);
+      url.hash = fixed;
+      history.replaceState(null, "", url);
+    } catch (e) { location.hash = fixed; }
+  }
+}
 render();
 preloadDataIdle();
 if (DEEP_LINK_PARAMS.school) ensureData().then(resolveDeepLink).catch(() => { /* invalid/unavailable: home stays clean */ });
