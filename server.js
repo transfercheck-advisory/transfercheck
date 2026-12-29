@@ -772,6 +772,60 @@ ${message}
         ["Psychology", "https://transferhandbook.illinois.edu/las/psychology/"],
         ["Public Health", "https://transferhandbook.illinois.edu/ahs/community-health/"],
         ["Statistics", "https://transferhandbook.illinois.edu/las/statistics/"]
+      ] },
+      "university-of-texas-at-austin-ed8d09cf": { date: "2026-12-29", majors: [
+        ["Aerospace Engineering", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Architectural Engineering", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Biomedical Engineering", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Business Administration", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Chemical Engineering", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Chemistry", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Civil Engineering", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Computational Engineering", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Computer Science", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Economics", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Electrical & Computer Engineering", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Environmental Engineering", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Geosystems Engineering", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Mechanical Engineering", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Petroleum Engineering", "https://admissions.utexas.edu/explore/colleges-degrees"],
+        ["Physics", "https://admissions.utexas.edu/explore/colleges-degrees"]
+      ] },
+      "purdue-39671bc6": { date: "2026-12-29", majors: [
+        ["Accounting", "https://admission.purdue.edu/majors/accounting/"],
+        ["Aeronautical & Astronautical Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Agricultural Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Biochemistry", "https://admissions.purdue.edu/majors/biochemistry-chemistry/"],
+        ["Biological Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Biomedical Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Chemical Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Civil Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Communications", "https://admissions.purdue.edu/majors/communication"],
+        ["Computer Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Computer Science (closed to transfer)", "https://www.cs.purdue.edu/future-students/faq.html"],
+        ["Construction Engineering & Management (CEM)", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Data Science (closed to transfer)", "https://www.cs.purdue.edu/future-students/faq.html"],
+        ["Economics", "https://admissions.purdue.edu/majors/economics-school-of-business/"],
+        ["Electrical Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Environmental & Ecological Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Environmental & Natural Resources Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Finance", "https://admissions.purdue.edu/majors/finance"],
+        ["History", "https://admissions.purdue.edu/majors/history"],
+        ["Industrial Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Interdisciplinary Engineering (IDES)", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Management", "https://admissions.purdue.edu/majors/general-management"],
+        ["Marketing", "https://admissions.purdue.edu/majors/marketing/"],
+        ["Mathematics", "https://admissions.purdue.edu/majors/mathematics"],
+        ["Mechanical Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Multidisciplinary Engineering (MDE)", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Nuclear Engineering", "https://admissions.purdue.edu/become-student/transfer/engineering-transfer-criteria/"],
+        ["Nursing (closed to transfer)", "https://admission.purdue.edu/majors/nursing/"],
+        ["Philosophy", "https://admissions.purdue.edu/majors/philosophy"],
+        ["Political Science", "https://admissions.purdue.edu/majors/political-science"],
+        ["Psychology", "https://admissions.purdue.edu/majors/psychological-sciences/"],
+        ["Public Health", "https://admissions.purdue.edu/majors/public-health/"],
+        ["Sociology", "https://admission.purdue.edu/majors/sociology/"],
+        ["Statistics", "https://admissions.purdue.edu/majors/statistics-with-mathematics-option/"]
       ] }
     };
     const island = VERIFIED_ISLAND[schoolId] || null;
@@ -936,6 +990,23 @@ ${message}
         zh: ['UIUC 在 Transfer Handbook 中按专业分别公布必修课、推荐课与最低 GPA。Grainger 工程学院与 Gies 商学院要求转学时直接被该学院录取，进入其他学院后不能再转入。',
              'Grainger 手册最低 GPA 为 3.0（每门必修·技术课 B 以上），招生办指南建议 3.5 以上。Gies 仅秋季入学，最低 GPA 3.5。学分达到 50 以上时部分专业会增加必修课。本页不展示按居住区分的录取率。']
       };
+
+      const UT_POLICY = {
+        ko: ['UT Austin은 단과대 단위로 선발하며, Cockrell 공학대학과 McCombs 경영대는 가을 학기만 편입을 받습니다. Cockrell은 특정 전공으로 선발하고, McCombs는 세부 전공이 아닌 unspecified business로 지원해 입학 후 세부 전공을 정합니다.',
+             'Cockrell 필수 요건은 미적분(M 408L·408D·408M 동등 중 하나)과 대학물리 I·실험, 그리고 기술 과목 총 4과목입니다. 자연과학대학은 미적분 I과 1학년 수학·과학 6학점이 필요하고, Economics는 외부 편입 필수 과목이 공식적으로 없습니다. 편입 자격은 24 semester 학점입니다.'],
+        en: ['UT Austin admits by college; Cockrell Engineering and McCombs Business admit transfers for fall only. Cockrell admits to a specific major, while McCombs applicants apply as unspecified business and choose a specific major after enrolling.',
+             'Cockrell requires calculus (equivalent of M 408L, M 408D or M 408M), University Physics I with lab, and four technical courses in total. Natural Sciences requires Calculus I plus six credit hours of first-year mathematics and science; Economics publishes no required courses for external transfer. Transfer eligibility requires 24 semester hours.'],
+        zh: ['UT Austin 按学院录取；Cockrell 工程学院与 McCombs 商学院仅秋季招收转学生。Cockrell 按具体专业录取，McCombs 申请者以 unspecified business 申请，入学后再选具体专业。',
+             'Cockrell 要求微积分（M 408L、M 408D 或 M 408M 等同课程之一）、大学物理 I 及实验，并共修四门技术课。自然科学学院要求微积分 I 加一年级数学与科学 6 学分；Economics 没有官方公布的外部转学必修课。转学资格为 24 semester 学分。']
+      };
+      const PURDUE_POLICY = {
+        ko: ['Purdue는 전공별 최소 GPA와 필수 과목을 공식 전공 페이지에 공개합니다. 공학 전공은 최소 GPA 3.0, 지원 전 24학점 완료, 미적분 I·II와 미적분 기반 화학·물리 등 필수 과목을 지원 시점에 마쳐야 하며 수강 중인 과목은 인정되지 않습니다.',
+             'Computer Science, Data Science, Nursing은 현재 외부 편입생을 받지 않습니다. Mechanical Engineering과 Aeronautical & Astronautical Engineering은 articulation pathway와 Purdue 지역캠퍼스 편입만 허용됩니다. Daniels 경영대 전공은 최소 GPA 3.0과 대학 미적분 B 이상이 필요하고 pre-major로 입학합니다.'],
+        en: ['Purdue publishes minimum GPA and required courses by major on its official major pages. Engineering majors require a 3.0 minimum GPA, 24 credits completed before applying, and required courses including Calculus I and II and calculus-based chemistry and physics completed at application; in-progress courses do not count.',
+             'Computer Science, Data Science, and Nursing are currently closed to external transfer students. Mechanical Engineering and Aeronautical & Astronautical Engineering are open only to articulation pathway and Purdue regional campus transfers. Daniels School of Business majors require a 3.0 GPA and a B or better in college calculus, entering as pre-majors.'],
+        zh: ['Purdue 在官方专业页面公布各专业的最低 GPA 与必修课。工程专业要求最低 GPA 3.0、申请前修完 24 学分，且包括微积分 I·II 与微积分基础化学·物理在内的必修课须在申请时已修完，在修课程不计。',
+             'Computer Science、Data Science 与 Nursing 目前不接收外部转学生。Mechanical Engineering 与 Aeronautical & Astronautical Engineering 仅对 articulation pathway 与 Purdue 地区校区转学生开放。Daniels 商学院专业要求 GPA 3.0 与大学微积分 B 以上，以 pre-major 入学。']
+      };
       const ENGLISH_NOTE = {
         'ucla': { ko:'전공 준비 요건으로 인정 학점 English composition 2과목을 C 이상으로 이수해야 합니다. 시험 점수 기준은 공식 페이지에서 확인하세요.', en:'Major preparation requires two transferable English composition courses with a grade of C or better. Check the official page for test-score standards.', zh:'专业准备要求修完两门可转学分的 English composition 课程且成绩 C 以上。考试分数标准请查看官方页面。' },
         'uc-berkeley-362f972e': { ko:'7-course pattern을 이수하면 TOEFL/IELTS가 필요 없습니다. 이수하지 않은 경우 TOEFL iBT 90(신척도 4.5), IELTS 6.5, Duolingo English Test 115 기준이 적용됩니다.', en:'TOEFL/IELTS is not required if the 7-course pattern is completed. Otherwise TOEFL iBT 90 (4.5 on the new scale), IELTS 6.5, or Duolingo English Test 115 applies.', zh:'完成 7-course pattern 则无需 TOEFL/IELTS。未完成者适用 TOEFL iBT 90（新量表 4.5）、IELTS 6.5 或 Duolingo English Test 115。' },
@@ -946,9 +1017,11 @@ ${message}
         'university-of-virginia-uva-d1b41986': { ko:'영어 시험은 필수가 아니지만 강력히 권장되며, 공식 최소 점수는 없습니다. CAS·SEAS 이수 요건에는 영작문 전체 시퀀스가 포함됩니다.', en:'An English test is not required but is strongly recommended, and there is no official minimum score. College of Arts and Sciences and Engineering transfer requirements include the full English writing sequence.', zh:'英语考试不是必需的，但强烈建议提交，且没有官方最低分数。文理学院与工程学院的转学要求包括完整的英语写作序列。' },
         'columbia-university-fafc3474': { ko:'영어 기준은 TOEFL iBT 105(신척도 5.5), IELTS 7.5, Duolingo English Test 135입니다.', en:'The English standard is TOEFL iBT 105 (5.5 on the new scale), IELTS 7.5, or Duolingo English Test 135.', zh:'英语标准为 TOEFL iBT 105（新量表 5.5）、IELTS 7.5 或 Duolingo English Test 135。' },
         'uiuc-766d754c': { ko:'국제학생 영어 기준은 TOEFL iBT 100(신척도 5.0), IELTS 7.5, Duolingo English Test 130입니다. 추천서는 받지 않습니다.', en:'The international English standard is TOEFL iBT 100 (5.0 on the new scale), IELTS 7.5, or Duolingo English Test 130. Recommendation letters are not accepted.', zh:'国际学生英语标准为 TOEFL iBT 100（新量表 5.0）、IELTS 7.5 或 Duolingo English Test 130。不接受推荐信。' },
+        'university-of-texas-at-austin-ed8d09cf': { ko:'국제학생 영어 기준은 TOEFL iBT 79, IELTS 6.5, Duolingo English Test 115입니다. 추천서는 Architecture만 필수이고 그 외에는 선택입니다.', en:'The international English standard is TOEFL iBT 79, IELTS 6.5, or Duolingo English Test 115. Recommendation letters are required only for Architecture and optional otherwise.', zh:'国际学生英语标准为 TOEFL iBT 79、IELTS 6.5 或 Duolingo English Test 115。推荐信仅 Architecture 必需，其他专业可选。' },
+        'purdue-39671bc6': { ko:'국제학생 영어 기준은 TOEFL iBT 88(영역별 20 이상, 신척도 4.5·영역별 4.0 이상), IELTS 6.5(영역별 6.0 이상), Duolingo English Test 115(하위점수 110 이상)입니다.', en:'The international English standard is TOEFL iBT 88 with 20 or higher in each section (4.5 on the new scale, 4.0 per section), IELTS 6.5 with 6.0 in each section, or Duolingo English Test 115 with subscores of 110 or higher.', zh:'国际学生英语标准为 TOEFL iBT 88（各部分 20 以上，新量表 4.5、各部分 4.0 以上）、IELTS 6.5（各部分 6.0 以上）或 Duolingo English Test 115（子分数 110 以上）。' },
         'university-of-washington-2fde0bf4': { ko:'국제학생 영어 기준은 TOEFL iBT 76(2026년 1월 21일부터 신척도 4.0), IELTS 6.0, Duolingo English Test 110입니다. 면제는 지정된 영어권 국가에서 초·중등 교육을 모두 마친 경우에만 적용됩니다. 여러 전공이 별도로 English Composition 이수를 요구합니다.', en:'The international English standard is TOEFL iBT 76 (4.0 on the new scale from January 21, 2026), IELTS 6.0, or Duolingo English Test 110. Exemption applies only if all primary and secondary education was completed in a listed English-speaking country. Several majors separately require English Composition coursework.', zh:'国际学生英语标准为 TOEFL iBT 76（2026 年 1 月 21 日起新量表 4.0）、IELTS 6.0 或 Duolingo English Test 110。仅当小学与中学教育全部在指定英语国家完成时才可豁免。多个专业还另行要求修完 English Composition 课程。' }
       };
-      const policyBullets = island ? (isUC ? [...UC_POLICY[schoolLang], TAG_NOTE[schoolId][schoolLang]] : schoolId === 'university-of-michigan-cc40378b' ? MICH_POLICY[schoolLang] : isUW ? UW_POLICY[schoolLang] : schoolId === 'university-of-virginia-uva-d1b41986' ? UVA_POLICY[schoolLang] : schoolId === 'columbia-university-fafc3474' ? COLUMBIA_POLICY[schoolLang] : schoolId === 'uiuc-766d754c' ? UIUC_POLICY[schoolLang] : GT_POLICY[schoolLang]) : [];
+      const policyBullets = island ? (isUC ? [...UC_POLICY[schoolLang], TAG_NOTE[schoolId][schoolLang]] : schoolId === 'university-of-michigan-cc40378b' ? MICH_POLICY[schoolLang] : isUW ? UW_POLICY[schoolLang] : schoolId === 'university-of-virginia-uva-d1b41986' ? UVA_POLICY[schoolLang] : schoolId === 'columbia-university-fafc3474' ? COLUMBIA_POLICY[schoolLang] : schoolId === 'uiuc-766d754c' ? UIUC_POLICY[schoolLang] : schoolId === 'university-of-texas-at-austin-ed8d09cf' ? UT_POLICY[schoolLang] : schoolId === 'purdue-39671bc6' ? PURDUE_POLICY[schoolLang] : GT_POLICY[schoolLang]) : [];
       const englishNote = island && ENGLISH_NOTE[schoolId] ? ENGLISH_NOTE[schoolId][schoolLang] : null;
       const deadlineBullets = [];
       if (deadlineFall) deadlineBullets.push(SL.fall + ': ' + deadlineFall);
