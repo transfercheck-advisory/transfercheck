@@ -89,6 +89,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .btn-ghost:active{transform:scale(.985);background:#d7e4fc}
 .trust-line{margin-top:14px;text-align:center;font-size:13.5px;color:var(--sub);line-height:1.65}
 .trust-line b{color:var(--ok)}
+.trust-method-link{font-size:13.5px;padding:8px 4px;min-height:0;text-decoration:underline;text-underline-offset:3px}
 .home-links{padding:22px 0 6px;text-align:center;font-size:14px;color:var(--faint);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .home-links a{font-weight:600;padding:8px 6px}
 .how{max-width:680px;margin:34px auto 0;padding:0 20px}

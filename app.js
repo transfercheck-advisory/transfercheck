@@ -1604,8 +1604,8 @@ Object.assign(I18N.ko, {
   pf_skip_result: "건너뛰고 결과 보기",
   pf_credits_optional: "이수 학점 (선택)",
   home_trust2_title: "추천 전에, 범위를 먼저 알려드려요",
-  home_trust_scope: "지금 근거를 보여줄 수 있는 범위는 검증이 끝난 {schools}개교 {majors}개 전공이에요. 그 밖의 학교는 등급 없이 표시돼요.",
-  home_trust_evidence: "검증 완료 전공은 공식 출처 링크와 검증 날짜를 함께 보여줘요. 합격자 GPA 범위는 학교 전체 합격자의 중간 50% 구간이에요.",
+  home_trust_scope: "지금 학교 공식 요건을 확인한 범위는 {schools}개교 {majors}개 전공이에요. 그 밖의 학교는 등급 없이 표시돼요.",
+  home_trust_evidence: "확인한 전공은 학교 공식 페이지 링크와 확인한 날짜를 함께 보여줘요. 합격자 GPA 범위는 학교 전체 합격자의 중간 50% 구간이에요.",
   home_trust_limits: "합격 확률은 숫자로 제시하지 않아요. 과목 인정 확정과 에세이 첨삭은 하지 않고, 비용은 학교 공식 페이지에서 확인해야 해요.",
   home_preview_title: "결과는 이런 구조로 나와요",
   home_preview_note: "아래는 구조 예시예요. 실제 학교나 학생 사례가 아니에요.",
@@ -1650,8 +1650,8 @@ Object.assign(I18N.en, {
   pf_skip_result: "Skip and see results",
   pf_credits_optional: "Credits completed (optional)",
   home_trust2_title: "Before matching, here is the honest scope",
-  home_trust_scope: "Evidence currently covers {majors} verified majors at {schools} schools. Other schools are shown without grades.",
-  home_trust_evidence: "Verified majors show their official source link and verification date. Admitted GPA ranges are the middle 50% of admitted students school-wide.",
+  home_trust_scope: "We have checked official requirements for {majors} majors at {schools} schools so far. Other schools are shown without grades.",
+  home_trust_evidence: "Checked majors show the school's official page link and the date we checked it. Admitted GPA ranges are the middle 50% of admitted students school-wide.",
   home_trust_limits: "We never show an admission probability. We don't confirm credit articulation or edit essays, and costs must be checked on each school's official page.",
   home_preview_title: "Your result looks like this",
   home_preview_note: "This is a structure example, not a real school or student case.",
@@ -1835,7 +1835,8 @@ Object.assign(I18N.zh, {
 /* 2026-12-27 home simplification: short lead, one trust line, evidence preview */
 Object.assign(I18N.ko, {
   home_lead: "지금 학교·GPA·희망 전공만 알려주면, 맞는 학교를 상향·적정·안정으로 나눠 근거와 함께 보여줘요.",
-  home_trust_short: "가입 없이 무료 · 검증 완료 {schools}개교 {majors}개 전공 기준",
+  home_trust_short: "가입 없이 무료 · 확인한 요건은 학교 공식 페이지 링크와 확인 날짜를 공개해요",
+  home_trust_method_link: "어떻게 확인하나요?",
   home_preview_title: "결과 미리보기",
   home_preview_note: "구조 예시예요. 실제 학교나 학생 사례가 아니에요.",
   home_preview_major: "컴퓨터공학 (예시)",
@@ -1850,7 +1851,8 @@ Object.assign(I18N.ko, {
 });
 Object.assign(I18N.en, {
   home_lead: "Tell us your current school, GPA, and major area — we group schools that fit you into reach, match, and safety, with the evidence shown.",
-  home_trust_short: "Free, no sign-up · {majors} verified majors, {schools} schools",
+  home_trust_short: "Free, no sign-up · Checked requirements link to the school's official page, with the date checked",
+  home_trust_method_link: "How we check",
   home_preview_title: "Result preview",
   home_preview_note: "A structure example — not a real school or student case.",
   home_preview_major: "Computer Science (example)",
@@ -1865,7 +1867,8 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.zh, {
   home_lead: "告诉我们你现在的学校、GPA和希望专业，就能看到适合你的学校按冲刺·适中·稳妥分组，并附依据。",
-  home_trust_short: "免费、无需注册 · 以{schools}所学校{majors}个已核实专业为准",
+  home_trust_short: "免费、无需注册 · 已核实要求附学校官方页面链接和核实日期",
+  home_trust_method_link: "我们如何核实",
   home_preview_title: "结果预览",
   home_preview_note: "结构示例，不是真实学校或学生案例。",
   home_preview_major: "计算机科学（示例）",
@@ -2323,12 +2326,12 @@ Object.assign(I18N.zh, {
 /* 2026-12-28: home features + admission-term (spring) warnings */
 Object.assign(I18N.ko, {
   home_feat_title: "진단하면 이런 걸 볼 수 있어요",
-  home_feat_diag_t: "희망 학교 진단", home_feat_diag_d: "목표 학교·전공 기준으로 빠진 필수 과목과 준비 등급을 확인해요.",
-  home_feat_plan_t: "결과 행동 계획", home_feat_plan_d: "한눈 요약, 가장 큰 리스크, 이번·다음 학기 체크리스트를 정리해요.",
-  home_feat_roadmap_t: "학기 로드맵", home_feat_roadmap_d: "들은 과목을 빼고 빠진 필수·권장 과목을 학기별로 나눠요.",
-  home_feat_whatif_t: "가상 시나리오", home_feat_whatif_d: "GPA·과목·활동·에세이를 바꾸면 등급이 어떻게 달라지는지 미리 봐요.",
-  home_feat_rec_t: "함께 지원해볼 학교", home_feat_rec_d: "같은 전공 계열에서 검증된 전공이 있는 학교를 안정·적정·소신으로 나눠요.",
-  home_feat_explore_t: "학교·전공 탐색", home_feat_explore_d: "진단 전에 학교별 전공과 검증 상태를 살펴봐요.",
+  home_feat_diag_t: "희망 학교 진단", home_feat_diag_d: "빠진 필수 과목과 준비 등급",
+  home_feat_plan_t: "결과 행동 계획", home_feat_plan_d: "요약, 가장 큰 리스크, 학기 체크리스트",
+  home_feat_roadmap_t: "학기 로드맵", home_feat_roadmap_d: "빠진 과목을 학기별로 배치",
+  home_feat_whatif_t: "가상 시나리오", home_feat_whatif_d: "바꾸면 등급이 어떻게 달라지는지 미리보기",
+  home_feat_rec_t: "함께 지원해볼 학교", home_feat_rec_d: "안정·적정·소신으로 나눈 학교",
+  home_feat_explore_t: "학교·전공 탐색", home_feat_explore_d: "학교별 전공과 확인 상태",
   term_spring_closed_t: "이 학교는 봄학기 편입을 받지 않아요",
   term_spring_closed_b: "희망 학기를 2028 봄으로 골랐지만, 이 학교는 가을 학기만 모집해요. {fall} 지원을 기준으로 계획을 다시 잡으세요.{deadline}",
   term_spring_limited_t: "이 학교 봄학기 모집은 일부 학과·전공만 열려요",
@@ -2341,12 +2344,12 @@ Object.assign(I18N.ko, {
 });
 Object.assign(I18N.en, {
   home_feat_title: "What you get from the check",
-  home_feat_diag_t: "Target-school check", home_feat_diag_d: "Missing required courses and a readiness grade for your target school and major.",
-  home_feat_plan_t: "Action plan", home_feat_plan_d: "An at-a-glance summary, your biggest risks, and a this-term / next-term checklist.",
-  home_feat_roadmap_t: "Term roadmap", home_feat_roadmap_d: "Missing required and recommended courses placed term by term, excluding courses you have done.",
-  home_feat_whatif_t: "What-if scenario", home_feat_whatif_d: "Preview how the grade changes if GPA, courses, activities, or essays change.",
-  home_feat_rec_t: "Schools to apply to alongside", home_feat_rec_d: "Verified majors in the same field, grouped as safety / match / reach.",
-  home_feat_explore_t: "Explore schools and majors", home_feat_explore_d: "Browse majors and verification status by school before you start.",
+  home_feat_diag_t: "Target-school check", home_feat_diag_d: "Missing required courses and your readiness grade",
+  home_feat_plan_t: "Action plan", home_feat_plan_d: "Summary, biggest risks, term checklist",
+  home_feat_roadmap_t: "Term roadmap", home_feat_roadmap_d: "Missing courses placed term by term",
+  home_feat_whatif_t: "What-if scenario", home_feat_whatif_d: "Preview how changes move your grade",
+  home_feat_rec_t: "Schools to apply to alongside", home_feat_rec_d: "Safety / match / reach schools",
+  home_feat_explore_t: "Explore schools and majors", home_feat_explore_d: "Majors and check status by school",
   term_spring_closed_t: "This school does not admit spring transfers",
   term_spring_closed_b: "You picked spring 2028, but this school admits for fall only. Plan around applying for {fall} instead.{deadline}",
   term_spring_limited_t: "Spring admission here is limited to some colleges or majors",
@@ -2359,12 +2362,12 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.zh, {
   home_feat_title: "诊断后可以看到这些",
-  home_feat_diag_t: "目标学校诊断", home_feat_diag_d: "按目标学校·专业确认缺少的必修课和准备等级。",
-  home_feat_plan_t: "行动计划", home_feat_plan_d: "一眼摘要、最大风险、本学期/下学期清单。",
-  home_feat_roadmap_t: "学期路线图", home_feat_roadmap_d: "排除已修课程，把缺少的必修·建议课程按学期安排。",
-  home_feat_whatif_t: "假设情景", home_feat_whatif_d: "预览 GPA·课程·活动·文书改变时等级如何变化。",
-  home_feat_rec_t: "可一起申请的学校", home_feat_rec_d: "同一专业方向中已有核实专业的学校，按稳妥/适中/冲刺分组。",
-  home_feat_explore_t: "学校·专业探索", home_feat_explore_d: "诊断前先查看各学校专业与核实状态。",
+  home_feat_diag_t: "目标学校诊断", home_feat_diag_d: "缺少的必修课和准备等级",
+  home_feat_plan_t: "行动计划", home_feat_plan_d: "摘要、最大风险、学期清单",
+  home_feat_roadmap_t: "学期路线图", home_feat_roadmap_d: "缺少课程按学期安排",
+  home_feat_whatif_t: "假设情景", home_feat_whatif_d: "预览改变后等级如何变化",
+  home_feat_rec_t: "可一起申请的学校", home_feat_rec_d: "按稳妥/适中/冲刺分组的学校",
+  home_feat_explore_t: "学校·专业探索", home_feat_explore_d: "各学校专业与核实状态",
   term_spring_closed_t: "该校不招春季转学生",
   term_spring_closed_b: "你选了 2028 春季，但该校只招秋季。请改按 {fall} 申请重新规划。{deadline}",
   term_spring_limited_t: "该校春季招生只开放部分学院或专业",
@@ -4030,7 +4033,7 @@ function screenHome() {
         ${pendingTarget && pendingTarget.majorId ? `<button class="action-card" data-action="go" data-route="micro">
           <span class="action-text"><b>${esc(t("p2_micro_title"))}</b><small>${esc(t("p2_micro_sub"))}</small></span>
           <span class="action-arrow" aria-hidden="true">›</span></button>` : ""}
-        <p class="trust-line">${esc(t("home_trust_short", verifiedCounts()))}</p>
+        <p class="trust-line">${esc(t("home_trust_short"))} <button class="home-text-link trust-method-link" data-action="go" data-route="method">${esc(t("home_trust_method_link"))}</button></p>
       </div>
       <section class="home-features" aria-label="${esc(t("home_feat_title"))}">
         <h2>${esc(t("home_feat_title"))}</h2>
