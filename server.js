@@ -253,6 +253,49 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // API Route: Waitlist signup (email only, launch notice purpose)
+  if (req.method === 'POST' && safeUrl === '/api/waitlist') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; if (body.length > 4096) req.destroy(); });
+    req.on('end', async () => {
+      const fail = (code, msg) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify({ success: false, message: msg })); };
+      let parsed;
+      try { parsed = JSON.parse(body); } catch (e) { return fail(400, 'Invalid payload'); }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return fail(400, 'Invalid payload');
+      const email = String(parsed.email || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return fail(400, 'Invalid email');
+      const context = ['result','compare','freelimit','pricing'].includes(parsed.context) ? parsed.context : 'pricing';
+      const lang = ['ko','en','zh'].includes(parsed.lang) ? parsed.lang : 'ko';
+      const entry = { email, context, lang, at: new Date().toISOString() };
+      const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+      global.__wlHits = global.__wlHits || new Map();
+      const now = Date.now();
+      const hits = (global.__wlHits.get(ip) || []).filter((t) => now - t < 3600000);
+      if (hits.length >= 5) return fail(429, 'Too many requests');
+      hits.push(now); global.__wlHits.set(ip, hits);
+      try {
+        let list = [];
+        if (supabaseAdmin) {
+          const { error } = await supabaseAdmin.from('waitlist_signups').insert({ email, context, lang });
+          if (error && error.code !== '23505') throw error;
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          return res.end(JSON.stringify({ success: true }));
+        }
+        if (process.env.VERCEL || process.env.NOW_REGION) return fail(503, 'Storage unavailable');
+        const logPath = path.join(__dirname, 'waitlist-signups.json');
+        if (fs.existsSync(logPath)) { list = JSON.parse(fs.readFileSync(logPath, 'utf8') || '[]'); }
+        const dup = list.some((x) => x && x.email === email);
+        if (!dup) { list.push(entry); fs.writeFileSync(logPath, JSON.stringify(list, null, 2), 'utf8'); }
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        return res.end(JSON.stringify({ success: true }));
+      } catch (err) {
+        console.error('Waitlist save failed:', err && err.message);
+        return fail(503, 'Storage unavailable');
+      }
+    });
+    return;
+  }
+
   // API Route: Track Visit
   if (req.method === 'POST' && safeUrl === '/api/track-visit') {
     const stats = await getStats();

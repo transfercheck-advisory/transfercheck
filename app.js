@@ -906,11 +906,11 @@ Object.assign(I18N.ko, {
   home_essay_desc: "준비 중인 에세이 전략 안내를 확인하세요",
   nav_pricing: "무료·출시 알림", nav_method: "검증 방법",
   home_method_link: "검증 방법과 운영자 소개", home_method_desc: "검증 완료 배지의 기준, 출처 확인 방법, 한계를 공개합니다",
-  pass_kicker: "준비 중인 유료 기능", pass_price: "가격은 아직 확정되지 않았습니다. 출시 알림에서 적당한 가격을 알려줄 수 있어요.",
-  pass_cta: "출시 알림과 설문 보기",
+  pass_kicker: "준비 중인 유료 기능", pass_price: "가격은 아직 확정되지 않았습니다. 출시되면 이메일로 알려드립니다.",
+  pass_cta: "출시 알림 신청하기",
   free_limit_body: "이미 3곳을 진단하셨어요. 유료 기능이 출시되면 더 많은 목표를 관리할 수 있습니다. 지금은 아래에서 출시 알림을 신청할 수 있어요.",
   pricing_title: "진단은 무료입니다.<br>유료 기능은 준비 중이에요.",
-  pricing_sub: "지금은 무료 진단만 이용할 수 있고 결제는 진행되지 않습니다. 아래에서 출시 알림을 신청하고, 적당한 가격을 알려주세요. 아직 확정된 가격은 아니에요.",
+  pricing_sub: "지금은 무료 진단만 이용할 수 있고 결제는 진행되지 않습니다. 아래에서 출시 알림을 신청하세요. 아직 확정된 가격은 아니에요.",
   plan_season: "지원 사이클 패스 (준비 중)", season_badge: "출시 준비 중",
   season_amount: "<b>가격 미확정</b>",
   season_f1: "목표 학교·전공 진단 무제한", season_f2: "다학교 비교와 학기별 로드맵",
@@ -940,7 +940,8 @@ Object.assign(I18N.ko, {
   dl_chip_clear: "지우기",
   dl_chip_note: "목표 학교·전공만 미리 선택됐어요. 본인 정보는 입력되지 않았습니다. 한 번 눌러 바꿀 수 있어요.",
   wl_title: "출시 알림 신청",
-  wl_body: "유료 기능이 출시되면 이메일로 알려드립니다. 신청하면 메일 앱이 열리고, 보내기를 눌러야 신청이 완료됩니다. 예약이나 우선권은 제공하지 않습니다.",
+  wl_body: "새 기능이 준비되면 이메일로 알려드립니다. 이메일은 출시 알림 목적으로만 사용하고, 이메일 외 개인정보는 수집하지 않습니다. 예약이나 우선권은 제공하지 않습니다.",
+  wl_fail: "신청을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.",
   wl_email_ph: "이메일 주소",
   wl_payer_q: "주로 누가 비용을 낼 것 같나요? (선택)",
   wl_payer_student: "학생 본인", wl_payer_parent: "학부모", wl_payer_other: "그 외",
@@ -948,7 +949,7 @@ Object.assign(I18N.ko, {
   wl_price_none: "안 산다", wl_price_skip: "건너뛰기",
   wl_target_q: "목표 대학·전공 (선택)",
   wl_cta: "출시 알림 신청하기",
-  wl_done: "메일 앱에서 보내기를 눌러 신청을 완료해 주세요.",
+  wl_done: "신청이 접수됐어요. 출시되면 이메일로 알려드릴게요.",
   wl_email_err: "이메일 주소를 확인해 주세요.",
   method_title: "검증 방법과 운영자 소개",
   method_sub: "TransferCheck이 어떤 정보를 어떻게 확인하고, 무엇을 하지 못하는지 공개합니다.",
@@ -971,11 +972,11 @@ Object.assign(I18N.en, {
   home_essay_desc: "See the essay strategy planned for paid features",
   nav_pricing: "Free & launch list", nav_method: "How we verify",
   home_method_link: "How we verify & who runs this", home_method_desc: "Our verification standard, sources, and limits, in the open",
-  pass_kicker: "Paid features in preparation", pass_price: "Pricing is not final yet. Join the launch list to answer a short price survey.",
-  pass_cta: "See launch list & survey",
+  pass_kicker: "Paid features in preparation", pass_price: "Pricing is not final yet. Join the launch list and we will email you at launch.",
+  pass_cta: "Join the launch list",
   free_limit_body: "You've already checked 3 targets. Paid features in preparation will let you manage more targets. Join the launch list below.",
   pricing_title: "The check is free.<br>Paid features are in preparation.",
-  pricing_sub: "Only the free check is available now and no payment is processed. Join the launch list below and answer a price survey. Survey prices are not final prices.",
+  pricing_sub: "Only the free check is available now and no payment is processed. Join the launch list below. Prices are not final yet.",
   plan_season: "Application cycle pass (in preparation)", season_badge: "In preparation",
   season_amount: "<b>Price not final</b>",
   season_f1: "Unlimited school/major checks", season_f2: "Multi-school comparison and term roadmap",
@@ -1005,7 +1006,8 @@ Object.assign(I18N.en, {
   dl_chip_clear: "Clear",
   dl_chip_note: "Only the target school/major is pre-selected. No personal information was filled in. Tap to change it.",
   wl_title: "Join the launch list",
-  wl_body: "We'll email you when paid features launch. Submitting opens your mail app; press send to complete signup. No reservation or priority is offered.",
+  wl_body: "We'll email you when new features are ready. Your email is used only for this launch notice, and we collect no other personal information. No reservation or priority is offered.",
+  wl_fail: "We could not save your signup. Please try again shortly.",
   wl_email_ph: "Email address",
   wl_payer_q: "Who would most likely pay? (optional)",
   wl_payer_student: "The student", wl_payer_parent: "A parent", wl_payer_other: "Someone else",
@@ -1013,7 +1015,7 @@ Object.assign(I18N.en, {
   wl_price_none: "Would not buy", wl_price_skip: "Skip",
   wl_target_q: "Target university/major (optional)",
   wl_cta: "Join the launch list",
-  wl_done: "Press send in your mail app to complete signup.",
+  wl_done: "You are on the list. We will email you at launch.",
   wl_email_err: "Please check your email address.",
   method_title: "How we verify & who runs this",
   method_sub: "How TransferCheck checks information, and what it cannot do.",
@@ -1036,11 +1038,11 @@ Object.assign(I18N.zh, {
   home_essay_desc: "查看准备中的文书策略说明",
   nav_pricing: "免费·上线通知", nav_method: "核实方法",
   home_method_link: "核实方法与运营者介绍", home_method_desc: "公开已核实徽章的标准、来源确认方式与局限",
-  pass_kicker: "准备中的付费功能", pass_price: "价格尚未确定。申请上线通知时可参与价格意向调查。",
-  pass_cta: "查看上线通知与问卷",
+  pass_kicker: "准备中的付费功能", pass_price: "价格尚未确定。上线时会发邮件通知。",
+  pass_cta: "申请上线通知",
   free_limit_body: "你已经诊断了 3 个目标。付费功能上线后可管理更多目标。现在可在下方申请上线通知。",
   pricing_title: "诊断免费。<br>付费功能正在准备中。",
-  pricing_sub: "目前只能使用免费诊断，不会进行任何付款。请在下方申请上线通知，并参与价格意向调查。问卷价格不是最终价格。",
+  pricing_sub: "目前只能使用免费诊断，不会进行任何付款。请在下方申请上线通知。价格尚未确定。",
   plan_season: "申请季方案（准备中）", season_badge: "准备中",
   season_amount: "<b>价格未定</b>",
   season_f1: "目标学校·专业无限次诊断", season_f2: "多学校对比与学期路线图",
@@ -1070,7 +1072,8 @@ Object.assign(I18N.zh, {
   dl_chip_clear: "清除",
   dl_chip_note: "仅预选了目标学校·专业，没有填入个人信息。点按即可更改。",
   wl_title: "申请上线通知",
-  wl_body: "付费功能上线时会发邮件通知。提交后会打开邮件应用，按发送才算完成申请。不提供预订或优先权。",
+  wl_body: "新功能准备好时会发邮件通知。邮箱仅用于上线通知，不收集其他个人信息。不提供预订或优先权。",
+  wl_fail: "未能保存申请，请稍后再试。",
   wl_email_ph: "邮箱地址",
   wl_payer_q: "主要由谁付费？（可选）",
   wl_payer_student: "学生本人", wl_payer_parent: "家长", wl_payer_other: "其他",
@@ -1078,7 +1081,7 @@ Object.assign(I18N.zh, {
   wl_price_none: "不会买", wl_price_skip: "跳过",
   wl_target_q: "目标大学·专业（可选）",
   wl_cta: "申请上线通知",
-  wl_done: "请在邮件应用中按发送完成申请。",
+  wl_done: "申请已收到，上线时会发邮件通知您。",
   wl_email_err: "请检查邮箱地址。",
   method_title: "核实方法与运营者介绍",
   method_sub: "公开 TransferCheck 如何核实信息，以及做不到什么。",
@@ -3983,34 +3986,11 @@ function preflightHtml(school) {
   </div>`;
 }
 function waitlistFormHtml(context, hideHead) {
-  const targetValue = state.schoolId
-    ? ((schoolById(state.schoolId) || {}).name || "") +
-      (state.majorId ? " / " + (((visibleMajors(schoolById(state.schoolId) || { majors: [] }).find((m) => m.id === state.majorId) || {}).name) || "") : "")
-    : "";
-  const priceOptions = ["29900", "34900", "39900", "monthly14900", "none", "skip"];
-  const priceLabel = (v) => {
-    if (v === "none") return t("wl_price_none");
-    if (v === "skip") return t("wl_price_skip");
-    const amount = v === "monthly14900" ? "14,900" : Number(v).toLocaleString("en-US");
-    const suffix = v === "monthly14900" ? (lang === "ko" ? "원 / 월" : lang === "zh" ? " 韩元 / 月" : " (KRW) / month") : "";
-    if (lang === "ko") return amount + "원" + (v === "monthly14900" ? " / 월" : "");
-    if (lang === "zh") return amount + " 韩元" + (v === "monthly14900" ? " / 月" : "");
-    return "₩" + amount + " (KRW)" + (v === "monthly14900" ? " / month" : "");
-  };
   return `<div class="waitlist-form" data-context="${esc(context)}">
-    ${hideHead ? "" : `<h2>${esc(t("wl_title"))}</h2><p>${esc(t("wl_body"))}</p>`}
+    ${hideHead ? "" : `<h2>${esc(t("wl_title"))}</h2>`}
+    <p>${esc(t("wl_body"))}</p>
     <label class="form-label" for="wlEmail-${esc(context)}">${esc(t("wl_email_ph"))}</label>
     <input id="wlEmail-${esc(context)}" type="email" inputmode="email" autocomplete="email" placeholder="${esc(t("wl_email_ph"))}">
-    <fieldset class="form-fieldset"><legend>${esc(t("wl_payer_q"))}</legend>
-      ${[["student", "wl_payer_student"], ["parent", "wl_payer_parent"], ["other", "wl_payer_other"]].map(([v, k]) =>
-        `<label class="radio-row"><input type="radio" name="wlPayer-${esc(context)}" value="${v}"> ${esc(t(k))}</label>`).join("")}
-    </fieldset>
-    <fieldset class="form-fieldset"><legend>${esc(t("wl_price_q"))}</legend>
-      ${priceOptions.map((v) =>
-        `<label class="radio-row"><input type="radio" name="wlPrice-${esc(context)}" value="${v}"> ${esc(priceLabel(v))}</label>`).join("")}
-    </fieldset>
-    <label class="form-label" for="wlTarget-${esc(context)}">${esc(t("wl_target_q"))}</label>
-    <input id="wlTarget-${esc(context)}" type="text" value="${esc(targetValue)}" autocomplete="off">
     <div class="flow-error" id="wlError-${esc(context)}" role="alert"></div>
     <button class="btn-primary" data-action="waitlist-submit" data-value="${esc(context)}">${esc(t("wl_cta"))}</button>
     <div class="form-done" id="wlDone-${esc(context)}" role="status"></div>
@@ -7620,21 +7600,23 @@ document.addEventListener("click", (event) => {
         if (errEl) { errEl.textContent = t("wl_email_err"); errEl.classList.add("show"); }
         break;
       }
-      const payerEl = document.querySelector('input[name="wlPayer-' + context + '"]:checked');
-      const priceEl = document.querySelector('input[name="wlPrice-' + context + '"]:checked');
-      const targetEl = document.getElementById("wlTarget-" + context);
-      const payer = payerEl ? payerEl.value : "";
-      const price = priceEl ? priceEl.value : "";
-      track("waitlist_submit", { context, payer, price_hypothesis: price });
-      demandLog({ type: "waitlist", context, payer, price_hypothesis: price });
-      const subject = encodeURIComponent(t("waitlist_subject"));
-      const body = encodeURIComponent(
-        t("waitlist_body") + "\nEmail: " + email +
-        "\nPayer: " + (payer || "-") +
-        "\nPrice hypothesis: " + (price || "-") +
-        "\nTarget: " + (targetEl ? targetEl.value : "-"));
-      if (doneEl) doneEl.textContent = t("wl_done");
-      location.href = "mailto:kimhamin060307@gmail.com?subject=" + subject + "&body=" + body;
+      if (errEl) { errEl.textContent = ""; errEl.classList.remove("show"); }
+      fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, context, lang })
+      }).then((r) => r.json().then((j) => ({ ok: r.ok && j.success })))
+        .then(({ ok }) => {
+          if (!ok) throw new Error("waitlist save failed");
+          track("waitlist_submit", { context });
+          demandLog({ type: "waitlist", context });
+          if (doneEl) doneEl.textContent = t("wl_done");
+          if (emailEl) emailEl.value = "";
+        })
+        .catch(() => {
+          track("waitlist_submit_fail", { context });
+          if (errEl) { errEl.textContent = t("wl_fail"); errEl.classList.add("show"); }
+        });
       break;
     }
     case "resume-diagnosis": go(resumeDiagnosis()); break;
